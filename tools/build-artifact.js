@@ -354,7 +354,9 @@ function prepare(root, requestedReceipt) {
     const output = outputSnapshot(root);
     const artifact = path.join(path.dirname(receiptFile), `sha256-${output.dist.sha256}`);
     if (fs.existsSync(artifact)) throw new Error('unreceipted artifact already exists; choose a fresh receipt path');
-    fs.cpSync(path.join(root, 'dist'), artifact, { recursive: true, errorOnExist: true, force: false, dereference: false });
+    // APFS and other clone-capable filesystems need not rewrite every media
+    // byte. Unsupported filesystems copy normally; the same hashes are checked.
+    fs.cpSync(path.join(root, 'dist'), artifact, { recursive: true, errorOnExist: true, force: false, dereference: false, mode: fs.constants.COPYFILE_FICLONE });
     if (inventory(artifact).sha256 !== output.dist.sha256 || digest(outputSnapshot(root)) !== digest(output)) {
       throw new Error('output changed while preserving artifact');
     }

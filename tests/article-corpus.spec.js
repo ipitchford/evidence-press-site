@@ -1,11 +1,10 @@
 const { test, expect } = require('@playwright/test');
-const fs = require('node:fs');
 const path = require('node:path');
-const { loadArticles } = require('../tools/articles');
+const { corpus,select,caseRunner } = require('../tools/browser-corpus-cases');
 
 const root = path.resolve(__dirname, '..');
-const releaseSlugs = fs.readdirSync(path.join(root, 'papers')).filter(name => !name.startsWith('_'));
-const articles = loadArticles(root, { releaseSlugs });
+const full=corpus(root), selected=new Set(select(root,full.inventory).articlePaths);
+const articles=full.articles.filter(a=>selected.has(a.canonicalPath));
 
 for (const viewport of [
   { name: 'desktop', width: 1440, height: 1000 },
@@ -13,13 +12,13 @@ for (const viewport of [
 ]) {
   test(`all articles satisfy the communication-layer browser contract at ${viewport.name}`, async ({ page }) => {
     await page.setViewportSize({ width: viewport.width, height: viewport.height });
-    await page.route('**/*', route => {
+    const runCase=await caseRunner(root,page,'article-page',viewport.name,p=>p.route('**/*', route => {
       const url = new URL(route.request().url());
       if (!['127.0.0.1', 'localhost'].includes(url.hostname)) return route.abort();
       return route.continue();
-    });
+    }));
     const failures = [];
-    for (const article of articles) {
+    for (const article of articles) await runCase(article.canonicalPath,async page=>{
       const pageErrors = [];
       const onPageError = error => pageErrors.push(String(error));
       page.on('pageerror', onPageError);
@@ -98,7 +97,8 @@ for (const viewport of [
       if (pageErrors.length) problems.push(`page errors: ${pageErrors.join(' | ')}`);
       if (problems.length) failures.push(`${article.slug}: ${problems.join('; ')}`);
       page.off('pageerror', onPageError);
-    }
+      return !problems.length;
+    });
     expect(failures, failures.join('\n')).toEqual([]);
   });
 

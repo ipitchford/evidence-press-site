@@ -3,9 +3,8 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const root = path.resolve(__dirname, '..');
-const slugs = fs.readdirSync(path.join(root, 'papers'))
-  .filter(slug => fs.existsSync(path.join(root, 'papers', slug, 'meta.json')))
-  .sort();
+const { inventory,select,caseRunner } = require('../tools/browser-corpus-cases');
+const cases=select(root, inventory(root));
 
 for (const viewport of [
   { name: 'desktop', width: 1440, height: 1000 },
@@ -13,15 +12,15 @@ for (const viewport of [
 ]) {
   test(`all releases satisfy the browser contract at ${viewport.name}`, async ({ page }) => {
     await page.setViewportSize({ width: viewport.width, height: viewport.height });
-    await page.route('**/*', route => {
+    const runCase=await caseRunner(root,page,'release-page',viewport.name,p=>p.route('**/*', route => {
       const request = route.request();
       const url = new URL(request.url());
       if (request.resourceType() === 'media' || !['127.0.0.1', 'localhost'].includes(url.hostname)) return route.abort();
       return route.continue();
-    });
+    }));
     const failures = [];
 
-    for (const slug of slugs) {
+    for (const slug of cases.releasePages) await runCase(slug,async page=>{
       const pageErrors = [];
       const onPageError = error => pageErrors.push(String(error));
       page.on('pageerror', onPageError);
@@ -62,7 +61,8 @@ for (const viewport of [
       if (pageErrors.length) problems.push(`page errors: ${pageErrors.join(' | ')}`);
       if (problems.length) failures.push(`${slug}: ${problems.join('; ')}`);
       page.off('pageerror', onPageError);
-    }
+      return !problems.length;
+    });
 
     expect(failures, failures.join('\n')).toEqual([]);
   });
@@ -71,11 +71,15 @@ for (const viewport of [
 test('all release hero SVG text remains inside its viewBox', async ({ page }) => {
   const failures = [];
 
-  for (const slug of slugs) {
+  // Playwright routing disables the HTTP cache; each case trace must observe
+  // its own dependencies, even when preceding heroes used the same fonts.
+  const traced=process.env.EP_BROWSER_CORPUS_TRACE_DIR || process.env.EP_BROWSER_CORPUS_PLAN;
+  const runCase=await caseRunner(root,page,'release-hero','default',traced?p=>p.route('**/*',route=>route.continue()):null);
+  for (const slug of cases.releaseHeroes) await runCase(slug,async page=>{
     const response = await page.goto(`http://127.0.0.1:8080/assets/art/${slug}.svg`, { waitUntil: 'load' });
     if (!response || response.status() !== 200) {
       failures.push(`${slug}: hero SVG returned HTTP ${response && response.status()}`);
-      continue;
+      return false;
     }
     const escaped = await page.evaluate(() => {
       const svg = document.querySelector('svg');
@@ -94,7 +98,8 @@ test('all release hero SVG text remains inside its viewBox', async ({ page }) =>
       });
     });
     for (const problem of escaped) failures.push(`${slug}: ${problem}`);
-  }
+    return !escaped.length;
+  });
 
   expect(failures, failures.join('\n')).toEqual([]);
 });

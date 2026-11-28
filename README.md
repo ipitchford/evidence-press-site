@@ -161,6 +161,20 @@ cache costs a cold build, not a missing page. Hosted CI, accessibility, protocol
 sealing, site preservation and live readback remain mandatory. None of these
 checks constitutes scientific validation or independent reproduction.
 
+Browser coverage is tracked separately from release rendering. The first hosted
+run checks the whole corpus. A later run may reuse a passing desktop, mobile or
+banner result only from a successful workflow for the exact base tree, with a
+matching browser environment, test inputs and observed page dependencies.
+New or changed cases run in the browser; missing evidence, changed shared
+inputs or an unfamiliar environment trigger the full check. The fixed
+accessibility and cross-site regression cases run in either mode. A reused
+result is not reported as a fresh browser visit.
+
+To assess publication overhead, use the timings and selections from actual
+release runs. Distinguish local machine work, hosted runner time and the time
+before the release is live: parallel job durations cannot simply be added.
+There is no need to build or publish a dummy release to collect these figures.
+
 After canonical readback the wrapper writes a separate operational deployment
 receipt alongside the build receipt, outside the site's self-hash. An IndexNow
 failure is recorded as a discovery failure and can be retried without another

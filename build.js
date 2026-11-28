@@ -3674,6 +3674,9 @@ fs.mkdirSync(DIST, { recursive: true });
 const JUNK = /^(\.DS_Store|\._.*|Thumbs\.db|desktop\.ini|\.localized)$/i;
 if (!PAGE_FIX) fs.cpSync(path.join(ROOT, 'assets'), path.join(DIST, 'assets'), {
   recursive: true,
+  // Separate files, not hard links. On a supporting filesystem the source
+  // and build share data blocks only until one of them changes.
+  mode: fs.constants.COPYFILE_FICLONE,
   filter: src => !JUNK.test(path.basename(src))
 });
 /* Cloudflare's custom-domain cache may ignore query strings for static assets.
