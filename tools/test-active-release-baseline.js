@@ -31,6 +31,17 @@ try {
     buildReceipt:{path:receipt,sha256:sha(raw)},publication:{canonical:'https://evidencepress.org/',status:'canonical-readback-passed'}};
   const writeDeployment=(overrides={})=>privateWrite(deployment,JSON.stringify({...data,...overrides})+'\n');
   const expect={sourceCommit:head,receiptPath:receipt,receiptSha256:sha(raw)};
+  // Exercise the actual no-options code path used by deploy.sh and build.js.
+  // Mimic the OS account record, not a cache path supplied by the caller.
+  const account=os.userInfo,home=path.join(tmp,'mac-account');
+  fs.mkdirSync(path.join(home,'Library','Caches'),{recursive:true});
+  try {
+    os.userInfo=()=>({...account(),homedir:home});
+    assert.equal(selection(root),null);writeDeployment();
+    remember(root,deployment);
+    assert.deepEqual(selection(root),expect);
+    assert.ok(openBaseline(selection(root)),'production lookup and registration must open the same artifact');
+  } finally {os.userInfo=account;}
   assert.equal(select(),null); writeDeployment(); register(); assert.deepEqual(select(),expect);
   assert.ok(openBaseline(select()),'the selected pin must open a real checked artifact');
   const [entry]=fs.readdirSync(options.directory); const pointer=path.join(options.directory,entry);

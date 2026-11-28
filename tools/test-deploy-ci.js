@@ -26,4 +26,21 @@ assert.equal(eq({prHeads:()=>[merge]}),null); // self-reference
 assert.equal(eq({checksFor:sha=>{const r=goodFor(sha);r[0].check_runs[0].conclusion='failure';return r;}}),null);
 assert.equal(eq({checksFor:sha=>{const r=goodFor(sha);r[0].check_runs[1].status='queued';return r;}}),null);
 assert.throws(()=>eq({tree:'bad'}));
-console.log('Deployment CI gate: 23 positive/hostile, wait and ordering checks passed');
+const skipped=()=>{const r=goodFor(merge); r[0].check_runs.forEach(c=>c.conclusion='skipped'); return r;};
+let polls=0, proofs=0;
+assert.equal(waitFor(merge,()=>{polls++;return skipped();},{pollSeconds:0,sleep:()=>{},log:()=>{},
+  equivalent:()=>eq({prHeads:()=>++proofs===1?[]:[commit]})}).length,4);
+assert.deepEqual([polls,proofs],[2,2]);
+for(const proof of [()=>eq({prHeads:()=>[]}),()=>eq({treeOf:()=>'e'.repeat(40)}),
+  ()=>eq({checksFor:sha=>{const r=goodFor(sha);r[0].check_runs[1].conclusion='skipped';return r;}}),
+  ()=>eq({checksFor:()=>[{check_runs:[]}]})]){
+  assert.throws(()=>waitFor(merge,skipped,{waitSeconds:0,pollSeconds:1,equivalent:proof}),/skipped/);
+}
+for(const status of ['in_progress','skipped']){
+  const failed=goodFor(merge);
+  if(status==='skipped') failed[0].check_runs[0].conclusion=status; else failed[0].check_runs[0].status=status;
+  failed[0].check_runs[2].conclusion='failure'; let offered=0;
+  assert.throws(()=>waitFor(merge,()=>failed,{equivalent:()=>{offered++;return eq();}}),/Required CI failed/);
+  assert.equal(offered,0);
+}
+console.log('Deployment CI gate: positive, hostile, delayed-association, wait and ordering checks passed');
