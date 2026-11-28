@@ -1,74 +1,73 @@
 #!/usr/bin/env node
-/* Evidence Press — IndexNow submission.
- *
- * Pushes every public URL to the IndexNow network (Bing, Yandex, DuckDuckGo,
- * Seznam, …) so new or updated pages are picked up without waiting for an
- * organic crawl. Google does not participate in IndexNow; that channel is
- * Search Console + the sitemap.
- *
- *   node tools/indexnow-submit.js
- *
- * The URL list is read from the freshly built dist/sitemap.xml (the single
- * source of truth for what is public), and ownership is proven by the fixed
- * key file that build.js writes at the domain root from site.config.json's
- * "indexNowKey". Run this AFTER a successful deploy, so both the key file and
- * the submitted pages are already live — tools/deploy.sh does exactly that.
- *
- * Exit 0 = accepted (or nothing to do). Exit 1 = the submission failed and was
- * NOT silently swallowed. Requires only Node >= 18 (built-in fetch). No packages.
- */
 'use strict';
-const fs = require('fs');
-const path = require('path');
+// Discovery runs after production readback. Never use the mutable checkout's dist
+// as proof of what is live, nor treat a timeout as an acknowledgement.
+const fs = require('node:fs'), path = require('node:path'), crypto = require('node:crypto');
+const ORIGIN = 'https://evidencepress.org';
+const ENDPOINT = 'https://api.indexnow.org/indexnow';
 
-const ROOT = path.join(__dirname, '..');
-const CONFIG = JSON.parse(fs.readFileSync(path.join(ROOT, 'site.config.json'), 'utf8'));
-const BASE = (CONFIG.baseUrl || '').replace(/\/$/, '');
-const KEY = CONFIG.indexNowKey;
-const ENDPOINT = 'https://api.indexnow.org/indexnow'; // shared endpoint; fans out to all participants
-
-if (!KEY) {
-  console.log('IndexNow: no "indexNowKey" in site.config.json — nothing to submit, skipping.');
-  process.exit(0);
-}
-if (!BASE) {
-  console.error('IndexNow: site.config.json has no baseUrl.');
-  process.exit(1);
-}
-
-const sitemapPath = path.join(ROOT, 'dist', 'sitemap.xml');
-if (!fs.existsSync(sitemapPath)) {
-  console.error('IndexNow: dist/sitemap.xml not found — run `node build.js` first.');
-  process.exit(1);
-}
-
-const xml = fs.readFileSync(sitemapPath, 'utf8');
-const urlList = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1].trim()).filter(Boolean);
-if (!urlList.length) {
-  console.error('IndexNow: no <loc> entries found in dist/sitemap.xml.');
-  process.exit(1);
-}
-
-const host = new URL(BASE).host;
-// IndexNow accepts up to 10,000 URLs in each request.
-const batchSize = 10000;
-
-async function submit() {
-  for (let offset = 0; offset < urlList.length; offset += batchSize) {
-    const batch = urlList.slice(offset, offset + batchSize);
-    const response = await fetch(ENDPOINT, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json; charset=utf-8' },
-      body: JSON.stringify({ host, key: KEY, keyLocation: `${BASE}/${KEY}.txt`, urlList: batch })
-    });
-    const message = (await response.text()).slice(0, 500);
-    if (response.status !== 200 && response.status !== 202)
-      throw new Error(`HTTP ${response.status} ${response.statusText}: ${message}`);
-    console.log(`IndexNow: submitted ${batch.length} URLs for ${host} → HTTP ${response.status} (accepted).`);
+async function canonicalDigest(route, limit, fetcher) {
+  const response = await fetcher(ORIGIN + route, {redirect:'error', cache:'no-store', signal:AbortSignal.timeout(30000)});
+  if (response.status !== 200 || !response.body) throw Error('Cannot verify the live ' + route);
+  const hash=crypto.createHash('sha256'); let count=0;
+  for await (const chunk of response.body) {
+    count+=chunk.length;
+    if(count>limit) throw Error('Live response too large: '+route);
+    hash.update(chunk);
   }
+  return hash.digest('hex');
 }
-
-submit().catch(error => {
-  console.error('IndexNow: submission failed: ' + error.message);
-  process.exitCode = 1;
-});
+async function verifyLive(target, fetcher=fetch) {
+  const [build,sitemap]=await Promise.all([canonicalDigest('/api/build.json',65536,fetcher),canonicalDigest('/sitemap.xml',32<<20,fetcher)]);
+  if(build!==target.buildSha256 || sitemap!==target.sitemapSha256) throw Error('The artifact does not match the canonical live build and sitemap. No discovery submission.');
+}
+async function post(urls,key,fetcher=fetch) {
+  if (!/^[A-Za-z0-9-]{8,128}$/.test(key) || typeof key!=='string') throw Error('Missing or invalid IndexNow key');
+  if(!Array.isArray(urls) || !urls.length || urls.length>10000 || urls.some(u=>typeof u!=='string'||!u.startsWith(ORIGIN+'/') || new URL(u).origin!==ORIGIN))
+    throw Error('Invalid IndexNow batch');
+  const response=await fetcher(ENDPOINT,{method:'POST',redirect:'error',signal:AbortSignal.timeout(30000),
+    headers:{'Content-Type':'application/json; charset=utf-8'},
+    body:JSON.stringify({host:'evidencepress.org',key,keyLocation:ORIGIN+'/'+key+'.txt',urlList:urls})});
+  if(response.status!==200 && response.status!==202) throw Error('IndexNow refused the batch (HTTP '+response.status+')');
+  return response.status;
+}
+async function deliver(box,target,{check,send,log=()=>{}}) {
+  if(box.current().pristine) throw Error('No acknowledged discovery baseline. Seed from a verified prior full submission or restore the private discovery state; no bulk fallback.');
+  await check(target); // inside the exclusive writer lock, before any POST or plan
+  let count=0;
+  async function drain() {
+    for(let batch;(batch=box.next());) {
+      const status=await send(batch.urls);
+      box.accept(batch,status);
+      count+=batch.urls.length;
+      log('IndexNow: '+batch.urls.length+' URLs accepted (HTTP '+status+').');
+    }
+  }
+  if (box.current().pendingId) await drain(); // retries contain URLs, never obsolete page bodies
+  box.plan(target.snapshot);
+  await drain();
+  return count?'accepted':'unchanged';
+}
+async function main(args) {
+  const seed=args.length===2 && args[0]==='--seed-accepted';
+  if(!seed && !(args.length===0 || (args.length===2 && args[0]==='--receipt'))) throw Error('Usage: indexnow-submit.js [--receipt BUILD_RECEIPT | --seed-accepted LEGACY_DEPLOYMENT_RECEIPT]');
+  const root=path.resolve(__dirname,'..');
+  const {withOutbox}=require('./indexnow-state'),{diff}=require('./indexnow-delta');
+  const {loadTarget,legacySeed}=require('./indexnow-artifact');
+  if(seed) {
+    const previous=legacySeed(root,path.resolve(args[1]));
+    await withOutbox(box=>box.seedAccepted(previous.snapshot,previous.evidence),{diff});
+    console.log('Discovery baseline seeded from the prior accepted full submission. No URLs submitted.');
+    return;
+  }
+  const receipt=args[1] || require('./active-release-baseline').selection(root)?.receiptPath;
+  if(!receipt) throw Error('No verified production receipt available; retry with --receipt and the exact published build receipt.');
+  const config=JSON.parse(fs.readFileSync(path.join(root,'site.config.json'),'utf8'));
+  if(String(config.baseUrl).replace(/\/$/,'')!==ORIGIN) throw Error('Not the canonical Evidence Press configuration');
+  const target=loadTarget(path.resolve(receipt));
+  const result=await withOutbox(box=>deliver(box,target,{check:verifyLive,send:urls=>post(urls,config.indexNowKey),
+    log:msg=>console.error(msg)}),{diff});
+  console.log(result);
+}
+if(require.main===module) main(process.argv.slice(2)).catch(e=>{console.error('IndexNow: '+e.message);process.exitCode=1;});
+module.exports={deliver,post,verifyLive};

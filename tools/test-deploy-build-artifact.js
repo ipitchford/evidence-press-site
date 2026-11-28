@@ -31,6 +31,7 @@ function run(name, env = {}, args = []) {
         if (process.env.EP_TEST_LOCAL_FAIL === '1' && args[0] === 'tools/test-metadata.js') process.exit(2);
         if (process.env.EP_TEST_READBACK_FAIL === '1' && args[0] === 'protocols/tools/check-release-integrity.js' && args.includes('--live')) process.exit(2);
         if (process.env.EP_TEST_DISCOVERY_FAIL === '1' && args[0] === 'tools/indexnow-submit.js') process.exit(2);
+        if (args[0] === 'tools/indexnow-submit.js') console.log(process.env.EP_TEST_DISCOVERY_RESULT || 'accepted');
       }
     }
     if (kind === 'npx' && args.includes('whoami') && process.env.EP_TEST_AUTH_FAIL === '1') process.exit(2);
@@ -57,6 +58,7 @@ try {
     assert.equal(uploadIndex, verify + 2);
     assert.equal(r.calls[verify + 1].args[0], 'tools/check-static-hosting.js');
     assert(has(r, '--post-deploy')); assert(has(r, 'deployment-result'));
+    assert.deepEqual(r.calls.find(c=>c.args[0]==='tools/indexnow-submit.js').args,['tools/indexnow-submit.js','--receipt','/fixture/receipt.json']);
     assert(r.calls.findIndex(c => c.args.includes('remember')) > r.calls.findIndex(c => c.args.includes('deployment-result')));
   });
   test('explicit reviewed receipt never runs builder', () => {
@@ -78,19 +80,23 @@ try {
   });
   test('a preview cannot install a production baseline', () => {
     const r=run('preview',{},['--branch','preview']);
-    assert.equal(r.status,0,r.stderr); assert(!has(r,'remember'));
+    assert.equal(r.status,0,r.stderr); assert(!has(r,'remember')); assert(!has(r,'tools/indexnow-submit.js')); assert(has(r,'not-applicable'));
   });
   test('canonical readback failure remains publication-blocking', () => {
     const r = run('readback-failure', { EP_TEST_READBACK_FAIL: '1' });
     assert.notEqual(r.status, 0); assert(has(r, 'deploy')); assert(!has(r, 'tools/indexnow-submit.js')); assert(!has(r, 'deployment-result')); assert(!has(r,'remember'));
   });
   test('IndexNow failure records discovery separately after successful readback', () => {
-    const r = run('discovery-failure', { EP_TEST_DISCOVERY_FAIL: '1' });
+    const r = run('discovery-failure', { EP_TEST_DISCOVERY_FAIL: '1' }, ['--branch','main']);
     assert.equal(r.status, 0, r.stderr);
     assert(r.stderr.includes('Publication and canonical readback passed'));
     const record = r.calls.find(c => c.args.includes('deployment-result'));
     assert(record.args.includes('failed'));
     assert(r.calls.findIndex(c => c.args.includes('--post-deploy')) < r.calls.indexOf(record));
+  });
+  test('no changed URLs is recorded separately from provider acceptance', () => {
+    const r=run('unchanged',{EP_TEST_DISCOVERY_RESULT:'unchanged'},['--branch','main']);
+    assert.equal(r.status,0,r.stderr); assert(has(r,'unchanged')); assert(!has(r,'accepted'));
   });
   test('malformed duplicate receipt flags are rejected', () => {
     const r = run('bad-args', {}, ['--build-receipt', '/x', '--build-receipt', '/y']);

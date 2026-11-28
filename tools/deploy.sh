@@ -9,7 +9,7 @@
 # Steps, in order (any failure aborts — set -e): build the exact ledgered
 # candidate; run protocol, site, link and live-preservation gates; verify
 # Cloudflare authentication; deploy; perform exact protocol and full-site live
-# readback; then submit the sitemap to IndexNow. Discovery failure does not
+# readback; then notify IndexNow of changed public URLs. Discovery failure does not
 # negate successful publication; its separate retry is recorded outside dist.
 #
 # IndexNow submission is wired in here so Bing/Yandex/DuckDuckGo/Seznam learn of
@@ -137,13 +137,17 @@ retry_post_deploy_readback "publication-integrity post-deploy readback" \
   node tools/check-publication-integrity.js --live
 
 echo "==> [9/9] IndexNow submission"
-DISCOVERY_STATUS="accepted"
-if ! node tools/indexnow-submit.js; then
-  DISCOVERY_STATUS="failed"
-  echo "Publication and canonical readback passed; IndexNow discovery failed. Retry only: node tools/indexnow-submit.js" >&2
+DEPLOY_BRANCH="${TARGET_BRANCH:-$(git branch --show-current)}"
+DISCOVERY_STATUS="not-applicable"
+if [[ "$DEPLOY_BRANCH" == main ]]; then
+  if ! DISCOVERY_STATUS="$(node tools/indexnow-submit.js --receipt "$BUILD_RECEIPT")" ||
+     [[ "$DISCOVERY_STATUS" != accepted && "$DISCOVERY_STATUS" != unchanged ]]; then
+    DISCOVERY_STATUS="failed"
+    echo "Publication and canonical readback passed; IndexNow discovery failed. Retry only: node tools/indexnow-submit.js --receipt \"$BUILD_RECEIPT\"" >&2
+  fi
 fi
 DEPLOYMENT_RECEIPT="$(node tools/build-artifact.js deployment-result --receipt "$BUILD_RECEIPT" --discovery "$DISCOVERY_STATUS")"
-if [[ "${TARGET_BRANCH:-$(git branch --show-current)}" == main ]]; then
+if [[ "$DEPLOY_BRANCH" == main ]]; then
   # Disposable acceleration only. A failed upload or live readback never gets here.
   node tools/active-release-baseline.js remember "$DEPLOYMENT_RECEIPT" ||
     echo "Verified deployment complete; no new local release cache baseline recorded." >&2

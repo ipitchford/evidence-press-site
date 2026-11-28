@@ -110,6 +110,11 @@ jobs:
           node tools/test-deploy-build-artifact.js
           node tools/test-release-render-cache.js
           node tools/test-active-release-baseline.js
+          node tools/test-ci-joined-gates.js
+          node tools/test-indexnow-delta.js
+          node tools/test-indexnow-state.js
+          node tools/test-indexnow-artifact.js
+          node tools/test-indexnow-submit.js
 
       - name: Article authoring contract and hostile controls
         run: node tools/test-articles.js
@@ -161,23 +166,16 @@ jobs:
           node tools/test-baseline-receipt.js
           node tools/test-implementation-status.js
 
-      - name: Verify protocol source and regenerate ignored receipts
-        run: |
-          node protocols/tools/make-manifest.js
-          git diff --exit-code -- 'protocols/protocols/*/MANIFEST.json'
-          node protocols/tools/verify-all.js --no-build
-
       - name: Build the complete site from a clean checkout
-        run: REQUIRE_COMMITTED_MANIFESTS=1 ./protocols/deploy/integrate.sh
+        # Integration regenerates every protocol manifest, verifies all packs,
+        # rejects manifest diffs, then scans the fully mounted public payload.
+        run: REQUIRE_COMMITTED_MANIFESTS=1 ./protocols/deploy/integrate.sh --public-text-report > /tmp/public-text-built.json
 
       - name: Research graph source/public parity
         run: node tools/test-research-graph.js --built
 
       - name: Page-text correction mode reproduces full-build bytes
         run: node tools/test-page-fix.js --built
-
-      - name: Complete public payload text boundary
-        run: node tools/check-public-text.js --built > /tmp/public-text-built.json
 
       - name: Built SVG well-formedness
         run: node tools/check-svg-wellformed.js --built
@@ -230,9 +228,21 @@ jobs:
         run: |
           find dist -type f -exec sha256sum {} \; | sort -k2 > /tmp/first.sha
           rm -rf dist
-          REQUIRE_COMMITTED_MANIFESTS=1 ./protocols/deploy/integrate.sh
+          REQUIRE_COMMITTED_MANIFESTS=1 ./protocols/deploy/integrate.sh --public-text-report > /tmp/public-text-rebuild.json
           find dist -type f -exec sha256sum {} \; | sort -k2 > /tmp/second.sha
           diff /tmp/first.sha /tmp/second.sha && echo "Byte-identical rebuild."
+
+      - name: Retain the two successful joined-payload scan reports
+        # Both scans already ran. Keep their original reports on one matrix leg.
+        if: success() && matrix.node == '22'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: joined-public-text-node22-${{ github.run_attempt }}
+          path: |
+            /tmp/public-text-built.json
+            /tmp/public-text-rebuild.json
+          if-no-files-found: error
+          retention-days: 3
 
       - name: No inline scripts (the CSP forbids them)
         # Image-led art has its own deterministic source/asset check.
@@ -311,7 +321,7 @@ jobs:
           fi
 
       - name: Build the site
-        run: REQUIRE_COMMITTED_MANIFESTS=1 ./protocols/deploy/integrate.sh
+        run: REQUIRE_COMMITTED_MANIFESTS=1 ./protocols/deploy/integrate.sh --public-text-report > /tmp/public-text-built.json
 
       - name: Install the pinned browser-test runner
         run: npm ci --ignore-scripts
