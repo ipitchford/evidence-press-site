@@ -25,7 +25,7 @@ function privateDir(dir,create) {
 }
 function location(create,options) {
   // options.directory exists only for isolated unit tests; the CLI accepts no path override.
-  const dir=options?.directory || path.join(os.userInfo().homedir(),'Library','Caches','org.evidencepress.release-build');
+  const dir=options?.directory || path.join(os.userInfo().homedir,'Library','Caches','org.evidencepress.release-build');
   privateDir(dir,create);
   return path.join(dir,name);
 }

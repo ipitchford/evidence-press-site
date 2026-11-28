@@ -13,21 +13,33 @@ function validate(pages, commit) {
       if (!latest.has(check.name) || latest.get(check.name).id < check.id) latest.set(check.name, check);
     }
   }
+  let incomplete, skipped;
   for (const name of required) {
     const c = latest.get(name);
     if (c && !/^https:\/\/github.com\/ipitchford\/evidence-press-site\/actions\//.test(c.html_url || '')) throw Error(`Required CI has a non-canonical URL: ${name}`);
-    if (!c || c.status !== 'completed') throw Object.assign(Error(`Required CI incomplete: ${name}`), {pending: true});
+    // A pending/skipped matrix entry must not hide an actual failure later in
+    // the list, particularly when a PR-tree proof may become available.
+    if (!c || c.status !== 'completed') { incomplete ??= name; continue; }
+    if (c.conclusion === 'skipped') { skipped ??= name; continue; }
     if (c.conclusion !== 'success') throw Error(`Required CI failed: ${name} (${c.conclusion}). Repair CI, then resume deployment at this commit.`);
   }
+  if (incomplete) throw Object.assign(Error(`Required CI incomplete: ${incomplete}`), {pending:true});
+  if (skipped) throw Object.assign(Error(`Required CI skipped: ${skipped}; not a passing check`), {skipped:true});
   return required.map(name => latest.get(name).id);
 }
 // Pending CI is waited on (bounded by DEPLOY_CI_WAIT_SECONDS, default 1800); failed CI is refused at once.
-function waitFor(commit, fetch, {waitSeconds = 1800, pollSeconds = 30, sleep = s => cp.execFileSync('sleep', [String(s)]), log = console.error} = {}) {
+function waitFor(commit, fetch, {waitSeconds = 1800, pollSeconds = 30, equivalent, sleep = s => cp.execFileSync('sleep', [String(s)]), log = console.error} = {}) {
   const deadline = Date.now() + waitSeconds * 1000;
   for (;;) {
     try { return validate(fetch(), commit); }
     catch (e) {
-      if (!e.pending || Date.now() + pollSeconds * 1000 > deadline) throw e;
+      if (!(e.pending || (e.skipped && equivalent))) throw e;
+      // GitHub can index commits/<merge>/pulls after it publishes the merge.
+      // Retry the full, unchanged proof, never the association alone. A real
+      // exact-check failure or malformed API response never enters this path.
+      const proof = equivalent && equivalent();
+      if (proof) return proof.ids;
+      if (Date.now() + pollSeconds * 1000 > deadline) throw e;
       log(`${e.message}; waiting ${pollSeconds}s (deadline ${new Date(deadline).toISOString()})`);
       sleep(pollSeconds);
     }
@@ -52,20 +64,17 @@ if (require.main === module) {
     const api = route => JSON.parse(cp.execFileSync('gh', ['api', `repos/ipitchford/evidence-press-site/${route}`, '--paginate', '--slurp'], {encoding:'utf8',maxBuffer:32<<20}));
     const checksFor = sha => api(`commits/${sha}/check-runs?per_page=100`);
     const fetch = () => checksFor(commit);
-    const equivalent = treeEquivalent(commit, {
+    const proofInputs = {
       tree: cp.execFileSync('git', ['rev-parse', 'HEAD^{tree}'], {encoding:'utf8'}).trim(),
       treeOf: sha => api(`git/commits/${sha}`)[0].tree.sha,
       prHeads: sha => api(`commits/${sha}/pulls`).flat().filter(pr => pr.merged_at && pr.base?.ref === 'main').map(pr => pr.head.sha),
       checksFor
-    });
-    if (equivalent) {
-      console.log(`Canonical required CI passed for PR head ${equivalent.head}, whose tree is identical to ${commit}`);
-      return;
-    }
+    };
     const waitSeconds = Number(process.env.DEPLOY_CI_WAIT_SECONDS ?? 1800);
     if (!Number.isFinite(waitSeconds) || waitSeconds < 0) throw Error('DEPLOY_CI_WAIT_SECONDS must be a non-negative number');
-    waitFor(commit, fetch, {waitSeconds});
-    console.log(`Canonical required CI passed for ${commit}`);
+    let proof;
+    waitFor(commit, fetch, {waitSeconds, equivalent:() => (proof = treeEquivalent(commit, proofInputs))});
+    console.log(proof ? `Canonical required CI passed for PR head ${proof.head}, whose tree is identical to ${commit}` : `Canonical required CI passed for ${commit}`);
   } catch (e) { console.error(`REFUSING DEPLOY: ${e.message}`); process.exitCode=1; }
 }
 module.exports = {validate, waitFor, treeEquivalent, required};
