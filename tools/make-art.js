@@ -2591,6 +2591,9 @@ const criticalChainArt = require('./critical-chain-art');
 art['critical-chain-bound-energy'] = criticalChainArt.draw;
 palette['critical-chain-bound-energy'] = criticalChainArt.colors;
 const nullConeClockArt = require('./null-cone-clock-art');
+const diamondArt = require('./causal-diamond-art');
+art['causal-diamond'] = diamondArt.draw;
+palette['causal-diamond'] = ['#f6be78','#9bd2d7'];
 art['null-cone-clock-uv-obstructions'] = nullConeClockArt.draw;
 palette['null-cone-clock-uv-obstructions'] = nullConeClockArt.colors;
 art['renyi-heat-first-failing-derivative'] = require('./renyi-first-fail-art').draw;
@@ -2625,6 +2628,7 @@ for (const [slug, fn] of Object.entries(art)) {
   if (requested.size && !requested.has(slug)) continue;
   const [a, b] = palette[slug];
   let svg = frame(fn(a, b), a, b, bannerPalette(slug));
+  if (slug === 'causal-diamond') svg = withDescription(svg, diamondArt.description);
   if (slug === 'schatten-hlawka-endpoint') svg = withDescription(svg, 'Proposition 6: for fixed positive amplitude z and fixed positive linear scale, the endpoint coefficient is min(z,2)/(1+z). The plotted exact function peaks uniquely at z=2 with value 2/3. The displayed range is 0 to 6; z=0 is only its limiting value. This is not an upper bound or sharpness claim for unrestricted Schatten–Hlawka constants.');
   if (slug === 'entropy-continuity-stability') svg = withDescription(svg, entropyStabilityArt.description);
   if (slug === 'gaussian-radon-one-point-extension') svg = withDescription(svg, gaussianRadonArt.description);
