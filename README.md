@@ -144,10 +144,22 @@ node tools/build-artifact.js prepare --receipt /absolute/outside-checkout/build.
 
 Reuse binds actual source files, the Git and protocol-source identities, runtime,
 normalized environment, central thumbnails and every output file. A changed
-input, missing output or tampered copy refuses reuse. A new commit (including a
-ledger commit) needs a new build. Existing A/B and new-slug C/D seals, runtime CI,
-accessibility and live preservation/readback remain required. The receipt is
-local build evidence, not scientific validation or independent reproduction.
+input, missing output or tampered copy prevents reuse. Keep the review checkout
+and its build receipt through deployment. On a clean merge of the reviewed
+branch, run `./tools/deploy.sh --branch main` **without** a receipt argument:
+the wrapper can promote the reviewed bytes if the merge tree, inputs, runtime
+and frozen outputs match. The public build record identifies the content
+revision; the deployment receipt identifies the production merge commit.
+An explicit receipt remains valid only at its original Git revision.
+
+When publishing a release, the builder can restore the six generated files for
+each unaffected paper from the last locally recorded production deployment.
+It checks the render inputs and file hashes. A new or changed release renders
+normally, as does any release whose prior files cannot be verified. The graph,
+catalogue, feeds and other shared pages are regenerated. Clearing the private
+cache costs a cold build, not a missing page. Hosted CI, accessibility, protocol
+sealing, site preservation and live readback remain mandatory. None of these
+checks constitutes scientific validation or independent reproduction.
 
 After canonical readback the wrapper writes a separate operational deployment
 receipt alongside the build receipt, outside the site's self-hash. An IndexNow

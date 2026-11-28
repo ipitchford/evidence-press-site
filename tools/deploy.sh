@@ -19,6 +19,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 
 BUILD_RECEIPT=""
+TARGET_BRANCH=""
 WRANGLER_ARGS=()
 while (( $# )); do
   case "$1" in
@@ -36,6 +37,7 @@ while (( $# )); do
         exit 1
       fi
       WRANGLER_ARGS=(--branch "$2")
+      TARGET_BRANCH="$2"
       shift 2
       ;;
     *) echo "REFUSING DEPLOY: unsupported option $1 (configuration overrides are forbidden)" >&2; exit 1 ;;
@@ -78,7 +80,8 @@ echo "==> canonical CI admission (exact deployed commit)"
 node tools/check-deploy-ci.js
 
 echo "==> [1/9] verified composite artifact (build once or reuse exact reviewed bytes)"
-node tools/check-public-text.js --source > /dev/null
+# Both artifact routes check the source before admitting it; verification also
+# scans the bytes in the frozen artifact (not just the working dist directory).
 if [[ -n "$BUILD_RECEIPT" ]]; then
   node tools/build-artifact.js verify --receipt "$BUILD_RECEIPT"
 else
@@ -117,7 +120,7 @@ echo "==> [6/9] deploy to Cloudflare Pages"
 # Recheck after all local/live pre-upload gates and authentication: they must
 # not mutate either the source, the checked dist tree, or the preserved copy.
 BUILD_ARTIFACT="$(node tools/build-artifact.js verify --receipt "$BUILD_RECEIPT" --print-artifact)"
-node tools/check-public-text.js --built --built-root "$BUILD_ARTIFACT" > /dev/null
+# The verify call immediately above scanned this exact frozen tree.
 # The owner has not authorised billable Cloudflare compute or new services.
 node tools/check-static-hosting.js "$BUILD_ARTIFACT"
 # macOS ships Bash 3.2, where an empty array trips nounset with the usual form.
@@ -140,6 +143,11 @@ if ! node tools/indexnow-submit.js; then
   echo "Publication and canonical readback passed; IndexNow discovery failed. Retry only: node tools/indexnow-submit.js" >&2
 fi
 DEPLOYMENT_RECEIPT="$(node tools/build-artifact.js deployment-result --receipt "$BUILD_RECEIPT" --discovery "$DISCOVERY_STATUS")"
+if [[ "${TARGET_BRANCH:-$(git branch --show-current)}" == main ]]; then
+  # Disposable acceleration only. A failed upload or live readback never gets here.
+  node tools/active-release-baseline.js remember "$DEPLOYMENT_RECEIPT" ||
+    echo "Verified deployment complete; no new local release cache baseline recorded." >&2
+fi
 
 echo
 echo "Guarded deployment and canonical post-deploy readback completed. IndexNow: ${DISCOVERY_STATUS}."

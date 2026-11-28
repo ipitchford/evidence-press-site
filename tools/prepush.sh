@@ -31,7 +31,7 @@ for f in tools/*.js assets/js/*.js protocols/tools/*.js protocols/tools/lib/*.js
 
 step "contract and hostile-control suites"
 for t in test-svg-xml check-svg-wellformed test-render test-site-nav test-deploy-ci \
-         test-build-artifact test-deploy-build-artifact test-articles test-minds-explored \
+         test-build-artifact test-deploy-build-artifact test-release-render-cache test-active-release-baseline test-page-fix test-articles test-minds-explored \
          test-release-pages test-audio-recipe test-operating-model test-research-graph \
          test-atlas-roadmap test-atlas-proposals test-atlas-discovery test-atlas-memory \
          test-atlas-campaign test-static-hosting test-check-published-live-index \

@@ -88,6 +88,29 @@ t('live URL mapping follows Pages pretty URLs', () => {
   assert.ok(pf.liveUrl('404.html').endsWith('/404'));
 });
 
+t('scoped edits cannot advance the render keys of unrendered releases', () => {
+  const work = fs.mkdtempSync(path.join(os.tmpdir(), 'pf-render-scope-'));
+  const base = path.join(work,'base'), next = path.join(work,'next');
+  const put = (dir,releases,schemaVersion=1) => {
+    fs.mkdirSync(path.join(dir,'api'),{recursive:true});
+    fs.writeFileSync(path.join(dir,'api/release-render-inputs.json'), JSON.stringify({schemaVersion,releases}));
+  };
+  const a='a'.repeat(64), b='b'.repeat(64);
+  try {
+    assert.match(pf.releaseRenderScope('one',base), /unavailable or invalid/); // older deployment
+    put(base,{one:a,two:b}); put(next,{one:b,two:b});
+    assert.strictEqual(pf.releaseRenderScope('one',base,next),null);
+    put(next,{one:b,two:a});
+    assert.match(pf.releaseRenderScope('one',base,next), /another release needs rendering: two/);
+    put(next,{one:b,new:b});
+    assert.match(pf.releaseRenderScope('one',base,next), /inventory changed/);
+    put(next,{one:b,two:b},2);
+    assert.match(pf.releaseRenderScope('one',base,next), /unsupported/);
+    put(next,{one:b,two:'not-a-digest'});
+    assert.match(pf.releaseRenderScope('one',base,next), /invalid release render-key set/);
+  } finally { fs.rmSync(work,{recursive:true}); }
+});
+
 if (process.argv.includes('--built')) {
   const dist = path.join(ROOT, 'dist');
   const slugs = fs.readdirSync(path.join(ROOT, 'papers')).filter(s => fs.existsSync(path.join(ROOT, 'papers', s, 'meta.json'))).sort();

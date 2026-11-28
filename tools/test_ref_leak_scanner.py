@@ -11,7 +11,7 @@ import unittest
 import zipfile
 from unittest.mock import patch
 
-from ref_leak_scanner import Limits, scan_paths, scan_text
+from ref_leak_scanner import Limits, Scanner, scan_paths, scan_text
 
 
 def zipped(entries):
@@ -47,6 +47,13 @@ def real_pdf(text, metadata=None):
 
 
 class TextTests(unittest.TestCase):
+    def test_normalized_candidate_literals(self):
+        for value in ['REF assessment: three ſtars', 'REF: Ⅳ. Quality: ３☆',
+                      r'Quality: \u0034\u002a.', 'Overall: &#70;our stars for quality.',
+                      'REF ＳＣＯＲＥ: three', 'REF aſſessment: internationally recognised',
+                      'REF: internatİonally excellent', 'REF: natıonally recognised',
+                      'REF: world-leading', 'REF grade four', 'REF: ３']:
+            with self.subTest(value=value): self.assertTrue(scan_text(value))
     def test_list_version_and_acceptance_ids(self):
         negatives = ['Quality audit: each located and rated. 2. Take my table as the only material.',
                      'Describe what changed for output in **Release 4.2**.',
@@ -137,6 +144,28 @@ class PayloadTests(unittest.TestCase):
     def scan(self, data, name='README.md', **limits):
         p = self.root/name; p.write_bytes(data)
         return scan_paths([p], limits=Limits(**limits))
+    def test_exact_text_reuse_only_after_local_success(self):
+        s = Scanner(Limits()); clean=b'a checked theorem'; leaked=b'REF grade 4';
+        # Neither an earlier opaque filename nor an earlier failed text check
+        # can confer clearance. Duplicate clean bytes still count at each path.
+        with patch('ref_leak_scanner.scan_text', wraps=scan_text) as detector:
+            s.data(leaked, 'poster.jpg'); s.data(clean, 'one.md'); s.data(clean, 'two.html');
+            s.data(leaked, 'one.md'); s.data(leaked, 'two.md'); s.data(clean, 'unsupported.docx');
+            self.assertEqual(detector.call_count, 3)
+            self.assertEqual(s.report['coverage']['text_checked'], ['one.md','two.html','one.md','two.md'])
+            self.assertEqual([f['source'] for f in s.report['findings']], ['one.md','two.md'])
+            self.assertEqual([e['source'] for e in s.report['errors']], ['unsupported.docx'])
+            self.assertEqual(len(s.report['files']),6); self.assertEqual(s.total,3*(len(clean)+len(leaked)))
+            # No inherited trust in a new scanner (including between source/built processes).
+            Scanner(Limits()).data(clean, 'one.md'); self.assertEqual(detector.call_count, 4)
+    @unittest.skipUnless(shutil.which('pdftotext'),'pdftotext not installed')
+    def test_identical_pdf_still_rechecks_extraction_and_limits(self):
+        data=real_pdf('A theorem.'); s=Scanner(Limits())
+        s.data(data,'first.pdf'); before=s.total
+        s.data(data,'second.pdf'); self.assertEqual(s.total,2*before)
+        with patch('ref_leak_scanner.shutil.which',return_value=None): s.data(data,'third.pdf')
+        self.assertEqual([e['source'] for e in s.report['errors']],['third.pdf'])
+        self.assertEqual(s.report['coverage']['text_checked'],['first.pdf','second.pdf'])
     def test_plain_and_hidden_review_not_excluded(self):
         (self.root/'.private-review.md').write_text('REF rating 3 stars')
         r=scan_paths([self.root]); self.assertTrue(r['findings']); self.assertFalse(r['errors'])

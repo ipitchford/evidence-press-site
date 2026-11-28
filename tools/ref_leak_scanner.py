@@ -41,27 +41,34 @@ def normalize(text):
     for _ in range(4):
         previous = text
         text = html.unescape(text)
-        text = re.sub(r'\\u([0-9a-fA-F]{4})', lambda m: chr(int(m[1], 16)), text)
-        text = re.sub(r'\\[nrt](?![a-zA-Z])', ' ', text)
+        if '\\' in text:
+            text = re.sub(r'\\u([0-9a-fA-F]{4})', lambda m: chr(int(m[1], 16)), text)
+            text = re.sub(r'\\[nrt](?![a-zA-Z])', ' ', text)
         if text == previous:
             break
     text = unicodedata.normalize('NFKC', text)
-    text = re.sub(r'[\u2010-\u2015\u2212]', '-', text)
-    text = re.sub(r'[\u200b-\u200f\u202a-\u202e\u2060-\u206f\ufeff]', '', text)
-    text = re.sub(r'\\([*])', r'\1', text)
-    text = re.sub(r'\\ast\b', '*', text)
-    text = re.sub(r'\\(?:star|bigstar)\b', '★', text)
-    text = re.sub(r'([1-4])\s*\^\s*\{?\s*★\s*\}?', r'\1★', text)
+    if not text.isascii():
+        text = re.sub(r'[\u2010-\u2015\u2212]', '-', text)
+        text = re.sub(r'[\u200b-\u200f\u202a-\u202e\u2060-\u206f\ufeff]', '', text)
+    if '\\' in text:
+        text = re.sub(r'\\([*])', r'\1', text)
+        text = re.sub(r'\\ast\b', '*', text)
+        text = re.sub(r'\\(?:star|bigstar)\b', '★', text)
+    if '★' in text:
+        text = re.sub(r'([1-4])\s*\^\s*\{?\s*★\s*\}?', r'\1★', text)
     # Metadata attributes are public text too (e.g. social previews and PDF
     # Info fields emitted by pdftotext -htmlmeta). Preserve their values.
     def attributes(match):
         tag = match[0]
         values = re.findall(r'([\w:-]+)\s*=\s*(?:"([^"]*)"|\x27([^\x27]*)\x27|([^\s>]+))', tag)
         return ' ' + ' '.join(key+' '+(a or b or c) for key,a,b,c in values) + ' '
-    text = re.sub(r'<[^>]{0,500}>', attributes, text)
+    if '<' in text:
+        text = re.sub(r'<[^>]{0,500}>', attributes, text)
     text = re.sub(r'(?<=[a-z])(?=[A-Z])', ' ', text)
-    text = re.sub(r'(?i)\b(ref|quality|overall|research)_(rating|grade|score)\b', r'\1 \2', text)
-    text = re.sub(r'<[^>]{0,500}>', ' ', text)
+    if '_' in text:
+        text = re.sub(r'(?i)\b(ref|quality|overall|research)_(rating|grade|score)\b', r'\1 \2', text)
+    if '<' in text:
+        text = re.sub(r'<[^>]{0,500}>', ' ', text)
     return re.sub(r'\s+', ' ', text)
 
 
@@ -72,6 +79,14 @@ STAR = re.compile(r'(?<![\w^])' + LEVEL + r'[\s_*`{}:\-]{0,12}(?:[★☆⭐✩�
 GRADE = re.compile(r'\b(?:rat(?:ing|ed)|grad(?:e|ed)|score)\b[^\w.;!?]{0,20}' + LEVEL + r'\b', re.I)
 REF_GRADE = re.compile(r'(?<![\\\w])REF\b[\s\W_]{0,20}' + LEVEL + r'\b', re.I)
 DESCRIPTOR = re.compile(r'\b(?:world[ -]leading|internationally\s+excellent|internationally\s+recognised|nationally\s+recognised)\b', re.I)
+STAR_GLYPHS = '★☆⭐✩✭✮✯✰'
+# A changed rule takes the exhaustive path until its precondition is reviewed.
+_LITERAL_GUARDS = {pattern for pattern, signature in zip((STAR,GRADE,REF_GRADE,DESCRIPTOR), (
+    'c3039c18e4af0dc20bc772aa86b1bc71c9c2c8e356f314aef899da89cc67b056',
+    '69f6aa8900de0498a5332fe95f5ace68324e04fbeb1560c53795dfe690d924b5',
+    '756b413717e2fed157cb165b01c8f3bd52495ad28b9cebea9a4d8ec361807677',
+    '0f3532f3d724d5508d50b4e36b4cb1bb0378e9def8c7cb94420a67856c7ff98f',
+)) if pattern.flags == (re.I | re.UNICODE) and hashlib.sha256(pattern.pattern.encode()).hexdigest() == signature}
 
 
 def explicit_disclaimer(text, match):
@@ -102,8 +117,18 @@ def scan_text(text, source='<text>'):
     normalized = normalize(text)
     findings = []
     seen = set()
-    for pattern, rule in ((STAR, 'contextual-star-rating'), (GRADE, 'ref-numeric-grade'), (REF_GRADE, 'ref-numeric-grade'),
-                          (DESCRIPTOR, 'ref-quality-descriptor')):
+    # Only avoid regex traversals that cannot possibly match. The literals are
+    # required by every branch of the corresponding pattern; the scanner still
+    # normalizes the complete text and runs the unchanged regex on every candidate.
+    # None of these literals contains i/k (special Unicode re.I equivalences).
+    folded = normalized.casefold()
+    possible = ((STAR, 'contextual-star-rating', '*' in normalized or 'star' in folded or any(c in normalized for c in STAR_GLYPHS)),
+                (GRADE, 'ref-numeric-grade', any(x in folded for x in ('rat','grad','score'))),
+                (REF_GRADE, 'ref-numeric-grade', 'ref' in folded),
+                (DESCRIPTOR, 'ref-quality-descriptor', 'world' in folded or 'nat' in folded))
+    for pattern, rule, eligible in possible:
+        if not eligible and pattern in _LITERAL_GUARDS:
+            continue
         for match in pattern.finditer(normalized):
             start, end = max(0, match.start()-160), min(len(normalized), match.end()+160)
             window = normalized[start:end]
@@ -163,6 +188,9 @@ class Scanner:
         self.total = 0
         self.count = 0
         self.entries = 0
+        # Successful decoded text only; lives exactly as long as this scanner.
+        # No cache keys can be supplied by disk, callers, payloads or environment.
+        self.clean_text = set()
         self.report = {'schemaVersion': '1.0', 'files': [], 'findings': [], 'errors': [],
                        'coverage': {'text_checked': [], 'nontext_not_checked': [], 'archives_checked': []},
                        'limits': asdict(limits),
@@ -293,7 +321,10 @@ class Scanner:
                 self.report['coverage']['archives_checked'].append(source)
             elif data.startswith(b'%PDF-') or suffix == '.pdf':
                 record['kind'] = 'pdf-text'
-                self.text(self.pdf(data), source)
+                # Extraction (including metadata), limits and extractor availability
+                # remain mandatory even for byte-identical PDF copies.
+                text = self.pdf(data)
+                self.text(text, source, ('pdf-output', hashlib.sha256(text.encode('utf-8')).digest()))
             elif suffix in UNSUPPORTED:
                 raise ValueError('unsupported document/archive extraction; not checked')
             elif suffix in MEDIA:
@@ -307,13 +338,17 @@ class Scanner:
                 if '\x00' in text:
                     raise ValueError('binary or unsupported text encoding')
                 record['kind'] = 'text'
-                self.text(text, source)
+                self.text(text, source, ('decoded-text', record['sha256']))
         except Exception as exc:
             record['kind'] = record.get('kind', 'error')
             self.error(source, exc)
 
-    def text(self, text, source):
-        self.report['findings'].extend(scan_text(text, source))
+    def text(self, text, source, key):
+        if key not in self.clean_text:
+            findings = scan_text(text, source)
+            self.report['findings'].extend(findings)
+            if not findings:
+                self.clean_text.add(key)
         self.report['coverage']['text_checked'].append(source)
 
     def path(self, path):

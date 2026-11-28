@@ -64,6 +64,34 @@ function dependencyPattern(slug) {
   ].join('|') + ')$');
 }
 
+// A page-text fix never renders another release. Its new aggregate render-key
+// manifest can therefore differ from the verified baseline only at its own
+// slug. Otherwise the artifact would advertise new keys beside old pages.
+// A legacy or unreadable baseline must take the full (not scoped) route.
+function releaseRenderScope(slug, baseDir, scopedDir) {
+  const read = dir => {
+    const record = JSON.parse(fs.readFileSync(path.join(dir, 'api/release-render-inputs.json'), 'utf8'));
+    if (!record || record.schemaVersion !== 1 || !record.releases || Array.isArray(record.releases) ||
+        typeof record.releases !== 'object' || Object.keys(record).sort().join(',') !== 'releases,schemaVersion')
+      throw new Error('missing or unsupported render-input manifest');
+    const keys = new Map(Object.entries(record.releases));
+    if (!keys.has(slug) || [...keys].some(([k,v]) => !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(k) ||
+        typeof v !== 'string' || !/^[a-f0-9]{64}$/.test(v))) throw new Error('invalid release render-key set');
+    return keys;
+  };
+  try {
+    const base = read(baseDir);
+    if (!scopedDir) return null;
+    const next = read(scopedDir);
+    if (base.size !== next.size) return 'release inventory changed';
+    for (const [other, key] of base) {
+      if (!next.has(other)) return 'release inventory changed';
+      if (other !== slug && next.get(other) !== key) return 'another release needs rendering: ' + other;
+    }
+    return null;
+  } catch (error) { return 'release render-input manifest unavailable or invalid: ' + error.message; }
+}
+
 /* Build stamps differ by commit; they are not page content. */
 function normalize(rel, buf) {
   if (!/\.(html|json|md|txt|xml)$/.test(rel)) return buf;
@@ -302,6 +330,8 @@ async function prepare(a) {
   lap('baselineLiveCheck', s);
   if (!base) { loud('FALLBACK: no baseline equals the live site; use the full build and tools/deploy.sh'); return 3; }
   if (base.drift) loud(`DRY RUN ONLY: live differs from the baseline in ${base.drift.length} file(s); this receipt can never deploy`);
+  const baseKeyFault = releaseRenderScope(slug, base.dir);
+  if (baseKeyFault) { loud('FALLBACK: ' + baseKeyFault + '; full build required'); return 3; }
 
   const preEdit = a.base || git('merge-base', 'HEAD', 'origin/main');
   log(`2 scope guard: only papers/${slug}/body.md|meta.json may differ from ${preEdit.slice(0, 12)}`);
@@ -350,6 +380,8 @@ async function prepare(a) {
   const scoped = path.join(work, 'scoped');
   const differs = scopedBuild(scoped);
   lap('scopedBuild', s);
+  const scopedKeyFault = releaseRenderScope(slug, base.dir, scoped);
+  if (scopedKeyFault) { loud('FALLBACK: ' + scopedKeyFault + '; full build required'); return 3; }
   const dep = dependencyPattern(slug);
   const changed = differs.filter(f => dep.test(f)), outside = differs.filter(f => !dep.test(f));
   if (outside.length) { outside.forEach(f => console.error(`   outside the release dependency set: ${f}`)); loud('FALLBACK: full build required'); return 3; }
@@ -478,4 +510,4 @@ async function main() {
 if (require.main === module) {
   main().then(code => { process.exitCode = code; }, e => { console.error(`page-fix: ${e.message}`); process.exitCode = 1; });
 }
-module.exports = { undoEdgeRewrites, cfDecodeHex, guardMeta, correctionSummary, addCorrection, normalize, dependencyPattern, liveUrl, PDF_SLIP_SENTENCE, ALLOWED_SOURCE };
+module.exports = { undoEdgeRewrites, cfDecodeHex, guardMeta, correctionSummary, addCorrection, normalize, dependencyPattern, releaseRenderScope, liveUrl, PDF_SLIP_SENTENCE, ALLOWED_SOURCE };
