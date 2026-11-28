@@ -88,18 +88,14 @@ const MATH_OBJECT_STATUSES = [
    the same source always produces byte-identical output and a third party can
    rebuild a tag and compare. */
 const BUILD = (() => {
-  const git = cmd => {
-    try {
-      return require('child_process')
-        .execSync(cmd, { cwd: __dirname, stdio: ['ignore', 'pipe', 'ignore'] })
-        .toString().trim() || null;
-    } catch { return null; }
-  };
+  // A reviewed PR head and a byte-identical no-FF merge have one content
+  // identity. The deployment receipt, not this public stamp, identifies main.
+  const source = require('./tools/render-source').renderSource(__dirname, process.env, {allowSourceArchive:true});
   return {
     softwareVersion: CONFIG.softwareVersion || null,
-    sourceCommit: git('git rev-parse --short HEAD'),
-    sourceCommitFull: git('git rev-parse HEAD'),
-    sourceDate: git('git log -1 --format=%cI'),
+    sourceCommit: source.short,
+    sourceCommitFull: source.content,
+    sourceDate: source.date,
     schemaVersion: SCHEMA_VERSION
   };
 })();
@@ -622,9 +618,8 @@ function assuranceSummary(p) {
 /* A community-standard packaging of the same relationships the site already
    models, so consumers need not learn a project-specific object model.
    RO-Crate 1.1: https://w3id.org/ro/crate/1.1 */
-function roCrate(p) {
+function roCrate(p, api = paperApi(p)) {
   const url = urlOf(p);
-  const api = paperApi(p);
   return {
     '@context': 'https://w3id.org/ro/crate/1.1/context',
     '@graph': [
@@ -683,7 +678,7 @@ function roCrate(p) {
       { '@id': `${url}index.md`, '@type': 'File', encodingFormat: 'text/markdown', name: 'Release text in Markdown' },
       { '@id': `${url}cite.bib`, '@type': 'File', encodingFormat: 'application/x-bibtex', name: 'BibTeX citation' },
       ...(p.pdfUrl ? [{ '@id': p.pdfUrl, '@type': 'File', encodingFormat: 'application/pdf', name: 'Manuscript PDF' }] : []),
-      ...(paperApi(p).audioUrl ? [{ '@id': paperApi(p).audioUrl, '@type': 'File', encodingFormat: 'audio/mpeg', name: 'Narrated briefing' }] : []),
+      ...(api.audioUrl ? [{ '@id': api.audioUrl, '@type': 'File', encodingFormat: 'audio/mpeg', name: 'Narrated briefing' }] : []),
       { '@id': p.repoUrl, '@type': 'SoftwareSourceCode', name: 'Evidence repository' },
       { '@id': p.zenodoUrl, '@type': 'Dataset', name: 'Archived deposit' },
       ...(p.operatingModel ? [
@@ -700,9 +695,8 @@ function roCrate(p) {
 /* FAIR Signposting Level 2: one document that maps the whole scholarly object,
    discoverable from the landing page via rel="linkset".
    Profile: https://signposting.org/FAIR/ */
-function linkset(p) {
+function linkset(p, api = paperApi(p)) {
   const url = urlOf(p);
-  const api = paperApi(p);
   return {
     linkset: [{
       anchor: url,
@@ -860,18 +854,22 @@ ${SITE_NAV.header(pagePath, { siteName: CONFIG.siteName })}
 <main>${SITE_NAV.breadcrumbs(pagePath, title, { siteName: CONFIG.siteName })}`;
 }
 
-const foot = `</main>
+function siteFoot(stampCommit) { return `</main>
 <footer class="site-foot">
   <div class="wrap">
     ${SITE_NAV.footerMap()}
     <p>${esc(CONFIG.siteName)} publishes evidence-attached research releases and a clearly separate collection of essays, commentary and research notes. Each page states its own evidence boundary.</p>
     <p><a href="/support/">Support open knowledge at Evidence Press</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/feed.xml">RSS</a>.</p>
     <p>Except where a page states otherwise, original site content is dedicated to the public domain under <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="noopener">CC0 1.0</a>. Machine-readable: <a href="/api/papers.json">papers.json</a> · <a href="/api/math-objects.json">mathematical objects</a> · <a href="/api/claims.json">claims</a> · <a href="/api/assurance-tasks.json">assurance tasks</a> · <a href="/api/citations.json">citation graph</a> · <a href="/api/articles.json">articles.json</a> · <a href="/api/research-graph.json">research graph</a> · <a href="/api/atlas-roadmap.json">Atlas roadmap</a> · <a href="/api/method-registry.json">method registry</a> · <a href="/api/ibe-ledger.json">IBE ledger</a> · <a href="/api/work-ledger.json">work ledger</a> · <a href="/api/research-metrics-policy.json">research metrics</a> · <a href="/api/schema.json">release schema</a> · <a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a> · <a href="/feed.xml">release RSS</a> · <a href="/articles/feed.xml">article RSS</a> · <a href="/sitemap.xml">sitemap</a></p>
-    <p class="build-identity">Built by Evidence Press ${esc(BUILD.softwareVersion || 'unversioned')}${BUILD.sourceCommit ? ` · source ${esc(BUILD.sourceCommit)}` : ''}${BUILD.sourceDate ? ` · ${esc(BUILD.sourceDate.slice(0, 10))}` : ''} · metadata schema ${esc(SCHEMA_VERSION)} · <a href="/api/build.json">build.json</a></p>
+    <p class="build-identity">Built by Evidence Press ${esc(BUILD.softwareVersion || 'unversioned')}${stampCommit && BUILD.sourceCommit ? ` · source ${esc(BUILD.sourceCommit)}` : ''}${stampCommit && BUILD.sourceDate ? ` · ${esc(BUILD.sourceDate.slice(0, 10))}` : ''} · metadata schema ${esc(SCHEMA_VERSION)} · <a href="/api/build.json">${stampCommit ? 'build.json' : 'Current site build and source commit'}</a></p>
   </div>
 </footer>
 </body>
-</html>`;
+</html>`; }
+const foot = siteFoot(true);
+// The research version/DOI are on the release; the current deployment identity
+// is in build.json. An unrelated site commit must not re-date every paper.
+const releaseFoot = siteFoot(false);
 
 /* Copy buttons, audio controls and the release filter are all handled by
    /assets/js/site.js, which is loaded on every page. */
@@ -1154,7 +1152,7 @@ function supportInvitation() {
    ships in paper.json and the API ledgers, never in release HTML or Markdown
    (reader-value correction, 23 September 2026). */
 /* --------------------------------------------------------- paper pages */
-function paperPage(p) {
+function paperPage(p, api = paperApi(p)) {
   const url = urlOf(p);
   const publicReviews = (p.reviews || []).filter(r => r.status === 'published');
   const reviews = publicReviews.map(r => {
@@ -1268,13 +1266,13 @@ ${media ? `<section class="media-section"><h2 id="media">Media</h2>${media}</sec
     </div>
   </div>
 </article>
-${foot}`;
+${releaseFoot}`;
   write(`releases/${p.slug}/index.html`, html);
-  write(`releases/${p.slug}/paper.json`, JSON.stringify(paperApi(p), null, 2));
+  write(`releases/${p.slug}/paper.json`, JSON.stringify(api, null, 2));
   write(`releases/${p.slug}/cite.bib`, bibtex(p));
   write(`releases/${p.slug}/index.md`, releaseMarkdown(p));
-  write(`releases/${p.slug}/ro-crate-metadata.json`, JSON.stringify(roCrate(p), null, 2) + '\n');
-  write(`releases/${p.slug}/linkset.json`, JSON.stringify(linkset(p), null, 2) + '\n');
+  write(`releases/${p.slug}/ro-crate-metadata.json`, JSON.stringify(roCrate(p, api), null, 2) + '\n');
+  write(`releases/${p.slug}/linkset.json`, JSON.stringify(linkset(p, api), null, 2) + '\n');
 }
 
 function releaseMarkdown(p) {
@@ -2889,7 +2887,8 @@ function interpsychPage() {
   write('interpsych/index.html', hosted);
 }
 
-function sitemap() {
+function sitemap(learningAtlasRoutes = ['minds-explored', 'science-explored']
+  .flatMap(edition => require('./tools/minds-explored').routes(ROOT, edition))) {
   const candidates = [
     { loc: `${BASE}/`, lastmod: papers[0].dateModified || papers[0].datePublished },
     { loc: `${BASE}/articles/`, lastmod: articles[0].dateModified },
@@ -2899,8 +2898,7 @@ function sitemap() {
     ...papers.map(p => ({ loc: urlOf(p), lastmod: p.dateModified || p.datePublished })),
     ...articles.map(article => ({ loc: articleUrl(article), lastmod: article.dateModified })),
     ...require('./tools/why-minds-break-films').routes(ROOT, BASE),
-    ...require('./tools/minds-explored').routes(ROOT),
-    ...require('./tools/minds-explored').routes(ROOT, 'science-explored')
+    ...learningAtlasRoutes
   ];
   const urls = [...new Map(candidates.map(item => [item.loc, item])).values()];
   write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
@@ -3788,6 +3786,37 @@ if (!PAGE_FIX) write('_headers', `/*
 /api/*
   Access-Control-Allow-Origin: *
 `);
+/* The unit of reuse is six generated files, never an entire old release
+   directory (it might contain extra or stale files). All source validation
+   above still runs. Articles, the graph (including backlinks), API ledgers,
+   feeds and other corpus-dependent surfaces below are always regenerated.
+   paperPage consumes the materialized metadata/body, paperApi's exact scoped
+   ledger/assurance views, and the shared chrome/renderers below. When adding
+   a render dependency project its VALUE into this key; never use mtimes.
+   Use the ordinary JSON property order, not sorted fields (public JSON byte
+   order matters). No runtime versions or absolute paths enter public bytes. */
+const releaseCache = require('./tools/release-render-cache');
+const releaseLeaves = releaseCache.FILES;
+const renderDigest = value => crypto.createHash('sha256').update(JSON.stringify(value)).digest('hex');
+const renderModules = new Set([__filename]);
+function collectReleaseModule(mod) {
+  if (renderModules.has(mod.filename)) return;
+  renderModules.add(mod.filename);
+  for (const child of mod.children) collectReleaseModule(child);
+}
+for (const name of ['site-nav', 'license-scope', 'release-status', 'audio-media', 'release-render-cache']) {
+  collectReleaseModule(require.cache[require.resolve('./tools/' + name)]);
+}
+const renderCode = [...renderModules].map(file => [path.relative(ROOT, file).split(path.sep).join('/'), sha256File(file)])
+  .sort(([a], [b]) => a < b ? -1 : a > b ? 1 : 0);
+const releaseSharedKey = renderDigest([1, renderCode, CONFIG, SCHEMA_VERSION, CSS_ASSET, JS_V, MATH_JS_V, PAGE_CSP, releaseFoot, releaseLeaves]);
+const releaseApis = new Map(papers.map(p => [p.slug, paperApi(p)]));
+const keysBySlug = Object.fromEntries(papers.map(p => [p.slug, renderDigest([
+  releaseSharedKey, p, releaseApis.get(p.slug),
+  niceDate(p.datePublished), publicCorrectionsOf(p).map(c => niceDate(c.date))
+])]));
+// A fresh page-fix --out may use macOS's /var -> /private/var alias.
+releaseCache.writeInputManifest(fs.realpathSync(DIST), keysBySlug);
 if (PAGE_FIX) {
   /* The release-data dependency set: every generator that reads `papers`,
      the research graph or other release-derived registers (paperPage for this
@@ -3797,7 +3826,7 @@ if (PAGE_FIX) {
   const target = papers.find(p => p.slug === PAGE_FIX.slug);
   if (!target) throw new Error(`page-fix: unknown release slug ${PAGE_FIX.slug}`);
   fs.mkdirSync(DIST, { recursive: true });
-  paperPage(target);
+  paperPage(target, releaseApis.get(target.slug));
   indexPage();
   // hubPages() is deliberately absent: hubs read only the release count, which
   // a text correction to one existing release cannot change.
@@ -3810,7 +3839,17 @@ if (PAGE_FIX) {
   console.log(`page-fix: regenerated ${PAGE_FIX.slug} and shared release outputs -> ${DIST}`);
   return;
 }
-papers.forEach(paperPage);
+const selectedBaseline = require('./tools/active-release-baseline').selection(ROOT);
+const renderBaseline = selectedBaseline ? releaseCache.openBaseline(selectedBaseline) : null;
+let reusedReleases = 0;
+for (const p of papers) {
+  if (renderBaseline && renderBaseline.restore({ slug: p.slug, inputKey: keysBySlug[p.slug], outDir: DIST, files: releaseLeaves })) {
+    reusedReleases++;
+  } else {
+    paperPage(p, releaseApis.get(p.slug));
+  }
+}
+console.log(`Release rendering: ${papers.length - reusedReleases} rendered, ${reusedReleases} reused (verified baseline).`);
 articles.forEach(writeArticleRecord);
 indexPage();
 hubPages();
@@ -3983,13 +4022,13 @@ shopPage();
 applicationsPage();
 thinkAgainPage();
 connectedHistoryPage();
-require('./tools/minds-explored').build(ROOT, DIST);
-require('./tools/minds-explored').build(ROOT, DIST, 'science-explored');
+const learningAtlasRoutes = ['minds-explored', 'science-explored']
+  .flatMap(edition => require('./tools/minds-explored').build(ROOT, DIST, edition));
 whyMindsBreakPages();
 require('./tools/why-minds-break-films').build({ root: ROOT, base: BASE, head, write, markdown, esc, escAttr });
 interpsychPage();
 feeds();
-sitemap();
+sitemap(learningAtlasRoutes);
 llms();
 notFoundPage();
 api();

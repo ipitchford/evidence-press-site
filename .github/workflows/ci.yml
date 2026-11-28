@@ -108,6 +108,8 @@ jobs:
         run: |
           node tools/test-build-artifact.js
           node tools/test-deploy-build-artifact.js
+          node tools/test-release-render-cache.js
+          node tools/test-active-release-baseline.js
 
       - name: Article authoring contract and hostile controls
         run: node tools/test-articles.js

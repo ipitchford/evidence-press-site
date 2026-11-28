@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 'use strict';
 const assert=require('assert/strict'),fs=require('fs'),path=require('path'),os=require('os'),crypto=require('crypto');
-const {read}=require('./minds-explored');
+const {read,build,routes}=require('./minds-explored');
 const root=path.resolve(__dirname,'..'),{dir,m}=read(root),base='/minds-explored/';
 const input=path.join(dir,'site'),index=JSON.parse(fs.readFileSync(path.join(input,'data/index.json'),'utf8'));
 assert.equal(index.records.length,4398);assert.equal(index.records.filter(r=>r.kind==='video').length,4209);
@@ -29,5 +29,23 @@ try{
   fs.writeFileSync(path.join(d,'manifest.json'),JSON.stringify(fixture));read(tmp);
   fs.writeFileSync(path.join(d,'site/index.html'),'changed');assert.throws(()=>read(tmp),/hash differs/);
   fs.writeFileSync(path.join(d,'site/index.html'),bytes);fs.writeFileSync(path.join(d,'site/unlisted.txt'),'extra');assert.throws(()=>read(tmp),/inventory differs/);
+  fs.unlinkSync(path.join(d,'site/unlisted.txt'));
+  const map=Buffer.from('<urlset><url><loc>https://evidencepress.org/minds-explored/</loc></url></urlset>');
+  fs.writeFileSync(path.join(d,'site/sitemap.xml'),map);
+  fixture.files.push({path:'sitemap.xml',bytes:map.length,sha256:crypto.createHash('sha256').update(map).digest('hex')});
+  fs.writeFileSync(path.join(d,'manifest.json'),JSON.stringify(fixture));
+  const dist=path.join(tmp,'dist'),dest=path.join(dist,'minds-explored');
+  assert.deepEqual(build(tmp,dist),routes(tmp));
+  assert.deepEqual(fs.readFileSync(path.join(dest,'sitemap.xml')),map);
+  assert.deepEqual(fs.readFileSync(path.join(dest,'index.html')),bytes);
+  assert.throws(()=>build(tmp,dist),/fresh output/);
+  fs.writeFileSync(path.join(d,'site/sitemap.xml'),'broken');
+  const badDist=path.join(tmp,'bad');
+  assert.throws(()=>build(tmp,badDist),/hash differs/);assert.deepEqual(fs.readdirSync(badDist),[]);
+  assert.throws(()=>routes(tmp),/hash differs/); // A previous successful build cannot mask a source change.
+  fs.unlinkSync(path.join(d,'site/sitemap.xml'));fs.symlinkSync(path.join(dest,'sitemap.xml'),path.join(d,'site/sitemap.xml'));
+  assert.throws(()=>build(tmp,badDist),/unexpected file type/);assert.deepEqual(fs.readdirSync(badDist),[]);
+  fs.symlinkSync(dest,path.join(badDist,'minds-explored'));
+  assert.throws(()=>build(tmp,badDist),/fresh output/);assert.deepEqual(fs.readFileSync(path.join(dest,'sitemap.xml')),map);
 }finally{fs.rmSync(tmp,{recursive:true,force:true});}
 console.log('Minds Explored: branded routes, honest public counts, privacy boundary and manifest tampering checks passed.');

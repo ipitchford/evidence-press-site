@@ -5,7 +5,8 @@
  * prepare runs the existing composite builder and exact protocol gate once.
  * verify never builds and refuses stale inputs or modified output. Deployment
  * must still run preservation/site/live gates. A/B and C/D are not collapsed:
- * root build identity includes HEAD, so even a ledger-only commit invalidates it.
+ * even a ledger-only commit invalidates the source tree. A strict no-content
+ * merge can promote one fully rechecked local build without replaying it.
  */
 const fs = require('fs');
 const os = require('os');
@@ -59,6 +60,8 @@ function buildEnvironment(root) {
     HOME: os.homedir(), LANG: 'C', LC_ALL: 'C', TZ: 'UTC',
     GIT_CONFIG_NOSYSTEM: '1', GIT_CONFIG_GLOBAL: '/dev/null', GIT_NO_REPLACE_OBJECTS: '1',
     REQUIRE_COMMITTED_MANIFESTS: '1',
+    // A caller may disable reuse, never introduce a cache or set a trusted pin.
+    ...(process.env.CI || process.env.GITHUB_ACTIONS || process.env.EP_FORCE_FULL_RENDER === '1' ? {EP_FORCE_FULL_RENDER:'1'} : {}),
     EVIDENCE_PRESS_THUMBNAIL_DIR: process.env.EVIDENCE_PRESS_THUMBNAIL_DIR || path.join(os.homedir(), 'thumbs'),
     EVIDENCE_PRESS_REQUIRE_CENTRAL_THUMBS: process.env.EVIDENCE_PRESS_REQUIRE_CENTRAL_THUMBS || ''
   };
@@ -156,9 +159,11 @@ function defaultReceipt(root, input) {
   return path.join(os.tmpdir(), 'evidence-press-builds', sha(root).slice(0, 16), digest(input), 'receipt.json');
 }
 
-function readReceipt(file) {
+function readReceipt(file, expectedFileSha256) {
   if (!fs.lstatSync(file).isFile()) throw new Error('receipt must be a regular file');
-  const record = JSON.parse(fs.readFileSync(file, 'utf8'));
+  const bytes = fs.readFileSync(file);
+  if (expectedFileSha256 && expectedFileSha256 !== sha(bytes)) throw new Error('reviewed build receipt bytes changed');
+  const record = JSON.parse(bytes.toString('utf8'));
   const { receiptSha256, ...payload } = record;
   if (record.schemaVersion !== VERSION || receiptSha256 !== digest(payload)) throw new Error('invalid or modified build receipt');
   return record;
@@ -167,13 +172,20 @@ function readReceipt(file) {
 function verify(root, receiptFile) {
   root = fs.realpathSync(root);
   receiptFile = externalPath(root, receiptFile);
-  const receipt = readReceipt(receiptFile);
+  return verifyRecord(root, receiptFile, readReceipt(receiptFile));
+}
+
+function verifyRecord(root, receiptFile, receipt) {
   const currentInput = snapshot(root);
   if (digest(currentInput) !== receipt.inputSha256 || digest(receipt.input) !== receipt.inputSha256) {
     const changed = [...new Set([...Object.keys(currentInput), ...Object.keys(receipt.input)])]
       .filter(key => digest(currentInput[key] ?? null) !== digest(receipt.input[key] ?? null));
     throw new Error(`build inputs changed (${changed.join(', ') || 'receipt input digest'}); prepare and review a new composite artifact`);
   }
+  return verifyOutput(root, receiptFile, receipt);
+}
+
+function verifyOutput(root, receiptFile, receipt) {
   const output = outputSnapshot(root);
   if (digest(output) !== digest(receipt.output)) throw new Error('generated output changed after build; reviewed artifact cannot be reused');
   const artifact = path.join(path.dirname(receiptFile), `sha256-${receipt.output.dist.sha256}`);
@@ -183,6 +195,61 @@ function verify(root, receiptFile) {
   require('./check-public-text').check(root, 'source', undefined, { env: receipt.input.environment });
   require('./check-public-text').check(root, 'built', artifact, { env: receipt.input.environment });
   return { receipt, receiptFile, artifact };
+}
+
+// This checkout-local pointer is never read from tracked PR content. It pins
+// the exact bytes of a receipt written here by prepare, not a self-asserted
+// receipt discovered by scanning temp files. Do not share across worktrees.
+function pointerPath(root, head, env) {
+  if (!/^[a-f0-9]{40}$/.test(head)) throw new Error('invalid reviewed commit');
+  const gitDir = execFileSync(resolveCommand('git', env), ['rev-parse', '--absolute-git-dir'],
+    { cwd: root, env, encoding: 'utf8' }).trim();
+  const dir = path.join(fs.realpathSync(gitDir), 'ep-tested-builds-v1');
+  if (!fs.existsSync(dir)) fs.mkdirSync(dir, {mode: 0o700});
+  const st = fs.lstatSync(dir);
+  if (!st.isDirectory() || (st.mode & 0o077) || st.uid !== process.getuid()) throw new Error('insecure tested-build pointer directory');
+  return path.join(dir, head + '.json');
+}
+
+function rememberBuilt(root, receiptFile, input, fileSha256) {
+  const pointer = pointerPath(root, input.head, input.environment);
+  const tmp = pointer + '.' + crypto.randomBytes(12).toString('hex');
+  const pin = {receiptFile, sha256:fileSha256};
+  fs.writeFileSync(tmp, JSON.stringify(pin), {flag:'wx', mode:0o600});
+  fs.renameSync(tmp, pointer);
+}
+
+function promote(root, input) {
+  const render = require('./render-source').renderSource(root, input.environment);
+  if (render.content === render.head || render.head !== input.head) return null;
+  const pointer = pointerPath(root, render.content, input.environment);
+  if (!fs.existsSync(pointer)) return null;
+  const st = fs.lstatSync(pointer);
+  if (!st.isFile() || (st.mode & 0o077) || st.uid !== process.getuid()) throw new Error('insecure tested-build pointer');
+  const pin = JSON.parse(fs.readFileSync(pointer, 'utf8'));
+  const reviewedFile = externalPath(root, pin.receiptFile);
+  if (!fs.existsSync(reviewedFile)) return null; // e.g. archived review workspace
+  if (!/^[a-f0-9]{64}$/.test(pin.sha256)) throw new Error('invalid tested-build pointer');
+  const reviewed = readReceipt(reviewedFile, pin.sha256);
+  // Require the precise parent, tree, dates, number of parents (renderSource),
+  // and all non-commit inputs including local files/index, tools, protocol,
+  // thumbnails and Git configuration. No reuse under a merely similar tree.
+  if (reviewed.kind !== 'local-composite-build' || reviewed.inputSha256 !== digest(reviewed.input) ||
+      reviewed.inputSha256 !== digest({...input, head:render.content, shortHead:render.short, sourceDate:render.date})) return null;
+  const receiptFile = externalPath(root, path.join(path.dirname(reviewedFile), 'merge-' + input.head + '.json'));
+  if (fs.existsSync(receiptFile)) {
+    const previous = verify(root, receiptFile);
+    if (previous.receipt.reviewed?.fileSha256 !== pin.sha256 || digest(previous.receipt.output) !== digest(reviewed.output)) throw new Error('merge receipt does not match reviewed build');
+    return { ...previous, reused:true };
+  }
+  const checked = verifyOutput(root, reviewedFile, reviewed);
+  if (digest(snapshot(root)) !== digest(input)) throw new Error('source/environment changed during merge promotion');
+  const payload = {schemaVersion: VERSION, kind:'local-composite-merge-promotion', createdAt:new Date().toISOString(),
+    inputSha256:digest(input), input, output:reviewed.output, gates:reviewed.gates, assurance:reviewed.assurance,
+    reviewed:{head:render.content, receiptSha256:reviewed.receiptSha256, fileSha256:pin.sha256}};
+  const receipt = {...payload, receiptSha256:digest(payload)};
+  fs.writeFileSync(receiptFile, JSON.stringify(receipt, null, 2) + '\n', {flag:'wx', mode:0o600});
+  return {receiptFile, receipt, artifact:checked.artifact, reused:true};
 }
 
 function run(root, env, command, args) {
@@ -195,13 +262,18 @@ function prepare(root, requestedReceipt) {
   const input = snapshot(root);
   const receiptFile = externalPath(root, requestedReceipt || defaultReceipt(root, input));
   if (fs.existsSync(receiptFile)) return { ...verify(root, receiptFile), reused: true };
+  if (!requestedReceipt) {
+    const promoted = promote(root, input);
+    if (promoted) return promoted;
+  }
   const lock = receiptFile + '.lock';
   fs.mkdirSync(lock); // fail closed on concurrent preparation, never steal locks
   try {
-    require('./check-public-text').check(root, 'source', undefined, { env: input.environment });
+    // build.js scans public sources before rendering; integrate.sh scans the
+    // full mounted site. Our final verification independently scans the source
+    // and the actual frozen tree before issuing a receipt.
     run(root, input.environment, resolveCommand('bash', input.environment), ['protocols/deploy/integrate.sh']);
     run(root, input.environment, process.execPath, ['protocols/tools/check-release-integrity.js']);
-    require('./check-public-text').check(root, 'built', undefined, { env: input.environment });
     if (digest(snapshot(root)) !== digest(input)) throw new Error('source/environment changed during the build');
     const output = outputSnapshot(root);
     const artifact = path.join(path.dirname(receiptFile), `sha256-${output.dist.sha256}`);
@@ -216,8 +288,13 @@ function prepare(root, requestedReceipt) {
       inputSha256: digest(input), input, output,
       gates: ['REQUIRE_COMMITTED_MANIFESTS=1 protocols/deploy/integrate.sh', 'node protocols/tools/check-release-integrity.js', 'public-text source and complete built payload'],
       assurance: 'Local build/replay identity only; not CI, browser QA, publication, independent review or scientific validation.' };
-    fs.writeFileSync(receiptFile, JSON.stringify({ ...payload, receiptSha256: digest(payload) }, null, 2) + '\n', { flag: 'wx', mode: 0o600 });
-    return { ...verify(root, receiptFile), reused: false };
+    const receipt = {...payload, receiptSha256:digest(payload)};
+    const checked = verifyRecord(root, receiptFile, receipt);
+    const bytes = JSON.stringify(receipt, null, 2) + '\n', fileSha256 = sha(bytes);
+    fs.writeFileSync(receiptFile, bytes, {flag:'wx', mode:0o600});
+    readReceipt(receiptFile, fileSha256);
+    rememberBuilt(root, receiptFile, input, fileSha256);
+    return { ...checked, reused: false };
   } finally { fs.rmdirSync(lock); }
 }
 

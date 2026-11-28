@@ -18,6 +18,7 @@ function run(name, env = {}, args = []) {
     fs.appendFileSync(process.env.EP_TEST_LOG, JSON.stringify({kind,args})+'\\n');
     if (kind === 'node') {
       if (args[0] === 'tools/build-artifact.js') {
+        if (process.env.EP_TEST_TEXT_FAIL === '1' && ['verify','prepare'].includes(args[1])) process.exit(2);
         if (args[1] === 'prepare') console.log('/fixture/receipt.json');
         if (args[1] === 'verify') {
           if (process.env.EP_TEST_VERIFY_FAIL === '1') process.exit(2);
@@ -53,11 +54,10 @@ try {
     assert.deepEqual(upload.args, ['wrangler', 'pages', 'deploy', '/fixture/sha256-reviewed', '--project-name', 'evidence-press', '--branch', 'main']);
     const verify = r.calls.findIndex(c => c.args.includes('--print-artifact'));
     const uploadIndex = r.calls.indexOf(upload);
-    assert.equal(uploadIndex, verify + 3);
-    assert.equal(r.calls[verify + 1].args[0], 'tools/check-public-text.js');
-    assert(r.calls[verify + 1].args.includes('--built-root'));
-    assert.equal(r.calls[verify + 2].args[0], 'tools/check-static-hosting.js');
+    assert.equal(uploadIndex, verify + 2);
+    assert.equal(r.calls[verify + 1].args[0], 'tools/check-static-hosting.js');
     assert(has(r, '--post-deploy')); assert(has(r, 'deployment-result'));
+    assert(r.calls.findIndex(c => c.args.includes('remember')) > r.calls.findIndex(c => c.args.includes('deployment-result')));
   });
   test('explicit reviewed receipt never runs builder', () => {
     const r = run('explicit', {}, ['--build-receipt', '/reviewed/receipt.json', '--branch', 'main']);
@@ -76,9 +76,13 @@ try {
     const r = run('upload-failure', { EP_TEST_UPLOAD_FAIL: '1' });
     assert.notEqual(r.status, 0); assert(has(r, 'deploy')); assert(!has(r, '--post-deploy')); assert(!has(r, 'tools/indexnow-submit.js'));
   });
+  test('a preview cannot install a production baseline', () => {
+    const r=run('preview',{},['--branch','preview']);
+    assert.equal(r.status,0,r.stderr); assert(!has(r,'remember'));
+  });
   test('canonical readback failure remains publication-blocking', () => {
     const r = run('readback-failure', { EP_TEST_READBACK_FAIL: '1' });
-    assert.notEqual(r.status, 0); assert(has(r, 'deploy')); assert(!has(r, 'tools/indexnow-submit.js')); assert(!has(r, 'deployment-result'));
+    assert.notEqual(r.status, 0); assert(has(r, 'deploy')); assert(!has(r, 'tools/indexnow-submit.js')); assert(!has(r, 'deployment-result')); assert(!has(r,'remember'));
   });
   test('IndexNow failure records discovery separately after successful readback', () => {
     const r = run('discovery-failure', { EP_TEST_DISCOVERY_FAIL: '1' });
