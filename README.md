@@ -166,11 +166,22 @@ receipt alongside the build receipt, outside the site's self-hash. An IndexNow
 failure is recorded as a discovery failure and can be retried without another
 deployment; upload, preservation and readback failures still fail closed.
 
-`tools/deploy.sh` is the only supported deployment path. It runs the full safe sequence and, as its last step, pushes every
-sitemap URL to IndexNow (Bing, Yandex, DuckDuckGo, Seznam) via
-`tools/indexnow-submit.js`, so new or changed pages are announced on every deploy
-without a manual step. Google does not use IndexNow — that channel is Search
-Console plus the sitemap. Do not invoke `wrangler pages deploy` directly: that
+`tools/deploy.sh` is the only supported deployment path. After production
+readback it compares the published sitemap and page bytes with the last
+acknowledged discovery state. Only added, changed or removed page URLs go
+to IndexNow. An unchanged site sends no request; a preview never sends one.
+HTTP acceptance is not proof that a search engine indexed a page.
+
+On migration, run `node tools/indexnow-submit.js --seed-accepted /absolute/path/to/prior-deployment.json`
+**before** replacing the previous production baseline. It requires an authentic
+receipt for the old full-sitemap sender and its preserved artifact. It sends
+nothing. Missing or corrupt local state is not permission to resubmit the
+whole site. Restore the private discovery state from backup if necessary.
+
+If submission fails, retry only `node tools/indexnow-submit.js --receipt /absolute/path/to/published-build.json`.
+The retry verifies the live build and sitemap, skips acknowledged batches, and
+retries a batch whose outcome is unknown; such a batch can be received twice.
+No new site deployment is needed. Do not invoke `wrangler pages deploy` directly: that
 would bypass the exact protocol source, operating-contract checks, live
 preservation gate and post-deploy readback.
 

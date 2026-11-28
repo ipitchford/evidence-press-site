@@ -12,6 +12,13 @@
 # still intended for deliberate review/deploy preparation because it rebuilds the
 # complete publication candidate.
 set -euo pipefail
+# Report mode changes only the output destination. Every build still scans the
+# joined payload after mounting protocols. Reserve stdout for that JSON alone.
+case "$#:${1:-}" in
+  0:) exec 3>/dev/null ;;
+  1:--public-text-report) exec 3>&1; exec 1>&2 ;;
+  *) echo 'usage: integrate.sh [--public-text-report]' >&2; exit 2 ;;
+esac
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"   # evidence-press-site
 cd "$ROOT"
 
@@ -45,7 +52,7 @@ node tools/merge-protocols-sitemap.js
 rm -f dist/.DS_Store
 
 # Scan the mounted payload too: protocol downloads and pages are public bytes.
-node tools/check-public-text.js --built > /dev/null
+node tools/check-public-text.js --built >&3
 
 echo "done: merged site in dist/  ·  /protocols/ is available and in the main sitemap"
 echo "verify locally:  python3 -m http.server 8080 -d dist   # then open /protocols/"

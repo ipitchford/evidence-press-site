@@ -300,7 +300,7 @@ function prepare(root, requestedReceipt) {
 
 function deploymentResult(receiptFile, discovery) {
   const receipt = readReceipt(receiptFile);
-  if (!['accepted', 'failed'].includes(discovery)) throw new Error('discovery must be accepted or failed');
+  if (!['accepted', 'unchanged', 'not-applicable', 'failed'].includes(discovery)) throw new Error('invalid discovery result');
   // Called only by deploy.sh after every canonical readback succeeded. This
   // operational receipt is outside dist, avoiding a publication self-hash loop.
   const result = { schemaVersion: VERSION, completedAt: new Date().toISOString(), buildReceiptSha256: receipt.receiptSha256,
