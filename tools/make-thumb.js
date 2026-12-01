@@ -135,6 +135,15 @@ const SPECS = {
     tag: 'UNREFEREED CANDIDATE',
     hero: require('./null-cone-clock-art').thumbnailHero()
   },
+  'tree-log-concavity-linear-gap': {
+    palette: 'auto',
+    kicker: ['RESEARCH RELEASE · 1 DECEMBER 2026', 'COMBINATORICS · INDEPENDENCE POLYNOMIALS'],
+    head: ['Fails 5%', '<em>below the top.</em>'],
+    headSize: 70,
+    sub: 'Trees of maximum degree 12 whose independent-set counts fail log-concavity at about 94.6% of the largest size.',
+    tag: 'UNREFEREED CANDIDATE',
+    hero: require('./tree-linear-gap-art').thumbnailHero()
+  },
   'renyi-uniform-threshold-three-fifths': {
     palette: 'auto',
     kicker: ['RESEARCH RELEASE · 1 DECEMBER 2026', 'ENTROPY INEQUALITIES · PROBABILITY'],

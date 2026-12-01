@@ -1,0 +1,182 @@
+{
+  "slug": "tree-log-concavity-linear-gap",
+  "title": "Log-concavity of tree independence sequences can fail a fixed fraction below the top",
+  "subtitle": "Trees of maximum degree 12 whose independent-set counts fail log-concavity at about 94.6% of the largest size, answering Galvin's Question 3.1",
+  "shortTitle": "Tree log-concavity can fail 5% below the top",
+  "oneLine": "Hang one leaf on each bottom node of a complete 11-ary tree: for all large heights the independent-set counts of this degree-12 tree fail log-concavity at about 94.6% of the largest size α, more than 5% of α below the top, answering Galvin's Question 3.1 and showing that the log-concavity endpoint of Fang, Lu, Nevo, Yao and Zheng lies between 0.68 and 0.9463",
+  "abstract": "Count the independent sets of each size in a tree. Log-concavity of these counts was long expected and would have settled a 1987 unimodality question of Alavi, Malde, Schwenk and Erdős; Kadrawi and Levit showed it can fail, but in every known family the failures sit at the top end of the sequence, at most a vanishing fraction of the independence number α below it. Galvin asked whether a failure can occur a fixed fraction below the top (Question 3.1), and Fang, Lu, Nevo, Yao and Zheng proved that every large forest is log-concave up to 17α/25 and asked, in effect, where the true endpoint lies. This candidate answers Galvin's question: for every d ≥ 11 and all sufficiently large h, the complete d-ary tree of height h with one pendant leaf on each bottom vertex (maximum degree d + 1) fails log-concavity at a rank whose ratio to α tends to an explicit constant θ(d); θ₁₁ = 0.94626…, so the degree-12 trees fail more than 5% of α below the top and the endpoint lies between 17/25 and 0.9463. The idea: at one large hard-core activity every vertex has the same occupation odds, occupation spreads down the tree as a broadcast process, and the size distribution splits into separated humps with a dip between them; a dip in the weighted law is a failure in the plain counts. For d ≥ 31 the proof is by hand; for 11 ≤ d ≤ 30 one inequality per d is certified in ball arithmetic. Exact scans show failures already in small members (the 30,746-vertex degree-12 tree fails at 49 consecutive sizes, 94.3% to 94.6% of α). Limits: the failures are in the decreasing part of the sequence and say nothing against unimodality; the height threshold is not effective; floating-point numerics suggest the method reaches degree 9 but this is not proved. AI-assisted, unrefereed candidate; no external peer review, independent reproduction or formal verification is claimed.",
+  "datePublished": "2026-12-01",
+  "version": "0.1.0-candidate",
+  "authors": [
+    "Anonymous"
+  ],
+  "status": "unrefereed-candidate",
+  "math": true,
+  "keywords": [
+    "independence polynomial",
+    "log-concavity",
+    "trees",
+    "hard-core model",
+    "unimodality",
+    "computer-assisted proof",
+    "ball arithmetic"
+  ],
+  "repoUrl": "https://github.com/ipitchford/tree-log-concavity-linear-gap",
+  "releaseUrl": "https://github.com/ipitchford/tree-log-concavity-linear-gap/releases/tag/v0.1.0-candidate",
+  "pdfUrl": "https://github.com/ipitchford/tree-log-concavity-linear-gap/releases/download/v0.1.0-candidate/tree-log-concavity-linear-gap-0.1.0-candidate.pdf",
+  "doi": "10.5281/zenodo.24726700",
+  "conceptDoi": "10.5281/zenodo.24726699",
+  "zenodoUrl": "https://zenodo.org/records/24726700",
+  "citeText": "Anonymous (2026). Log-concavity of tree independence sequences can fail a fixed fraction below the top. Version 0.1.0-candidate. Evidence Press. https://doi.org/10.5281/zenodo.24726700",
+  "evidence": "A 12-page paper with a context-first introduction, written proofs, a reproducibility statement and an AI-use statement. Five programs ship with recorded outputs: exact checks of the hand-proof constants, recursions, brute-force comparisons and the degree-32 data with three built-in negative controls; the constants θ(d) from a rational enclosure; 20 ball-arithmetic certificates (python-flint 0.7.1) for 11 ≤ d ≤ 30 with a negative control that must be rejected; exact full scans of all failures for small members of the family; and a floating-point exploration for d ≤ 10 that is not a proof. Every checking program exits non-zero on failure, also under python -O. A clean release replay in optimised mode reproduced the recorded exact outputs; GitHub CI on Linux reruns the exact checks and full scans with the negative controls.",
+  "statusDetail": "Unrefereed AI-assisted mathematical candidate with written proofs and a computer-assisted ball-arithmetic certificate. Internal AI-assisted review: a combined Claude review panel in five roles, one revision round with an extension, and a combined re-review and proof audit of the new proofs and the certificate code; none found a mathematical error. No second-model (Astra or Codex) review ran. External specialist review, independent reproduction and formal verification have not been established.",
+  "pageStructureVersion": "2.0",
+  "pageStructureVariant": "canonical-theorem",
+  "pageStructureWaivers": [],
+  "recordMaturity": "current",
+  "grandfatheredAtSchemaVersion": null,
+  "metadataProvenance": "Prepared from the final manuscript (12 pages, with the release DOI), its programs and recorded outputs, the claim-to-output binding and the frozen release archive. The versioned GitHub and Zenodo research archives were checked against the frozen release assets on 1 December 2026.",
+  "keyResults": [
+    "Theorem 2.1 (proof): for every d ≥ 11 and all sufficiently large h, the complete d-ary tree of height h with a pendant leaf on each bottom vertex fails log-concavity at a rank whose ratio to α tends to an explicit constant θ(d); θ₁₁ = 0.946260885… and θ₃₁ = 0.979482004….",
+    "Corollary 2.2 (proof): Galvin's Question 3.1 has a positive answer with any c < 1 − θ₁₁ = 0.0537…, and the log-concavity endpoint of Fang, Lu, Nevo, Yao and Zheng lies between 17/25 and θ₁₁ < 0.9463.",
+    "Proof status: for d ≥ 31 the proof is by hand; for 11 ≤ d ≤ 30 one inequality per d is certified in ball arithmetic (20 certificates, relative margins at least 0.12, with a negative control).",
+    "Exact computation: the degree-12 tree of height 4 (30,746 vertices) fails at 49 consecutive sizes, from 94.3% to 94.6% of α; the height-2 members are Galvin's trees.",
+    "Numerical only (not proved): floating-point computation suggests the method reaches d = 8 (maximum degree 9).",
+    "Scope: the failures lie in the decreasing part of the sequence and do not bear on unimodality; the height threshold is not effective."
+  ],
+  "provenance": {
+    "aiGenerated": true,
+    "aiAssisted": true,
+    "generatedBy": [
+      "AI-assisted mathematical research",
+      "AI-assisted internal review (a combined Claude review panel, proof audit and re-review)",
+      "Claude Code: publication packaging and release"
+    ],
+    "humanRole": "Publication authority only; no human research contribution inferred.",
+    "reviewStatus": "Internal AI-assisted review, not external peer review."
+  },
+  "assurance": {
+    "availability": {
+      "state": "passed",
+      "note": "The versioned research package and paper are publicly archived on GitHub and Zenodo. Provider asset parity was checked against frozen local files; availability does not establish correctness or peer review."
+    },
+    "internalReplay": {
+      "state": "passed",
+      "note": "Every script was rerun from a fresh copy before release (checking programs in Python's optimised mode) and reproduced the recorded exact outputs; the negative controls fired. GitHub CI on Linux reruns the exact checks and full scans; the floating-point exploration is not in CI."
+    },
+    "independentRerun": {
+      "state": "not-assessed",
+      "note": "No unaffiliated rerun has been established."
+    },
+    "independentReimplementation": {
+      "state": "not-assessed",
+      "note": "No unaffiliated reimplementation has been established."
+    },
+    "formalVerification": {
+      "state": "not-assessed",
+      "note": "No proof-assistant formalisation."
+    },
+    "specialistReview": {
+      "state": "not-assessed",
+      "note": "AI-assisted internal review is not external specialist review."
+    },
+    "editorialPeerReview": {
+      "state": "not-assessed",
+      "note": "No external editorial peer review."
+    },
+    "dataEnvironmentReproducibility": {
+      "state": "passed",
+      "note": "Python 3.12 requested with pinned mpmath 1.3.0, python-flint 0.7.1, NumPy 2.3.5 and SciPy 1.17.0; the local replay recorded CPython 3.14.7 for plain runs and 3.12.11 for runs with pinned packages; CI ran on Linux. Not a locked container."
+    }
+  },
+  "relatedWorks": [
+    {
+      "citation": "Bautista-Ramos, Guillén-Galván and Gómez-Salgado (2026), Linear recurrences for non-log-concave independence polynomials of trees",
+      "url": "https://doi.org/10.1007/s00373-026-03054-4"
+    },
+    {
+      "citation": "Anonymous (2026), Log-concavity transitions in sums of polynomial powers",
+      "url": "https://doi.org/10.5281/zenodo.24238469"
+    },
+    {
+      "citation": "Kadrawi and Levit (2025), The independence polynomial of trees is not always log-concave starting from order 26",
+      "url": "https://doi.org/10.26493/1855-3974.3207.2ad"
+    },
+    {
+      "citation": "Restrepo, Štefankovič, Vera, Vigoda and Yang (2014), Phase transition for Glauber dynamics for independent sets on regular trees",
+      "url": "https://doi.org/10.1137/120885498"
+    },
+    {
+      "citation": "Yu (2026), Arbitrarily long consecutive failures of log-concavity in tree independence polynomials: reproducibility archive",
+      "url": "https://doi.org/10.5281/zenodo.21740615"
+    }
+  ],
+  "operatingModel": {
+    "version": "1.0",
+    "workId": "ep-work:tree-log-concavity-linear-gap",
+    "attemptIds": [
+      "ep-attempt:tree-log-concavity-linear-gap-publication"
+    ],
+    "aims": [
+      "science"
+    ],
+    "artifactRoles": [
+      "research-output",
+      "communication"
+    ],
+    "lineageId": null,
+    "accelerationPrimitives": [
+      "adversarial-controls",
+      "assurance-vector",
+      "agent-readable-research-object"
+    ],
+    "decisionObject": {
+      "type": "other",
+      "description": "Decide whether log-concavity of tree independence sequences can fail a fixed fraction of the independence number below the top (Galvin's Question 3.1), and bound the endpoint of Fang, Lu, Nevo, Yao and Zheng.",
+      "scope": "Complete d-ary trees with pendant leaves, d ≥ 11, all sufficiently large heights; d ≤ 10 numerical only."
+    },
+    "bottleneckTargeted": [
+      "assurance",
+      "publication"
+    ],
+    "semanticBridge": {
+      "state": "explicit",
+      "description": "The introduction states the known failure families and where they fail (Table 1), Galvin's question and the Fang et al. endpoint, then what is new with the status of each result; AI_INDEX.md maps each claim to its proof and check.",
+      "remainingRisks": [
+        "The proofs have been checked by AI-assisted reading only.",
+        "The height threshold is not effective.",
+        "Statements for d ≤ 10 are floating point only."
+      ]
+    },
+    "humanJudgmentGates": [
+      "Publication is authorised; scientific endorsement is not inferred.",
+      "External specialist review and independent reproduction remain open."
+    ],
+    "parentLinks": [],
+    "assuranceTarget": {
+      "dimensions": [
+        "specialistReview",
+        "independentRerun",
+        "formalVerification",
+        "priorityAssessment"
+      ],
+      "nextAction": "Have a specialist in independence polynomials check Theorem 2.1, Proposition 4.2 and the ball-arithmetic certificates for 11 ≤ d ≤ 30.",
+      "claimCeiling": "Written proofs with a computer-assisted ball-arithmetic certificate: failures of log-concavity at ratio θ(d) for d ≥ 11 and large heights, and the endpoint between 17/25 and 0.9463; internal verification is not external assurance."
+    },
+    "impactClaims": [
+      {
+        "id": "tree-log-concavity-linear-gap-no-impact",
+        "aim": "science",
+        "outcome": "An openly inspectable answer to a published open question on where log-concavity of tree independence sequences can fail, with replayable checks.",
+        "setting": "AI-assisted research in combinatorics",
+        "status": "NO_IMPACT_EVIDENCE",
+        "designClass": "none",
+        "comparator": "None registered.",
+        "estimand": "No research-speed or scientific-impact effect is estimated.",
+        "evidenceRefs": [],
+        "registeredDesignRef": null,
+        "independentAssessment": null
+      }
+    ]
+  }
+}
