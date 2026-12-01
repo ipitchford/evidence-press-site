@@ -2605,6 +2605,9 @@ palette['shifted-cyclotomic-quotient-counterexamples'] = shiftedCycloArt.colors;
 const lotteryArt = require('./weighted-lottery-art');
 art['weighted-lottery-group-requests'] = lotteryArt.draw;
 palette['weighted-lottery-group-requests'] = lotteryArt.colors;
+const distGapArt = require('./distance-gap-staircase-art');
+art['normalised-distance-laplacian-arithmetic-gap'] = distGapArt.draw;
+palette['normalised-distance-laplacian-arithmetic-gap'] = distGapArt.colors;
 art['renyi-heat-first-failing-derivative'] = require('./renyi-first-fail-art').draw;
 palette['renyi-heat-first-failing-derivative'] = require('./renyi-first-fail-art').colors;
 art['rademacher-stop-loss-concave-comparison'] = require('./rademacher-overshoot-art').draw;
@@ -2653,6 +2656,7 @@ for (const [slug, fn] of Object.entries(art)) {
   if (slug === 'fixed-weight-pooling-tail-index') svg = withDescription(svg, poolingArt.description);
   if (slug === 'shifted-cyclotomic-quotient-counterexamples') svg = withDescription(svg, shiftedCycloArt.description);
   if (slug === 'weighted-lottery-group-requests') svg = withDescription(svg, lotteryArt.description);
+  if (slug === 'normalised-distance-laplacian-arithmetic-gap') svg = withDescription(svg, distGapArt.description);
   if (slug === 'renyi-heat-first-failing-derivative') svg = withDescription(svg, require('./renyi-first-fail-art').description);
   if (slug === 'rademacher-stop-loss-concave-comparison') svg = withDescription(svg, require('./rademacher-overshoot-art').description);
   if (slug === 'best-worst-voting-approval-winners') svg = withDescription(svg, require('./best-worst-art').description);

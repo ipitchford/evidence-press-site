@@ -81,6 +81,15 @@ const savedPalettes = require('./thumbnail-palettes');
 /* One spec per video. `hero` is raw HTML so each release can state its own
    result in its own notation. */
 const SPECS = {
+  'normalised-distance-laplacian-arithmetic-gap': {
+    palette: 'auto',
+    kicker: ['RESEARCH RELEASE · 1 DECEMBER 2026', 'SPECTRAL GRAPH THEORY · FINITE GROUPS'],
+    head: ['Gap tends to 0.7828,', '<em>not 1.</em>'],
+    headSize: 64,
+    sub: 'Excluding small primes cannot make the distance walk on a group mix perfectly.',
+    tag: 'UNREFEREED CANDIDATE',
+    hero: require('./distance-gap-staircase-art').thumbnailHero()
+  },
   'weighted-lottery-group-requests': {
     palette: 'auto',
     kicker: ['RESEARCH RELEASE · 1 DECEMBER 2026', 'MARKET DESIGN · PROBABILITY'],
