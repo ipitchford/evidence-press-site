@@ -1,0 +1,186 @@
+{
+  "slug": "absolute-stable-portfolio-crossings",
+  "title": "When does balancing a portfolio of absolute stable risks make it larger? A disproof near index one, and the regions where the order holds",
+  "subtitle": "The Chen-Hu-Shneer-Zou conjecture fails as the stable index approaches one, but holds for symmetric laws and below an explicit index",
+  "shortTitle": "Balancing absolute stable risks: where the order fails and where it holds",
+  "oneLine": "For the sizes of skewed stable shocks with index close to one, spreading a fixed exposure evenly does not always make the total loss stochastically larger: the loss distributions of a balanced and an uneven portfolio cross at least twice, disproving a 2026 conjecture, while the order does hold for symmetric shocks, mild skewness, one-sided shocks and every skewness below an index between 0.688 and 0.75",
+  "abstract": "For risks so heavy-tailed that their average loss is infinite, spreading a fixed exposure evenly can make the total loss stochastically larger, the so-called diversification paradox. Chen, Hu, Shneer and Zou conjectured that this holds for the absolute values of stable random variables with index at most one, and their simulations supported it. This candidate shows that the conjecture is false for skewed shocks close to index one: for any skewness strictly between 0 and full and any two allocations, one more balanced than the other, the two distribution functions cross at least twice once the index is close enough to one, because a single large negative shock is folded back into a moderate loss. With 2J risks the curves can cross at least 2J times. Deterministic interval arithmetic, by two programs with different methods, certifies crossings at index 0.99, skewness 0.3, with the allocations Chen et al. simulated, and at index 0.98, skewness 0.6. The order does hold in a large region: for symmetric shocks at every index below one, whenever the skewness angle is at most π/6, for every skewness when the index is below a threshold between 0.688 and 0.75 (Simon's criterion), and for one-sided shocks. Limits: the failure is proved only in an unspecified neighbourhood of index one and the probability differences there are tiny (the certified gaps are about 0.025 and 0.009 percentage points); the index-one skewed case, the exact boundary and the exact threshold remain open. AI-assisted, unrefereed candidate; no external peer review, independent reproduction or formal verification is claimed.",
+  "datePublished": "2026-12-01",
+  "version": "0.1.0-candidate",
+  "authors": [
+    "Anonymous"
+  ],
+  "status": "unrefereed-candidate",
+  "math": true,
+  "keywords": [
+    "stable distributions",
+    "stochastic dominance",
+    "diversification",
+    "infinite-mean risks",
+    "majorisation",
+    "inverted concavity",
+    "interval arithmetic"
+  ],
+  "repoUrl": "https://github.com/ipitchford/absolute-stable-portfolio-crossings",
+  "releaseUrl": "https://github.com/ipitchford/absolute-stable-portfolio-crossings/releases/tag/v0.1.0-candidate",
+  "pdfUrl": "https://github.com/ipitchford/absolute-stable-portfolio-crossings/releases/download/v0.1.0-candidate/absolute-stable-portfolio-crossings-0.1.0-candidate.pdf",
+  "doi": "10.5281/zenodo.24729341",
+  "conceptDoi": "10.5281/zenodo.24729340",
+  "zenodoUrl": "https://zenodo.org/records/24729341",
+  "citeText": "Anonymous (2026). When does balancing a portfolio of absolute stable risks make it larger? A disproof near index one, and the regions where the order holds. Version 0.1.0-candidate. Evidence Press. https://doi.org/10.5281/zenodo.24729341",
+  "evidence": "A 12-page paper with a context-first introduction, written proofs, a phase picture, a verification section and an AI-use statement. Two certificate programs with different methods (45-digit mpmath interval arithmetic, and full-cell 160-bit MPFI enclosures) bound the distribution functions with outward rounding and separate the curves at every reported threshold; a third program checks the exact rational limit sums, margins and crossing blocks. All exit non-zero on failure, also under python -O. A clean release replay reproduced every certified output byte for byte; moving a certified threshold to where the difference is negative makes the certificate fail; GitHub CI on Linux reruns the certificates and compares the outputs. Floating-point onset scans are illustrative, not certified.",
+  "statusDetail": "Unrefereed AI-assisted mathematical candidate with written proofs and interval-arithmetic certificates. Internal AI-assisted review: a combined Claude review panel in five roles, one revision round with extensions and a re-review with a line-by-line proof audit of the new and rewritten proofs; none found a correctness error. No second-model (Astra or Codex) review ran. External specialist review, independent reproduction and formal verification have not been established.",
+  "pageStructureVersion": "2.0",
+  "pageStructureVariant": "canonical-theorem",
+  "pageStructureWaivers": [],
+  "recordMaturity": "current",
+  "grandfatheredAtSchemaVersion": null,
+  "metadataProvenance": "Prepared from the final manuscript (12 pages, with the release DOI), its programs and recorded outputs, the claim-to-output binding and the frozen release archive. The versioned GitHub and Zenodo research archives were checked against the frozen release assets on 1 December 2026.",
+  "keyResults": [
+    "Theorem 2.1 (proof): exact limits, as the index tends to one, of both tail probabilities of a weighted sum of absolute stable variables, as rational functions of the weights, decided by at most one large jump.",
+    "Corollary 2.2 (proof): for every skewness strictly between 0 and full and any two strictly positive allocations, one majorising the other, the distribution functions cross at least twice for all indices close enough to one, so the Chen-Hu-Shneer-Zou conjecture fails.",
+    "Proposition 2.4 (proof): with 2J risks the difference of distribution functions can change sign at least 2J times.",
+    "Certified examples: crossings at index 0.99, skewness 0.3, allocations (2/5, 3/5) against (1/5, 4/5), and at index 0.98, skewness 0.6, (1/2, 1/2) against (1/4, 3/4), by two independent interval-arithmetic programs.",
+    "Theorem 2.5 and Corollary 2.6 (proof): the order holds for symmetric shocks at every index below one, whenever the skewness angle is at most π/6, for every skewness when the index is at most a threshold between 0.688 and 0.75, and for one-sided shocks.",
+    "Scope: the failure is proved only in an unspecified neighbourhood of index one with tiny probability differences; the index-one skewed case, the exact boundary and the exact threshold remain open."
+  ],
+  "provenance": {
+    "aiGenerated": true,
+    "aiAssisted": true,
+    "generatedBy": [
+      "AI-assisted mathematical research",
+      "AI-assisted internal review (a combined Claude review panel, proof audits and re-review)",
+      "Claude Code: publication packaging and release"
+    ],
+    "humanRole": "Publication authority only; no human research contribution inferred.",
+    "reviewStatus": "Internal AI-assisted review, not external peer review."
+  },
+  "assurance": {
+    "availability": {
+      "state": "passed",
+      "note": "The versioned research package and paper are publicly archived on GitHub and Zenodo. Provider asset parity was checked against frozen local files; availability does not establish correctness or peer review."
+    },
+    "internalReplay": {
+      "state": "passed",
+      "note": "Every certificate program was rerun from a fresh copy before release (Python in optimised mode) and reproduced the recorded outputs byte for byte; moving a certified threshold makes the certificate fail. GitHub CI on Linux reruns the certificates and compares the outputs, excluding interpreter and environment fields."
+    },
+    "independentRerun": {
+      "state": "not-assessed",
+      "note": "No unaffiliated rerun has been established."
+    },
+    "independentReimplementation": {
+      "state": "not-assessed",
+      "note": "No unaffiliated reimplementation has been established."
+    },
+    "formalVerification": {
+      "state": "not-assessed",
+      "note": "No proof-assistant formalisation of these results."
+    },
+    "specialistReview": {
+      "state": "not-assessed",
+      "note": "AI-assisted internal review is not external specialist review."
+    },
+    "editorialPeerReview": {
+      "state": "not-assessed",
+      "note": "No external editorial peer review."
+    },
+    "dataEnvironmentReproducibility": {
+      "state": "passed",
+      "note": "Python 3.12 with pinned numpy and mpmath, and a C++17 program using MPFI, MPFR and GMP; the local replay recorded CPython 3.12.11 and CI ran on Linux with Python 3.12. Not a locked container."
+    }
+  },
+  "relatedWorks": [
+    {
+      "citation": "Chen, Hu, Shneer and Zou (2026), Stochastic dominance for linear combinations of infinite-mean risks",
+      "url": "https://doi.org/10.1017/jpr.2026.10138"
+    },
+    {
+      "citation": "Chen, Hu, Wang and Zou (2025), Diversification for infinite-mean Pareto models without risk aversion",
+      "url": "https://doi.org/10.1016/j.ejor.2025.01.039"
+    },
+    {
+      "citation": "Chen and Shneer (2026), Risk aggregation and stochastic dominance for a class of heavy-tailed distributions",
+      "url": "https://doi.org/10.1017/asb.2025.10053"
+    },
+    {
+      "citation": "Devroye and James (2014), On simulation and properties of the stable law",
+      "url": "https://doi.org/10.1007/s10260-014-0260-0"
+    },
+    {
+      "citation": "Ibragimov (2009), Portfolio diversification and value at risk under thick-tailedness",
+      "url": "https://doi.org/10.1080/14697680802629384"
+    },
+    {
+      "citation": "Simon (2012), On the unimodality of power transformations of positive stable densities",
+      "url": "https://doi.org/10.1002/mana.201000062"
+    }
+  ],
+  "operatingModel": {
+    "version": "1.0",
+    "workId": "ep-work:absolute-stable-portfolio-crossings",
+    "attemptIds": [
+      "ep-attempt:absolute-stable-portfolio-crossings-publication"
+    ],
+    "aims": [
+      "science"
+    ],
+    "artifactRoles": [
+      "research-output",
+      "communication"
+    ],
+    "lineageId": null,
+    "accelerationPrimitives": [
+      "adversarial-controls",
+      "assurance-vector",
+      "agent-readable-research-object"
+    ],
+    "decisionObject": {
+      "type": "other",
+      "description": "Decide whether balancing a portfolio of absolute stable risks with index at most one always makes the total loss stochastically larger, and map where the order holds.",
+      "scope": "Absolute values of standard stable laws in the location-zero convention, index below one; the index-one skewed case and the exact boundary are open."
+    },
+    "bottleneckTargeted": [
+      "assurance",
+      "publication"
+    ],
+    "semanticBridge": {
+      "state": "explicit",
+      "description": "The introduction states the conjecture, what was known and what is new with the status of each result; AI_INDEX.md maps each claim to its proof and certificate.",
+      "remainingRisks": [
+        "The proofs have been checked by AI-assisted reading only.",
+        "The failure is proved only in an unspecified neighbourhood of index one.",
+        "The exact boundary and threshold remain open."
+      ]
+    },
+    "humanJudgmentGates": [
+      "Publication is authorised; scientific endorsement is not inferred.",
+      "External specialist review and independent reproduction remain open."
+    ],
+    "parentLinks": [],
+    "assuranceTarget": {
+      "dimensions": [
+        "specialistReview",
+        "independentRerun",
+        "formalVerification",
+        "priorityAssessment"
+      ],
+      "nextAction": "Have a probabilist check the one-large-jump tail limits and the inverted-concavity argument.",
+      "claimCeiling": "Written proofs with interval-arithmetic certificates of a disproof near index one and of the regions where the order holds for absolute stable laws; internal verification is not external assurance."
+    },
+    "impactClaims": [
+      {
+        "id": "absolute-stable-portfolio-crossings-no-impact",
+        "aim": "science",
+        "outcome": "An openly inspectable answer to a published conjecture on diversification of infinite-mean risks, with replayable certificates.",
+        "setting": "AI-assisted research in applied probability",
+        "status": "NO_IMPACT_EVIDENCE",
+        "designClass": "none",
+        "comparator": "None registered.",
+        "estimand": "No research-speed or scientific-impact effect is estimated.",
+        "evidenceRefs": [],
+        "registeredDesignRef": null,
+        "independentAssessment": null
+      }
+    ]
+  }
+}

@@ -135,6 +135,15 @@ const SPECS = {
     tag: 'UNREFEREED CANDIDATE',
     hero: require('./null-cone-clock-art').thumbnailHero()
   },
+  'absolute-stable-portfolio-crossings': {
+    palette: 'auto',
+    kicker: ['RESEARCH RELEASE · 1 DECEMBER 2026', 'PROBABILITY · HEAVY-TAILED RISK'],
+    head: ['Balancing heavy-tailed', 'risks: <em>where it backfires</em>'],
+    headSize: 60,
+    sub: 'A published conjecture fails near index one, and holds in a large mapped region.',
+    tag: 'UNREFEREED CANDIDATE',
+    hero: require('./absolute-stable-art').thumbnailHero()
+  },
   'cachin-renyi-information-combining': {
     palette: 'auto',
     kicker: ['RESEARCH RELEASE · 1 DECEMBER 2026', 'INFORMATION THEORY · RÉNYI ENTROPY'],
