@@ -1,0 +1,198 @@
+{
+  "slug": "normalised-distance-laplacian-arithmetic-gap",
+  "title": "Sharp arithmetic bounds for the normalised distance Laplacian on finite groups",
+  "subtitle": "The exact minimum gap on every abelian group, and why excluding small primes cannot push the gap to one",
+  "shortTitle": "Distance-Laplacian gaps on groups: the sharp limit 0.7828, not 1",
+  "oneLine": "On symmetric networks built from abelian groups, excluding small primes from the group's size raises the smallest distance-walk gap only to the sharp limit 0.7828, never to 1; the exact minimum gap is computed for every abelian group, and at even size N it is 2N/(3N − 4)",
+  "abstract": "A distance walk on a network jumps to each other node with probability proportional to its distance; the spectral gap of Reinhart's normalised distance Laplacian measures how quickly it forgets where it started. Byrne, Johnston, Schildkraut and Tait (BJST) proved the gap is at least about 0.478 on every connected graph, at least 2/3 on Cayley graphs of abelian groups and above 0.718 at odd order, and asked whether groups whose order avoids all small primes have gaps tending to one. This candidate answers no. A sharp per-character bound b(χ) ≤ c_q is proved by coupling the positive and negative parts of a shifted cosine, so that the triangle inequality, averaged, bounds the Fourier coefficient of a subadditive function on a cycle; diameter-two Cayley graphs attain it. Consequently the infimum of the gap over abelian Cayley graphs whose order has no prime factor below P₀ is given exactly for every threshold (3/4 for odd orders, 0.7753 when 2 and 3 are excluded) and tends to 1 − c = 0.7828, where c = (1 + v²)^(−1/2) and tan v = v; prime circulants of diameter two approach the limit. For every fixed abelian group the exact minimum gap is computed with an attaining Cayley graph: at even order N it is 2N/(3N − 4), attained only by the balanced complete bipartite graph, which proves the abelian Cayley case of Kumar and Patra's Conjecture 1.4(i); at odd order a closed formula over the divisors of the exponent. For general finite groups the large-prime limit is unchanged, and quasirandom groups such as PSL₂(p) have gaps tending to one for every invariant metric. Limits: Cayley graphs and translation-invariant metrics only; the exact per-character value at even orders is a conjecture supported by linear programming; sharp constants for higher-dimensional representations are open. AI-assisted, unrefereed candidate; no external peer review, independent reproduction or formal verification is claimed.",
+  "datePublished": "2026-12-01",
+  "version": "0.1.0-candidate",
+  "authors": [
+    "Anonymous"
+  ],
+  "status": "unrefereed-candidate",
+  "math": true,
+  "keywords": [
+    "normalised distance Laplacian",
+    "distance matrices",
+    "Cayley graphs",
+    "spectral gap",
+    "finite abelian groups",
+    "quasirandom groups",
+    "couplings"
+  ],
+  "repoUrl": "https://github.com/ipitchford/normalised-distance-laplacian-arithmetic-gap",
+  "releaseUrl": "https://github.com/ipitchford/normalised-distance-laplacian-arithmetic-gap/releases/tag/v0.1.0-candidate",
+  "pdfUrl": "https://github.com/ipitchford/normalised-distance-laplacian-arithmetic-gap/releases/download/v0.1.0-candidate/normalised-distance-laplacian-arithmetic-gap-0.1.0-candidate.pdf",
+  "doi": "10.5281/zenodo.24724037",
+  "conceptDoi": "10.5281/zenodo.24724036",
+  "zenodoUrl": "https://zenodo.org/records/24724037",
+  "citeText": "Anonymous (2026). Sharp arithmetic bounds for the normalised distance Laplacian on finite groups: the exact minimum gap on every abelian group, and why excluding small primes cannot push the gap to one. Version 0.1.0-candidate. Evidence Press. https://doi.org/10.5281/zenodo.24724037",
+  "evidence": "A 13-page paper with a context-first introduction, written proofs, a limits section and an AI-use statement (Section 9). Six Python programs: the constants and every numerical inequality used in the proofs to 40 digits, with Table 1; 496 exact rational certificates of the discrete coupling; linear programmes for c_q with 2 ≤ q ≤ 80 and 236 extremal-graph checks; 1275 exact odd-order coupling cases and 49 fixed-kernel programmes with graph witnesses; every connected Cayley graph on 36 small groups (59,896 generating sets); and the linear programmes behind the even-order conjecture. Every program exits non-zero if a check fails, also under python -O. A clean release replay in optimised mode reproduced every recorded output byte for byte; a tightened inequality makes the constants check fail. Linux CI reruns all programs, compares exact outputs exactly and floating-point diagnostics under declared tolerances, and runs the negative control.",
+  "statusDetail": "Unrefereed AI-assisted mathematical candidate with written proofs and computational checks. Internal AI-assisted review: a combined Claude review in five roles, a clean replay, one revision round with extensions, a re-review with a proof audit of every new and rewritten proof, and a lead proof audit; none found a mathematical error. No second-model (Astra or Codex) review ran. External specialist review, independent reproduction and formal verification have not been established.",
+  "pageStructureVersion": "2.0",
+  "pageStructureVariant": "canonical-theorem",
+  "pageStructureWaivers": [],
+  "recordMaturity": "current",
+  "grandfatheredAtSchemaVersion": null,
+  "metadataProvenance": "Prepared from the final manuscript (13 pages, with the release DOI), its programs and recorded outputs, the claim-to-output binding and the frozen release archive. The versioned GitHub and Zenodo research archives were checked against the frozen release assets on 1 December 2026.",
+  "keyResults": [
+    "Theorem 4.1 and Lemma 4.2 (proof): every linear character χ of order q has multiplier b(χ) ≤ c_q, the exact supremum over finite abelian groups and invariant metrics, approached by diameter-two Cayley graphs; c − K/q² ≤ c_q ≤ c/sinc(π/q) with c = 0.2172…; this recovers BJST's Lemma 4.3(a) and sharpens 4.3(b).",
+    "Corollary 4.3 (proof): over abelian Cayley graphs whose order has no prime factor below P₀ the infimum of the gap is exact for every P₀ (2/3, 3/4, 0.7753, 0.7804, 0.7819, 0.7825 in Table 1) and tends to 1 − c = 0.7828; this answers BJST's question in the negative.",
+    "Theorem 6.1 (proof): on an abelian group of even order N the minimum gap is 2N/(3N − 4), attained among connected Cayley graphs only by the balanced complete bipartite graph; this is the abelian Cayley case of Kumar and Patra's Conjecture 1.4(i).",
+    "Theorem 5.3 (proof): at odd order the minimum gap of each abelian group is a closed formula over the divisors of its exponent, attained by a Cayley graph.",
+    "Theorem 7.1 (proof): for every finite group the large-prime limit 1 − c is unchanged, and on quasirandom groups such as PSL₂(p) every nontrivial eigenvalue of the normalised distance Laplacian lies within m^(−1/2) of one, for every invariant metric.",
+    "Conjecture (linear-programming evidence, not proof): for characters of even order q ≥ 4 the exact per-character value, with two small exceptions (q, h) = (4, 1) and (8, 1); it does not affect any per-group minimum."
+  ],
+  "provenance": {
+    "aiGenerated": true,
+    "aiAssisted": true,
+    "generatedBy": [
+      "AI-assisted mathematical research",
+      "AI-assisted internal review (a combined Claude review in five roles, re-review and proof audit)",
+      "Claude Code: publication packaging and release"
+    ],
+    "humanRole": "Publication authority only; no human research contribution inferred.",
+    "reviewStatus": "Internal AI-assisted review, not external peer review."
+  },
+  "assurance": {
+    "availability": {
+      "state": "passed",
+      "note": "The versioned research package and paper are publicly archived on GitHub and Zenodo. Provider asset parity was checked against frozen local files; availability does not establish correctness or peer review."
+    },
+    "internalReplay": {
+      "state": "passed",
+      "note": "All six programs were rerun from a fresh copy in Python's optimised mode before release and reproduced every recorded output byte for byte; a tightened inequality makes the constants check fail. GitHub CI on Linux reruns them with exact comparison of exact outputs, declared tolerances for floating-point diagnostics and a negative control."
+    },
+    "independentRerun": {
+      "state": "not-assessed",
+      "note": "No unaffiliated rerun has been established."
+    },
+    "independentReimplementation": {
+      "state": "not-assessed",
+      "note": "No unaffiliated reimplementation has been established."
+    },
+    "formalVerification": {
+      "state": "not-assessed",
+      "note": "No proof-assistant formalisation."
+    },
+    "specialistReview": {
+      "state": "not-assessed",
+      "note": "AI-assisted internal review is not external specialist review."
+    },
+    "editorialPeerReview": {
+      "state": "not-assessed",
+      "note": "No external editorial peer review."
+    },
+    "dataEnvironmentReproducibility": {
+      "state": "passed",
+      "note": "Python 3.12 with pinned NumPy, SciPy and mpmath; replayed with CPython 3.12.11 locally and 3.12 on Linux CI. Not a locked container."
+    }
+  },
+  "relatedWorks": [
+    {
+      "citation": "Byrne, Johnston, Schildkraut and Tait (2027), Expansion in distance matrices",
+      "url": "https://doi.org/10.1016/j.laa.2026.10.028"
+    },
+    {
+      "citation": "Etingof et al. (2011), Introduction to Representation Theory",
+      "url": "https://doi.org/10.1090/stml/059"
+    },
+    {
+      "citation": "Gowers (2008), Quasirandom groups",
+      "url": "https://doi.org/10.1017/S0963548307008826"
+    },
+    {
+      "citation": "Johnston and Tait (2024), Extremal values for the spectral radius of the normalized distance Laplacian",
+      "url": "https://doi.org/10.1016/j.laa.2024.03.021"
+    },
+    {
+      "citation": "Perchet, Rigollet and Le Gouic (2024), An algorithmic solution to the Blotto game using multimarginal couplings",
+      "url": "https://doi.org/10.1287/opre.2023.0049"
+    },
+    {
+      "citation": "Reinhart (2021), The normalized distance Laplacian",
+      "url": "https://doi.org/10.1515/spma-2020-0114"
+    },
+    {
+      "citation": "Kumar, H. and Patra, K. L. (2026). Spectral gap of the normalized distance Laplacian. arXiv:2608.10629 (preprint). Proves the bound 2/3 for all graphs and states the conjecture whose abelian Cayley case is proved here.",
+      "url": "https://arxiv.org/abs/2608.10629",
+      "pageOnly": true,
+      "pageOnlyReason": "Cited in the manuscript bibliography as an arXiv preprint without a DOI; linked to its arXiv record."
+    },
+    {
+      "citation": "Related Evidence Press release: Anonymous (2026), The sharp upper edge of the normalised distance Laplacian (same operator, different question: the largest eigenvalue over all graphs). Not cited in the manuscript.",
+      "url": "https://evidencepress.org/releases/normalised-distance-laplacian-upper-edge/",
+      "pageOnly": true,
+      "pageOnlyReason": "Related Evidence Press release on the same operator, published after the manuscript was frozen; linked on the page only."
+    }
+  ],
+  "operatingModel": {
+    "version": "1.0",
+    "workId": "ep-work:normalised-distance-laplacian-arithmetic-gap",
+    "attemptIds": [
+      "ep-attempt:normalised-distance-laplacian-arithmetic-gap-publication"
+    ],
+    "aims": [
+      "science"
+    ],
+    "artifactRoles": [
+      "research-output",
+      "communication"
+    ],
+    "lineageId": null,
+    "accelerationPrimitives": [
+      "adversarial-controls",
+      "assurance-vector",
+      "agent-readable-research-object"
+    ],
+    "decisionObject": {
+      "type": "other",
+      "description": "Decide whether excluding small primes from the order of an abelian group can push the smallest normalised distance Laplacian gap of its Cayley graphs to one, and give the exact minimum gap for every fixed abelian group.",
+      "scope": "Cayley graphs and translation-invariant metrics on finite abelian groups, with the large-prime limit and quasirandom families for general finite groups; second-smallest eigenvalue only."
+    },
+    "bottleneckTargeted": [
+      "assurance",
+      "publication"
+    ],
+    "semanticBridge": {
+      "state": "explicit",
+      "description": "The introduction states the distance walk, BJST's bounds and question, Kumar and Patra's results and conjecture, and what is new, with the status of each result; AI_INDEX.md maps each claim to its proof and check.",
+      "remainingRisks": [
+        "The proofs have been checked by AI-assisted reading only.",
+        "The exact per-character value at even orders rests on linear programming, not proof.",
+        "Sharp constants for higher-dimensional representations remain open."
+      ]
+    },
+    "humanJudgmentGates": [
+      "Publication is authorised; scientific endorsement is not inferred.",
+      "External specialist review and independent reproduction remain open."
+    ],
+    "parentLinks": [],
+    "assuranceTarget": {
+      "dimensions": [
+        "specialistReview",
+        "independentRerun",
+        "formalVerification",
+        "priorityAssessment"
+      ],
+      "nextAction": "Have a specialist in spectral graph theory check Theorem 4.1, Lemma 3.3 and Theorem 6.1.",
+      "claimCeiling": "Written proofs: the sharp per-character bound, the exact arithmetic infimum for every prime threshold with limit 1 − c, the exact minimum gap on every abelian group, and the general-group limit; Cayley graphs and invariant metrics only; internal verification is not external assurance."
+    },
+    "impactClaims": [
+      {
+        "id": "normalised-distance-laplacian-arithmetic-gap-no-impact",
+        "aim": "science",
+        "outcome": "An openly inspectable answer to a published question on distance-matrix expansion, with replayable checks.",
+        "setting": "AI-assisted research in spectral graph theory",
+        "status": "NO_IMPACT_EVIDENCE",
+        "designClass": "none",
+        "comparator": "None registered.",
+        "estimand": "No research-speed or scientific-impact effect is estimated.",
+        "evidenceRefs": [],
+        "registeredDesignRef": null,
+        "independentAssessment": null
+      }
+    ]
+  }
+}
