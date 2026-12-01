@@ -81,6 +81,15 @@ const savedPalettes = require('./thumbnail-palettes');
 /* One spec per video. `hero` is raw HTML so each release can state its own
    result in its own notation. */
 const SPECS = {
+  'tree-amplitude-zeros-path-modulus-bound': {
+    palette: 'auto',
+    kicker: ['RESEARCH RELEASE · 1 DECEMBER 2026', 'GEOMETRY · ATIYAH CONFIGURATIONS'],
+    head: ['27 − 27 = 0', '<em>a tree with zero amplitude</em>'],
+    headSize: 60,
+    sub: 'A ten-point tree cancels exactly, while every chain keeps amplitude of size at least one.',
+    tag: 'UNREFEREED CANDIDATE',
+    hero: require('./tree-amplitude-zero-art').thumbnailHero()
+  },
   'tree-independence-polynomial-antichains': {
     palette: 'auto',
     kicker: ['RESEARCH RELEASE · 1 DECEMBER 2026', 'GRAPH THEORY · INDEPENDENCE POLYNOMIALS'],

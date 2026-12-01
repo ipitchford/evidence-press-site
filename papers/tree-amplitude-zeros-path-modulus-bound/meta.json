@@ -1,0 +1,182 @@
+{
+  "slug": "tree-amplitude-zeros-path-modulus-bound",
+  "title": "Zeros of tree amplitudes and a modulus bound for paths",
+  "subtitle": "Malkoun's tree conjectures fail from maximum degree three, while every path keeps amplitude of modulus at least one",
+  "shortTitle": "Tree amplitudes: zeros from degree three, a floor of one on paths",
+  "oneLine": "Malkoun extended Atiyah's point-configuration determinant to any network and conjectured that on trees it never vanishes; this candidate shows that a flat ten-point tree has amplitude exactly zero (27 − 27 = 0), that such zeros exist whenever some point has three or more neighbours, and that every chain keeps amplitude of size at least one",
+  "abstract": "Atiyah conjectured that the polynomials built from the directions between n distinct points in space are always linearly independent; Eickhoff found counterexamples in October 2026. Malkoun generalised the construction from complete graphs to any graph: each edge direction gives a spinor, the spinors are symmetrised at every vertex and contracted along every edge, and the result is one complex number, the amplitude, equal to a multiple of the Atiyah–Sutcliffe determinant for the complete graph. He conjectured that it never vanishes (A), has modulus at least one (B) and, on trees, real part at least one (C), and proved C for stars and paths of up to five vertices. This candidate shows that trees can cancel: a planar ten-vertex tree of maximum degree three has amplitude exactly zero, because after eliminating the leaves the amplitude is a 3×3 permanent whose two surviving products are 27 and −27; an eleven-vertex variant has no crossing or overlapping edges, and there are zeros for every maximum degree from three upwards. Paths cannot: every path in every placement has amplitude of modulus at least one, with equality only for straight paths, so among trees universal nonvanishing holds exactly when the maximum degree is at most two. Modulus and phase separate: planar paths have real amplitude at least one, but a thirteen-vertex path has real part about 0.973 and a fourteen-vertex helix has negative real part. Malkoun's matrix inequality (Conjecture D) fails for a rank-two integer matrix from a tree. Eickhoff's complete-graph zeros are the first refutation of the unrestricted Conjectures A and B, and the trureturing project first refuted D; the results here say nothing new about Atiyah's original problem. AI-assisted, unrefereed candidate; no external peer review, independent reproduction or formal verification is claimed.",
+  "datePublished": "2026-12-01",
+  "version": "0.1.0-candidate",
+  "authors": [
+    "Anonymous"
+  ],
+  "status": "unrefereed-candidate",
+  "math": true,
+  "keywords": [
+    "Atiyah configuration problem",
+    "Atiyah–Sutcliffe determinant",
+    "Malkoun conjectures",
+    "spinors",
+    "trees",
+    "permanent inequalities",
+    "transfer matrices"
+  ],
+  "repoUrl": "https://github.com/ipitchford/tree-amplitude-zeros-path-modulus-bound",
+  "releaseUrl": "https://github.com/ipitchford/tree-amplitude-zeros-path-modulus-bound/releases/tag/v0.1.0-candidate",
+  "pdfUrl": "https://github.com/ipitchford/tree-amplitude-zeros-path-modulus-bound/releases/download/v0.1.0-candidate/tree-amplitude-zeros-path-modulus-bound-0.1.0-candidate.pdf",
+  "doi": "10.5281/zenodo.24731711",
+  "conceptDoi": "10.5281/zenodo.24731710",
+  "zenodoUrl": "https://zenodo.org/records/24731711",
+  "citeText": "Anonymous (2026). Zeros of tree amplitudes and a modulus bound for paths. Version 0.1.0-candidate. Evidence Press. https://doi.org/10.5281/zenodo.24731711",
+  "evidence": "A 14-page paper with a context-first introduction, written proofs, two figures and an AI-use statement. Three standard-library Python programs check the finite claims in exact arithmetic: the main checker sums all 1296 vertex placements of Malkoun's original definition for the ten-vertex tree over ℤ[√3] and gets exactly zero, confirms the zero through the integer matrix of Corollary 4.1, and checks the separated drawing (13821/31250), the eleven-vertex embedding certificate, the helix and further witnesses; a second program checks the star lemmas, the zeros for maximum degree 3, 4 and 5, the thirteen-vertex path and 300 random planar paths. The programs record 130 and 337 explicit checks, print a failure status and exit non-zero on failure, also under python -O. A clean release replay reproduced both outputs byte for byte; replacing one leaf spinor of the ten-vertex tree makes the exact numerator nonzero and the check fail; GitHub CI on Linux reruns the checks, the exact comparison and the negative controls. The universal statements rest on the written proofs.",
+  "statusDetail": "Unrefereed AI-assisted mathematical candidate with written proofs and exact computational checks. Internal AI-assisted review: a combined Claude review panel in five roles, an independent reimplementation of the amplitude from Malkoun's definition, one revision round with extensions, a re-review and a proof audit of new proofs; none found a correctness error. No second-model (Astra or Codex) review ran. External specialist review, independent reproduction and formal verification have not been established.",
+  "pageStructureVersion": "2.0",
+  "pageStructureVariant": "canonical-theorem",
+  "pageStructureWaivers": [],
+  "recordMaturity": "current",
+  "grandfatheredAtSchemaVersion": null,
+  "metadataProvenance": "Prepared from the final manuscript (14 pages, with the release DOI), its programs and recorded outputs, the claim-to-output binding and the frozen release archive. The versioned GitHub and Zenodo research archives were checked against the frozen release assets on 1 December 2026.",
+  "keyResults": [
+    "Theorem 3.1 (proof and exact check): a ten-vertex tree of maximum degree three has a planar placement of distinct points with amplitude exactly zero; after eliminating the six leaves the amplitude is the permanent of the matrix with rows (3, 3, 0), (0, 3, 3), (−3, 0, 3), whose two nonzero permutation products are 27 and −27.",
+    "Proposition 3.4 and Theorem 3.8 (proof): an eleven-vertex tree has a zero with no crossing or overlapping edges, and for every maximum degree Δ ≥ 3 there are trees with zeros (distinct points on 9 + Δ vertices, embedded on 10 + Δ); Malkoun's Conjectures A, B and C therefore fail on trees.",
+    "Theorem 5.2 (proof): for every path and every admissible placement the amplitude has modulus at least the product of rₖ + √(1 − rₖ + rₖ²) over the turning angles, which is at least one, with equality exactly for straight paths; Corollary 5.4: among trees, universal nonvanishing holds exactly when the maximum degree is at most two.",
+    "Corollary 5.3 and Section 6 (proof and exact check): planar paths have real amplitude at least one; a rational thirteen-vertex path has real part about 0.973 and a rational fourteen-vertex helix has negative real part with modulus about 26.2.",
+    "Corollary 4.1 (proof): Malkoun's Conjecture D fails for a real integer positive semidefinite matrix of rank two coming from a connected tree.",
+    "Scope: the zeros say nothing new about Atiyah's complete-graph problem (settled by Eickhoff); the smallest tree with a zero, which trees always have modulus at least one (caterpillars) and the smallest path with real part below one are open."
+  ],
+  "provenance": {
+    "aiGenerated": true,
+    "aiAssisted": true,
+    "generatedBy": [
+      "AI-assisted mathematical research",
+      "AI-assisted internal review (a combined Claude review panel, independent reimplementation, proof audit and re-review)",
+      "Claude Code: publication packaging and release"
+    ],
+    "humanRole": "Publication authority only; no human research contribution inferred.",
+    "reviewStatus": "Internal AI-assisted review, not external peer review."
+  },
+  "assurance": {
+    "availability": {
+      "state": "passed",
+      "note": "The versioned research package and paper are publicly archived on GitHub and Zenodo. Provider asset parity was checked against frozen local files by full download; availability does not establish correctness or peer review."
+    },
+    "internalReplay": {
+      "state": "passed",
+      "note": "The three checking programs were rerun from a fresh copy before release (Python in optimised mode); both JSON outputs were byte-identical to the recorded results under CPython 3.12 and 3.14. Replacing one leaf spinor of the ten-vertex tree, or the spinor of the appended leaves, makes the checks fail. GitHub CI on Linux reruns the programs, the exact comparison and the negative controls, with no tolerance."
+    },
+    "independentRerun": {
+      "state": "not-assessed",
+      "note": "No unaffiliated rerun has been established."
+    },
+    "independentReimplementation": {
+      "state": "not-assessed",
+      "note": "An internal reimplementation of the amplitude from Malkoun's definition agreed; no unaffiliated reimplementation has been established."
+    },
+    "formalVerification": {
+      "state": "not-assessed",
+      "note": "No proof-assistant formalisation of these results."
+    },
+    "specialistReview": {
+      "state": "not-assessed",
+      "note": "AI-assisted internal review is not external specialist review."
+    },
+    "editorialPeerReview": {
+      "state": "not-assessed",
+      "note": "No external editorial peer review."
+    },
+    "dataEnvironmentReproducibility": {
+      "state": "passed",
+      "note": "Standard-library Python only for the checks; the optional figure script pins NumPy 2.3.5 and Matplotlib 3.10.8. The local replay recorded CPython 3.12.11 (also 3.14.7); CI ran on Linux with Python 3.12. Not a locked container."
+    }
+  },
+  "relatedWorks": [
+    {
+      "citation": "Atiyah and Sutcliffe (2002), The geometry of point particles. The determinant and conjectures that Malkoun's amplitude generalises.",
+      "url": "https://doi.org/10.1098/rspa.2001.0913"
+    },
+    {
+      "citation": "Malkoun (2027), Finite graphs and configurations of points. Defines the amplitude, poses Conjectures A–D and proves the tree conjecture for stars and short paths.",
+      "url": "https://doi.org/10.1016/j.geomphys.2026.105993"
+    },
+    {
+      "citation": "Eickhoff (2026), Singular Atiyah configurations. arXiv:2610.33090. First counterexamples to the Atiyah–Sutcliffe conjectures and to Malkoun's unrestricted Conjectures A and B.",
+      "url": "https://arxiv.org/abs/2610.33090",
+      "pageOnly": true,
+      "pageOnlyReason": "Cited in the manuscript bibliography as an arXiv preprint without a DOI; linked to the cited arXiv record, so the DOI gate does not apply."
+    },
+    {
+      "citation": "trureturing (2026), Malkoun's Conjecture D fails for Young subgroups. Online research dossier. First refutation of Conjecture D.",
+      "url": "https://the-omega-institute.github.io/trureturing-mdbook/Problems/malkoun-2025-young-subgroup-conjecture-d.html",
+      "pageOnly": true,
+      "pageOnlyReason": "Cited in the manuscript bibliography as a web page without a DOI; linked to the cited URL, so the DOI gate does not apply."
+    }
+  ],
+  "operatingModel": {
+    "version": "1.0",
+    "workId": "ep-work:tree-amplitude-zeros-path-modulus-bound",
+    "attemptIds": [
+      "ep-attempt:tree-amplitude-zeros-path-modulus-bound-publication"
+    ],
+    "aims": [
+      "science"
+    ],
+    "artifactRoles": [
+      "research-output",
+      "communication"
+    ],
+    "lineageId": null,
+    "accelerationPrimitives": [
+      "adversarial-controls",
+      "assurance-vector",
+      "agent-readable-research-object"
+    ],
+    "decisionObject": {
+      "type": "other",
+      "description": "Decide which of Malkoun's amplitude conjectures survive on trees: whether a tree amplitude can vanish, and whether paths keep modulus and real part at least one.",
+      "scope": "Malkoun's G-amplitude on trees and paths in three-dimensional space; nothing new about Atiyah's complete-graph problem; the smallest zero tree, caterpillars and the smallest path with real part below one are open."
+    },
+    "bottleneckTargeted": [
+      "assurance",
+      "publication"
+    ],
+    "semanticBridge": {
+      "state": "explicit",
+      "description": "The introduction states the problem, what was known (Eickhoff, trureturing, Malkoun) and what is new; AI_INDEX.md maps each claim to its proof and exact check.",
+      "remainingRisks": [
+        "The proofs have been checked by AI-assisted reading only.",
+        "The exact computations confirm finite instances; the universal statements rest on the written proofs.",
+        "Which trees keep modulus at least one beyond paths and stars is open."
+      ]
+    },
+    "humanJudgmentGates": [
+      "Publication is authorised; scientific endorsement is not inferred.",
+      "External specialist review and independent reproduction remain open."
+    ],
+    "parentLinks": [],
+    "assuranceTarget": {
+      "dimensions": [
+        "specialistReview",
+        "independentRerun",
+        "formalVerification",
+        "priorityAssessment"
+      ],
+      "nextAction": "Have a specialist on Atiyah configurations check the leaf-elimination lemma, the ten-vertex permanent and the transfer-matrix energy argument for paths.",
+      "claimCeiling": "Written proofs that Malkoun's tree conjectures fail from maximum degree three and that every path has amplitude of modulus at least one, with exact computational checks; internal verification is not external assurance."
+    },
+    "impactClaims": [
+      {
+        "id": "tree-amplitude-zeros-path-modulus-bound-no-impact",
+        "aim": "science",
+        "outcome": "An openly inspectable resolution of which of Malkoun's amplitude conjectures hold on trees, with exact replayable witnesses.",
+        "setting": "AI-assisted research in geometry and combinatorics",
+        "status": "NO_IMPACT_EVIDENCE",
+        "designClass": "none",
+        "comparator": "None registered.",
+        "estimand": "No research-speed or scientific-impact effect is estimated.",
+        "evidenceRefs": [],
+        "registeredDesignRef": null,
+        "independentAssessment": null
+      }
+    ]
+  }
+}
