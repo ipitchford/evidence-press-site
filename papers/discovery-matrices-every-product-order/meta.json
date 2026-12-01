@@ -1,0 +1,195 @@
+{
+  "slug": "discovery-matrices-every-product-order",
+  "title": "Linear-time discovery-matrix rows for every fixed product order",
+  "subtitle": "A degree-crossing theorem for elementary symmetric means",
+  "shortTitle": "Linear-time discovery-matrix rows for every product order",
+  "oneLine": "One fact about averages of products makes every product order linear-time: for every fixed order n, one row of Vovk and Wang's discovery matrix for the product-average e-merging function costs work proportional to nK, zeros included and with no conjecture needed, extending the earlier pairwise-product release",
+  "abstract": "A study that tests K hypotheses can report, through Vovk and Wang's discovery matrix, how many of its top r findings are real, for every r at once. When independent or sequential e-values are merged by averaging the products of n of them (the elementary symmetric mean of order n), the best algorithm needed work proportional to K² per row, and Vovk and Wang asked whether linear time is possible. An earlier Evidence Press release answered yes for pairwise products and reduced higher orders to an unproved chord inequality for strictly positive e-values. This candidate proves that for every fixed order n one row costs O(nK) arithmetic operations and the whole matrix O(nK²), for all nonnegative inputs including zeros and infinite values, with no conjecture. The key fact is a degree-crossing theorem: slotting values into the middle of a sorted list cannot lower the order-n mean while raising the order-(n−1) mean, provided at least n−1 values sit above the slot; the threshold n−1 is sharp. It makes the candidate arrays totally monotone, so the SMAWK search finds every row minimum with linear work. Mixtures of two adjacent orders also work; an explicit mixture of the first and fourth orders does not, and the fast search then overstates the evidence (about 255.2 instead of 247.8). At K = 1,024 and order 64 one row needs 4,986 candidate evaluations instead of 34,187 with a rectangular variant. Limits: the earlier chord inequality remains open; general mixtures are open; bounds count arithmetic operations; the exact mode is certified, the floating-point mode is not. AI-assisted, unrefereed candidate; no external peer review, independent reproduction or formal verification is claimed.",
+  "datePublished": "2026-12-01",
+  "version": "0.1.0-candidate",
+  "authors": [
+    "Anonymous"
+  ],
+  "status": "unrefereed-candidate",
+  "math": true,
+  "keywords": [
+    "e-values",
+    "discovery matrix",
+    "multiple testing",
+    "elementary symmetric polynomials",
+    "total monotonicity",
+    "SMAWK",
+    "Newton's inequalities"
+  ],
+  "repoUrl": "https://github.com/ipitchford/discovery-matrices-every-product-order",
+  "releaseUrl": "https://github.com/ipitchford/discovery-matrices-every-product-order/releases/tag/v0.1.0-candidate",
+  "pdfUrl": "https://github.com/ipitchford/discovery-matrices-every-product-order/releases/download/v0.1.0-candidate/discovery-matrices-every-product-order-0.1.0-candidate.pdf",
+  "doi": "10.5281/zenodo.24727669",
+  "conceptDoi": "10.5281/zenodo.24727668",
+  "zenodoUrl": "https://zenodo.org/records/24727669",
+  "citeText": "Anonymous (2026). Linear-time discovery-matrix rows for every fixed product order. Version 0.1.0-candidate. Evidence Press. https://doi.org/10.5281/zenodo.24727669",
+  "evidence": "A 16-page paper with a context-first introduction, written proofs, a reproducibility statement and an AI-use statement. Two exact reference implementations in standard-library Python ship with five checking scripts and their recorded outputs: both implementations against an exhaustive core-and-tail scan on 59,880 rows and against subset enumeration; the crossing theorem and insertion cases; a separately written boundary audit; adjacent-order mixtures; and a negative control (a SMAWK variant that keeps leftmost ties disagrees on 1,379 of 3,012 rows). Every check is explicit and exits non-zero on failure, also under python -O. Two benchmark scripts and a figure script reproduce the evaluation counts. A clean release replay in optimised mode reproduced the recorded exact outputs; GitHub CI on Linux reruns the exact checks.",
+  "statusDetail": "Unrefereed AI-assisted mathematical candidate with written proofs and exact computational checks. Internal AI-assisted review: a combined Claude review panel in five roles, three proof audits, one revision round with extensions and a re-review; none found an open correctness issue. No second-model (Astra or Codex) review ran. External specialist review, independent reproduction and formal verification have not been established.",
+  "pageStructureVersion": "2.0",
+  "pageStructureVariant": "canonical-theorem",
+  "pageStructureWaivers": [],
+  "recordMaturity": "current",
+  "grandfatheredAtSchemaVersion": null,
+  "metadataProvenance": "Prepared from the final manuscript (16 pages, with the release DOI), its programs and recorded outputs, the claim-to-output binding and the frozen release archive. The versioned GitHub and Zenodo research archives were checked against the frozen release assets on 1 December 2026.",
+  "keyResults": [
+    "Theorem 2.2 (proof): for every n ≥ 1, one row of the order-n product-average discovery matrix costs O(nK) arithmetic operations after sorting and the whole matrix O(nK²), for all nonnegative inputs including zeros and infinite values, answering Vovk and Wang's linear-time question for every fixed order.",
+    "Theorem 3.2 (proof): degree crossing for elementary symmetric means; if at least n−1 values sit above the slotted middle values, the order-n mean cannot fall while the order-(n−1) mean rises; the threshold n−1 is sharp (Remark 3.5).",
+    "Theorems 4.1 and 4.2 (proof): the candidate arrays are totally monotone, so SMAWK finds all row minima with a linear number of evaluations.",
+    "Theorem 5.1 and Proposition 5.2 (proof): mixtures of two adjacent orders work; for the mixture (9 × first order + fourth order)/10 the array is not totally monotone and SMAWK returns 918581/3600 (about 255.2) instead of 346931/1400 (about 247.8).",
+    "Exact computation: both implementations agree with an exhaustive scan on 59,880 rows; at K = 1,024 and order 64 one row needs 4,986 evaluations instead of 34,187 with the rectangular variant.",
+    "Scope: the earlier release's chord inequality remains unproved; general mixtures are open; the floating-point mode is not certified; statistical validity needs independent or sequential e-values with the order and weights fixed in advance."
+  ],
+  "provenance": {
+    "aiGenerated": true,
+    "aiAssisted": true,
+    "generatedBy": [
+      "AI-assisted mathematical research",
+      "AI-assisted internal review (a combined Claude review panel, proof audits and re-review)",
+      "Claude Code: publication packaging and release"
+    ],
+    "humanRole": "Publication authority only; no human research contribution inferred.",
+    "reviewStatus": "Internal AI-assisted review, not external peer review."
+  },
+  "assurance": {
+    "availability": {
+      "state": "passed",
+      "note": "The versioned research package and paper are publicly archived on GitHub and Zenodo. Provider asset parity was checked against frozen local files; availability does not establish correctness or peer review."
+    },
+    "internalReplay": {
+      "state": "passed",
+      "note": "Every checking script was rerun from a fresh copy before release in Python's optimised mode and reproduced the recorded exact outputs; the negative controls fired. GitHub CI on Linux reruns the exact checks; benchmarks run as a non-blocking job."
+    },
+    "independentRerun": {
+      "state": "not-assessed",
+      "note": "No unaffiliated rerun has been established."
+    },
+    "independentReimplementation": {
+      "state": "not-assessed",
+      "note": "No unaffiliated reimplementation has been established."
+    },
+    "formalVerification": {
+      "state": "not-assessed",
+      "note": "No proof-assistant formalisation."
+    },
+    "specialistReview": {
+      "state": "not-assessed",
+      "note": "AI-assisted internal review is not external specialist review."
+    },
+    "editorialPeerReview": {
+      "state": "not-assessed",
+      "note": "No external editorial peer review."
+    },
+    "dataEnvironmentReproducibility": {
+      "state": "passed",
+      "note": "Standard-library Python with exact rational arithmetic; Python 3.12 requested, the local replay recorded CPython 3.14.7; CI ran on Linux. The figure script pins matplotlib 3.10.8. Not a locked container."
+    }
+  },
+  "relatedWorks": [
+    {
+      "citation": "Aggarwal, Klawe, Moran, Shor and Wilber (1987), Geometric applications of a matrix-searching algorithm",
+      "url": "https://doi.org/10.1007/BF01840359"
+    },
+    {
+      "citation": "Chan (2021), (Near-)Linear-Time Randomized Algorithms for Row Minima in Monge Partial Matrices and Related Problems",
+      "url": "https://doi.org/10.1137/1.9781611976465.88"
+    },
+    {
+      "citation": "Anonymous (2026), Linear-time rows for quadratic e-value discovery matrices",
+      "url": "https://doi.org/10.5281/zenodo.24264048"
+    },
+    {
+      "citation": "Pečarić, Wen, Wang and Lu (2005), A generalization of Maclaurin's inequalities and its applications",
+      "url": "https://doi.org/10.7153/mia-08-55"
+    },
+    {
+      "citation": "Vovk and Wang (2023), Confidence and Discoveries with E-values",
+      "url": "https://doi.org/10.1214/22-STS874"
+    },
+    {
+      "citation": "Vovk and Wang (2024), True and false discoveries with independent and sequential e-values",
+      "url": "https://doi.org/10.1002/cjs.11833"
+    }
+  ],
+  "operatingModel": {
+    "version": "1.0",
+    "workId": "ep-work:discovery-matrices-every-product-order",
+    "attemptIds": [
+      "ep-attempt:discovery-matrices-every-product-order-publication"
+    ],
+    "aims": [
+      "science"
+    ],
+    "artifactRoles": [
+      "research-output",
+      "communication"
+    ],
+    "lineageId": null,
+    "accelerationPrimitives": [
+      "adversarial-controls",
+      "assurance-vector",
+      "agent-readable-research-object"
+    ],
+    "decisionObject": {
+      "type": "other",
+      "description": "Decide whether every row of the product-average e-value discovery matrix can be computed in linear time for every fixed product order, without the earlier release's chord conjecture.",
+      "scope": "Elementary symmetric means of every fixed order and mixtures of two adjacent orders, nonnegative inputs including zeros and infinite values; general mixtures open."
+    },
+    "bottleneckTargeted": [
+      "assurance",
+      "publication"
+    ],
+    "semanticBridge": {
+      "state": "explicit",
+      "description": "The introduction states Vovk and Wang's question, what the earlier release proved and left conditional, and what is new with the status of each result; AI_INDEX.md maps each claim to its proof and check.",
+      "remainingRisks": [
+        "The proofs have been checked by AI-assisted reading only.",
+        "The earlier chord inequality remains unproved.",
+        "The floating-point mode is not certified."
+      ]
+    },
+    "humanJudgmentGates": [
+      "Publication is authorised; scientific endorsement is not inferred.",
+      "External specialist review and independent reproduction remain open."
+    ],
+    "parentLinks": [
+      {
+        "relation": "extends-result",
+        "workId": null,
+        "legacyReleaseSlug": null,
+        "externalUrl": "https://doi.org/10.5281/zenodo.24264048",
+        "inheritedClaim": "The predecessor proved linear-time rows for pairwise products and reduced higher orders to an unproved chord inequality for strictly positive e-values.",
+        "inheritedAssuranceCeiling": "The predecessor is an anonymous unrefereed candidate with producer-side replay; it is not independent verification of this successor."
+      }
+    ],
+    "assuranceTarget": {
+      "dimensions": [
+        "specialistReview",
+        "independentRerun",
+        "formalVerification",
+        "priorityAssessment"
+      ],
+      "nextAction": "Have a specialist in e-values or symmetric-function inequalities check Theorem 3.2 and the total-monotonicity theorems.",
+      "claimCeiling": "Written proofs with exact computational checks: linear-time rows for every fixed product order and for adjacent-order mixtures; internal verification is not external assurance."
+    },
+    "impactClaims": [
+      {
+        "id": "discovery-matrices-every-product-order-no-impact",
+        "aim": "science",
+        "outcome": "An openly inspectable answer to a published algorithmic question on e-value discovery matrices, with replayable exact checks.",
+        "setting": "AI-assisted research in statistics and algorithms",
+        "status": "NO_IMPACT_EVIDENCE",
+        "designClass": "none",
+        "comparator": "None registered.",
+        "estimand": "No research-speed or scientific-impact effect is estimated.",
+        "evidenceRefs": [],
+        "registeredDesignRef": null,
+        "independentAssessment": null
+      }
+    ]
+  }
+}

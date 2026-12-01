@@ -135,6 +135,15 @@ const SPECS = {
     tag: 'UNREFEREED CANDIDATE',
     hero: require('./null-cone-clock-art').thumbnailHero()
   },
+  'discovery-matrices-every-product-order': {
+    palette: 'auto',
+    kicker: ['RESEARCH RELEASE · 1 DECEMBER 2026', 'STATISTICS · E-VALUES · ALGORITHMS'],
+    head: ['Every product order,', '<em>linear time.</em>'],
+    headSize: 66,
+    sub: 'Discovery-matrix rows for averages of products of e-values, at any fixed order, with linear work.',
+    tag: 'UNREFEREED CANDIDATE',
+    hero: require('./discovery-every-order-art').thumbnailHero()
+  },
   'tree-log-concavity-linear-gap': {
     palette: 'auto',
     kicker: ['RESEARCH RELEASE · 1 DECEMBER 2026', 'COMBINATORICS · INDEPENDENCE POLYNOMIALS'],
