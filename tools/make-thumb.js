@@ -81,6 +81,15 @@ const savedPalettes = require('./thumbnail-palettes');
 /* One spec per video. `hero` is raw HTML so each release can state its own
    result in its own notation. */
 const SPECS = {
+  'order-statistic-rank-concordance-shifted-strips': {
+    palette: 'auto',
+    kicker: ['RESEARCH RELEASE · 1 DECEMBER 2026', 'RANK STATISTICS · COMBINATORICS'],
+    head: ['3τ − 2ρ is', '<em>a probability.</em>'],
+    headSize: 64,
+    sub: "Chen's question on Kendall's tau and Spearman's rho for order statistics, answered.",
+    tag: 'UNREFEREED CANDIDATE',
+    hero: require('./rank-concordance-intervals-art').thumbnailHero()
+  },
   'normalised-distance-laplacian-arithmetic-gap': {
     palette: 'auto',
     kicker: ['RESEARCH RELEASE · 1 DECEMBER 2026', 'SPECTRAL GRAPH THEORY · FINITE GROUPS'],

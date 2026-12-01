@@ -1,0 +1,211 @@
+{
+  "slug": "order-statistic-rank-concordance-shifted-strips",
+  "title": "Rank concordance of order statistics and the enumeration of shifted strips",
+  "subtitle": "The gap 3τ − 2ρ is the probability of an interval event, so it is positive and shrinks as ranks separate; at the extremes it counts shifted-strip tableaux",
+  "shortTitle": "Chen's Kendall–Spearman question for order statistics, answered",
+  "oneLine": "For two order statistics of one random sample, 3τ − 2ρ equals the probability that three independent samples never overlap between consecutive ranks; so Chen's inequality 3τ ≥ 2ρ holds strictly and the gap shrinks as the ranks move apart, and at the extremes the same quantity counts shifted-strip tableaux, whose four- and five-row counts are proved D-finite",
+  "abstract": "Kendall's τ and Spearman's ρ are the two standard rank measures of dependence. For two order statistics X₍ᵢ₎ and X₍ⱼ₎ of one sample from a continuous distribution, Yung-Pin Chen asked in 2005 whether 3τ ≥ 2ρ always holds and whether the gap 3τ − 2ρ decreases as the rank interval widens, with the minimum and maximum giving the smallest gap. This candidate answers both questions in strict form. By Daniels's identity the gap is the mean sign of a random rank permutation of three rows; a sign-reversing swap of sample tails shows that it equals the probability that three independent samples have pairwise disjoint intervals between consecutive ranks at every step from i to j, and the same holds for m rows. Hence the gap is positive and strictly decreases under proper enlargement of the rank interval; (3τ − τ^{3/2})/2 ≤ ρ < (3/2)τ, and ρ₁ₙ/τ₁ₙ rises strictly towards 3/2. Writing the functional as an integral of a determinant shows that any density totally positive of order three gives 3τ ≥ 2ρ, while order two does not (a 3 × 3 grid example has 3τ − 2ρ = −24/41³); with Fredricks and Nelsen's condition this means the weak inequality is not new in substance. At the extremes the event counts standard Young tableaux of truncated shifted strips: their generating function is the diagonal of a rational series for every number of rows, so OEIS A181198 and A181199 are D-finite, and a two-term asymptotic proves Kotěšovec's conjectured five-row growth 9√5 · 5^{5n}/(2^17 π² n^12); rows with fixed offsets are treated too. Limits: the specific recurrences conjectured by Kauers and Koutschan are checked on the first 40 and 30 terms, not proved; asymptotics are for a fixed number of rows. AI-assisted, unrefereed candidate; no external peer review, independent reproduction or formal verification is claimed.",
+  "datePublished": "2026-12-01",
+  "version": "0.1.0-candidate",
+  "authors": [
+    "Anonymous"
+  ],
+  "status": "unrefereed-candidate",
+  "math": true,
+  "keywords": [
+    "Kendall's tau",
+    "Spearman's rho",
+    "order statistics",
+    "copulas",
+    "total positivity",
+    "shifted Young tableaux",
+    "D-finite sequences"
+  ],
+  "repoUrl": "https://github.com/ipitchford/order-statistic-rank-concordance-shifted-strips",
+  "releaseUrl": "https://github.com/ipitchford/order-statistic-rank-concordance-shifted-strips/releases/tag/v0.1.0-candidate",
+  "pdfUrl": "https://github.com/ipitchford/order-statistic-rank-concordance-shifted-strips/releases/download/v0.1.0-candidate/order-statistic-rank-concordance-shifted-strips-0.1.0-candidate.pdf",
+  "doi": "10.5281/zenodo.24724638",
+  "conceptDoi": "10.5281/zenodo.24724637",
+  "zenodoUrl": "https://zenodo.org/records/24724638",
+  "citeText": "Anonymous (2026). Rank concordance of order statistics and the enumeration of shifted strips. Version 0.1.0-candidate. Evidence Press. https://doi.org/10.5281/zenodo.24724638",
+  "evidence": "An 18-page paper with a context-first introduction, written proofs, a limits section and an AI-use statement. Six Python programs (seven runs) check the results on finitely many instances, in exact arithmetic unless stated: Table 1 (τ, ρ and 3τ − 2ρ), the event identity by enumeration of pooled words and two path recursions, the symbolic identities and recurrences, exact strip counts to n = 50 for four and five rows, ten offset vectors and exact boundary constants, the 3 × 3 grid example, 2646 bordered minors, the second-order constants in 60-digit arithmetic, and the Kauers–Koutschan recurrences on exact counts. Every program exits non-zero if a check fails, also under python -O. A clean release replay in optimised mode reproduced every recorded output byte for byte; changing one boundary constant makes the check fail. Linux CI reruns all programs, compares outputs exactly apart from a declared 1e-4 tolerance on three 60-digit floating-point lines, and runs the negative control.",
+  "statusDetail": "Unrefereed AI-assisted mathematical candidate with written proofs and computational checks. Internal AI-assisted review: a combined Claude review in five roles, a clean replay, one revision round with extensions, and a verification re-review with a proof audit of every new and rewritten proof; none found a mathematical error. No second-model (Astra or Codex) review ran. External specialist review, independent reproduction and formal verification have not been established.",
+  "pageStructureVersion": "2.0",
+  "pageStructureVariant": "canonical-theorem",
+  "pageStructureWaivers": [],
+  "recordMaturity": "current",
+  "grandfatheredAtSchemaVersion": null,
+  "metadataProvenance": "Prepared from the final manuscript (18 pages, with the release DOI), its programs and recorded outputs, the claim-to-output binding and the frozen release archive. The versioned GitHub and Zenodo research archives were checked against the frozen release assets on 1 December 2026.",
+  "keyResults": [
+    "Theorem 2.3 (proof): for every m ≥ 2 the signed concordance functional Bₘ of (X₍ᵢ₎, X₍ⱼ₎) equals the probability that m independent samples have pairwise disjoint intervals between consecutive ranks for every rank from i to j − 1; with Daniels's identity B₃ = 3τ − 2ρ.",
+    "Theorem A(a)–(b) (proof): 3τᵢⱼ > 2ρᵢⱼ for every pair, and the gap strictly decreases under proper enlargement of the rank interval, so the extremes give the unique smallest gap (883/714714 at n = 6); this answers both of Chen's questions.",
+    "Theorem A(c)–(d) (proof): (3τ − τ^{3/2})/2 ≤ ρ < (3/2)τ and ρ ≤ 2τ − τ²; ρ₁ₙ/τ₁ₙ increases strictly to 3/2 with ρ₁ₙ/τ₁ₙ = 3/2 − 3/(16n²) − 9/(32n³) + O(n⁻⁴).",
+    "Propositions 3.1 and 3.3 (proof): densities totally positive of order three satisfy 3τ ≥ 2ρ; order two does not suffice (3τ − 2ρ = −24/41³ for an explicit 3 × 3 grid density). The weak inequality also follows from Fredricks–Nelsen, so it is not new in substance.",
+    "Theorems 6.2 and 6.3 (proof): truncated-shifted-strip counts have rational-diagonal generating functions for every number of rows, so OEIS A181198 and A181199 are D-finite; a two-term asymptotic proves Kotěšovec's conjectured growth 9√5 · 5^{5n}/(2^17 π² n^12) for five rows.",
+    "Theorems 7.1 and 7.2 (proof): for rows with fixed nondecreasing offsets the generating function is again a rational diagonal and normalised counts decay like a positive rational constant times n^{−M}.",
+    "Check, not proof: the recurrences conjectured by Kauers and Koutschan hold on the first 40 (A181198) and 30 (A181199) terms."
+  ],
+  "provenance": {
+    "aiGenerated": true,
+    "aiAssisted": true,
+    "generatedBy": [
+      "AI-assisted mathematical research",
+      "AI-assisted internal review (a combined Claude review in five roles, re-review and proof audit)",
+      "Claude Code: publication packaging and release"
+    ],
+    "humanRole": "Publication authority only; no human research contribution inferred.",
+    "reviewStatus": "Internal AI-assisted review, not external peer review."
+  },
+  "assurance": {
+    "availability": {
+      "state": "passed",
+      "note": "The versioned research package and paper are publicly archived on GitHub and Zenodo. Provider asset parity was checked against frozen local files; availability does not establish correctness or peer review."
+    },
+    "internalReplay": {
+      "state": "passed",
+      "note": "All seven runs were repeated from a fresh copy in Python's optimised mode before release and reproduced every recorded output byte for byte; changing one boundary constant makes the check fail. GitHub CI on Linux reruns them with exact comparison apart from a declared 1e-4 tolerance on three floating-point lines, and a negative control."
+    },
+    "independentRerun": {
+      "state": "not-assessed",
+      "note": "No unaffiliated rerun has been established."
+    },
+    "independentReimplementation": {
+      "state": "not-assessed",
+      "note": "No unaffiliated reimplementation has been established."
+    },
+    "formalVerification": {
+      "state": "not-assessed",
+      "note": "No proof-assistant formalisation."
+    },
+    "specialistReview": {
+      "state": "not-assessed",
+      "note": "AI-assisted internal review is not external specialist review."
+    },
+    "editorialPeerReview": {
+      "state": "not-assessed",
+      "note": "No external editorial peer review."
+    },
+    "dataEnvironmentReproducibility": {
+      "state": "passed",
+      "note": "Python 3.12 with pinned SymPy 1.14.0 and mpmath 1.3.0; replayed with CPython 3.12.11 locally and 3.12 on Linux CI. Not a locked container."
+    }
+  },
+  "relatedWorks": [
+    {
+      "citation": "Avérous, Genest and Kochar (2005), On the dependence structure of order statistics",
+      "url": "https://doi.org/10.1016/j.jmva.2004.03.004"
+    },
+    {
+      "citation": "Chan (2023), Periodic P-partitions",
+      "url": "https://doi.org/10.1016/j.ejc.2022.103599"
+    },
+    {
+      "citation": "Chen (2007), A note on the relationship between Spearman's ρ and Kendall's τ for extreme order statistics",
+      "url": "https://doi.org/10.1016/j.jspi.2006.07.003"
+    },
+    {
+      "citation": "Daniels (1950), Rank correlation and population models",
+      "url": "https://doi.org/10.1111/j.2517-6161.1950.tb00054.x"
+    },
+    {
+      "citation": "Fredricks and Nelsen (2007), On the relationship between Spearman's rho and Kendall's tau for pairs of continuous random variables",
+      "url": "https://doi.org/10.1016/j.jspi.2006.06.045"
+    },
+    {
+      "citation": "Li and Li (2007), Proof of a conjecture on Spearman's ρ and Kendall's τ for sample minimum and maximum",
+      "url": "https://doi.org/10.1016/j.jspi.2005.08.048"
+    },
+    {
+      "citation": "Lipshitz (1988), The diagonal of a D-finite power series is D-finite",
+      "url": "https://doi.org/10.1016/0021-8693(88)90166-4"
+    },
+    {
+      "citation": "Schmitz (2004), Revealing the dependence structure between X(1) and X(n)",
+      "url": "https://doi.org/10.1016/S0378-3758(03)00143-5"
+    },
+    {
+      "citation": "Sun (2017), Enumeration of standard Young tableaux of shifted strips with constant width",
+      "url": "https://doi.org/10.37236/6466"
+    },
+    {
+      "citation": "Kauers, M. and Koutschan, C. (2023). Some D-finite and some possibly D-finite sequences in the OEIS. Journal of Integer Sequences 26, Article 23.4.5. Lists the four- and five-row strip counts as open and conjectures their recurrences.",
+      "url": "https://cs.uwaterloo.ca/journals/JIS/VOL26/Koutschan/kout4.pdf",
+      "pageOnly": true,
+      "pageOnlyReason": "Cited in the manuscript bibliography without a DOI; linked to the journal's PDF, as in the bibliography."
+    },
+    {
+      "citation": "Hardin, R. H. (2010). OEIS sequences A181197, A181198 and A181199 (shifted-strip tableau counts), with later contributions by A. P. Heinz, C. Koutschan and V. Kotěšovec.",
+      "url": "https://oeis.org/A181197",
+      "pageOnly": true,
+      "pageOnlyReason": "Cited in the manuscript bibliography as a web source without a DOI."
+    }
+  ],
+  "operatingModel": {
+    "version": "1.0",
+    "workId": "ep-work:order-statistic-rank-concordance-shifted-strips",
+    "attemptIds": [
+      "ep-attempt:order-statistic-rank-concordance-shifted-strips-publication"
+    ],
+    "aims": [
+      "science"
+    ],
+    "artifactRoles": [
+      "research-output",
+      "communication"
+    ],
+    "lineageId": null,
+    "accelerationPrimitives": [
+      "adversarial-controls",
+      "assurance-vector",
+      "agent-readable-research-object"
+    ],
+    "decisionObject": {
+      "type": "other",
+      "description": "Decide Chen's two questions on order statistics: whether 3τ ≥ 2ρ always holds and whether the gap decreases as the rank interval widens; and settle D-finiteness of the four- and five-row shifted-strip counts.",
+      "scope": "Population Kendall and Spearman correlations of two order statistics of independent samples from one continuous distribution; shifted-strip tableau counts for a fixed number of rows and fixed offsets."
+    },
+    "bottleneckTargeted": [
+      "assurance",
+      "publication"
+    ],
+    "semanticBridge": {
+      "state": "explicit",
+      "description": "The introduction states Chen's questions, Daniels's identity, the Schmitz and Li–Li results, Fredricks–Nelsen, Sun and Kauers–Koutschan, and what is new, with the status of each result; AI_INDEX.md maps each claim to its proof and check.",
+      "remainingRisks": [
+        "The proofs have been checked by AI-assisted reading only.",
+        "The specific Kauers–Koutschan recurrences are checked on finitely many terms, not proved.",
+        "Asymptotics are for a fixed number of rows and offsets."
+      ]
+    },
+    "humanJudgmentGates": [
+      "Publication is authorised; scientific endorsement is not inferred.",
+      "External specialist review and independent reproduction remain open."
+    ],
+    "parentLinks": [],
+    "assuranceTarget": {
+      "dimensions": [
+        "specialistReview",
+        "independentRerun",
+        "formalVerification",
+        "priorityAssessment"
+      ],
+      "nextAction": "Have a specialist in rank statistics and algebraic combinatorics check Theorem 2.3, Theorem A(b) and Theorems 6.2–6.3.",
+      "claimCeiling": "Written proofs: the interval-event identity, strict positivity and monotonicity of 3τ − 2ρ for order statistics, the bounds and the 3/2 limit, the total-positivity criterion, D-finiteness and two-term asymptotics of shifted-strip counts; internal verification is not external assurance."
+    },
+    "impactClaims": [
+      {
+        "id": "order-statistic-rank-concordance-shifted-strips-no-impact",
+        "aim": "science",
+        "outcome": "An openly inspectable answer to a published question on rank correlations of order statistics, with replayable checks.",
+        "setting": "AI-assisted research in rank statistics and enumerative combinatorics",
+        "status": "NO_IMPACT_EVIDENCE",
+        "designClass": "none",
+        "comparator": "None registered.",
+        "estimand": "No research-speed or scientific-impact effect is estimated.",
+        "evidenceRefs": [],
+        "registeredDesignRef": null,
+        "independentAssessment": null
+      }
+    ]
+  }
+}
