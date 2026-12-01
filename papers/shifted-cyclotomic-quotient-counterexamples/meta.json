@@ -1,0 +1,175 @@
+{
+  "slug": "shifted-cyclotomic-quotient-counterexamples",
+  "title": "Negative coefficients in shifted cyclotomic quotients: a semigroup obstruction and counterexamples to a positivity conjecture",
+  "subtitle": "A four-factor counterexample of degree 88, and counterexamples with shift of order n^(3/2), so no linear threshold restores positivity",
+  "shortTitle": "Counterexamples to the Gatzweiler–Krattenthaler positivity conjecture",
+  "oneLine": "A positivity conjecture for shifted quotients of q-integers fails at degree 88, because 25 is not a sum of 3, 14, 18 and 20; an explicit family gives counterexamples with shift of order n^(3/2), so no linear threshold restores positivity",
+  "abstract": "Counting problems in combinatorics often give a polynomial written as a fraction of products of factors 1 − q^c, and nonnegative coefficients are the first sign that such a fraction counts something. Gatzweiler and Krattenthaler conjectured (their Conjecture 4) that a quotient whose top degrees are the bottom degrees shifted by a common m has nonnegative coefficients whenever m is at least the largest bottom degree n and the quotient is a polynomial; Gatzweiler, Levicán-Santibáñez and Yoshida proved this once m > 2n⌊n/2⌋ − 2. This candidate shows that the conjecture is false. The smallest counterexample, (1 − q^25)(1 − q^36)(1 − q^40)(1 − q^42) / ((1 − q^3)(1 − q^14)(1 − q^18)(1 − q^20)) with shift 22, is a polynomial of degree 88 whose coefficient of q^25 is −1, and an exhaustive search shows it is the only counterexample of degree at most 88. The cause is a semigroup obstruction: 25 is not a sum of 3, 14, 18 and 20, and in general a numerator degree outside the semigroup of the denominator degrees forces a negative coefficient once m ≥ n − 1. An explicit four-factor family gives counterexamples with shift greater than n^(3/2)/√2 − 5n, so no linear lower bound on the shift guarantees positivity. Further results give counterexamples with arbitrarily many coefficients equal to −1 and a complete classification on one five-index support. The symmetric and q-binomial versions of the conjecture are not affected. AI-assisted, unrefereed candidate; no external peer review, independent reproduction or formal verification is claimed.",
+  "datePublished": "2026-12-01",
+  "version": "0.1.0-candidate",
+  "authors": [
+    "Anonymous"
+  ],
+  "status": "unrefereed-candidate",
+  "math": true,
+  "keywords": [
+    "cyclotomic generating functions",
+    "q-binomial coefficients",
+    "positivity",
+    "numerical semigroups",
+    "counterexamples",
+    "combinatorics"
+  ],
+  "repoUrl": "https://github.com/ipitchford/shifted-cyclotomic-quotient-counterexamples",
+  "releaseUrl": "https://github.com/ipitchford/shifted-cyclotomic-quotient-counterexamples/releases/tag/v0.1.0-candidate",
+  "pdfUrl": "https://github.com/ipitchford/shifted-cyclotomic-quotient-counterexamples/releases/download/v0.1.0-candidate/shifted-cyclotomic-quotient-counterexamples-0.1.0-candidate.pdf",
+  "doi": "10.5281/zenodo.24723263",
+  "conceptDoi": "10.5281/zenodo.24723262",
+  "zenodoUrl": "https://zenodo.org/records/24723263",
+  "citeText": "Anonymous (2026). Negative coefficients in shifted cyclotomic quotients: a semigroup obstruction and counterexamples to a positivity conjecture. Version 0.1.0-candidate. Evidence Press. https://doi.org/10.5281/zenodo.24723263",
+  "evidence": "An 11-page paper with a context-first introduction, written proofs of all lemmas, theorems and corollaries, open questions and an AI-use statement (Section 7). Three standard-library Python scripts in exact integer arithmetic: the five-support classification, generator identities and binary family; the gap formula on 3,000 random instances, the four-factor family on all 540 parameter triples, the growth bound for every n from 20 to 100,000 and the progressions; and the three exhaustive searches of Proposition 3.4 (80,498, 142,656 and 1,486,096 polynomial cases). Every check exits with status 1 on failure, also under python -O. A clean release replay in optimised mode reproduced all outputs exactly apart from timing, interpreter and hash fields; changing an expected coefficient sum makes the checks fail. Linux CI reruns the two fast scripts with exact comparison and a negative control; the search runs on manual dispatch.",
+  "statusDetail": "Unrefereed AI-assisted mathematical candidate with written proofs and exact computation. Internal AI-assisted review: a combined Claude review in five roles, a clean replay, one revision round with extensions, a re-review with a proof audit of every new proof and a second clean replay. No second-model (Astra or Codex) review ran. External specialist review, independent reproduction and formal verification have not been established.",
+  "pageStructureVersion": "2.0",
+  "pageStructureVariant": "canonical-theorem",
+  "pageStructureWaivers": [],
+  "recordMaturity": "current",
+  "grandfatheredAtSchemaVersion": null,
+  "metadataProvenance": "Prepared from the final manuscript (11 pages, with the release DOI), its scripts and recorded outputs, the claim-to-output binding and the frozen release archive. The versioned GitHub and Zenodo research archives were checked against the frozen release assets on 1 December 2026.",
+  "keyResults": [
+    "Example 3.2 (proof, exact computation): (1 − q^25)(1 − q^36)(1 − q^40)(1 − q^42) / ((1 − q^3)(1 − q^14)(1 − q^18)(1 − q^20)), shift 22, is a polynomial of degree 88 with coefficient −1 at q^25 and q^63 and coefficient sum 100, refuting Conjecture 4 of Gatzweiler and Krattenthaler.",
+    "Lemma 2.1 (proof): if m ≥ n − 1, a_i > 0 and m + i is not a sum of denominator degrees, the coefficient of q^(m+i) is at most −a_i; 25 is not a sum of 3, 14, 18 and 20.",
+    "Theorem 3.1 and Corollary 3.3 (proof): an explicit four-factor family gives counterexamples with shift greater than n^(3/2)/√2 − 5n for every n ≥ 20 (for example n = 100, m = 502; n = 10,000, m = 666,262), so no linear threshold restores positivity; the largest such shift is at most 2n⌊n/2⌋ − 2 by the theorem of Gatzweiler, Levicán-Santibáñez and Yoshida.",
+    "Proposition 3.4 (exhaustive exact search): the degree-88 example is the only counterexample of degree at most 88 (80,498 cases); none has at most three factors for n ≤ 40 (142,656 cases); exactly four binary counterexamples with n ≤ 22 and n ≤ m ≤ 2n (1,486,096 cases).",
+    "Theorem 4.1, Theorem 5.1 and Corollary 5.2 (proof): counterexamples with arbitrarily many coefficients equal to −1, and a complete classification on one five-index support, where every counterexample has at least eight factors and the unique eight-factor one has degree 176.",
+    "Scope: the symmetric version (Conjecture 3), the q-binomial quotient version (Conjecture 1) and Stanton's original conjecture are untouched; whether the absence of numerator gaps suffices for positivity is the open Question 6.1."
+  ],
+  "provenance": {
+    "aiGenerated": true,
+    "aiAssisted": true,
+    "generatedBy": [
+      "AI-assisted mathematical research",
+      "AI-assisted internal review (a combined Claude review in five roles, re-review and proof audit)",
+      "Claude Code: publication packaging and release"
+    ],
+    "humanRole": "Publication authority only; no human research contribution inferred.",
+    "reviewStatus": "Internal AI-assisted review, not external peer review."
+  },
+  "assurance": {
+    "availability": {
+      "state": "passed",
+      "note": "The versioned research package and paper are publicly archived on GitHub and Zenodo. Provider asset parity was checked against frozen local files; availability does not establish correctness or peer review."
+    },
+    "internalReplay": {
+      "state": "passed",
+      "note": "All three scripts were rerun from a fresh copy in Python's optimised mode before release and reproduced the shipped outputs exactly apart from timing, interpreter and hash fields; changing an expected coefficient sum makes the checks fail. GitHub CI on Linux reruns the two fast scripts with exact comparison and a negative control."
+    },
+    "independentRerun": {
+      "state": "not-assessed",
+      "note": "No unaffiliated rerun has been established."
+    },
+    "independentReimplementation": {
+      "state": "not-assessed",
+      "note": "No unaffiliated reimplementation has been established."
+    },
+    "formalVerification": {
+      "state": "not-assessed",
+      "note": "No proof-assistant formalisation."
+    },
+    "specialistReview": {
+      "state": "not-assessed",
+      "note": "AI-assisted internal review is not external specialist review."
+    },
+    "editorialPeerReview": {
+      "state": "not-assessed",
+      "note": "No external editorial peer review."
+    },
+    "dataEnvironmentReproducibility": {
+      "state": "passed",
+      "note": "Standard-library Python only, exact integer arithmetic; replayed with CPython 3.14.7 locally and 3.12 on Linux CI. Not a locked container."
+    }
+  },
+  "relatedWorks": [
+    {
+      "citation": "Gatzweiler, M. and Krattenthaler, C. (2026). A positivity conjecture for a quotient of q-binomial coefficients. The Ramanujan Journal 69(1), Article 13",
+      "url": "https://doi.org/10.1007/s11139-025-01285-2"
+    },
+    {
+      "citation": "Billey, S. C. and Swanson, J. P. (2024). Cyclotomic generating functions. The Electronic Journal of Combinatorics 31(4), P4.4",
+      "url": "https://doi.org/10.37236/12687"
+    },
+    {
+      "citation": "Gatzweiler, M., Levicán-Santibáñez, F. and Yoshida, A. (2026). Cyclotomic generating functions, empty weighted complete intersections and positivity. arXiv:2603.22226 (preprint). Source of the semigroup criterion and the bound m > 2n⌊n/2⌋ − 2.",
+      "url": "https://arxiv.org/abs/2603.22226v1",
+      "pageOnly": true,
+      "pageOnlyReason": "Cited in the manuscript bibliography as an arXiv preprint without a DOI; linked to its arXiv record."
+    }
+  ],
+  "operatingModel": {
+    "version": "1.0",
+    "workId": "ep-work:shifted-cyclotomic-quotient-counterexamples",
+    "attemptIds": [
+      "ep-attempt:shifted-cyclotomic-quotient-counterexamples-publication"
+    ],
+    "aims": [
+      "science"
+    ],
+    "artifactRoles": [
+      "research-output",
+      "communication"
+    ],
+    "lineageId": null,
+    "accelerationPrimitives": [
+      "adversarial-controls",
+      "assurance-vector",
+      "agent-readable-research-object"
+    ],
+    "decisionObject": {
+      "type": "other",
+      "description": "Decide whether shifted quotients of q-integers with shift at least the largest denominator degree must have nonnegative coefficients when they are polynomials.",
+      "scope": "Quotients F_{m,a}(q) = ∏ ((1 − q^(m+i))/(1 − q^i))^(a_i); Conjecture 4 of Gatzweiler and Krattenthaler, its growth threshold in the shift, small-case searches and one five-index support."
+    },
+    "bottleneckTargeted": [
+      "assurance",
+      "publication"
+    ],
+    "semanticBridge": {
+      "state": "explicit",
+      "description": "The introduction states the conjecture, what was known (including the sufficient criterion and bound of Gatzweiler, Levicán-Santibáñez and Yoshida), and what is new with the status of each result; AI_INDEX.md maps each claim to its proof and check.",
+      "remainingRisks": [
+        "The literature search is not exhaustive priority certification.",
+        "The proofs have been checked by AI-assisted reading only.",
+        "The exhaustive searches cover small cases only; Question 6.1 rests on computation."
+      ]
+    },
+    "humanJudgmentGates": [
+      "Publication is authorised; scientific endorsement is not inferred.",
+      "External specialist review and independent reproduction remain open."
+    ],
+    "parentLinks": [],
+    "assuranceTarget": {
+      "dimensions": [
+        "specialistReview",
+        "independentRerun",
+        "formalVerification",
+        "priorityAssessment"
+      ],
+      "nextAction": "Have a specialist in cyclotomic generating functions check Lemma 2.1, Theorem 3.1 and Corollary 3.3, and rerun the exhaustive searches independently.",
+      "claimCeiling": "Written proofs: the semigroup obstruction, the degree-88 counterexample to Conjecture 4, the four-factor family with shifts of order n^(3/2), the many-negative-coefficient family and the five-support classification; exhaustive exact searches on small cases. Conjectures 1 and 3 and Stanton's conjecture untouched; internal verification is not external assurance."
+    },
+    "impactClaims": [
+      {
+        "id": "shifted-cyclotomic-quotient-counterexamples-no-impact",
+        "aim": "science",
+        "outcome": "An openly inspectable refutation of a positivity conjecture for shifted cyclotomic quotients, with replayable exact checks.",
+        "setting": "AI-assisted research in algebraic combinatorics",
+        "status": "NO_IMPACT_EVIDENCE",
+        "designClass": "none",
+        "comparator": "None registered.",
+        "estimand": "No research-speed or scientific-impact effect is estimated.",
+        "evidenceRefs": [],
+        "registeredDesignRef": null,
+        "independentAssessment": null
+      }
+    ]
+  }
+}

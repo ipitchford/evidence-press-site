@@ -2599,6 +2599,9 @@ palette['null-cone-clock-uv-obstructions'] = nullConeClockArt.colors;
 const poolingArt = require('./fixed-weight-pooling-art');
 art['fixed-weight-pooling-tail-index'] = poolingArt.draw;
 palette['fixed-weight-pooling-tail-index'] = poolingArt.colors;
+const shiftedCycloArt = require('./shifted-cyclotomic-art');
+art['shifted-cyclotomic-quotient-counterexamples'] = shiftedCycloArt.draw;
+palette['shifted-cyclotomic-quotient-counterexamples'] = shiftedCycloArt.colors;
 art['renyi-heat-first-failing-derivative'] = require('./renyi-first-fail-art').draw;
 palette['renyi-heat-first-failing-derivative'] = require('./renyi-first-fail-art').colors;
 art['rademacher-stop-loss-concave-comparison'] = require('./rademacher-overshoot-art').draw;
@@ -2645,6 +2648,7 @@ for (const [slug, fn] of Object.entries(art)) {
   if (slug === 'critical-chain-bound-energy') svg = withDescription(svg, criticalChainArt.description);
   if (slug === 'null-cone-clock-uv-obstructions') svg = withDescription(svg, nullConeClockArt.description);
   if (slug === 'fixed-weight-pooling-tail-index') svg = withDescription(svg, poolingArt.description);
+  if (slug === 'shifted-cyclotomic-quotient-counterexamples') svg = withDescription(svg, shiftedCycloArt.description);
   if (slug === 'renyi-heat-first-failing-derivative') svg = withDescription(svg, require('./renyi-first-fail-art').description);
   if (slug === 'rademacher-stop-loss-concave-comparison') svg = withDescription(svg, require('./rademacher-overshoot-art').description);
   if (slug === 'best-worst-voting-approval-winners') svg = withDescription(svg, require('./best-worst-art').description);
