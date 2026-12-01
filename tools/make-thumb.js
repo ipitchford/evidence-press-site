@@ -81,6 +81,15 @@ const savedPalettes = require('./thumbnail-palettes');
 /* One spec per video. `hero` is raw HTML so each release can state its own
    result in its own notation. */
 const SPECS = {
+  'tree-independence-polynomial-antichains': {
+    palette: 'auto',
+    kicker: ['RESEARCH RELEASE · 1 DECEMBER 2026', 'GRAPH THEORY · INDEPENDENCE POLYNOMIALS'],
+    head: ['Trees that', '<em>cannot be ranked</em>'],
+    headSize: 60,
+    sub: 'Exponentially many trees whose independence polynomials all cross at one point, answering a published question.',
+    tag: 'UNREFEREED CANDIDATE',
+    hero: require('./tree-antichains-art').thumbnailHero()
+  },
   'order-statistic-rank-concordance-shifted-strips': {
     palette: 'auto',
     kicker: ['RESEARCH RELEASE · 1 DECEMBER 2026', 'RANK STATISTICS · COMBINATORICS'],

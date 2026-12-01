@@ -1,0 +1,186 @@
+{
+  "slug": "tree-independence-polynomial-antichains",
+  "title": "Exponentially large antichains in the independence-polynomial order on trees",
+  "subtitle": "An answer to Beaton and Cameron's Question 6: 2^⌊(n−4)/16⌋ subcubic trees with pairwise incomparable independence polynomials, all crossing at one algebraic point, plus exact widths for small trees",
+  "shortTitle": "Exponentially many incomparable trees",
+  "oneLine": "Trees can be compared by whether one tree's independence polynomial stays above another's on a stretch of negative numbers; this candidate shows that for every size of at least 20 nodes there are exponentially many trees, each node with at most three neighbours, no two of which can be compared, with every pair of curves crossing at one point near −0.1329",
+  "abstract": "The independence polynomial of a graph counts its independent sets by size; physicists know it as the partition function of the hard-core gas. Csikvári ordered graphs by whether one polynomial stays at least as high as another on an interval of negative numbers ending at zero, a stronger comparison than comparing largest real roots. Oboudi conjectured that any two trees with the same number of vertices are comparable; Beaton and Cameron found an incomparable pair on eight vertices, built such pairs at infinitely many sizes and asked (Question 6) whether one size can hold arbitrarily many mutually incomparable trees. This candidate answers yes, exponentially: for every n ≥ 20 there are at least 2^⌊(n−4)/16⌋ trees on n vertices, all of maximum degree three and with the same degree sequence, whose polynomials are pairwise incomparable. Every pair crosses at one algebraic number α ≈ −0.1329, so two evaluation points, one on each side, rank the family in opposite orders. Since there are at most 4^(n−1) trees, the width of the order grows exponentially. The proof plugs a 15-vertex tree into each site of a path at one of two vertices and separates the resulting slopes at a conjugate root β ≈ −0.466 of the same irreducible degree-seven polynomial. Exact certified widths are given for all trees on at most 15 vertices (44 at 15) and for subcubic trees on at most 17 vertices (37 at 17). Limits: the growth base 2^(1/16) ≈ 1.044 is far from the exact data and the true growth rate is open; the result concerns one specific order on trees. AI-assisted, unrefereed candidate; no external peer review, independent reproduction or formal verification is claimed.",
+  "datePublished": "2026-12-01",
+  "version": "0.1.0-candidate",
+  "authors": [
+    "Anonymous"
+  ],
+  "status": "unrefereed-candidate",
+  "math": true,
+  "keywords": [
+    "independence polynomial",
+    "trees",
+    "partial order",
+    "antichain",
+    "hard-core model",
+    "largest real root",
+    "graph polynomials"
+  ],
+  "repoUrl": "https://github.com/ipitchford/tree-independence-polynomial-antichains",
+  "releaseUrl": "https://github.com/ipitchford/tree-independence-polynomial-antichains/releases/tag/v0.1.0-candidate",
+  "pdfUrl": "https://github.com/ipitchford/tree-independence-polynomial-antichains/releases/download/v0.1.0-candidate/tree-independence-polynomial-antichains-0.1.0-candidate.pdf",
+  "doi": "10.5281/zenodo.24730850",
+  "conceptDoi": "10.5281/zenodo.24730849",
+  "zenodoUrl": "https://zenodo.org/records/24730850",
+  "citeText": "Anonymous (2026). Exponentially large antichains in the independence-polynomial order on trees. Version 0.1.0-candidate. Evidence Press. https://doi.org/10.5281/zenodo.24730850",
+  "evidence": "A 13-page paper with a context-first introduction, written proofs, a table of exact widths and an AI-use statement. Three standard-library Python programs check every finite numerical claim of the proofs in exact rational arithmetic (gadget coefficients, the location of the crossing point, the mod-2 irreducibility test, interval enclosures at the conjugate root and the separation condition) and separately build 8,670 trees in 136 families, confirming the common crossing and reversed rankings on 738,395 pairs; a fourth program (networkx, NumPy, SymPy) computes the exact widths, with floating point used only to propose and every step certified by exact root isolation. All programs print CHECK FAILED and exit non-zero on failure, also under python -O. A clean release replay reproduced every exact output byte for byte; changing one coefficient or one displayed bound makes the checks fail; GitHub CI on Linux reruns the exact checks, a prefix of the width table and the negative controls, and a manual Linux run reproduced the full width table. The theorem for all sizes rests on the written proof.",
+  "statusDetail": "Unrefereed AI-assisted mathematical candidate with written proofs and exact computational checks. Internal AI-assisted review: a combined Claude review panel in five roles, one revision round with a bounded extension (the exact widths) and a re-review with a proof audit of new and rewritten proofs; none found a correctness error. No second-model (Astra or Codex) review ran. External specialist review, independent reproduction and formal verification have not been established.",
+  "pageStructureVersion": "2.0",
+  "pageStructureVariant": "canonical-theorem",
+  "pageStructureWaivers": [],
+  "recordMaturity": "current",
+  "grandfatheredAtSchemaVersion": null,
+  "metadataProvenance": "Prepared from the final manuscript (13 pages, with the release DOI), its programs and recorded outputs, the claim-to-output binding and the frozen release archive. The versioned GitHub and Zenodo research archives were checked against the frozen release assets on 1 December 2026.",
+  "keyResults": [
+    "Theorem 1 (proof): for every n ≥ 20 there are at least 2^⌊(n−4)/16⌋ trees on n vertices, all of maximum degree at most three and with one degree sequence, whose independence polynomials are pairwise incomparable in Csikvári's order; for n = 16m + 1 there are at least 2^m. This answers Question 6 of Beaton and Cameron.",
+    "Theorem 1 (proof): all polynomials of a family take a common value at one algebraic number α ≈ −0.1329 in (−2/15, −13/100), the same for every size, with pairwise distinct derivatives there.",
+    "Corollary (proof): the width of the order on n-vertex trees, and on subcubic trees, grows exponentially in n, against elementary upper bounds 4^(n−1) and 3^(n−1).",
+    "Proposition 10 (proof): two dyadic rationals with O(n) binary digits, one on each side of α, rank each family in opposite orders, a short certificate of incomparability.",
+    "Table 1 (exact computation): the width for all trees up to 15 vertices and subcubic trees up to 17 vertices, each certified by an antichain and a chain cover of equal size; it is 2 at 8 vertices, 44 at 15 and 37 for subcubic trees at 17.",
+    "Scope: the growth base 2^(1/16) ≈ 1.044 is far from the exact data (consecutive ratios between 1.4 and 1.7 for 12 to 17 vertices); the true growth rate is open; the result concerns one specific order on trees."
+  ],
+  "provenance": {
+    "aiGenerated": true,
+    "aiAssisted": true,
+    "generatedBy": [
+      "AI-assisted mathematical research",
+      "AI-assisted internal review (a combined Claude review panel, proof audit and re-review)",
+      "Claude Code: publication packaging and release"
+    ],
+    "humanRole": "Publication authority only; no human research contribution inferred.",
+    "reviewStatus": "Internal AI-assisted review, not external peer review."
+  },
+  "assurance": {
+    "availability": {
+      "state": "passed",
+      "note": "The versioned research package and paper are publicly archived on GitHub and Zenodo. Provider asset parity was checked against frozen local files by full download; availability does not establish correctness or peer review."
+    },
+    "internalReplay": {
+      "state": "passed",
+      "note": "All four programs were rerun from a fresh copy before release (Python in optimised mode): the three exact transcripts were byte-identical and the widths identical in every certified field (run time and the count of corrected floating-point proposals excluded). Changing one polynomial coefficient or one displayed bound makes the checks fail. GitHub CI on Linux reruns the exact checks, a prefix of the width table and the negative controls; all certified values compare exactly, with no tolerance."
+    },
+    "independentRerun": {
+      "state": "not-assessed",
+      "note": "No unaffiliated rerun has been established."
+    },
+    "independentReimplementation": {
+      "state": "not-assessed",
+      "note": "No unaffiliated reimplementation has been established."
+    },
+    "formalVerification": {
+      "state": "not-assessed",
+      "note": "No proof-assistant formalisation of these results."
+    },
+    "specialistReview": {
+      "state": "not-assessed",
+      "note": "AI-assisted internal review is not external specialist review."
+    },
+    "editorialPeerReview": {
+      "state": "not-assessed",
+      "note": "No external editorial peer review."
+    },
+    "dataEnvironmentReproducibility": {
+      "state": "passed",
+      "note": "Standard-library Python for the exact checks; the width program pins networkx 3.4.2, NumPy 2.3.5 and SymPy 1.14.0. The local replay recorded CPython 3.14.7 (standard-library programs) and 3.12.11 (width program); CI ran on Linux with Python 3.12. Not a locked container."
+    }
+  },
+  "relatedWorks": [
+    {
+      "citation": "Beaton and Cameron (Acadia University, 2022), On the largest real root of the independence polynomial of a unicyclic graph. The first incomparable pair of trees and Question 6, answered here.",
+      "url": "https://doi.org/10.30538/psrp-odam2022.0077"
+    },
+    {
+      "citation": "Csikvári (2013), On a Poset of Trees II. The order studied here.",
+      "url": "https://doi.org/10.1002/jgt.21693"
+    },
+    {
+      "citation": "Scott and Sokal (2005), The Repulsive Lattice Gas, the Independent-Set Polynomial, and the Lovász Local Lemma. Source for the zero-free interval (Shearer's bound) used in Lemma 2.",
+      "url": "https://doi.org/10.1007/s10955-004-2055-4"
+    },
+    {
+      "citation": "Oboudi (2013), On the largest real root of independence polynomials of graphs, an ordering on graphs, and starlike trees. arXiv:1303.3222. The comparability conjecture.",
+      "url": "https://arxiv.org/abs/1303.3222",
+      "pageOnly": true,
+      "pageOnlyReason": "Cited in the manuscript bibliography as an arXiv preprint without a DOI; linked to the cited arXiv record, so the DOI gate does not apply."
+    },
+    {
+      "citation": "Law (2011), Trees and graphs: congestion, polynomials and reconstruction. DPhil thesis, University of Oxford. The rooted-product identity in its uniform form and exponential families of trees sharing one polynomial.",
+      "url": "https://ora.ox.ac.uk/objects/uuid:54190b51-cd9d-489e-a79e-82ecdf15b4c5",
+      "pageOnly": true,
+      "pageOnlyReason": "Cited in the manuscript bibliography as a thesis without a DOI; linked to the Oxford repository record cited there, so the DOI gate does not apply."
+    }
+  ],
+  "operatingModel": {
+    "version": "1.0",
+    "workId": "ep-work:tree-independence-polynomial-antichains",
+    "attemptIds": [
+      "ep-attempt:tree-independence-polynomial-antichains-publication"
+    ],
+    "aims": [
+      "science"
+    ],
+    "artifactRoles": [
+      "research-output",
+      "communication"
+    ],
+    "lineageId": null,
+    "accelerationPrimitives": [
+      "adversarial-controls",
+      "assurance-vector",
+      "agent-readable-research-object"
+    ],
+    "decisionObject": {
+      "type": "other",
+      "description": "Decide whether one tree size can hold arbitrarily many trees with pairwise incomparable independence polynomials in Csikvári's order (Question 6 of Beaton and Cameron), and how fast the largest such family grows.",
+      "scope": "Csikvári's order on trees and on trees of maximum degree at most three; exponential lower bound for every size from 20, exact widths up to 15 and 17 vertices; the growth rate is open."
+    },
+    "bottleneckTargeted": [
+      "assurance",
+      "publication"
+    ],
+    "semanticBridge": {
+      "state": "explicit",
+      "description": "The introduction states the question, what was known and what is new; AI_INDEX.md maps each claim to its proof and exact check.",
+      "remainingRisks": [
+        "The proofs have been checked by AI-assisted reading only.",
+        "The whole-tree computations cover small sizes; the theorem for all sizes rests on the written proof.",
+        "The growth rate of the width is open."
+      ]
+    },
+    "humanJudgmentGates": [
+      "Publication is authorised; scientific endorsement is not inferred.",
+      "External specialist review and independent reproduction remain open."
+    ],
+    "parentLinks": [],
+    "assuranceTarget": {
+      "dimensions": [
+        "specialistReview",
+        "independentRerun",
+        "formalVerification",
+        "priorityAssessment"
+      ],
+      "nextAction": "Have a specialist in graph polynomials check the rooted-product reduction, the derivative formula along the path and the conjugate-root separation lemma.",
+      "claimCeiling": "Written proofs of exponentially large antichains in Csikvári's order on trees, with exact computational checks and exact widths for small trees; internal verification is not external assurance."
+    },
+    "impactClaims": [
+      {
+        "id": "tree-independence-polynomial-antichains-no-impact",
+        "aim": "science",
+        "outcome": "An openly inspectable answer to a published question on the independence-polynomial order on trees, with exact replayable checks.",
+        "setting": "AI-assisted research in graph theory",
+        "status": "NO_IMPACT_EVIDENCE",
+        "designClass": "none",
+        "comparator": "None registered.",
+        "estimand": "No research-speed or scientific-impact effect is estimated.",
+        "evidenceRefs": [],
+        "registeredDesignRef": null,
+        "independentAssessment": null
+      }
+    ]
+  }
+}
