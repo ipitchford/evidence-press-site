@@ -1,0 +1,180 @@
+{
+  "slug": "renyi-uniform-threshold-three-fifths",
+  "title": "The exact Rényi order threshold for uniform entropy minimisers under log-concavity",
+  "subtitle": "A sharp reverse entropy–variance inequality for log-concave densities, with an exact integer certificate",
+  "shortTitle": "Uniform is optimal exactly up to order 3/5",
+  "oneLine": "Among log-concave densities on the line with a given variance, the uniform density has the least Rényi entropy exactly for orders up to 3/5, and only it attains the bound; at order 3/5 this reads (∫ f³ᐟ⁵)⁵ ≥ 12 Var f, certified by 504 nonnegative integers, while just above 3/5 a slight exponential tilt does better",
+  "abstract": "For a fixed variance the Gaussian has the most entropy; the least, under log-concavity, is a reverse problem indexed by the Rényi order q. Symmetric densities were settled for all orders (Białobrzeski–Nayar; Madiman–Nayar–Tkocz), and Melbourne, Nayar and Roberto showed that the one-sided exponential wins for general log-concave densities at Shannon order and above; orders below one were open. This candidate proves that for every log-concave density and 0 < q ≤ 3/5, h_q(f) ≥ ½ log(12 Var f), with equality exactly for uniform densities; at q = 3/5 this is (∫ f³ᐟ⁵)⁵ ≥ 12 Var f. For every q > 3/5 a small exponential tilt of the uniform density violates the bound, so 3/5 is exact: a tilt lowers the entropy by about q t²/24 and half the log-variance by about t²/40, and the paper shows that this second-order comparison is globally decisive. The proof combines rearrangement, a perturbation reduction to two-piece log-affine densities and an exact certificate of 504 nonnegative integers (330 positive, 174 zero), all printed in the paper and reproduced by three programs. For every order below one, minimisers exist, have compact support, are monotone and have a logarithm with at most one corner; the uniform density is a corner where every curved perturbation costs at first order; and the sharp constant C_q falls strictly from 12 to e² as q goes from 3/5 to 1. Consequences include 12 Var X ≤ N_(3/5)(X) ≤ 27 Var X and a 9/4 sum inequality without symmetry. Limits: orders strictly between 3/5 and 1 remain open (truncated exponentials are conjectured, supported by numerical optimisation at orders 0.61 to 0.9 only); one dimension only; 9/4 is not claimed optimal. AI-assisted, unrefereed candidate; no external peer review, independent reproduction or formal verification is claimed.",
+  "datePublished": "2026-12-01",
+  "version": "0.1.0-candidate",
+  "authors": [
+    "Anonymous"
+  ],
+  "status": "unrefereed-candidate",
+  "math": true,
+  "keywords": [
+    "Rényi entropy",
+    "log-concave densities",
+    "reverse entropy–variance inequality",
+    "entropy power",
+    "uniform distribution",
+    "computer-assisted proof",
+    "exponential polynomials"
+  ],
+  "repoUrl": "https://github.com/ipitchford/renyi-uniform-threshold-three-fifths",
+  "releaseUrl": "https://github.com/ipitchford/renyi-uniform-threshold-three-fifths/releases/tag/v0.1.0-candidate",
+  "pdfUrl": "https://github.com/ipitchford/renyi-uniform-threshold-three-fifths/releases/download/v0.1.0-candidate/renyi-uniform-threshold-three-fifths-0.1.0-candidate.pdf",
+  "doi": "10.5281/zenodo.24725892",
+  "conceptDoi": "10.5281/zenodo.24725891",
+  "zenodoUrl": "https://zenodo.org/records/24725892",
+  "citeText": "Anonymous (2026). The exact Rényi order threshold for uniform entropy minimisers under log-concavity. Version 0.1.0-candidate. Evidence Press. https://doi.org/10.5281/zenodo.24725892",
+  "evidence": "A 21-page paper with a context-first introduction, written proofs, a conjecture for the open range, reproducibility and AI-use statements. An exact certificate of 504 nonnegative integers (330 positive, 174 zero) for six exponential polynomials with 157 terms is printed in full and reproduced by three programs: one with the standard library, one with SymPy that derives the formulas symbolically and recomputes every value by a second method, and one that checks the printed tables against the data; a fourth program checks the tilt series, the corner derivative and the constants 27 and 9/4. Every checking program uses exact arithmetic and exits non-zero if a check fails, also under python -O. A clean release replay in optimised mode reproduced every recorded output byte for byte; negating one certificate value makes the verifier fail. Linux CI reruns the checks with exact comparison and the negative control. Table 1 comes from a separate numerical program and is not part of any proof.",
+  "statusDetail": "Unrefereed AI-assisted mathematical candidate with written proofs and an exact computer-assisted certificate. Internal AI-assisted review: a combined Claude review panel, a methodology review and proof audit that recomputed all 504 certificate values and constants by a separate route, one revision round with extensions, and a re-review with a second proof audit of every new and rewritten proof; none found a mathematical error. No second-model (Astra or Codex) review ran. External specialist review, independent reproduction and formal verification have not been established.",
+  "pageStructureVersion": "2.0",
+  "pageStructureVariant": "canonical-theorem",
+  "pageStructureWaivers": [],
+  "recordMaturity": "current",
+  "grandfatheredAtSchemaVersion": null,
+  "metadataProvenance": "Prepared from the final manuscript (21 pages, with the release DOI), its programs and recorded outputs, the claim-to-output binding and the frozen release archive. The versioned GitHub and Zenodo research archives were checked against the frozen release assets on 1 December 2026.",
+  "keyResults": [
+    "Theorem 1 (proof): for every log-concave density f on ℝ and 0 < q ≤ 3/5, h_q(f) ≥ ½ log(12 Var f), with equality exactly for uniform densities on intervals; at q = 3/5 this is (∫ f³ᐟ⁵)⁵ ≥ 12 Var f.",
+    "Sharpness (proof): along the tilts f_t ∝ e⁻ᵗˣ on [0, 1], F_q(f_t) = ½ log 12 + (3 − 5q)t²/120 + O(t⁴), so for every q > 3/5 a small tilt violates the bound and 3/5 is the largest such order.",
+    "Certificate (proof, computer-assisted): the key inequality reduces to nonnegativity of six exponential polynomials with 157 terms, certified by 504 integers (330 positive, 174 zero), all printed and reproduced by three programs in exact arithmetic.",
+    "Theorem 4 (proof): for every 0 < q < 1 minimisers exist, have compact support, are monotone up to reflection and have a logarithm with at most two affine pieces; the open range reduces to a three-parameter family.",
+    "Proposition 6 (proof): at the uniform density every curved perturbation on the same interval increases F_q at first order; only the tilt is free, and its second-order coefficient changes sign exactly at 3/5.",
+    "Corollary 8 (proof): C_q = 12 for q ≤ 3/5 and C_q decreases strictly to e² on [3/5, 1].",
+    "Section 12 (proof): 12 Var X ≤ N_(3/5)(X) ≤ 27 Var X, and N_(3/5) of a sum of pairwise uncorrelated log-concave variables is at most 9/4 times the sum, without symmetry; 9/4 is not claimed optimal and the symmetric case was known.",
+    "Conjecture 9 (numerical, not proved): for 3/5 < q < 1 the minimisers are truncated exponentials, supported by optimisation at orders 0.61 to 0.9."
+  ],
+  "provenance": {
+    "aiGenerated": true,
+    "aiAssisted": true,
+    "generatedBy": [
+      "AI-assisted mathematical research",
+      "AI-assisted internal review (a combined Claude review panel, proof audits and re-review)",
+      "Claude Code: publication packaging and release"
+    ],
+    "humanRole": "Publication authority only; no human research contribution inferred.",
+    "reviewStatus": "Internal AI-assisted review, not external peer review."
+  },
+  "assurance": {
+    "availability": {
+      "state": "passed",
+      "note": "The versioned research package and paper are publicly archived on GitHub and Zenodo. Provider asset parity was checked against frozen local files; availability does not establish correctness or peer review."
+    },
+    "internalReplay": {
+      "state": "passed",
+      "note": "The four checking programs and the term-table generator were rerun from a fresh copy in Python's optimised mode before release and reproduced every recorded output byte for byte; negating one certificate value makes the verifier fail. GitHub CI on Linux reruns them with exact comparison and the negative control. The numerical explorer was not rerun at release."
+    },
+    "independentRerun": {
+      "state": "not-assessed",
+      "note": "No unaffiliated rerun has been established."
+    },
+    "independentReimplementation": {
+      "state": "not-assessed",
+      "note": "No unaffiliated reimplementation has been established."
+    },
+    "formalVerification": {
+      "state": "not-assessed",
+      "note": "No proof-assistant formalisation."
+    },
+    "specialistReview": {
+      "state": "not-assessed",
+      "note": "AI-assisted internal review is not external specialist review."
+    },
+    "editorialPeerReview": {
+      "state": "not-assessed",
+      "note": "No external editorial peer review."
+    },
+    "dataEnvironmentReproducibility": {
+      "state": "passed",
+      "note": "Python 3.12 requested with pinned SymPy 1.14.0; the local replay ran under CPython 3.14.7 (as recorded) and CI under Python 3.12 on Linux. Not a locked container."
+    }
+  },
+  "relatedWorks": [
+    {
+      "citation": "Białobrzeski and Nayar (2023), Rényi entropy and variance comparison for symmetric log-concave random variables",
+      "url": "https://doi.org/10.1109/TIT.2023.3243956"
+    },
+    {
+      "citation": "Bobkov and Madiman (2011), The entropy per coordinate of a random vector is highly constrained under convexity conditions",
+      "url": "https://doi.org/10.1109/TIT.2011.2158475"
+    },
+    {
+      "citation": "Madiman, Nayar and Tkocz (2021), Sharp moment-entropy inequalities and capacity bounds for symmetric log-concave distributions",
+      "url": "https://doi.org/10.1109/TIT.2020.3032371"
+    },
+    {
+      "citation": "Melbourne, Nayar and Roberto (2026), Minimum entropy of a log-concave variable with fixed variance",
+      "url": "https://doi.org/10.1007/s00440-025-01431-3"
+    }
+  ],
+  "operatingModel": {
+    "version": "1.0",
+    "workId": "ep-work:renyi-uniform-threshold-three-fifths",
+    "attemptIds": [
+      "ep-attempt:renyi-uniform-threshold-three-fifths-publication"
+    ],
+    "aims": [
+      "science"
+    ],
+    "artifactRoles": [
+      "research-output",
+      "communication"
+    ],
+    "lineageId": null,
+    "accelerationPrimitives": [
+      "adversarial-controls",
+      "assurance-vector",
+      "agent-readable-research-object"
+    ],
+    "decisionObject": {
+      "type": "other",
+      "description": "Decide for which Rényi orders below one the uniform density minimises Rényi entropy at fixed variance among log-concave densities on the line, and describe the minimisers at every order below one.",
+      "scope": "One-dimensional log-concave densities; Rényi orders 0 ≤ q < 1, with orders strictly between 3/5 and 1 left open."
+    },
+    "bottleneckTargeted": [
+      "assurance",
+      "publication"
+    ],
+    "semanticBridge": {
+      "state": "explicit",
+      "description": "The introduction states the symmetric results of Białobrzeski–Nayar and Madiman–Nayar–Tkocz, the Melbourne–Nayar–Roberto theorem and the open range, then what is new with the status of each result; AI_INDEX.md maps each claim to its proof and check.",
+      "remainingRisks": [
+        "The proofs have been checked by AI-assisted reading only.",
+        "Orders strictly between 3/5 and 1 rest on a conjecture supported numerically.",
+        "Results are one-dimensional."
+      ]
+    },
+    "humanJudgmentGates": [
+      "Publication is authorised; scientific endorsement is not inferred.",
+      "External specialist review and independent reproduction remain open."
+    ],
+    "parentLinks": [],
+    "assuranceTarget": {
+      "dimensions": [
+        "specialistReview",
+        "independentRerun",
+        "formalVerification",
+        "priorityAssessment"
+      ],
+      "nextAction": "Have a specialist in entropy inequalities check Theorem 1, the reduction to two-piece densities and the certificate lemma, and Theorem 4.",
+      "claimCeiling": "Written proofs with an exact integer certificate: the threshold 3/5 with equality cases, sharpness above it, the structure of minimisers below order one, the corner property, monotonicity of the sharp constant and the Section 12 consequences; internal verification is not external assurance."
+    },
+    "impactClaims": [
+      {
+        "id": "renyi-uniform-threshold-three-fifths-no-impact",
+        "aim": "science",
+        "outcome": "An openly inspectable answer to part of a published open problem on reverse entropy–variance inequalities, with replayable checks.",
+        "setting": "AI-assisted research in information theory and convex probability",
+        "status": "NO_IMPACT_EVIDENCE",
+        "designClass": "none",
+        "comparator": "None registered.",
+        "estimand": "No research-speed or scientific-impact effect is estimated.",
+        "evidenceRefs": [],
+        "registeredDesignRef": null,
+        "independentAssessment": null
+      }
+    ]
+  }
+}
