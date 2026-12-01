@@ -81,6 +81,15 @@ const savedPalettes = require('./thumbnail-palettes');
 /* One spec per video. `hero` is raw HTML so each release can state its own
    result in its own notation. */
 const SPECS = {
+  'weighted-lottery-group-requests': {
+    palette: 'auto',
+    kicker: ['RESEARCH RELEASE · 1 DECEMBER 2026', 'MARKET DESIGN · PROBABILITY'],
+    head: ['Under 63% odds:', '<em>ask for the whole group.</em>'],
+    headSize: 64,
+    sub: 'A proof of Arnosti and Bonet\'s conjecture on group requests in weighted lotteries.',
+    tag: 'UNREFEREED CANDIDATE',
+    hero: require('./weighted-lottery-art').thumbnailHero()
+  },
   'shifted-cyclotomic-quotient-counterexamples': {
     palette: 'auto',
     kicker: ['RESEARCH RELEASE · 1 DECEMBER 2026', 'COMBINATORICS · CYCLOTOMIC GENERATING FUNCTIONS'],

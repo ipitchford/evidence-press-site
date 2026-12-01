@@ -1,0 +1,209 @@
+{
+  "slug": "weighted-lottery-group-requests",
+  "title": "Optimal requests in weighted individual lotteries",
+  "subtitle": "A proof of Arnosti and Bonet's whole-group request conjecture, and what changes above the threshold",
+  "shortTitle": "When should a group pool its lottery requests?",
+  "oneLine": "In Arnosti and Bonet's weighted lottery, a group whose chance of success is at most about 63% does best when every member asks for tickets for the whole group, and this is the only best plan; in less competitive lotteries large groups should split into requests of about 1.5/(T − 1) tickets",
+  "abstract": "Permits for popular hikes, campsites and events are often given out by lottery, and people apply in groups; if each member may request several tickets for the group, the group must choose how to split its requests. In Arnosti and Bonet's weighted individual lottery larger requests are drawn later, and given the other applicants the group's chances depend on one cutoff T, with whole-group requests succeeding with probability 1 − e^(−T). Arnosti and Bonet proved whole-group requests best for groups of up to three and conjectured that they are best whenever T ≤ 1, that is, whenever the chance of success is at most 1 − 1/e, about 63%. This candidate proves the conjecture as posed, with uniqueness, also for real-valued requests and member-specific cutoffs. The proof reduces the problem to a lower-tail bound for compound Poisson sums; for T ≤ 3/5 the bound follows from published theorems (Łuczak, Mieczkowska and Šileikis 2017; Frankl and Kupavskii 2022), and for 3/5 < T ≤ 1 it relies on either of two 2026 preprints (Fu et al.; Ling) that have not yet been refereed. Above T = 1 splitting eventually pays: the best failure exponent behaves like (4/27)(T − 1)³ near the threshold with best request size about (3/2)(T − 1)^(−1), the whole-group request loses its optimality for a group of n at a cutoff no larger than 1 + (0.7271… + o(1)) n^(−1/3), and optimal profiles for large groups are nearly uniform with residue-dependent exceptions. For a random cutoff with a nonincreasing density the whole-group request is again the unique optimum. The results describe one group's best response with the other applicants fixed, not an equilibrium. AI-assisted, unrefereed candidate; no external peer review, independent reproduction or formal verification is claimed.",
+  "datePublished": "2026-12-01",
+  "version": "0.1.0-candidate",
+  "authors": [
+    "Anonymous"
+  ],
+  "status": "unrefereed-candidate",
+  "math": true,
+  "keywords": [
+    "lotteries",
+    "market design",
+    "group requests",
+    "compound Poisson",
+    "small deviations",
+    "large deviations"
+  ],
+  "repoUrl": "https://github.com/ipitchford/weighted-lottery-group-requests",
+  "releaseUrl": "https://github.com/ipitchford/weighted-lottery-group-requests/releases/tag/v0.1.0-candidate",
+  "pdfUrl": "https://github.com/ipitchford/weighted-lottery-group-requests/releases/download/v0.1.0-candidate/weighted-lottery-group-requests-0.1.0-candidate.pdf",
+  "doi": "10.5281/zenodo.24723337",
+  "conceptDoi": "10.5281/zenodo.24723336",
+  "zenodoUrl": "https://zenodo.org/records/24723337",
+  "citeText": "Anonymous (2026). Optimal requests in weighted individual lotteries: a proof of Arnosti and Bonet's whole-group request conjecture, and what changes above the threshold. Version 0.1.0-candidate. Evidence Press. https://doi.org/10.5281/zenodo.24723337",
+  "evidence": "A 17-page paper with a context-first introduction, written proofs, a limits section and an AI-use statement. Eight Python programs: finite checks of the main theorem and of rates, sizes and coefficients above the threshold; two independent integer enumerations certifying the residue table at T = 3 log 2; exact checks of the finite-menu example; the critical-window constants; finite thresholds for groups of up to ten; onset evidence for the residue rule; and Figure 1 with its data. Every program exits non-zero if a check fails, also under python -O. A clean release replay in optimised mode reproduced every recorded output byte for byte; a negative control (a changed expected value) makes the onset check fail. Linux CI reruns all programs, compares integer certificates exactly and other outputs under a declared tolerance, and runs the negative control.",
+  "statusDetail": "Unrefereed AI-assisted mathematical candidate with written proofs and computational checks. Internal AI-assisted review: a combined Claude review in five roles, a clean replay, one revision round with extensions, a re-review and a proof audit of the new and rewritten proofs. No second-model (Astra or Codex) review ran. The range 3/5 < T ≤ 1 of the main theorem rests on 2026 preprints that have not yet been refereed. External specialist review, independent reproduction and formal verification have not been established.",
+  "pageStructureVersion": "2.0",
+  "pageStructureVariant": "canonical-theorem",
+  "pageStructureWaivers": [],
+  "recordMaturity": "current",
+  "grandfatheredAtSchemaVersion": null,
+  "metadataProvenance": "Prepared from the final manuscript (17 pages, with the release DOI), its programs and recorded outputs, the claim-to-output binding and the frozen release archive. The versioned GitHub and Zenodo research archives were checked against the frozen release assets on 1 December 2026.",
+  "keyResults": [
+    "Theorem 3.2 (proof): for every cutoff 0 < T ≤ 1 the whole-group request is the unique optimal profile, also for real-valued requests, a real target and member-specific cutoffs; this proves Arnosti and Bonet's conjecture as posed.",
+    "Lemma 3.1 (proof from cited results): the compound Poisson lower-tail bound P(Y < b) ≥ e^(−A/b) for A ≤ b follows from Łuczak, Mieczkowska and Šileikis (2017) for A/b ≤ 1/2, with Frankl and Kupavskii (2022) for A/b ≤ 3/5, and for A/b ≤ 1 from either of two unrefereed 2026 preprints (Fu et al.; Ling).",
+    "Theorem 4.1 (proof): for fixed T > 1 the best failure probability is e^(−n I(T) + o(n)), attained by one of two neighbouring integer request sizes; as T ↓ 1, I(T) ~ (4/27)(T − 1)³ and the best size is about (3/2)(T − 1)^(−1).",
+    "Proposition 4.2 (proof; constant is an upper bound): the whole-group request stays optimal a little beyond T = 1 for every group size, and loses its optimality no later than T = 1 + (0.7271… + o(1)) n^(−1/3); for four members the threshold is log 9, where success is 8/9.",
+    "Theorem 5.1 (proof) and numerical evidence: for large groups optimal profiles are nearly uniform with a bounded number of residue-dependent exceptions; that the residue pattern at T = 3 log 2 holds from about 41 members is numerical evidence, not proof.",
+    "Random cutoff (proof): if the group's uncertainty about T has a nonincreasing density, the whole-group request is again the unique optimum. Scope: one group's best response with the other applicants fixed; no equilibrium analysis."
+  ],
+  "provenance": {
+    "aiGenerated": true,
+    "aiAssisted": true,
+    "generatedBy": [
+      "AI-assisted mathematical research",
+      "AI-assisted internal review (a combined Claude review in five roles, re-review and proof audit)",
+      "Claude Code: publication packaging and release"
+    ],
+    "humanRole": "Publication authority only; no human research contribution inferred.",
+    "reviewStatus": "Internal AI-assisted review, not external peer review."
+  },
+  "assurance": {
+    "availability": {
+      "state": "passed",
+      "note": "The versioned research package and paper are publicly archived on GitHub and Zenodo. Provider asset parity was checked against frozen local files; availability does not establish correctness or peer review."
+    },
+    "internalReplay": {
+      "state": "passed",
+      "note": "All eight programs were rerun from a fresh copy in Python's optimised mode before release and reproduced every recorded output byte for byte; a changed expected value makes the onset check fail. GitHub CI on Linux reruns them with exact comparison of integer certificates, a declared tolerance for printed decimals and a negative control."
+    },
+    "independentRerun": {
+      "state": "not-assessed",
+      "note": "No unaffiliated rerun has been established."
+    },
+    "independentReimplementation": {
+      "state": "not-assessed",
+      "note": "No unaffiliated reimplementation has been established."
+    },
+    "formalVerification": {
+      "state": "not-assessed",
+      "note": "No proof-assistant formalisation."
+    },
+    "specialistReview": {
+      "state": "not-assessed",
+      "note": "AI-assisted internal review is not external specialist review."
+    },
+    "editorialPeerReview": {
+      "state": "not-assessed",
+      "note": "No external editorial peer review."
+    },
+    "dataEnvironmentReproducibility": {
+      "state": "passed",
+      "note": "Python 3.12 with pinned NumPy, SciPy, mpmath and Matplotlib (the first four programs use the standard library only); replayed with CPython 3.12.11 locally and 3.12 on Linux CI. Not a locked container."
+    }
+  },
+  "relatedWorks": [
+    {
+      "citation": "Arnosti and Bonet (2022), Lotteries for Shared Experiences",
+      "url": "https://doi.org/10.1145/3490486.3538312"
+    },
+    {
+      "citation": "Bahadur and Ranga Rao (1960), On Deviations of the Sample Mean",
+      "url": "https://doi.org/10.1214/aoms/1177705674"
+    },
+    {
+      "citation": "Chaganty and Sethuraman (1993), Strong Large Deviation and Local Limit Theorems",
+      "url": "https://doi.org/10.1214/aop/1176989136"
+    },
+    {
+      "citation": "Durrett (2019), Probability: Theory and Examples",
+      "url": "https://doi.org/10.1017/9781108591034"
+    },
+    {
+      "citation": "Feige (2006), On Sums of Independent Random Variables with Unbounded Variance and Estimating the Average Degree in a Graph",
+      "url": "https://doi.org/10.1137/S0097539704447304"
+    },
+    {
+      "citation": "Frankl and Kupavskii (2022), The Erdős Matching Conjecture and concentration inequalities",
+      "url": "https://doi.org/10.1016/j.jctb.2022.08.002"
+    },
+    {
+      "citation": "Łuczak, Mieczkowska and Šileikis (2017), On maximal tail probability of sums of nonnegative, independent and identically distributed random variables",
+      "url": "https://doi.org/10.1016/j.spl.2017.04.024"
+    },
+    {
+      "citation": "Samuels (1966), On a Chebyshev-Type Inequality for Sums of Independent Random Variables",
+      "url": "https://doi.org/10.1214/aoms/1177699614"
+    },
+    {
+      "citation": "Shimkin (1993), Extremal large deviations in controlled i.i.d. processes with applications to hypothesis testing",
+      "url": "https://doi.org/10.2307/1427796"
+    },
+    {
+      "citation": "Fu, W., Han, Y., Wang, G., Yan, J., Zhang, P. and Zhou, Z. (2026). Sharp small-deviation inequalities for sums of independent nonnegative random variables. arXiv:2607.23980 (preprint, not yet refereed). One of the two sources for the range 3/5 < T ≤ 1.",
+      "url": "https://arxiv.org/abs/2607.23980v1",
+      "pageOnly": true,
+      "pageOnlyReason": "Cited in the manuscript bibliography as an arXiv preprint without a DOI; linked to its arXiv record."
+    },
+    {
+      "citation": "Ling, Z. (2026). On Samuels' conjecture. arXiv:2608.18392 (preprint, not yet refereed). The other source for the range 3/5 < T ≤ 1.",
+      "url": "https://arxiv.org/abs/2608.18392v2",
+      "pageOnly": true,
+      "pageOnlyReason": "Cited in the manuscript bibliography as an arXiv preprint without a DOI; linked to its arXiv record."
+    }
+  ],
+  "operatingModel": {
+    "version": "1.0",
+    "workId": "ep-work:weighted-lottery-group-requests",
+    "attemptIds": [
+      "ep-attempt:weighted-lottery-group-requests-publication"
+    ],
+    "aims": [
+      "science"
+    ],
+    "artifactRoles": [
+      "research-output",
+      "communication"
+    ],
+    "lineageId": null,
+    "accelerationPrimitives": [
+      "adversarial-controls",
+      "assurance-vector",
+      "agent-readable-research-object"
+    ],
+    "decisionObject": {
+      "type": "other",
+      "description": "Decide whether, in Arnosti and Bonet's weighted individual lottery, every group member should request tickets for the whole group when the group's chance of success is at most about 63%, and describe the best requests above that threshold.",
+      "scope": "A single group's best response to a fixed cutoff T in the conditional model of Arnosti and Bonet; integer and real requests, member-specific cutoffs, a random cutoff with nonincreasing density, and large-group asymptotics for T > 1."
+    },
+    "bottleneckTargeted": [
+      "assurance",
+      "publication"
+    ],
+    "semanticBridge": {
+      "state": "explicit",
+      "description": "The introduction states the lottery, the conjecture, what Arnosti and Bonet proved and what is new, with the status of each result and the dependence on 2026 preprints; AI_INDEX.md maps each claim to its proof and check.",
+      "remainingRisks": [
+        "The range 3/5 < T ≤ 1 rests on unrefereed 2026 preprints.",
+        "The proofs have been checked by AI-assisted reading only.",
+        "The onset of the residue pattern and the sharpness of the critical-window constant rest on computation or remain open."
+      ]
+    },
+    "humanJudgmentGates": [
+      "Publication is authorised; scientific endorsement is not inferred.",
+      "External specialist review and independent reproduction remain open."
+    ],
+    "parentLinks": [],
+    "assuranceTarget": {
+      "dimensions": [
+        "specialistReview",
+        "independentRerun",
+        "formalVerification",
+        "priorityAssessment"
+      ],
+      "nextAction": "Have a specialist in market design or probability check Theorem 3.2 and Lemma 3.1, and follow the refereeing of the two 2026 preprints.",
+      "claimCeiling": "Written proofs: Arnosti and Bonet's conjecture with uniqueness (the range 3/5 < T ≤ 1 conditional on 2026 preprints), the failure exponent and best size above the threshold, an upper bound on the critical window, near-uniform optimisers for large groups and the random-cutoff result; one group's best response only; internal verification is not external assurance."
+    },
+    "impactClaims": [
+      {
+        "id": "weighted-lottery-group-requests-no-impact",
+        "aim": "science",
+        "outcome": "An openly inspectable proof of a market-design conjecture on group lottery requests, with replayable checks.",
+        "setting": "AI-assisted research in market design and probability",
+        "status": "NO_IMPACT_EVIDENCE",
+        "designClass": "none",
+        "comparator": "None registered.",
+        "estimand": "No research-speed or scientific-impact effect is estimated.",
+        "evidenceRefs": [],
+        "registeredDesignRef": null,
+        "independentAssessment": null
+      }
+    ]
+  }
+}
