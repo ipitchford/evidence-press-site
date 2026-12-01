@@ -81,6 +81,15 @@ const savedPalettes = require('./thumbnail-palettes');
 /* One spec per video. `hero` is raw HTML so each release can state its own
    result in its own notation. */
 const SPECS = {
+  'shifted-cyclotomic-quotient-counterexamples': {
+    palette: 'auto',
+    kicker: ['RESEARCH RELEASE · 1 DECEMBER 2026', 'COMBINATORICS · CYCLOTOMIC GENERATING FUNCTIONS'],
+    head: ['25 is not a sum', '<em>of 3, 14, 18, 20.</em>'],
+    headSize: 64,
+    sub: 'So a positivity conjecture for shifted cyclotomic quotients fails at degree 88.',
+    tag: 'UNREFEREED CANDIDATE',
+    hero: require('./shifted-cyclotomic-art').thumbnailHero()
+  },
   'fixed-weight-pooling-tail-index': {
     palette: 'auto',
     kicker: ['RESEARCH RELEASE · 1 DECEMBER 2026', 'PROBABILITY · FORECAST AGGREGATION'],
