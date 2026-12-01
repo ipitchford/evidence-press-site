@@ -2620,6 +2620,9 @@ palette['tree-log-concavity-linear-gap'] = treeGapArt.colors;
 const discEveryArt = require('./discovery-every-order-art');
 art['discovery-matrices-every-product-order'] = discEveryArt.draw;
 palette['discovery-matrices-every-product-order'] = discEveryArt.colors;
+const cachinArt = require('./cachin-renyi-art');
+art['cachin-renyi-information-combining'] = cachinArt.draw;
+palette['cachin-renyi-information-combining'] = cachinArt.colors;
 art['renyi-heat-first-failing-derivative'] = require('./renyi-first-fail-art').draw;
 palette['renyi-heat-first-failing-derivative'] = require('./renyi-first-fail-art').colors;
 art['rademacher-stop-loss-concave-comparison'] = require('./rademacher-overshoot-art').draw;
@@ -2673,6 +2676,7 @@ for (const [slug, fn] of Object.entries(art)) {
   if (slug === 'renyi-uniform-threshold-three-fifths') svg = withDescription(svg, uniThrArt.description);
   if (slug === 'tree-log-concavity-linear-gap') svg = withDescription(svg, treeGapArt.description);
   if (slug === 'discovery-matrices-every-product-order') svg = withDescription(svg, discEveryArt.description);
+  if (slug === 'cachin-renyi-information-combining') svg = withDescription(svg, cachinArt.description);
   if (slug === 'renyi-heat-first-failing-derivative') svg = withDescription(svg, require('./renyi-first-fail-art').description);
   if (slug === 'rademacher-stop-loss-concave-comparison') svg = withDescription(svg, require('./rademacher-overshoot-art').description);
   if (slug === 'best-worst-voting-approval-winners') svg = withDescription(svg, require('./best-worst-art').description);

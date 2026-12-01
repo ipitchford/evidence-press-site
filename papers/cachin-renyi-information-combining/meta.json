@@ -1,0 +1,182 @@
+{
+  "slug": "cachin-renyi-information-combining",
+  "title": "Extremal channels for binary information combining under Cachin's Rényi entropy",
+  "subtitle": "Between the convex and concave regimes, the extremes are mixtures of a symmetric channel with erasure or with perfect revelation",
+  "shortTitle": "Extremal channels for Rényi information combining",
+  "oneLine": "Between Rényi orders 1.3028 and 2, where neither classical channel argument applies, the channels that make a parity least and most uncertain under Cachin's conditional Rényi entropy are simple mixtures: a symmetric channel that is sometimes erased, and a symmetric channel that is sometimes replaced by a perfect view",
+  "abstract": "Two bits pass through two noisy channels and a decoder wants their parity. Knowing only how uncertain each channel leaves its own bit, information-combining bounds say how uncertain the parity can be, at least and at most, and which channels attain the extremes. For Shannon entropy the binary symmetric channel gives the least uncertainty and the erasure channel the most (Mrs Gerber's lemma and its upper counterpart). Hirche asked the same question for Rényi entropies of order α. For Cachin's conditional Rényi entropy everything depends on one combining function: it was known to be convex up to α = (√13 − 1)/2 ≈ 1.3028, where the classical answer holds, and concave from α = 2, where the two channels swap roles; in between the answer was open. This candidate proves that throughout the open range the least uncertainty is attained by a symmetric channel mixed with erasure and the most by a symmetric channel mixed with perfect revelation, for any number of inputs, and that the minimum is the largest of finitely many candidate values (at most five for two inputs). It also gives a complete map over all orders: the symmetric channel is the minimiser exactly up to 1.3028, the erasure channel is the maximiser exactly up to 2 log 2 ≈ 1.3863, and the roles swap exactly from 2. At order 3/2 with half a bit of uncertainty on each input, the exact minimum is 0.74826 bits, below both the erasure value 0.75 and the symmetric value 0.7504 bits. Limits: Cachin's conditional entropy only, classical side information and binary inputs; extremal values are low-dimensional optimisations, not closed formulas; maximisers are not classified; no coding-rate consequence is claimed. AI-assisted, unrefereed candidate; no external peer review, independent reproduction or formal verification is claimed.",
+  "datePublished": "2026-12-01",
+  "version": "0.1.0-candidate",
+  "authors": [
+    "Anonymous"
+  ],
+  "status": "unrefereed-candidate",
+  "math": true,
+  "keywords": [
+    "information combining",
+    "Rényi entropy",
+    "Cachin conditional entropy",
+    "Mrs Gerber's lemma",
+    "binary symmetric channel",
+    "binary erasure channel",
+    "extremal channels"
+  ],
+  "repoUrl": "https://github.com/ipitchford/cachin-renyi-information-combining",
+  "releaseUrl": "https://github.com/ipitchford/cachin-renyi-information-combining/releases/tag/v0.1.0-candidate",
+  "pdfUrl": "https://github.com/ipitchford/cachin-renyi-information-combining/releases/download/v0.1.0-candidate/cachin-renyi-information-combining-0.1.0-candidate.pdf",
+  "doi": "10.5281/zenodo.24728473",
+  "conceptDoi": "10.5281/zenodo.24728472",
+  "zenodoUrl": "https://zenodo.org/records/24728473",
+  "citeText": "Anonymous (2026). Extremal channels for binary information combining under Cachin's Rényi entropy. Version 0.1.0-candidate. Evidence Press. https://doi.org/10.5281/zenodo.24728473",
+  "evidence": "A 14-page paper with a context-first introduction, written proofs, a verification statement and an AI-use statement. A symbolic and interval-arithmetic script checks the Riccati identities, Taylor coefficients, the algebraic remainder of the quotient lemma, the closed form at order 3/2 and the expansion behind the 2 log 2 threshold, and certifies every number of the worked example by 70-digit outward interval arithmetic; it exits non-zero on failure, also under python -O. A second script gives floating-point illustrations with declared tolerances and a 320-digit table (not part of any proof). A clean release replay in optimised mode reproduced both recorded outputs byte for byte; a shifted enclosure makes the certificate fail; GitHub CI on Linux reruns both and compares the outputs.",
+  "statusDetail": "Unrefereed AI-assisted mathematical candidate with written proofs and symbolic and interval-arithmetic checks. Internal AI-assisted review: a combined Claude review panel in five roles, a line-by-line proof audit, one revision round with extensions and a re-review with a proof audit of the new proofs; none found a critical or major issue. No second-model (Astra or Codex) review ran. External specialist review, independent reproduction and formal verification have not been established.",
+  "pageStructureVersion": "2.0",
+  "pageStructureVariant": "canonical-theorem",
+  "pageStructureWaivers": [],
+  "recordMaturity": "current",
+  "grandfatheredAtSchemaVersion": null,
+  "metadataProvenance": "Prepared from the final manuscript (14 pages, with the release DOI), its programs and recorded outputs, the claim-to-output binding and the frozen release archive. The versioned GitHub and Zenodo research archives were checked against the frozen release assets on 1 December 2026.",
+  "keyResults": [
+    "Theorem 2.1 (proof): for (√13 − 1)/2 < α < 2 and two inputs, a minimiser can be chosen with each channel a mixture of one binary symmetric channel and complete erasure, and a maximiser with each channel a mixture of one binary symmetric channel and perfect revelation; optimisers are not classified.",
+    "Theorem 2.2 (proof): the same channel shapes are extremal for every number of inputs and all prescribed input entropies.",
+    "Theorem 2.3 (proof): the minimum is the largest of finitely many candidate values, at most five for two inputs; the two-input edge analysis is Kripner et al., Theorem 8.1.",
+    "Theorem 2.4 (proof): on the whole range the combining function has exactly one inflection in each argument; the symmetric channel is the minimiser exactly when α ≤ 1.3028, the erasure channel the maximiser exactly when α ≤ 2 log 2 ≈ 1.3863, and the roles swap exactly when α ≥ 2.",
+    "Certified example: at order 3/2 with half a bit on each input the exact minimum is 0.74826 bits, below the erasure value 0.75 and the symmetric value 0.7504 bits; a symmetric channel mixed with revelation gives 0.75119 bits, above both.",
+    "Scope: Cachin's conditional Rényi entropy, classical side information and binary inputs only; no coding-rate consequence is claimed."
+  ],
+  "provenance": {
+    "aiGenerated": true,
+    "aiAssisted": true,
+    "generatedBy": [
+      "AI-assisted mathematical research",
+      "AI-assisted internal review (a combined Claude review panel, proof audits and re-review)",
+      "Claude Code: publication packaging and release"
+    ],
+    "humanRole": "Publication authority only; no human research contribution inferred.",
+    "reviewStatus": "Internal AI-assisted review, not external peer review."
+  },
+  "assurance": {
+    "availability": {
+      "state": "passed",
+      "note": "The versioned research package and paper are publicly archived on GitHub and Zenodo. Provider asset parity was checked against frozen local files; availability does not establish correctness or peer review."
+    },
+    "internalReplay": {
+      "state": "passed",
+      "note": "Both scripts were rerun from a fresh copy before release in Python's optimised mode and reproduced the recorded outputs byte for byte; a shifted enclosure makes the certificate fail. GitHub CI on Linux reruns both and compares the outputs, excluding the interpreter-version field."
+    },
+    "independentRerun": {
+      "state": "not-assessed",
+      "note": "No unaffiliated rerun has been established."
+    },
+    "independentReimplementation": {
+      "state": "not-assessed",
+      "note": "No unaffiliated reimplementation has been established."
+    },
+    "formalVerification": {
+      "state": "not-assessed",
+      "note": "No proof-assistant formalisation of these results."
+    },
+    "specialistReview": {
+      "state": "not-assessed",
+      "note": "AI-assisted internal review is not external specialist review."
+    },
+    "editorialPeerReview": {
+      "state": "not-assessed",
+      "note": "No external editorial peer review."
+    },
+    "dataEnvironmentReproducibility": {
+      "state": "passed",
+      "note": "Python 3.12 with pinned sympy, mpmath, numpy and scipy; the local replay recorded CPython 3.12.11 and CI ran on Linux with Python 3.12. Not a locked container."
+    }
+  },
+  "relatedWorks": [
+    {
+      "citation": "Hirche (2020), Rényi Bounds on Information Combining",
+      "url": "https://doi.org/10.1109/ISIT44484.2020.9174256"
+    },
+    {
+      "citation": "Hirche, Guan and Tomamichel (2023), Chain Rules for Rényi Information Combining",
+      "url": "https://doi.org/10.1109/ISIT54713.2023.10206941"
+    },
+    {
+      "citation": "Kim and Sanders (2010), Monogamy of multi-qubit entanglement using Rényi entropy",
+      "url": "https://doi.org/10.1088/1751-8113/43/44/445305"
+    },
+    {
+      "citation": "Song et al. (2019), Polygamy relation for the Rényi-α entanglement of assistance in multi-qubit systems",
+      "url": "https://doi.org/10.1007/s11128-018-2143-z"
+    },
+    {
+      "citation": "Wyner and Ziv (1973), A theorem on the entropy of certain binary sequences and applications, I",
+      "url": "https://doi.org/10.1109/TIT.1973.1055107"
+    }
+  ],
+  "operatingModel": {
+    "version": "1.0",
+    "workId": "ep-work:cachin-renyi-information-combining",
+    "attemptIds": [
+      "ep-attempt:cachin-renyi-information-combining-publication"
+    ],
+    "aims": [
+      "science"
+    ],
+    "artifactRoles": [
+      "research-output",
+      "communication"
+    ],
+    "lineageId": null,
+    "accelerationPrimitives": [
+      "adversarial-controls",
+      "assurance-vector",
+      "agent-readable-research-object"
+    ],
+    "decisionObject": {
+      "type": "other",
+      "description": "Decide which channels attain the least and largest parity uncertainty under Cachin's conditional Rényi entropy in the range of orders where the combining function is neither convex nor concave.",
+      "scope": "Cachin's conditional Rényi entropy, binary inputs with classical side information, every order; maximisers not classified."
+    },
+    "bottleneckTargeted": [
+      "assurance",
+      "publication"
+    ],
+    "semanticBridge": {
+      "state": "explicit",
+      "description": "The introduction states Hirche's question, what was known about convexity and concavity, and what is new with the status of each result; AI_INDEX.md maps each claim to its proof and check.",
+      "remainingRisks": [
+        "The proofs have been checked by AI-assisted reading only.",
+        "The maximisers are not classified.",
+        "Extremal values are optimisations, not closed formulas."
+      ]
+    },
+    "humanJudgmentGates": [
+      "Publication is authorised; scientific endorsement is not inferred.",
+      "External specialist review and independent reproduction remain open."
+    ],
+    "parentLinks": [],
+    "assuranceTarget": {
+      "dimensions": [
+        "specialistReview",
+        "independentRerun",
+        "formalVerification",
+        "priorityAssessment"
+      ],
+      "nextAction": "Have an information theorist check the quotient lemma and the averaging theorem.",
+      "claimCeiling": "Written proofs with symbolic and interval-arithmetic checks of the extremal channel shapes and phase diagram for Cachin's conditional Rényi entropy; internal verification is not external assurance."
+    },
+    "impactClaims": [
+      {
+        "id": "cachin-renyi-information-combining-no-impact",
+        "aim": "science",
+        "outcome": "An openly inspectable answer to an open case of Rényi information combining, with replayable checks.",
+        "setting": "AI-assisted research in information theory",
+        "status": "NO_IMPACT_EVIDENCE",
+        "designClass": "none",
+        "comparator": "None registered.",
+        "estimand": "No research-speed or scientific-impact effect is estimated.",
+        "evidenceRefs": [],
+        "registeredDesignRef": null,
+        "independentAssessment": null
+      }
+    ]
+  }
+}

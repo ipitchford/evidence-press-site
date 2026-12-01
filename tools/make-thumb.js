@@ -135,6 +135,15 @@ const SPECS = {
     tag: 'UNREFEREED CANDIDATE',
     hero: require('./null-cone-clock-art').thumbnailHero()
   },
+  'cachin-renyi-information-combining': {
+    palette: 'auto',
+    kicker: ['RESEARCH RELEASE · 1 DECEMBER 2026', 'INFORMATION THEORY · RÉNYI ENTROPY'],
+    head: ['Who wins at each', '<em>Rényi order?</em>'],
+    headSize: 66,
+    sub: 'The channels that make a parity least and most uncertain, mapped over every order.',
+    tag: 'UNREFEREED CANDIDATE',
+    hero: require('./cachin-renyi-art').thumbnailHero()
+  },
   'discovery-matrices-every-product-order': {
     palette: 'auto',
     kicker: ['RESEARCH RELEASE · 1 DECEMBER 2026', 'STATISTICS · E-VALUES · ALGORITHMS'],
