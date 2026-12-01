@@ -135,6 +135,15 @@ const SPECS = {
     tag: 'UNREFEREED CANDIDATE',
     hero: require('./null-cone-clock-art').thumbnailHero()
   },
+  'renyi-uniform-threshold-three-fifths': {
+    palette: 'auto',
+    kicker: ['RESEARCH RELEASE · 1 DECEMBER 2026', 'ENTROPY INEQUALITIES · PROBABILITY'],
+    head: ['Uniform wins', '<em>up to order 3/5.</em>'],
+    headSize: 64,
+    sub: 'The least Rényi entropy for a given variance among log-concave densities, with an exact certificate.',
+    tag: 'UNREFEREED CANDIDATE',
+    hero: require('./uniform-threshold-art').thumbnailHero()
+  },
   'renyi-heat-first-failing-derivative': {
     palette: "auto",
     kicker: ["RESEARCH RELEASE · 26 NOVEMBER 2026","INFORMATION THEORY · HEAT FLOW"],

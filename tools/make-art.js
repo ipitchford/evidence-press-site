@@ -2611,6 +2611,9 @@ palette['normalised-distance-laplacian-arithmetic-gap'] = distGapArt.colors;
 const rankConcArt = require('./rank-concordance-intervals-art');
 art['order-statistic-rank-concordance-shifted-strips'] = rankConcArt.draw;
 palette['order-statistic-rank-concordance-shifted-strips'] = rankConcArt.colors;
+const uniThrArt = require('./uniform-threshold-art');
+art['renyi-uniform-threshold-three-fifths'] = uniThrArt.draw;
+palette['renyi-uniform-threshold-three-fifths'] = uniThrArt.colors;
 art['renyi-heat-first-failing-derivative'] = require('./renyi-first-fail-art').draw;
 palette['renyi-heat-first-failing-derivative'] = require('./renyi-first-fail-art').colors;
 art['rademacher-stop-loss-concave-comparison'] = require('./rademacher-overshoot-art').draw;
@@ -2661,6 +2664,7 @@ for (const [slug, fn] of Object.entries(art)) {
   if (slug === 'weighted-lottery-group-requests') svg = withDescription(svg, lotteryArt.description);
   if (slug === 'normalised-distance-laplacian-arithmetic-gap') svg = withDescription(svg, distGapArt.description);
   if (slug === 'order-statistic-rank-concordance-shifted-strips') svg = withDescription(svg, rankConcArt.description);
+  if (slug === 'renyi-uniform-threshold-three-fifths') svg = withDescription(svg, uniThrArt.description);
   if (slug === 'renyi-heat-first-failing-derivative') svg = withDescription(svg, require('./renyi-first-fail-art').description);
   if (slug === 'rademacher-stop-loss-concave-comparison') svg = withDescription(svg, require('./rademacher-overshoot-art').description);
   if (slug === 'best-worst-voting-approval-winners') svg = withDescription(svg, require('./best-worst-art').description);
