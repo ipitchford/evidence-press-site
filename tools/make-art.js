@@ -2626,6 +2626,9 @@ palette['cachin-renyi-information-combining'] = cachinArt.colors;
 const absStableArt = require('./absolute-stable-art');
 art['absolute-stable-portfolio-crossings'] = absStableArt.draw;
 palette['absolute-stable-portfolio-crossings'] = absStableArt.colors;
+const renyiGrowthArt = require('./renyi-entropy-growth-art');
+art['renyi-entropy-growth-exponential-transition'] = renyiGrowthArt.draw;
+palette['renyi-entropy-growth-exponential-transition'] = renyiGrowthArt.colors;
 art['renyi-heat-first-failing-derivative'] = require('./renyi-first-fail-art').draw;
 palette['renyi-heat-first-failing-derivative'] = require('./renyi-first-fail-art').colors;
 art['rademacher-stop-loss-concave-comparison'] = require('./rademacher-overshoot-art').draw;
@@ -2681,6 +2684,7 @@ for (const [slug, fn] of Object.entries(art)) {
   if (slug === 'discovery-matrices-every-product-order') svg = withDescription(svg, discEveryArt.description);
   if (slug === 'cachin-renyi-information-combining') svg = withDescription(svg, cachinArt.description);
   if (slug === 'absolute-stable-portfolio-crossings') svg = withDescription(svg, absStableArt.description);
+  if (slug === 'renyi-entropy-growth-exponential-transition') svg = withDescription(svg, renyiGrowthArt.description);
   if (slug === 'renyi-heat-first-failing-derivative') svg = withDescription(svg, require('./renyi-first-fail-art').description);
   if (slug === 'rademacher-stop-loss-concave-comparison') svg = withDescription(svg, require('./rademacher-overshoot-art').description);
   if (slug === 'best-worst-voting-approval-winners') svg = withDescription(svg, require('./best-worst-art').description);

@@ -135,6 +135,15 @@ const SPECS = {
     tag: 'UNREFEREED CANDIDATE',
     hero: require('./null-cone-clock-art').thumbnailHero()
   },
+  'renyi-entropy-growth-exponential-transition': {
+    palette: 'auto',
+    kicker: ['RESEARCH RELEASE · 1 DECEMBER 2026', 'PROBABILITY · RÉNYI ENTROPY'],
+    head: ['Order one is the', '<em>tipping point</em>'],
+    headSize: 60,
+    sub: 'Above Rényi order one the exponential cannot be locally improved; below it a far-out kink always wins.',
+    tag: 'UNREFEREED CANDIDATE',
+    hero: require('./renyi-entropy-growth-art').thumbnailHero()
+  },
   'absolute-stable-portfolio-crossings': {
     palette: 'auto',
     kicker: ['RESEARCH RELEASE · 1 DECEMBER 2026', 'PROBABILITY · HEAVY-TAILED RISK'],
