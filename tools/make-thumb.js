@@ -81,6 +81,15 @@ const savedPalettes = require('./thumbnail-palettes');
 /* One spec per video. `hero` is raw HTML so each release can state its own
    result in its own notation. */
 const SPECS = {
+  'fixed-weight-pooling-tail-index': {
+    palette: 'auto',
+    kicker: ['RESEARCH RELEASE · 1 DECEMBER 2026', 'PROBABILITY · FORECAST AGGREGATION'],
+    head: ['Exact averaging', '<em>needs a heavy tail.</em>'],
+    headSize: 64,
+    sub: 'A fixed-weight average of calibrated forecasts can be exactly Bayesian only on heavy-tailed scales.',
+    tag: 'UNREFEREED CANDIDATE',
+    hero: require('./fixed-weight-pooling-art').thumbnailHero()
+  },
   'null-cone-clock-uv-obstructions': {
     palette: 'auto',
     kicker: ['RESEARCH RELEASE · 26 NOVEMBER 2026', 'QUANTUM GRAVITY · NULL CONES'],

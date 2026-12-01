@@ -1,0 +1,200 @@
+{
+  "slug": "fixed-weight-pooling-tail-index",
+  "title": "Fixed-weight pooling of calibrated binary forecasts: a tail-index threshold",
+  "subtitle": "When can a weighted average of calibrated probabilities be the exact Bayesian posterior?",
+  "shortTitle": "When averaging calibrated forecasts can be exactly Bayesian",
+  "oneLine": "A fixed-weight average of calibrated probability forecasts on a transformed scale can be the exact Bayesian posterior while the forecasters disagree, but only on heavy-tailed scales: on Student-t and deformed log-odds scales exactly when the weights satisfy Σ aᵢ^ν > 1; log-odds and probit averaging never can",
+  "abstract": "Several forecasters give probabilities for the same event, and each is calibrated: an event reported to have probability x happens with frequency x. The most common pooling rules average the reports with fixed weights on some scale, such as probabilities, log-odds or probit. Dawid, DeGroot and Mortera conjectured in 1995 that such a rule without a constant term can be the exact posterior only if one forecaster is redundant, and that the forecasters and the prior cannot all receive positive weight; for weights summing to one the first conjecture was later endorsed and proved for finite probability spaces (Zhang). This candidate shows that both conjectures fail on countable spaces, with explicit rational examples (forecasts 1/2, 13/14, 97/98, …), and finds exactly when they fail. Writing the pool as g(Z) = Σ aᵢ g(Xᵢ) + β g(π) with β = 1 − Σ aᵢ ≥ 0, for Student-t quantile scales with ν degrees of freedom and Kaniadakis deformed log-odds scales with ν = 1/κ, calibrated forecasters can disagree under the pool if and only if Σ aᵢ^ν > 1; two forecasters can then attain any prior with a joint report density positive almost everywhere. Log-odds and probit scales never allow disagreement. For two forecasters with positive prior weight on general regular scales the lighter tail decides; on bounded scales an Osgood integral gives a sharp regularity boundary and a quantitative bound controls approximate coherence; and one smooth rule is compatible with every prior, so the prior cannot be read off a pooling rule. The positive results are existence results for constructed information structures, not advice for pooling a particular panel. AI-assisted, unrefereed candidate; no external peer review, independent reproduction or formal verification is claimed.",
+  "datePublished": "2026-12-01",
+  "version": "0.1.0-candidate",
+  "authors": [
+    "Anonymous"
+  ],
+  "status": "unrefereed-candidate",
+  "math": true,
+  "keywords": [
+    "forecast aggregation",
+    "opinion pooling",
+    "calibration",
+    "Bayesian posterior",
+    "quasi-arithmetic means",
+    "heavy tails",
+    "Student t distribution",
+    "Kaniadakis logarithm"
+  ],
+  "repoUrl": "https://github.com/ipitchford/fixed-weight-pooling-tail-index",
+  "releaseUrl": "https://github.com/ipitchford/fixed-weight-pooling-tail-index/releases/tag/v0.1.0-candidate",
+  "pdfUrl": "https://github.com/ipitchford/fixed-weight-pooling-tail-index/releases/download/v0.1.0-candidate/fixed-weight-pooling-tail-index-0.1.0-candidate.pdf",
+  "doi": "10.5281/zenodo.24723255",
+  "conceptDoi": "10.5281/zenodo.24723254",
+  "zenodoUrl": "https://zenodo.org/records/24723255",
+  "citeText": "Anonymous (2026). Fixed-weight pooling of calibrated binary forecasts: a tail-index threshold. Version 0.1.0-candidate. Evidence Press. https://doi.org/10.5281/zenodo.24723255",
+  "evidence": "A 19-page paper with a context-first introduction, written proofs of all theorems and propositions, open problems and an AI-use statement (Section 9). Three Python scripts: exact rational checks of the countable examples and the fixed-point example (873 checks), high-precision checks of tail mass ratios and the constructions of Theorem 8.2 (84 checks, mpmath, numpy, scipy), and tail-curvature, cutoff-inequality and constant checks on grids (869 checks). Every check exits with status 1 on failure, also under python -O. The computations are checks; no proof depends on them. A clean release replay in optimised mode reproduced all three JSON outputs byte for byte; changing an expected exact value makes the exact checks fail. Linux CI reruns all three scripts byte for byte with a negative control.",
+  "statusDetail": "Unrefereed AI-assisted mathematical candidate with written proofs and computational checks. Internal AI-assisted review: a Claude review panel, a methodology review, a line-by-line proof audit, one revision round and a Claude re-review. No second-model (Astra or Codex) review ran. External specialist review, independent reproduction and formal verification have not been established.",
+  "pageStructureVersion": "2.0",
+  "pageStructureVariant": "canonical-theorem",
+  "pageStructureWaivers": [],
+  "recordMaturity": "current",
+  "grandfatheredAtSchemaVersion": null,
+  "metadataProvenance": "Prepared from the final manuscript (19 pages, with the release DOI), its scripts and recorded outputs, the claim-to-output binding and the frozen release archive. The versioned GitHub and Zenodo research archives were checked against the frozen release assets on 1 December 2026.",
+  "keyResults": [
+    "Examples 3.1–3.2 and Proposition 3.3 (proof, exact checks): explicit countable laws with rational forecasts 1/2, 13/14, 97/98, … in which two calibrated forecasters always disagree and an equal-weight pool is exact (E|X₁ − X₂| = 3/13); every positive coefficient triple summing to one is attained, refuting the normalised extraneous-expert and three-coefficient conjectures on countable spaces.",
+    "Theorem 1.1 (proof, central result): for Student-t links with ν degrees of freedom and Kaniadakis links with ν = 1/κ, a compatible law exists iff Σ aᵢ^ν > 1, for every m ≥ 2 and prior weight β ≥ 0; with β = 0 this means ν < 1; never for logit or probit.",
+    "Prior weight: with equal forecaster weights the critical prior weight is 1 − m^(1−1/ν); at ν = 1/2 it is one half for two forecasters and three quarters for four.",
+    "Theorem 6.1 (proof): for two forecasters with positive prior weight and general regular links, the lighter tail decides.",
+    "Theorems 7.1–7.2 (proof): on bounded scales an Osgood condition gives a sharp regularity boundary for forced consensus, and an inequality bounds disagreement under approximate coherence.",
+    "Proposition 8.1 and Theorem 8.2 (proof): the prior is not identified by the pooling rule; one analytic rule with a single interior diagonal fixed point (about 0.8049) is compatible with every prior.",
+    "Scope: existence results for constructed information structures with forecasts close to 0 and 1; not advice for pooling a real panel. Densities for three or more forecasters and general links with zero prior weight remain open."
+  ],
+  "provenance": {
+    "aiGenerated": true,
+    "aiAssisted": true,
+    "generatedBy": [
+      "AI-assisted mathematical research",
+      "AI-assisted internal review (a Claude review panel, methodology review, proof audit and re-review)",
+      "Claude Code: publication packaging and release"
+    ],
+    "humanRole": "Publication authority only; no human research contribution inferred.",
+    "reviewStatus": "Internal AI-assisted review, not external peer review."
+  },
+  "assurance": {
+    "availability": {
+      "state": "passed",
+      "note": "The versioned research package and paper are publicly archived on GitHub and Zenodo. Provider asset parity was checked against frozen local files; availability does not establish correctness or peer review."
+    },
+    "internalReplay": {
+      "state": "passed",
+      "note": "All three scripts were rerun from a fresh copy in Python's optimised mode before release and reproduced the shipped JSON outputs byte for byte; changing an expected exact value makes the checks fail. GitHub CI on Linux reruns all three scripts byte for byte with a negative control."
+    },
+    "independentRerun": {
+      "state": "not-assessed",
+      "note": "No unaffiliated rerun has been established."
+    },
+    "independentReimplementation": {
+      "state": "not-assessed",
+      "note": "No unaffiliated reimplementation has been established."
+    },
+    "formalVerification": {
+      "state": "not-assessed",
+      "note": "No proof-assistant formalisation."
+    },
+    "specialistReview": {
+      "state": "not-assessed",
+      "note": "AI-assisted internal review is not external specialist review."
+    },
+    "editorialPeerReview": {
+      "state": "not-assessed",
+      "note": "No external editorial peer review."
+    },
+    "dataEnvironmentReproducibility": {
+      "state": "passed",
+      "note": "Exact rational checks use the standard library; the other scripts use mpmath 1.3.0, numpy 2.3.5 and scipy 1.17.0; replayed with CPython 3.14.7 and 3.12.11. Not a locked container."
+    }
+  },
+  "relatedWorks": [
+    {
+      "citation": "Dawid, A. P., DeGroot, M. H. and Mortera, J. (1995). Coherent combination of experts' opinions (with discussion). Test, 4(2), 263–313.",
+      "url": "https://doi.org/10.1007/BF02562628"
+    },
+    {
+      "citation": "Ranjan, R. and Gneiting, T. (2010). Combining probability forecasts. Journal of the Royal Statistical Society Series B, 72(1), 71–91.",
+      "url": "https://doi.org/10.1111/j.1467-9868.2009.00726.x"
+    },
+    {
+      "citation": "Gneiting, T. and Ranjan, R. (2013). Combining predictive distributions. Electronic Journal of Statistics, 7, 1747–1782.",
+      "url": "https://doi.org/10.1214/13-EJS823"
+    },
+    {
+      "citation": "Zhang, S. (2026). Coherent combination of experts' opinions: another impossibility result. Theory and Decision, 100(2), 451–478.",
+      "url": "https://doi.org/10.1007/s11238-025-10092-6"
+    },
+    {
+      "citation": "Weatherson, B. (2026). Deference and infinite frames. The Australasian Journal of Logic, 23(2), 91–108.",
+      "url": "https://doi.org/10.26686/ajl.v23i2.9691"
+    },
+    {
+      "citation": "Arieli, I., Babichenko, Y., Sandomirskiy, F. and Tamuz, O. (2021). Feasible joint posterior beliefs. Journal of Political Economy, 129(9), 2546–2594.",
+      "url": "https://doi.org/10.1086/714993"
+    },
+    {
+      "citation": "Neyman, E. and Roughgarden, T. (2023). From proper scoring rules to max-min optimal forecast aggregation. Operations Research, 71(6), 2175–2195.",
+      "url": "https://doi.org/10.1287/opre.2022.2414"
+    },
+    {
+      "citation": "Kaniadakis, G. and Scarfone, A. M. (2002). A new one-parameter deformation of the exponential function. Physica A, 305(1–2), 69–75.",
+      "url": "https://doi.org/10.1016/S0378-4371(01)00642-2"
+    },
+    {
+      "citation": "Laha, N., Miao, Z. and Wellner, J. A. (2021). Bi-s*-concave distributions. Journal of Statistical Planning and Inference, 215, 127–157.",
+      "url": "https://doi.org/10.1016/j.jspi.2021.03.001"
+    }
+  ],
+  "operatingModel": {
+    "version": "1.0",
+    "workId": "ep-work:fixed-weight-pooling-tail-index",
+    "attemptIds": [
+      "ep-attempt:fixed-weight-pooling-tail-index-publication"
+    ],
+    "aims": [
+      "science"
+    ],
+    "artifactRoles": [
+      "research-output",
+      "communication"
+    ],
+    "lineageId": null,
+    "accelerationPrimitives": [
+      "adversarial-controls",
+      "assurance-vector",
+      "agent-readable-research-object"
+    ],
+    "decisionObject": {
+      "type": "other",
+      "description": "Decide when a fixed-weight average of calibrated binary forecasts on a transformed scale can equal the exact Bayesian posterior while the forecasters disagree.",
+      "scope": "Quasi-arithmetic pools g(Z) = Σ aᵢ g(Xᵢ) + β g(π) with positive weights and β ≥ 0; Student-t and Kaniadakis links in full, general links for two forecasters with positive prior weight, bounded links, and identification of the prior."
+    },
+    "bottleneckTargeted": [
+      "assurance",
+      "publication"
+    ],
+    "semanticBridge": {
+      "state": "explicit",
+      "description": "The introduction states the question, what was known (including the exact form of the 1995 conjectures), what is new with the status of each result; AI_INDEX.md maps each claim to its proof and check.",
+      "remainingRisks": [
+        "The literature search of limited scope is not exhaustive priority certification; some papers on deference and extremizing were not obtained.",
+        "The proofs have been checked by AI-assisted reading only.",
+        "The scripts check examples, constants and inequalities on grids, not the theorems."
+      ]
+    },
+    "humanJudgmentGates": [
+      "Publication is authorised; scientific endorsement is not inferred.",
+      "External specialist review and independent reproduction remain open."
+    ],
+    "parentLinks": [],
+    "assuranceTarget": {
+      "dimensions": [
+        "specialistReview",
+        "independentRerun",
+        "formalVerification",
+        "priorityAssessment"
+      ],
+      "nextAction": "Have a specialist in forecast aggregation or probability check Theorem 1.1, Theorem 4.3 and Theorem 6.1, and confirm the priority statements against the opinion-pooling literature.",
+      "claimCeiling": "Written proofs: countable counterexamples to the normalised extraneous-expert and three-coefficient conjectures; the tail-index criterion Σ aᵢ^ν > 1 for Student-t and Kaniadakis links; the lighter-tail theorem for two forecasters; the Osgood threshold on bounded links; nonidentification of the prior. Existence results for constructed information structures, not pooling advice; internal verification is not external assurance."
+    },
+    "impactClaims": [
+      {
+        "id": "fixed-weight-pooling-tail-index-no-impact",
+        "aim": "science",
+        "outcome": "An openly inspectable classification of when fixed-weight pooling of calibrated forecasts can be exactly Bayesian, with replayable checks.",
+        "setting": "AI-assisted research on forecast aggregation",
+        "status": "NO_IMPACT_EVIDENCE",
+        "designClass": "none",
+        "comparator": "None registered.",
+        "estimand": "No research-speed or scientific-impact effect is estimated.",
+        "evidenceRefs": [],
+        "registeredDesignRef": null,
+        "independentAssessment": null
+      }
+    ]
+  }
+}
