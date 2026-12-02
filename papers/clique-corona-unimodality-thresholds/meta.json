@@ -1,0 +1,216 @@
+{
+  "slug": "clique-corona-unimodality-thresholds",
+  "title": "How large must the private cliques be? Sharp orders for unimodality and log-concavity of clique corona independence polynomials",
+  "subtitle": "Unimodality needs cliques of order n^(1/3), log-concavity of order n^(1/2)",
+  "shortTitle": "How large must the private cliques be?",
+  "oneLine": "Give every node of an n-node network a private clique of p extra nodes and count the independent sets by size; this candidate proves that the counts are guaranteed to have a single peak exactly when p is of order the cube root of n, and to be log-concave exactly when p is of order the square root of n, with one critical scale explaining both and a 1,968-node base whose leaf corona is not unimodal",
+  "abstract": "Attach a private clique of order p to every vertex of an n-vertex graph G. The resulting clique corona G∘K_p is a well-covered graph, and Hoang, Levit, Mandrescu and Pham proved that its independent-set counts are unimodal once p ≥ 2 and (p+1)(p+2) ≥ n+1 and log-concave once p ≥ n²/(4(n+1)). They asked which conditions guarantee these properties. This candidate answers the extremal version for clique coronas: over all n-vertex bases, the least clique order that forces unimodality is of order n^(1/3), and the least that forces log-concavity is of order n^(1/2). Every corona is unimodal if 4p(p+1)² ≥ n and log-concave if 16p(p+1)(n+1) ≥ n²; connected cograph bases fail once n ≥ 2²⁰ p(p+1)² and n ≥ 2²² p² respectively. Both orders come from one statement about the activity-weighted counts: at activity z the critical base order is, up to absolute factors, H = p²(1+pz)²/(pz). The upper bound uses a new second-difference estimate for averages over random induced subgraphs; the lower bound joins two disjoint unions of cliques with equal partition functions but different mean occupancies. There are at most about pn/(2H) strict peaks, and the number of well-separated peaks is unbounded for every fixed p. Exact integer checks include a 1,968-vertex base whose leaf corona is not unimodal, slightly smaller than Baker's 4,074-vertex example. The constants are far from tight and only equal clique sizes are treated. AI-assisted, unrefereed candidate; no external peer review, independent reproduction or formal verification is claimed.",
+  "datePublished": "2026-12-02",
+  "version": "0.1.0-candidate",
+  "authors": [
+    "Anonymous"
+  ],
+  "status": "unrefereed-candidate",
+  "math": true,
+  "keywords": [
+    "independence polynomial",
+    "clique corona",
+    "unimodality",
+    "log-concavity",
+    "well-covered graphs",
+    "Levit–Mandrescu conjecture",
+    "hard-core model",
+    "cographs"
+  ],
+  "repoUrl": "https://github.com/ipitchford/clique-corona-unimodality-thresholds",
+  "releaseUrl": "https://github.com/ipitchford/clique-corona-unimodality-thresholds/releases/tag/v0.1.0-candidate",
+  "pdfUrl": "https://github.com/ipitchford/clique-corona-unimodality-thresholds/releases/download/v0.1.0-candidate/clique-corona-unimodality-thresholds-0.1.0-candidate.pdf",
+  "doi": "10.5281/zenodo.24733843",
+  "conceptDoi": "10.5281/zenodo.24733842",
+  "zenodoUrl": "https://zenodo.org/records/24733843",
+  "citeText": "Anonymous (2026). How large must the private cliques be? Sharp orders for unimodality and log-concavity of clique corona independence polynomials. Version 0.1.0-candidate. Evidence Press. https://doi.org/10.5281/zenodo.24733843",
+  "evidence": "An 11-page paper with a context-first introduction, written proofs, a figure and an AI-use statement. A standard-library Python script (code/verify.py) uses only integers and fractions to check every number in Section 6 and the constants of Section 4: the averaging identity and the second-difference lemma on all 3,297 labelled small cases, the p = 2 two-hump example (strict maxima at 31,500 and 31,733, strict minimum at 31,616), Baker's base with its valley at 1,095 and the witnesses for p = 1, 2, 3. It does not rely on assert and exits 1 on a failed check, also under python -O; a negative control (a false expected valley) makes it fail. A clean release replay under CPython 3.12.11 and 3.14.7 reproduced the shipped output byte for byte; GitHub CI on Linux reruns the script, the exact output comparison and the negative controls. The asymptotic theorems rest on the written proofs.",
+  "statusDetail": "Unrefereed AI-assisted mathematical candidate with written proofs and exact computational checks. Internal AI-assisted review: a Claude review panel in five roles, the lead's proof audit, one revision round with extensions, and a verification re-review with a proof audit of the new proofs. No second-model (Astra or Codex) review ran. External specialist review, independent reproduction and formal verification have not been established.",
+  "pageStructureVersion": "2.0",
+  "pageStructureVariant": "canonical-theorem",
+  "pageStructureWaivers": [],
+  "recordMaturity": "current",
+  "grandfatheredAtSchemaVersion": null,
+  "metadataProvenance": "Prepared from the final manuscript (11 pages, with the release DOI), its script and recorded output, the claim-to-output binding and the frozen release archive. The versioned GitHub and Zenodo research archives were checked against the frozen release assets on 2 December 2026.",
+  "keyResults": [
+    "Theorem 1 (proof): if n ≤ (1+1/p)H(p,z) with H(p,z) = p²(1+pz)²/(pz), every tilted sequence (s_k z^k) of a clique corona G∘K_p is unimodal; if n ≥ 2²⁰ H(p,z), some connected cograph base of order n gives a tilted sequence that is not unimodal.",
+    "Corollary 2 (proof): every G∘K_p is unimodal if n ≤ 4p(p+1)² and log-concave if n² ≤ 16p(p+1)(n+1); connected cograph counterexamples exist once n ≥ 2²⁰ p(p+1)² and n ≥ 2²² p². So the least forcing clique order is of order n^(1/3) for unimodality and n^(1/2) for log-concavity.",
+    "Lemma 7 (proof): for any hereditary family the averages F_k over k-sets satisfy F_k F_{k+2}/F_{k+1}² ≤ 1 + 1/(4p(p+1)); the second-difference bound is new.",
+    "Proposition 3 and Corollary 4 (proof): at most p(n+1)/(2H) + 3/2 strict local maxima; for every fixed p and ℓ ≥ 2, connected cograph bases give ℓ well-separated local maxima.",
+    "Exact computation: the p = 2 base 6144K_3 ∨ 3072K_9 (corona 138,240 vertices) has strict maxima at 31,500 and 31,733 and a strict minimum at 31,616; screened witnesses at z = 1 have bases of 1,968 (p = 1, leaf corona on 3,936 vertices), 6,623 (p = 2) and 15,184 (p = 3) vertices.",
+    "Scope: the constants are far from tight (proved range for n/H from about 1 to 2²⁰; observed failures near 300 to 510 H at z = 1); the witness family is screened and not exhaustive, so the least failing base is open; the peak count is open; only equal clique sizes are treated."
+  ],
+  "provenance": {
+    "aiGenerated": true,
+    "aiAssisted": true,
+    "generatedBy": [
+      "AI-assisted mathematical research",
+      "AI-assisted internal review (a Claude review panel, proof audits and re-review)",
+      "Claude Code: publication packaging and release"
+    ],
+    "humanRole": "Publication authority only; no human research contribution inferred.",
+    "reviewStatus": "Internal AI-assisted review, not external peer review."
+  },
+  "assurance": {
+    "availability": {
+      "state": "passed",
+      "note": "The versioned research package and paper are publicly archived on GitHub and Zenodo. Provider asset parity was checked against frozen local files by full download; availability does not establish correctness or peer review."
+    },
+    "internalReplay": {
+      "state": "passed",
+      "note": "code/verify.py was rerun from a fresh copy before release in optimised mode under CPython 3.12.11 and 3.14.7; the output was byte-identical to the shipped file. A negative control (a false expected valley) makes it fail. GitHub CI on Linux (CPython 3.12) reruns the script, the exact output comparison and the negative controls."
+    },
+    "independentRerun": {
+      "state": "not-assessed",
+      "note": "No unaffiliated rerun has been established."
+    },
+    "independentReimplementation": {
+      "state": "not-assessed",
+      "note": "No unaffiliated reimplementation has been established."
+    },
+    "formalVerification": {
+      "state": "not-assessed",
+      "note": "No proof-assistant formalisation of these results."
+    },
+    "specialistReview": {
+      "state": "not-assessed",
+      "note": "AI-assisted internal review is not external specialist review."
+    },
+    "editorialPeerReview": {
+      "state": "not-assessed",
+      "note": "No external editorial peer review."
+    },
+    "dataEnvironmentReproducibility": {
+      "state": "passed",
+      "note": "verify.py needs only the Python standard library; screen.py and figure.py pin numpy, scipy and matplotlib in requirements.txt. Local replay used CPython 3.12.11 and 3.14.7; CI ran on Linux with CPython 3.12. Not a locked container."
+    }
+  },
+  "relatedWorks": [
+    {
+      "citation": "Hoang, Levit, Mandrescu and Pham (2026), Log-concavity of the independence polynomials of W_p graphs. Discrete Mathematics 349(8), 115109. Proves the log-concavity condition sharpened here; source of the Theorem 4.2(iii) ratio bounds and Problem 4.1.",
+      "url": "https://doi.org/10.1016/j.disc.2026.115109"
+    },
+    {
+      "citation": "Hoang, Levit, Mandrescu and Pham (2026), Unimodality of the independence polynomial of clique corona graphs. Ars Mathematica Contemporanea. Proves the unimodality condition sharpened here.",
+      "url": "https://doi.org/10.26493/1855-3974.3383.3c7"
+    },
+    {
+      "citation": "Levit and Mandrescu (2017), On clique corona graphs – a short survey. Matemática Contemporânea 45, 68–76. States the leaf-corona conjecture and the corona formula.",
+      "url": "https://doi.org/10.21711/231766362017/rmc458"
+    },
+    {
+      "citation": "Baker (2026), Levit–Mandrescu counterexample. Non-archival public post announcing a 4,074-vertex leaf corona that is not unimodal; the same join-of-clique-unions device.",
+      "url": "https://www.linkedin.com/posts/tesuji_levit-mandrescu-counterexample-activity-7487528446403768320-b1pc",
+      "pageOnly": true,
+      "pageOnlyReason": "Cited in the manuscript bibliography as a non-archival public post without a DOI; linked to the cited URL, so the DOI gate does not apply."
+    },
+    {
+      "citation": "Zhu (2016), Clique cover products and unimodality of independence polynomials. Discrete Applied Mathematics 206, 172–180. A log-concave base gives log-concave coronas.",
+      "url": "https://doi.org/10.1016/j.dam.2016.01.030"
+    },
+    {
+      "citation": "Levit (2026), Variance bounds and strict log-concavity for forest coronas. arXiv:2610.41102.",
+      "url": "https://arxiv.org/abs/2610.41102",
+      "pageOnly": true,
+      "pageOnlyReason": "Cited in the manuscript bibliography as an arXiv preprint without a DOI; linked to the cited arXiv record, so the DOI gate does not apply."
+    },
+    {
+      "citation": "Cutler and Pebody (2017), Maximal-clique partitions and the Roller Coaster Conjecture. Journal of Combinatorial Theory, Series A 145, 25–35.",
+      "url": "https://doi.org/10.1016/j.jcta.2016.06.019"
+    },
+    {
+      "citation": "Metriq PRISM Laboratory (2026), A weighted Roller-Coaster theorem for W_p graphs. Preprint MF-PRISM-MATH-2026-11, version 1.1.",
+      "url": "https://prism.metriq.org/papers/math-2026-11/",
+      "pageOnly": true,
+      "pageOnlyReason": "Cited in the manuscript bibliography by URL; its DOI is only reserved, so the DOI gate does not apply."
+    },
+    {
+      "citation": "Pereyra (2026), The 2-quasi-regularizability conjecture and independence polynomials of W_p graphs. arXiv:2605.14076.",
+      "url": "https://arxiv.org/abs/2605.14076",
+      "pageOnly": true,
+      "pageOnlyReason": "Cited in the manuscript bibliography as an arXiv preprint without a DOI; linked to the cited arXiv record, so the DOI gate does not apply."
+    }
+  ],
+  "operatingModel": {
+    "version": "1.0",
+    "workId": "ep-work:clique-corona-unimodality-thresholds",
+    "attemptIds": [
+      "ep-attempt:clique-corona-unimodality-thresholds-publication"
+    ],
+    "aims": [
+      "science"
+    ],
+    "artifactRoles": [
+      "research-output",
+      "communication"
+    ],
+    "lineageId": null,
+    "accelerationPrimitives": [
+      "adversarial-controls",
+      "assurance-vector",
+      "agent-readable-research-object"
+    ],
+    "decisionObject": {
+      "type": "other",
+      "description": "Decide how large uniform private cliques must be before every clique corona of an n-vertex base has unimodal or log-concave independent-set counts.",
+      "scope": "Clique coronas with equal clique sizes; the leading constants, the least failing base and the maximum number of peaks are open."
+    },
+    "bottleneckTargeted": [
+      "assurance",
+      "publication"
+    ],
+    "semanticBridge": {
+      "state": "explicit",
+      "description": "The introduction states the problem, the earlier sufficient conditions and what is new; AI_INDEX.md maps each claim to its proof or check.",
+      "remainingRisks": [
+        "The proofs have been checked by AI-assisted reading only.",
+        "The constants are far from tight.",
+        "The witness table comes from a screened, non-exhaustive family."
+      ]
+    },
+    "humanJudgmentGates": [
+      "Publication is authorised; scientific endorsement is not inferred.",
+      "External specialist review and independent reproduction remain open."
+    ],
+    "parentLinks": [
+      {
+        "relation": "extends-result",
+        "workId": null,
+        "legacyReleaseSlug": null,
+        "externalUrl": "https://doi.org/10.1016/j.disc.2026.115109",
+        "inheritedClaim": "The sufficient conditions of Hoang, Levit, Mandrescu and Pham for unimodality and log-concavity of clique corona independence polynomials, and their ratio bounds (Theorem 4.2(iii)).",
+        "inheritedAssuranceCeiling": "Peer-reviewed journal results; this sharpening remains an unrefereed candidate."
+      }
+    ],
+    "assuranceTarget": {
+      "dimensions": [
+        "specialistReview",
+        "independentRerun",
+        "formalVerification",
+        "priorityAssessment"
+      ],
+      "nextAction": "Have a specialist in graph polynomials check the second-difference lemma and the cograph construction, and rerun the exact checks.",
+      "claimCeiling": "Written proofs that the least clique order forcing unimodality is of order n^(1/3) and log-concavity of order n^(1/2), with exact checks of the examples; internal verification is not external assurance."
+    },
+    "impactClaims": [
+      {
+        "id": "clique-corona-unimodality-thresholds-no-impact",
+        "aim": "science",
+        "outcome": "Openly inspectable sharp orders for unimodality and log-concavity of clique coronas with replayable exact checks.",
+        "setting": "AI-assisted research in combinatorics",
+        "status": "NO_IMPACT_EVIDENCE",
+        "designClass": "none",
+        "comparator": "None registered.",
+        "estimand": "No research-speed or scientific-impact effect is estimated.",
+        "evidenceRefs": [],
+        "registeredDesignRef": null,
+        "independentAssessment": null
+      }
+    ]
+  }
+}
