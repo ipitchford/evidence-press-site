@@ -81,6 +81,15 @@ const savedPalettes = require('./thumbnail-palettes');
 /* One spec per video. `hero` is raw HTML so each release can state its own
    result in its own notation. */
 const SPECS = {
+  'bounded-degree-domination-peaks': {
+    palette: 'auto',
+    kicker: ['RESEARCH RELEASE · 2 DECEMBER 2026', 'COMBINATORICS · DOMINATION POLYNOMIALS'],
+    head: ['Peaks', '<em>need room</em>'],
+    headSize: 64,
+    sub: 'At bounded degree, s deep peaks in the count of dominating sets need about s² log K nodes.',
+    tag: 'UNREFEREED CANDIDATE',
+    hero: require('./bounded-domination-peaks-art').thumbnailHero()
+  },
   'schatten-strict-dimension-growth': {
     palette: 'auto',
     kicker: ['RESEARCH RELEASE · 2 DECEMBER 2026', 'MATRIX ANALYSIS · SCHATTEN NORMS'],

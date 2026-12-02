@@ -1,0 +1,233 @@
+{
+  "slug": "bounded-degree-domination-peaks",
+  "title": "How many peaks can a bounded-degree domination polynomial have?",
+  "subtitle": "Peaks need room: s peaks of depth K need order s² log K vertices at bounded degree, and one fixed degree attains it",
+  "shortTitle": "Peaks of domination polynomials at bounded degree",
+  "oneLine": "Counting the dominating sets of a network by size can give a sequence with many peaks; this candidate proves that when every node has a bounded number of links, s peaks with dips by a factor K need about s² log K nodes, that one fixed degree attains this, that degree four or less rules out the two-family behaviour behind it, and gives a 70,949-vertex exactly certified counterexample",
+  "abstract": "A dominating set of a graph is a set of vertices such that every vertex is in it or adjacent to it; d_k counts dominating sets of size k. The Alikhani–Peng conjecture that (d_k) is unimodal was disproved in an earlier Evidence Press release, whose many-peak examples need growing degree. This candidate asks how many peaks of depth K a graph of maximum degree at most Δ can have. It proves that s such peaks need at least s² log K / (8000 Δ¹⁶) vertices for every Δ, with an analogous bound for hitting sets of bounded co-occurrence degree, including independent sets; and that at one fixed degree Δ* ≈ 6.6 × 10²² order C s² log K suffices, so about √n peaks of fixed depth occur at bounded degree. The same bounded-degree graphs have every mode at linear distance from the mean, exponentially slow mixing for every size-local Markov chain and domination roots at distance of order 1/n from 1; none of this is possible at maximum degree at most four (using a theorem of Omar). An exactly balanced cycle construction has an explicit local limit law. Two 70,949-vertex graphs (one split, one bipartite of maximum degree 106) satisfy d_36456 > d_36577 < d_36700, certified by exact integer arithmetic, against 317,440 vertices before. The matching constructions need an astronomically large degree; degrees three and four and trees are open. AI-assisted, unrefereed candidate; no external peer review, independent reproduction or formal verification is claimed.",
+  "datePublished": "2026-12-02",
+  "version": "0.1.0-candidate",
+  "authors": [
+    "Anonymous"
+  ],
+  "status": "unrefereed-candidate",
+  "math": true,
+  "keywords": [
+    "domination polynomial",
+    "unimodality",
+    "Alikhani–Peng conjecture",
+    "bounded degree",
+    "independent sets",
+    "phase coexistence",
+    "Glauber dynamics",
+    "exact certificate"
+  ],
+  "repoUrl": "https://github.com/ipitchford/bounded-degree-domination-peaks",
+  "releaseUrl": "https://github.com/ipitchford/bounded-degree-domination-peaks/releases/tag/v0.1.0-candidate",
+  "pdfUrl": "https://github.com/ipitchford/bounded-degree-domination-peaks/releases/download/v0.1.0-candidate/bounded-degree-domination-peaks-0.1.0-candidate.pdf",
+  "doi": "10.5281/zenodo.24733204",
+  "conceptDoi": "10.5281/zenodo.24733203",
+  "zenodoUrl": "https://zenodo.org/records/24733204",
+  "citeText": "Anonymous (2026). How many peaks can a bounded-degree domination polynomial have? Version 0.1.0-candidate. Evidence Press. https://doi.org/10.5281/zenodo.24733204",
+  "evidence": "An 18-page paper with a context-first introduction, written proofs, a figure and an AI-use statement. Eight standard-library Python certificate scripts use only integers, fractions and outward-rounded dyadic integers: they certify the 70,949-vertex valley three ways (80-bit and 96-bit outward rounding with different recurrences, and the exact 69,050-bit total), the rooted-tree table, the fibre structure of the lower-bound argument on all 1,099 labelled graphs with at most five vertices, counting identities on small graphs and the explicit constants. None relies on assert; each exits 1 on a failed check, also under python -O. A clean release replay under CPython 3.12.11 and 3.14.7 reproduced every output (timing fields excepted; check_exact float summaries compared to a relative 1e-9); negative controls (a false valley index, a false degree-five threshold) make the scripts fail; GitHub CI on Linux reruns the seven quick scripts, the output comparison and the negative controls. The asymptotic theorems rest on the written proofs.",
+  "statusDetail": "Unrefereed AI-assisted mathematical candidate with written proofs and exact computational certificates. Internal AI-assisted review: a Claude review panel in five roles, one revision round with extensions, a re-review and a line-by-line proof audit of the new proofs; none found a correctness error. No second-model (Astra or Codex) review ran. External specialist review, independent reproduction and formal verification have not been established.",
+  "pageStructureVersion": "2.0",
+  "pageStructureVariant": "canonical-theorem",
+  "pageStructureWaivers": [],
+  "recordMaturity": "current",
+  "grandfatheredAtSchemaVersion": null,
+  "metadataProvenance": "Prepared from the final manuscript (18 pages, with the release DOI), its scripts and recorded outputs, the claim-to-output binding and the frozen release archive. The versioned GitHub and Zenodo research archives were checked against the frozen release assets on 1 December 2026.",
+  "keyResults": [
+    "Theorem 1.2(a) (proof): for every Δ ≥ 2, s ≥ 2 and K ≥ 2, a graph of maximum degree at most Δ whose dominating-set sequence has s peaks of depth K has at least s² log K / (8000 Δ¹⁶) vertices; hitting sets of co-occurrence degree at most Δ, including independent sets, need s² log K / (8000 Δ⁸).",
+    "Theorem 1.2(b) (proof): at Δ* = 256(2⌈128·10¹⁸⌉ + 3) + 4 ≈ 6.6 × 10²², connected bipartite graphs of degeneracy two have s peaks of depth K on at most C s² log K vertices, so the order is Θ(s² log K) and Θ(√n) peaks of fixed depth occur at bounded degree.",
+    "Theorem 1.3 (proof): bounded-degree graphs with every mode at linear distance from the mean, variance of order n², exponentially slow mixing of every size-local Markov chain and domination roots at distance of order 1/n from 1.",
+    "Theorem 5.1 (proof, using Omar's Theorem 6): for maximum degree at most four there is a zero-free disc around 1, the variance is at most C_Δ n and every mode lies within √(C_Δ n log(2n+2)) of the mean.",
+    "Theorem 6.2 (proof): an explicit local limit law, a binomial mixture of normal densities, for an exactly balanced cycle construction of growing degree.",
+    "Theorem 1.5 (exact computation): two 70,949-vertex graphs, one split and one bipartite of maximum degree 106, with d_36456 > d_36577 < d_36700; certified bounds at least 1,606,136 and 1,612,364 and at most 1,580,012 parts per billion of the total.",
+    "Scope: the matching constructions need an astronomically large degree; whether maximum degree three or four allows any dip, trees and a matching construction for independent sets are open; constants are not optimised; the 70,949-vertex valley is shallow and not claimed minimal."
+  ],
+  "provenance": {
+    "aiGenerated": true,
+    "aiAssisted": true,
+    "generatedBy": [
+      "AI-assisted mathematical research",
+      "AI-assisted internal review (a Claude review panel, proof audit and re-review)",
+      "Claude Code: publication packaging and release"
+    ],
+    "humanRole": "Publication authority only; no human research contribution inferred.",
+    "reviewStatus": "Internal AI-assisted review, not external peer review."
+  },
+  "assurance": {
+    "availability": {
+      "state": "passed",
+      "note": "The versioned research package and paper are publicly archived on GitHub and Zenodo. Provider asset parity was checked against frozen local files by full download; availability does not establish correctness or peer review."
+    },
+    "internalReplay": {
+      "state": "passed",
+      "note": "All eight certificate scripts were rerun from a fresh copy before release in optimised mode under CPython 3.12.11 (and the seven quick scripts also under 3.14.7); outputs matched the recorded results exactly except timing fields, with check_exact float summaries identical. Negative controls make the scripts fail. GitHub CI on Linux reruns the seven quick scripts, the output comparison and the negative controls; check_exact also passed in a manual Linux job."
+    },
+    "independentRerun": {
+      "state": "not-assessed",
+      "note": "No unaffiliated rerun has been established."
+    },
+    "independentReimplementation": {
+      "state": "not-assessed",
+      "note": "A second certificate script rechecks the valley with different rounding and a different recurrence; no unaffiliated reimplementation has been established."
+    },
+    "formalVerification": {
+      "state": "not-assessed",
+      "note": "No proof-assistant formalisation of these results."
+    },
+    "specialistReview": {
+      "state": "not-assessed",
+      "note": "AI-assisted internal review is not external specialist review."
+    },
+    "editorialPeerReview": {
+      "state": "not-assessed",
+      "note": "No external editorial peer review."
+    },
+    "dataEnvironmentReproducibility": {
+      "state": "passed",
+      "note": "Pure Python standard library for every certificate; phase_figure.py alone needs numpy and matplotlib. Local replay used CPython 3.12.11 and 3.14.7; CI ran on Linux with CPython 3.12.16. Not a locked container."
+    }
+  },
+  "relatedWorks": [
+    {
+      "citation": "Evidence Press (2026), Domination polynomials with many peaks: counterexamples to the Alikhani–Peng conjecture and the minimum-degree scale for a central mode. The direct predecessor: 317,440-vertex counterexamples and many peaks at growing degree.",
+      "url": "https://doi.org/10.5281/zenodo.24511988"
+    },
+    {
+      "citation": "Alikhani and Peng (2014), Introduction to domination polynomial of a graph. Ars Combinatoria 114, 257–266; arXiv:0905.2251. States the unimodality conjecture.",
+      "url": "https://arxiv.org/abs/0905.2251",
+      "pageOnly": true,
+      "pageOnlyReason": "Cited in the manuscript bibliography without a DOI (journal article with arXiv preprint); linked to the cited arXiv record, so the DOI gate does not apply."
+    },
+    {
+      "citation": "Beaton and Brown (2022), On the unimodality of domination polynomials. Positive results for several families.",
+      "url": "https://doi.org/10.1007/s00373-022-02487-x"
+    },
+    {
+      "citation": "Galvin and Zhang (2027), The domination polynomial of powers of paths and cycles. Unimodality for powers of paths and cycles.",
+      "url": "https://doi.org/10.1016/j.disc.2026.115520"
+    },
+    {
+      "citation": "Omar (2026), New perspectives on the unimodality of domination polynomials. arXiv:2601.14494. Theorem 6 gives the zero-free region used for degree at most four.",
+      "url": "https://arxiv.org/abs/2601.14494",
+      "pageOnly": true,
+      "pageOnlyReason": "Cited in the manuscript bibliography as an arXiv preprint without a DOI; linked to the cited arXiv record, so the DOI gate does not apply."
+    },
+    {
+      "citation": "Beaton and Schoonhoven (2024), On the unimodality of nearly well-dominated trees. arXiv:2411.02288.",
+      "url": "https://arxiv.org/abs/2411.02288",
+      "pageOnly": true,
+      "pageOnlyReason": "Cited in the manuscript bibliography as an arXiv preprint without a DOI; linked to the cited arXiv record, so the DOI gate does not apply."
+    },
+    {
+      "citation": "Du, Heilman and Panova (2026), Trees and graphs with non log-concave dominating set sequence via AI tools. arXiv:2605.02193.",
+      "url": "https://arxiv.org/abs/2605.02193",
+      "pageOnly": true,
+      "pageOnlyReason": "Cited in the manuscript bibliography as an arXiv preprint without a DOI; linked to the cited arXiv record, so the DOI gate does not apply."
+    },
+    {
+      "citation": "Bhattacharyya and Kahn (2013), A bipartite graph with non-unimodal independent set sequence. Phase coexistence for independent sets.",
+      "url": "https://doi.org/10.37236/3034"
+    },
+    {
+      "citation": "Jenssen, Perkins and Potukuchi (2023), Approximately counting independent sets in bipartite graphs via graph containers. The polymer method adapted here.",
+      "url": "https://doi.org/10.1002/rsa.21145"
+    },
+    {
+      "citation": "Galvin and Tetali (2006), Slow mixing of Glauber dynamics for the hard-core model on regular bipartite graphs. The bottleneck argument adapted here.",
+      "url": "https://doi.org/10.1002/rsa.20094"
+    },
+    {
+      "citation": "Bezáková, Galanis, Goldberg, Guo and Štefankovič (2019), Approximation via correlation decay when strong spatial mixing fails.",
+      "url": "https://doi.org/10.1137/16M1083906"
+    },
+    {
+      "citation": "Eppstein and Frishberg (2023), Rapid mixing for the hardcore Glauber dynamics and other Markov chains in bounded-treewidth graphs.",
+      "url": "https://doi.org/10.4230/LIPIcs.ISAAC.2023.30"
+    },
+    {
+      "citation": "Peters and Regts (2019), On a conjecture of Sokal concerning roots of the independence polynomial.",
+      "url": "https://doi.org/10.1307/mmj/1541667626"
+    }
+  ],
+  "operatingModel": {
+    "version": "1.0",
+    "workId": "ep-work:bounded-degree-domination-peaks",
+    "attemptIds": [
+      "ep-attempt:bounded-degree-domination-peaks-publication"
+    ],
+    "aims": [
+      "science"
+    ],
+    "artifactRoles": [
+      "research-output",
+      "communication"
+    ],
+    "lineageId": null,
+    "accelerationPrimitives": [
+      "adversarial-controls",
+      "assurance-vector",
+      "agent-readable-research-object"
+    ],
+    "decisionObject": {
+      "type": "other",
+      "description": "Decide how many deep peaks the dominating-set sequence of a bounded-degree graph can have, and how large the graph must be.",
+      "scope": "Domination polynomials (and hitting sets, including independent sets) at bounded maximum degree; the degree threshold, degrees three and four, trees and independent-set constructions are open."
+    },
+    "bottleneckTargeted": [
+      "assurance",
+      "publication"
+    ],
+    "semanticBridge": {
+      "state": "explicit",
+      "description": "The introduction states the problem, the earlier release and what is new; AI_INDEX.md maps each claim to its proof or certificate script.",
+      "remainingRisks": [
+        "The proofs have been checked by AI-assisted reading only.",
+        "The matching constructions need an astronomically large degree and are not buildable examples.",
+        "The degree-four result rests on a preprint theorem of Omar."
+      ]
+    },
+    "humanJudgmentGates": [
+      "Publication is authorised; scientific endorsement is not inferred.",
+      "External specialist review and independent reproduction remain open."
+    ],
+    "parentLinks": [
+      {
+        "relation": "extends-result",
+        "workId": null,
+        "legacyReleaseSlug": null,
+        "externalUrl": "https://doi.org/10.5281/zenodo.24511988",
+        "inheritedClaim": "The earlier release's disproof of the Alikhani–Peng conjecture, its many-peak constructions at growing degree and its linear mode–average gap with a clique or high-degree vertex.",
+        "inheritedAssuranceCeiling": "Unrefereed Evidence Press candidate; this follow-up remains unrefereed."
+      }
+    ],
+    "assuranceTarget": {
+      "dimensions": [
+        "specialistReview",
+        "independentRerun",
+        "formalVerification",
+        "priorityAssessment"
+      ],
+      "nextAction": "Have a specialist in graph polynomials check the lower-bound fibre argument and the cluster expansion, and rerun the exact certificate.",
+      "claimCeiling": "Written proofs that s deep peaks need order s² log K vertices at bounded degree, attained at one astronomically large degree, with an exactly certified 70,949-vertex counterexample; internal verification is not external assurance."
+    },
+    "impactClaims": [
+      {
+        "id": "bounded-degree-domination-peaks-no-impact",
+        "aim": "science",
+        "outcome": "An openly inspectable bound on peaks of bounded-degree domination polynomials with replayable exact certificates.",
+        "setting": "AI-assisted research in combinatorics",
+        "status": "NO_IMPACT_EVIDENCE",
+        "designClass": "none",
+        "comparator": "None registered.",
+        "estimand": "No research-speed or scientific-impact effect is estimated.",
+        "evidenceRefs": [],
+        "registeredDesignRef": null,
+        "independentAssessment": null
+      }
+    ]
+  }
+}
