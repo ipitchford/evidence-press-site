@@ -116,7 +116,9 @@ signal, so $d = 4$ is exactly critical. Thinning the causal set, that is, keepin
 probability $p$, coarsens it to density $p\rho$ and smoothing length $h$. Averaging over all thinnings can be done
 exactly from the order and the labels, without drawing random subsets. The Poisson chaos decomposition of Last and
 Penrose writes the variance of this average as a sum over orders weighted by powers of $p$; as $p \to 0$ the first
-term, given by the response of the count to one inserted event, dominates.
+term, given by the response of the count to one inserted event, dominates. In four dimensions, for the two-count
+contrast of Barton et al., the average has about $p/27$ of the variance of the same contrast computed on one random
+thinning ($p B_w$ against $w^\top S w$, with $B_w \approx 0.659$ and $w^\top S w \approx 17.52$).
 
 **The missing factor.** Barton et al. write the expected count as a surface integral over the cut of a local integral
 over the normal plane. In their Florides–Synge coordinates the volume element of the normal plane carries a linear
@@ -251,7 +253,8 @@ the restored area factor the third, so simulations and theory can now be compare
 
 ## What is in the evidence package
 
-- The paper (LaTeX source and PDF, 22 pages, with the release DOI on the title page) and its two figures.
+- The paper (LaTeX source and PDF, 22 pages, with the version and DOI on the title page and a dated correction note) and
+  its two figures.
 - Python check scripts and two C++ simulation programs (`code/`), one-row-per-realisation simulation data and the
   figure-reconstructed Schwarzschild means (`data/`), and their recorded outputs (`results/`), with pinned requirements.
 - `AI_INDEX.md`, `REVIEW_SUMMARY.md`, `PRIOR_ART.md`, `RESEARCH_GATES.json`, `REPLAY_RECEIPT.md`, `ENVIRONMENT.txt`,
