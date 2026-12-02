@@ -221,6 +221,12 @@ pre code { background: none; padding: 0; }
 table { border-collapse: collapse; width: 100%; font-size: .92rem; background: var(--card); }
 th, td { border: 1px solid var(--line); padding: .55rem .7rem; text-align: left; vertical-align: top; }
 th { background: #f3efe8; font-family: var(--sans); font-size: .82rem; }
+/* Phones: prose tables (three columns or fewer) wrap long words to fit the column instead of
+   scrolling sideways; wider data tables keep their horizontal scroll. */
+@media (max-width: 560px) {
+  .table-wrap th, .table-wrap td { padding: .45rem .5rem; }
+  .table-wrap table:not(:has(tr > :nth-child(4))) :is(th, td) { hyphens: auto; overflow-wrap: anywhere; }
+}
 
 .math { overflow-x: auto; padding: .3rem 0; }
 /* KaTeX keeps a visually hidden MathML copy in an absolutely positioned span. Anchor it to
