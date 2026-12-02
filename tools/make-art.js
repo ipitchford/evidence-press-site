@@ -2636,6 +2636,9 @@ const treeAmplitudeArt = require('./tree-amplitude-zero-art');
 const schattenGrowthArt = require('./schatten-dimension-growth-art');
 const boundedDomPeaksArt = require('./bounded-domination-peaks-art');
 const cliqueCoronaArt = require('./clique-corona-art');
+const wakhareRootsArt = require('./wakhare-roots-art');
+art['wakhare-entropy-polynomial-root-counts'] = wakhareRootsArt.draw;
+palette['wakhare-entropy-polynomial-root-counts'] = wakhareRootsArt.colors;
 const consecutivePatternsArt = require('./consecutive-patterns-art');
 art['consecutive-pattern-popularity-deletion'] = consecutivePatternsArt.draw;
 palette['consecutive-pattern-popularity-deletion'] = consecutivePatternsArt.colors;
@@ -2712,6 +2715,7 @@ for (const [slug, fn] of Object.entries(art)) {
   if (slug === 'bounded-degree-domination-peaks') svg = withDescription(svg, boundedDomPeaksArt.description);
   if (slug === 'clique-corona-unimodality-thresholds') svg = withDescription(svg, cliqueCoronaArt.description);
   if (slug === 'integrated-hausdorff-moment-singular-values') svg = withDescription(svg, hausdorffMomentArt.description);
+  if (slug === 'wakhare-entropy-polynomial-root-counts') svg = withDescription(svg, wakhareRootsArt.description);
   if (slug === 'consecutive-pattern-popularity-deletion') svg = withDescription(svg, consecutivePatternsArt.description);
   if (slug === 'renyi-heat-first-failing-derivative') svg = withDescription(svg, require('./renyi-first-fail-art').description);
   if (slug === 'rademacher-stop-loss-concave-comparison') svg = withDescription(svg, require('./rademacher-overshoot-art').description);
