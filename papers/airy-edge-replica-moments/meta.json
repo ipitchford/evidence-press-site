@@ -1,0 +1,255 @@
+{
+  "slug": "airy-edge-replica-moments",
+  "title": "What integer replicas determine at the Airy edge of JT gravity",
+  "subtitle": "Equal-length and lattice replica amplitudes do not fix the quenched free energy; continuum amplitudes do",
+  "shortTitle": "Integer replicas do not fix the Airy free energy",
+  "oneLine": "At the low-temperature Airy edge of Jackiw–Teitelboim gravity, the integer replica moments of the partition function do not determine its law: for every order r there are random spectra, each within a density factor 1/2 to 3/2 of the Airy ensemble, with the same integer moments, the same lattice amplitudes and the same level correlations through order r, but different quenched free energies; over laws of the partition function alone the free energies fill a half-line, while amplitudes at a continuum of boundary lengths, or a determinantal structure with three boundaries, fix the answer",
+  "abstract": "The replica trick computes the average logarithm of a random partition function Z from its integer moments; with only those moments known, it singles out one answer only if they determine the law of Z (the Stieltjes moment problem). Janssen, Mirbabayi and Zograf asked whether, at the low-temperature Airy edge of Jackiw–Teitelboim (JT) gravity, where every multi-boundary amplitude is known exactly, the integer moments determine the law of Z; the moments grow too fast for Carleman's condition and the question was left open. This candidate proves that they do not. For every inverse temperature b and every finite order r there is a one-parameter family of random spectra, each with density between 1/2 and 3/2 relative to the Airy ensemble, that agree on every integer moment of Z(b), on every mixed amplitude with boundary lengths in bℕ and on all spectral correlation measures of orders 1 to r, but whose quenched free energies differ, by an amount not quantified; one amplitude with r + 1 boundaries, one of them of length outside bℕ, separates them. Over all laws of the single variable Z(b) with the Airy integer moments, the finite quenched free energies fill exactly a half-line [F*(b), ∞), with computable Gauss-quadrature lower bounds (1.18, then 1.295, at b = 1). Conversely, amplitudes of all orders at independently varying lengths in an interval determine the Airy law, three boundaries suffice among Hermitian determinantal processes, matching correlations through order r confines the expected logarithm to a window of width exp[−(1/2 − o(1)) r log r], and pair correlations alone give F_q < 6.98. The alternative laws are mathematical constructions, not derived from a gravitational action; the Airy ensemble itself has one definite free energy (about 1.544 at b = 1, numerical). Results cover the unitary (β = 2) edge only. Three Python scripts check signs, indices and constants in exact rational and high-precision arithmetic and fail under python -O on any mismatch. AI-assisted, unrefereed candidate; no external peer review, independent reproduction or formal verification is claimed.",
+  "datePublished": "2026-12-02",
+  "version": "0.1.0-candidate",
+  "authors": [
+    "Anonymous"
+  ],
+  "status": "unrefereed-candidate",
+  "math": true,
+  "keywords": [
+    "JT gravity",
+    "replica trick",
+    "Stieltjes moment problem",
+    "Airy point process",
+    "quenched free energy",
+    "random matrices",
+    "determinantal point processes",
+    "mathematical physics"
+  ],
+  "repoUrl": "https://github.com/ipitchford/airy-edge-replica-moments",
+  "releaseUrl": "https://github.com/ipitchford/airy-edge-replica-moments/releases/tag/v0.1.0-candidate",
+  "pdfUrl": "https://github.com/ipitchford/airy-edge-replica-moments/releases/download/v0.1.0-candidate/airy-edge-replica-moments-0.1.0-candidate.pdf",
+  "doi": "10.5281/zenodo.24747834",
+  "conceptDoi": "10.5281/zenodo.24747833",
+  "zenodoUrl": "https://zenodo.org/records/24747834",
+  "citeText": "Anonymous (2026). What integer replicas determine at the Airy edge of JT gravity. Version 0.1.0-candidate. Evidence Press. https://doi.org/10.5281/zenodo.24747834",
+  "evidence": "A 15-page paper with a context-first introduction, written proofs, a table of which data determine what, open problems and an AI-use statement. Three Python scripts: verify_spectral_witness.py checks in exact rational arithmetic the finite form of the positivity identity, the vanishing of lattice amplitudes for finite versions of the signed measure and the first surviving mixed amplitude for r = 0 to 3, and the signs of the log differences with an analytic truncation bound; gauss_bounds.py reconstructs the Gauss bounds 1.18 and 1.295 from the exact Airy moments and evaluates the constant 6.9798… of the pair-correlation bound; airy_scale.py computes numerical scale values (Airy free energy about 1.544, about 2.16 and about 6.80) that are not certified and not used in any proof. None relies on assert; each exits 1 on a failed check, also under python -O, and a negative control (6.98 tightened to 6.97) makes gauss_bounds.py fail. A clean release replay under CPython 3.12.11 reproduced every shipped output byte for byte; GitHub CI on Linux (CPython 3.12) reruns the three scripts, the comparison (exact for the first two, declared tolerances for the scale values) and the negative controls.",
+  "statusDetail": "Unrefereed AI-assisted mathematical candidate with written proofs and computational checks of signs, indices and constants. Internal AI-assisted review: a combined Claude review panel in five roles, an AI-assisted adversarial review of the original by Codex (gpt-6-astra) and its audit of the revision, one revision round with a bounded extension attempt, a proof audit and a clean replay; no open correctness issue. External specialist review, independent reproduction and formal verification have not been established.",
+  "pageStructureVersion": "2.0",
+  "pageStructureVariant": "canonical-theorem",
+  "pageStructureWaivers": [],
+  "recordMaturity": "current",
+  "grandfatheredAtSchemaVersion": null,
+  "metadataProvenance": "Prepared from the final manuscript (15 pages, with the release DOI), its scripts and recorded outputs, the claim-to-output binding and the frozen release archive. The versioned GitHub and Zenodo research archives were checked against the frozen release assets on 2 December 2026.",
+  "keyResults": [
+    "Theorem 1 (proof): for every b > 0 and r ≥ 0 there is an affine family of spectral laws P_θ, −1 ≤ θ ≤ 1, with P_0 the Airy law and 1/2 ≤ dP_θ/dP ≤ 3/2, that agree on every lattice amplitude M_n(m_1 b, …, m_n b) (so on every integer moment of Z(b)) and on all factorial moment measures of orders 1 to r, while the Laplace transforms of Z(b) are strictly ordered, so the quenched free energies differ with sign (−1)^r; the amplitude E[Z(sb) Z(b)^r] with s not an integer detects the family.",
+    "Corollary 8 (proof): over laws of Z(b) alone with the Airy integer moments, the finite quenched free energies fill exactly [F*(b), ∞), with the endpoint attained only by the Friedrichs solution and approached from below by Gauss-quadrature bounds: 1.1822 (Jensen) and 1.29517 at b = 1.",
+    "Propositions 9 and 10 (proof): amplitudes of all orders at independently varying lengths in an interval determine the Airy law; among Hermitian determinantal processes three boundaries suffice (two for real symmetric, real-analytic kernels).",
+    "Propositions 11 and 12 (proof): matching correlations through order r confines E log Z(b) to a window of width exp[−(1/2 − o(1)) r log r], and pair correlations alone give F_q(b) < 6.98 for every b; at b = 1, integer moments plus pair correlations confine the free energy to [1.29516, 6.98].",
+    "Scope: the alternative laws are mathematical constructions, not derived from a gravitational action; the size of the free-energy shift is not quantified; the Airy ensemble has one definite free energy (about 1.544 at b = 1, numerical, not certified); β = 2 only."
+  ],
+  "provenance": {
+    "aiGenerated": true,
+    "aiAssisted": true,
+    "generatedBy": [
+      "AI-assisted mathematical research",
+      "AI-assisted internal review (a Claude review panel, an AI-assisted adversarial review by Codex gpt-6-astra, proof audit)",
+      "Claude Code: publication packaging and release"
+    ],
+    "humanRole": "Publication authority only; no human research contribution inferred.",
+    "reviewStatus": "Internal AI-assisted review, not external peer review."
+  },
+  "assurance": {
+    "availability": {
+      "state": "passed",
+      "note": "The versioned research package and paper are publicly archived on GitHub and Zenodo. Provider asset parity was checked against frozen local files by full download; availability does not establish correctness or peer review."
+    },
+    "internalReplay": {
+      "state": "passed",
+      "note": "All three scripts were rerun from fresh copies before release in optimised mode under CPython 3.12.11 with the pinned packages; every output matched the shipped files byte for byte. A negative control (bound 6.98 tightened to 6.97) makes gauss_bounds.py fail. GitHub CI on Linux (CPython 3.12) reruns the scripts, the comparison and the negative controls."
+    },
+    "independentRerun": {
+      "state": "not-assessed",
+      "note": "No unaffiliated rerun has been established."
+    },
+    "independentReimplementation": {
+      "state": "not-assessed",
+      "note": "No unaffiliated reimplementation has been established; the reviewers' independent recomputations of the load-bearing numbers are internal."
+    },
+    "formalVerification": {
+      "state": "not-assessed",
+      "note": "No proof-assistant formalisation of these results."
+    },
+    "specialistReview": {
+      "state": "not-assessed",
+      "note": "AI-assisted internal review and AI-assisted adversarial review are not external specialist review."
+    },
+    "editorialPeerReview": {
+      "state": "not-assessed",
+      "note": "No external editorial peer review."
+    },
+    "dataEnvironmentReproducibility": {
+      "state": "passed",
+      "note": "The scripts need Python 3.12 with mpmath 1.3.0, numpy 2.3.5 and scipy 1.16.3 (requirements.txt). Local replay used CPython 3.12.11 on macOS; CI ran on Linux with CPython 3.12. Not a locked container."
+    }
+  },
+  "relatedWorks": [
+    {
+      "citation": "Janssen, Mirbabayi and Zograf (2021), Gravity as an ensemble and the moment problem. Journal of High Energy Physics 2021(6), 184. Asks the Airy-edge question answered here.",
+      "url": "https://doi.org/10.1007/JHEP06(2021)184"
+    },
+    {
+      "citation": "Borodin (Massachusetts Institute of Technology, USA) and Gorin (2016), Moments match between the KPZ equation and the Airy point process. SIGMA 12, 102. Remarks, without proof, that these moment problems are indeterminate; the KPZ identity.",
+      "url": "https://doi.org/10.3842/SIGMA.2016.102"
+    },
+    {
+      "citation": "Gorin and Nicoletti (2025), Six-vertex model and random matrix distributions. Bulletin of the American Mathematical Society 62, 175–234. Characterisation of the Airy process by mixed Laplace transforms.",
+      "url": "https://doi.org/10.1090/bull/1846"
+    },
+    {
+      "citation": "Ostrovska and Turan (2020), Stieltjes classes for discrete distributions of logarithmic type. Filomat 34, 2533–2540. The signed Euler weights.",
+      "url": "https://doi.org/10.2298/FIL2008533O"
+    },
+    {
+      "citation": "Bertoin, Biane and Yor (2004), Poissonian exponential functionals, q-series, q-integrals, and the moment problem for log-normal distributions. Seminar on Stochastic Analysis, Random Fields and Applications IV, 45–56. The positivity identity.",
+      "url": "https://doi.org/10.1007/978-3-0348-7943-9_3"
+    },
+    {
+      "citation": "Berg (2026), Indeterminate Stieltjes moment problems revisited. Arabian Journal of Mathematics 15, 561–571. Extremal theory behind the half-line.",
+      "url": "https://doi.org/10.1007/s40065-025-00554-8"
+    },
+    {
+      "citation": "Jabłoński, Jung and Stochel (2012), A non-hyponormal operator generating Stieltjes moment sequences. Journal of Functional Analysis 262, 3946–3980. Extremal property of the Friedrichs solution.",
+      "url": "https://doi.org/10.1016/j.jfa.2012.02.006"
+    },
+    {
+      "citation": "van Doorn (University of Twente, The Netherlands; 2016), Shell polynomials and dual birth–death processes. SIGMA 12, 049. N-extremal solutions with a prescribed smallest atom.",
+      "url": "https://doi.org/10.3842/SIGMA.2016.049"
+    },
+    {
+      "citation": "Kuna, Lebowitz and Speer (2007), Realizability of point processes. Journal of Statistical Physics 129, 417–439.",
+      "url": "https://doi.org/10.1007/s10955-007-9393-y"
+    },
+    {
+      "citation": "Corwin and Hammond (2014), Brownian Gibbs property for Airy line ensembles. Inventiones Mathematicae 195, 441–508. The local resampling property used in Lemma 3.",
+      "url": "https://doi.org/10.1007/s00222-013-0462-3"
+    },
+    {
+      "citation": "Deift, Its and Krasovsky (2008), Asymptotics of the Airy-kernel determinant. Communications in Mathematical Physics 278, 643–678.",
+      "url": "https://doi.org/10.1007/s00220-007-0409-x"
+    },
+    {
+      "citation": "Okuyama and Sakai (2021), 't Hooft expansion of multi-boundary correlators in 2D topological gravity. Progress of Theoretical and Experimental Physics 2021, 083B03. Connected correlators used for the Gauss bounds.",
+      "url": "https://doi.org/10.1093/ptep/ptab090"
+    },
+    {
+      "citation": "Hough, Krishnapur, Peres and Virág (2006), Determinantal processes and independence. Probability Surveys 3, 206–229.",
+      "url": "https://doi.org/10.1214/154957806000000078"
+    },
+    {
+      "citation": "Okuyama (2021), Quenched free energy from spacetime D-branes. Journal of High Energy Physics 2021(3), 73.",
+      "url": "https://doi.org/10.1007/JHEP03(2021)073"
+    },
+    {
+      "citation": "Antonini, Iliesiu, Rath and Tran (2025), Black hole Airy tail. Physical Review Letters 135, 191501.",
+      "url": "https://doi.org/10.1103/ft96-b212"
+    },
+    {
+      "citation": "Saad, Shenker and Stanford (2019), JT gravity as a matrix integral. arXiv:1903.11115 (preprint).",
+      "url": "https://arxiv.org/abs/1903.11115",
+      "pageOnly": true,
+      "pageOnlyReason": "Cited in the manuscript bibliography as an arXiv preprint without a DOI; linked to its arXiv record."
+    },
+    {
+      "citation": "Di Ubaldo, Iliesiu, Lin and Yan (2026), When the gravity path integral describes a statistical average. arXiv:2609.16113 (preprint).",
+      "url": "https://arxiv.org/abs/2609.16113",
+      "pageOnly": true,
+      "pageOnlyReason": "Cited in the manuscript bibliography as an arXiv preprint without a DOI; linked to its arXiv record."
+    },
+    {
+      "citation": "Bourgade and Huang (2026), Loop equations characterize random matrix statistics. arXiv:2607.07617 (preprint).",
+      "url": "https://arxiv.org/abs/2607.07617",
+      "pageOnly": true,
+      "pageOnlyReason": "Cited in the manuscript bibliography as an arXiv preprint without a DOI; linked to its arXiv record."
+    },
+    {
+      "citation": "Urschel, Brunel, Moitra and Rigollet (2017), Learning determinantal point processes with moments and cycles. Proceedings of Machine Learning Research 70, 3511–3520. The finite cycle reconstruction behind Proposition 10.",
+      "url": "https://proceedings.mlr.press/v70/urschel17a.html",
+      "pageOnly": true,
+      "pageOnlyReason": "Cited in the manuscript bibliography as a conference paper without a DOI; linked to its PMLR page."
+    }
+  ],
+  "operatingModel": {
+    "version": "1.0",
+    "workId": "ep-work:airy-edge-replica-moments",
+    "attemptIds": [
+      "ep-attempt:airy-edge-replica-moments-publication"
+    ],
+    "aims": [
+      "science"
+    ],
+    "artifactRoles": [
+      "research-output",
+      "communication"
+    ],
+    "lineageId": null,
+    "accelerationPrimitives": [
+      "adversarial-controls",
+      "assurance-vector",
+      "agent-readable-research-object"
+    ],
+    "decisionObject": {
+      "type": "other",
+      "description": "Decide which replica data determine the quenched free energy at the Airy edge of JT gravity: integer moments at one temperature, lattice amplitudes, finite-order correlations, or continuum amplitudes.",
+      "scope": "The unitary (β = 2) Airy point process; non-uniqueness for integer and lattice data with correlations through any finite order, the exact scalar range, and converses for continuum amplitudes and determinantal laws; the size of the free-energy shift is not quantified."
+    },
+    "bottleneckTargeted": [
+      "assurance",
+      "publication"
+    ],
+    "semanticBridge": {
+      "state": "explicit",
+      "description": "The introduction states the replica question, why it matters for gravity, what was known and what is new; a table maps each kind of data to what it determines; AI_INDEX.md maps each claim to its proof or check.",
+      "remainingRisks": [
+        "The proofs have been checked by AI-assisted reading only.",
+        "Constants in the construction are not explicit, so the size of the free-energy shift is unknown.",
+        "The numerical scale values (1.544, 2.16, 6.80) are not certified."
+      ]
+    },
+    "humanJudgmentGates": [
+      "Publication is authorised; scientific endorsement is not inferred.",
+      "External specialist review and independent reproduction remain open."
+    ],
+    "parentLinks": [
+      {
+        "relation": "extends-result",
+        "workId": null,
+        "legacyReleaseSlug": null,
+        "externalUrl": "https://doi.org/10.1007/JHEP06(2021)184",
+        "inheritedClaim": "Janssen, Mirbabayi and Zograf's link between the ensemble interpretation of JT gravity and the moment problem, and their open question at the Airy edge.",
+        "inheritedAssuranceCeiling": "Peer-reviewed journal results; these answers remain an unrefereed candidate."
+      }
+    ],
+    "assuranceTarget": {
+      "dimensions": [
+        "specialistReview",
+        "independentRerun",
+        "formalVerification",
+        "priorityAssessment"
+      ],
+      "nextAction": "Have a specialist in the Airy process and moment problems check the proofs of Theorem 1 and Propositions 10 to 12, and rerun the scripts.",
+      "claimCeiling": "Written proofs of non-uniqueness and of the converses, with computational checks of signs, indices and constants; internal verification is not external assurance."
+    },
+    "impactClaims": [
+      {
+        "id": "airy-edge-replica-moments-no-impact",
+        "aim": "science",
+        "outcome": "An openly inspectable answer to which replica data fix the Airy-edge free energy, with replayable checks.",
+        "setting": "AI-assisted research in mathematical physics",
+        "status": "NO_IMPACT_EVIDENCE",
+        "designClass": "none",
+        "comparator": "None registered.",
+        "estimand": "No research-speed or scientific-impact effect is estimated.",
+        "evidenceRefs": [],
+        "registeredDesignRef": null,
+        "independentAssessment": null
+      }
+    ]
+  }
+}
