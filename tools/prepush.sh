@@ -32,7 +32,13 @@ fi
 
 step "public text source gate"
 node tools/test-public-text.js
-node tools/check-public-text.js --source > /dev/null
+# The receipted build of HEAD (verified byte-identical above, scanner included) was
+# issued only after this exact source passed the scan; do not repeat it.
+if [[ -n "$GATE_INPUT" ]]; then
+  echo "    source scan not rerun: the receipted build of HEAD passed it on this identical source"
+else
+  node tools/check-public-text.js --source > /dev/null
+fi
 
 step "syntax"
 node --check build.js
@@ -61,7 +67,11 @@ git diff --exit-code -- 'protocols/protocols/*/MANIFEST.json'
 if (( BUILT )); then
   step "built-output gates (requires a fresh composite build in dist/)"
   node tools/test-research-graph.js --built
-  node tools/check-public-text.js --built > /dev/null
+  if [[ -n "$GATE_INPUT" ]]; then
+    echo "    built-payload scan not rerun: the receipted build passed it on these identical bytes"
+  else
+    node tools/check-public-text.js --built > /dev/null
+  fi
   node tools/check-svg-wellformed.js --built
   node tools/test-atlas-delivery.js
   node tools/test-atlas-proposals.js --built

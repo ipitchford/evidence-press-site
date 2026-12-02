@@ -91,6 +91,13 @@ try {
       assert(explicit.includes(gate) || (!flags.length && loop.includes(name)), `deploy gate not in prepush --built: ${gate}`);
     }
     assert(text.indexOf('record-gates') > text.lastIndexOf('node tools/check-published.js'), 'the pass is recorded only after every built gate');
+    // Public-text scans are skipped only when a receipted build of HEAD (which scanned exactly these bytes) was verified.
+    for (const scan of ['node tools/check-public-text.js --source', 'node tools/check-public-text.js --built']) {
+      const at = text.indexOf(scan);
+      assert(at > 0, scan);
+      assert(/if \[\[ -n "\$GATE_INPUT" \]\]; then\n\s*echo "[^"]*not rerun[^"]*"\n\s*else\n\s*$/.test(text.slice(0, at)), `${scan} must run unless a receipted build of HEAD was verified`);
+    }
+    assert(text.indexOf('GATE_INPUT="$(node tools/build-artifact.js current --print-input-digest') < text.indexOf('check-public-text.js --source'));
   });
   test('cold build (no recorded pass) runs every step-3 gate before upload', () => {
     const r = run('cold-gates', {}, ['--branch', 'main']);
