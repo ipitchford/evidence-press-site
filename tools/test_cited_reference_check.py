@@ -129,6 +129,31 @@ class DoiExtraction(unittest.TestCase):
         self.assertIn('Gamma', entries[2])
         self.assertNotIn('Beta', entries[0])
 
+    def test_pdf_underscore_rendered_as_space_is_the_same_doi(self):
+        # Airy release PDF (pdftotext): the Bertoin-Biane-Yor chapter DOI ...7943-9_3 is extracted as '...7943-9 3.'
+        text = ('References\n[7] J. Bertoin, P. Biane and M. Yor. Poissonian exponential functionals, q-series, q-integrals, and the\n'
+                '     moment problem for log-normal distributions. In Seminar on Stochastic Analysis, Random Fields\n'
+                '     and Applications IV, Birkhauser (2004), 45-56. https://doi.org/10.1007/978-3-0348-7943-9 3.\n\n'
+                '[8] C. Berg. Indeterminate Stieltjes moment problems revisited. Arabian Journal of Mathematics 15\n'
+                '     (2026), 561-571. https://doi.org/10.1007/s40065-025-00554-8.\n')
+        bib = crc.Bibliography([('paper.pdf', text)])
+        self.assertEqual(bib.membership('10.1007/978-3-0348-7943-9_3', None), ('doi', None))
+        meta = {'title': 'Poissonian exponential functionals, q-series, q-integrals, and the moment problem for log-normal distributions',
+                'authors': ['Bertoin']}
+        self.assertEqual(bib.membership('10.1007/978-3-0348-7943-9_3', meta), ('doi', None))
+        # Still strict: another chapter, a dropped separator, a longer DOI or a missing tail are not this DOI.
+        self.assertEqual(bib.membership('10.1007/978-3-0348-7943-9_4', meta), (None, '10.1007/978-3-0348-7943-93'))
+        self.assertEqual(bib.membership('10.1007/978-3-0348-7943-9_3', None), ('doi', None))
+        for absent in ('10.1007/978-3-0348-7943-9_31', '10.1007/978-3-0348-7943-_93', '10.1007/978-3-0348-7943-9_3_1', '10.1007/78-3-0348-7943-9_3'):
+            self.assertEqual(bib.membership(absent, None), (None, None), absent)
+        longer = crc.Bibliography([('paper.pdf', 'References\n[1] X. doi:10.1007/978-3-0348-7943-9 3.1 and more.\n[2] Y. Other.\n')])
+        self.assertEqual(longer.membership('10.1007/978-3-0348-7943-9_3', None), (None, None))
+        squeezed = crc.Bibliography([('paper.pdf', 'References\n[1] X. doi:10.1007/978-3-0348-7943-93.\n[2] Y. Other.\n')])
+        self.assertEqual(squeezed.membership('10.1007/978-3-0348-7943-9_3', None), (None, None))
+        # A .bib source is exact: no underscore relaxation there.
+        bibtex = crc.Bibliography([('refs.bib', '@incollection{bby, doi = {10.1007/978-3-0348-7943-9 3}}\n')])
+        self.assertEqual(bibtex.membership('10.1007/978-3-0348-7943-9_3', None), (None, None))
+
     def test_wrapped_doi_does_not_admit_absent_doi(self):
         text = ('References\n1. X. Zhu. Unimodality. doi:10.1016/j.dam.2016.01.\n030. Preprint: arXiv:1309.7673\n'
                 '2. B. Other. Next entry. 2019.\n')

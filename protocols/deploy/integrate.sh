@@ -14,13 +14,33 @@
 set -euo pipefail
 # Report mode changes only the output destination. Every build still scans the
 # joined payload after mounting protocols. Reserve stdout for that JSON alone.
+PROTOCOLS_ONLY=0
 case "$#:${1:-}" in
   0:) exec 3>/dev/null ;;
   1:--public-text-report) exec 3>&1; exec 1>&2 ;;
-  *) echo 'usage: integrate.sh [--public-text-report]' >&2; exit 2 ;;
+  # Seal of content commit A: the ledger hashes only protocols/dist, and the one
+  # composite build of the ledger-only commit B (tools/build-artifact.js prepare)
+  # rebuilds, gates and mounts everything. dist/ is not touched here.
+  1:--protocols-only) PROTOCOLS_ONLY=1; exec 3>/dev/null ;;
+  *) echo 'usage: integrate.sh [--public-text-report | --protocols-only]' >&2; exit 2 ;;
 esac
+if [[ -n "${EP_ATLAS_BASELINE_ONLY:-}" ]]; then
+  echo 'integrate.sh: EP_ATLAS_BASELINE_ONLY is an authoring-only build.js mode; refusing a composite build' >&2
+  exit 2
+fi
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"   # evidence-press-site
 cd "$ROOT"
+
+if (( PROTOCOLS_ONLY )); then
+  echo "protocols only: gates and build for the commit-A seal (no main site, no mount)"
+  node protocols/tools/verify-all.js --no-build
+  if [[ "${REQUIRE_COMMITTED_MANIFESTS:-0}" == "1" ]]; then
+    git diff --exit-code -- 'protocols/protocols/*/MANIFEST.json'
+  fi
+  node protocols/build-protocols.js
+  echo "done: protocols/dist/ built; dist/ untouched"
+  exit 0
+fi
 
 echo "1/7  main site build  (build.js -> dist/)"
 node build.js

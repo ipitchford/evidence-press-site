@@ -46,7 +46,13 @@ const PAGE_FIX = process.env.EP_PAGE_FIX_SLUG ? (() => {
   if (fs.existsSync(out) && fs.readdirSync(out).length) throw new Error('EP_PAGE_FIX_OUT must be empty');
   return { slug, out: path.resolve(out) };
 })() : null;
-if (!PAGE_FIX) require('./tools/check-public-text').check(ROOT, 'source');
+/* Authoring preflight only (EP_ATLAS_BASELINE_ONLY=1, normally with EP_REFRESH_ATLAS_BASELINE=1):
+   validate (and refresh) the derived Atlas roadmap baseline, then exit before any output is
+   written, so the refreshed file can be committed with content commit A without a composite
+   build. integrate.sh and the receipted builder refuse this variable. */
+const ATLAS_BASELINE_ONLY = process.env.EP_ATLAS_BASELINE_ONLY === '1';
+if (ATLAS_BASELINE_ONLY && PAGE_FIX) throw new Error('EP_ATLAS_BASELINE_ONLY cannot be combined with page-fix mode');
+if (!PAGE_FIX && !ATLAS_BASELINE_ONLY) require('./tools/check-public-text').check(ROOT, 'source');
 const ATLAS_MEMORY = atlasMemory.buildIndex(ROOT);
 require('./tools/banner-palettes').check(ROOT);
 const DIST = PAGE_FIX ? PAGE_FIX.out : path.join(ROOT, 'dist');
@@ -799,6 +805,10 @@ if (ATLAS_CURRENT_BASELINE_ERRORS.length && process.env.EP_REFRESH_ATLAS_BASELIN
 }
 if (ATLAS_CURRENT_BASELINE_ERRORS.length) {
   throw new Error(`Evidence Atlas roadmap baseline failed current-corpus validation:\n- ${ATLAS_CURRENT_BASELINE_ERRORS.join('\n- ')}`);
+}
+if (ATLAS_BASELINE_ONLY) {
+  console.log('Atlas roadmap baseline is current (baseline-only mode: no site output written).');
+  process.exit(0);
 }
 
 

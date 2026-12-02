@@ -21,6 +21,15 @@ esac
 
 step() { echo "==> $*"; }
 
+# With --built on a receipted build of HEAD (ep_seal.js --commit / build-artifact.js
+# prepare), the pass is recorded against those exact bytes so that deploy.sh does not
+# rerun the same gates on a promoted identical-tree merge. No receipt: no record.
+GATE_INPUT=""
+if (( BUILT )); then
+  GATE_INPUT="$(node tools/build-artifact.js current --print-input-digest 2>/dev/null)" || GATE_INPUT=""
+  [[ -n "$GATE_INPUT" ]] || echo "prepush: dist/ is not a receipted build of HEAD; this pass will not be recorded for deployment"
+fi
+
 step "public text source gate"
 node tools/test-public-text.js
 node tools/check-public-text.js --source > /dev/null
@@ -28,6 +37,9 @@ node tools/check-public-text.js --source > /dev/null
 step "syntax"
 node --check build.js
 for f in tools/*.js assets/js/*.js protocols/tools/*.js protocols/tools/lib/*.js; do node --check "$f"; done
+
+step "operating-model source contract"
+node tools/check-operating-model.js > /dev/null
 
 step "contract and hostile-control suites"
 for t in test-svg-xml check-svg-wellformed test-render test-site-nav test-deploy-ci \
@@ -60,5 +72,6 @@ if (( BUILT )); then
   node tools/test-site-nav.js --built
   node tools/test-institutional-page-identity.js
   node tools/check-published.js
+  if [[ -n "$GATE_INPUT" ]]; then node tools/build-artifact.js record-gates --expect-input "$GATE_INPUT"; fi
 fi
 echo "prepush: all local CI gates passed"

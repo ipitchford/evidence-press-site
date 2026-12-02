@@ -129,6 +129,98 @@ try {
     assert(!cold.reused);
     assert.equal(cold.receipt.output.dist.sha256, m.receipt.output.dist.sha256);
   });
+  test('promotion rescans nothing the reviewed receipt already certifies; cold prepare still scans', () => {
+    const publicText = require('./check-public-text'), original = publicText.check;
+    let scans = 0;
+    publicText.check = (...args) => { scans++; return original(...args); };
+    try {
+      const f = reviewedBranch('promotion-no-rescan');
+      scans = 0;
+      const m = A.prepare(f.root);
+      assert.equal(m.receipt.kind, 'local-composite-merge-promotion');
+      assert.equal(scans, 0);
+      A.verify(f.root, m.receiptFile, { rescan: false });
+      assert.equal(scans, 0);
+      A.verify(f.root, m.receiptFile);
+      assert.equal(scans, 2);
+      const cold = A.prepare(f.root, path.join(temporary, 'promotion-no-rescan-cold', 'receipt.json'));
+      assert(!cold.reused); assert(scans >= 4);
+    } finally { publicText.check = original; }
+  });
+  test('integrity-only verification still refuses changed bytes', () => {
+    const f = fixture('integrity-only');
+    const prepared = A.prepare(f.root, f.file);
+    const file = path.join(prepared.artifact, 'index.html');
+    fs.chmodSync(file, 0o644); write(file, 'changed after scan');
+    assert.throws(() => A.verify(f.root, f.file, { rescan: false }), /artifact changed/);
+    write(path.join(f.root, 'dist/index.html'), 'changed too');
+    assert.throws(() => A.verify(f.root, f.file, { rescan: false }), /output changed/);
+  });
+  function gatedMerge(name) {
+    // Reviewed B build, prepush --built pass recorded for it, then an identical-tree merge.
+    const f = fixture(name, {renderSource:true});
+    const main = git(f.root, 'branch', '--show-current');
+    git(f.root, 'checkout', '-qb', 'review');
+    write(path.join(f.root, 'source.txt'), 'reviewed publication\n');
+    commit(f.root);
+    const built = A.prepare(f.root);
+    const current = A.current(f.root);
+    assert.equal(current.receiptFile, built.receiptFile);
+    const record = A.recordGates(f.root, current.receipt.inputSha256);
+    git(f.root, 'checkout', '-q', main);
+    git(f.root, '-c','user.name=Fixture','-c','user.email=fixture@example.invalid','merge','--no-ff','-qm','production merge','review');
+    return {...f, built, record, main};
+  }
+  test('current() finds only the receipted build of HEAD, by hash', () => {
+    const f = fixture('current');
+    assert.equal(A.current(f.root), null);
+    const built = A.prepare(f.root);
+    assert.equal(A.current(f.root).receiptFile, built.receiptFile);
+    write(path.join(f.root, 'dist/index.html'), 'edited after the build');
+    assert.throws(() => A.current(f.root), /output changed/);
+    write(path.join(f.root, 'source.txt'), 'next commit'); commit(f.root);
+    assert.equal(A.current(f.root), null);
+  });
+  test('recorded prepush pass covers only the promoted reviewed bytes', () => {
+    const f = gatedMerge('gates-promoted');
+    const m = A.prepare(f.root);
+    assert.equal(m.receipt.kind, 'local-composite-merge-promotion');
+    assert.equal(A.gatesCovered(f.root, m.receiptFile).covered, true);
+    // The B receipt itself, verified at B, is covered too; a cold build of the merge is not.
+    const cold = A.prepare(f.root, path.join(temporary, 'gates-promoted-cold', 'receipt.json'));
+    const verdict = A.gatesCovered(f.root, cold.receiptFile);
+    assert.equal(verdict.covered, false); assert.match(verdict.reason, /no tools\/prepush.sh --built record/);
+  });
+  test('gate record refused unless the gates started on the receipted bytes', () => {
+    const f = fixture('gates-wrong-start');
+    A.prepare(f.root);
+    assert.throws(() => A.recordGates(f.root, 'f'.repeat(64)), /no gate record written/);
+    assert.throws(() => A.recordGates(f.root, undefined), /no gate record written/);
+    assert.equal(A.recordGates(fixture('gates-no-build').root, 'f'.repeat(64)), null);
+  });
+  test('promotion without a recorded pass runs the gates', () => {
+    const f = reviewedBranch('gates-unrecorded');
+    const m = A.prepare(f.root);
+    assert.equal(m.receipt.kind, 'local-composite-merge-promotion');
+    assert.equal(A.gatesCovered(f.root, m.receiptFile).covered, false);
+  });
+  test('tampered gate record does not cover', () => {
+    const f = gatedMerge('gates-tampered');
+    const m = A.prepare(f.root);
+    const record = JSON.parse(fs.readFileSync(f.record, 'utf8'));
+    fs.writeFileSync(f.record, JSON.stringify({...record, receiptFileSha256: 'e'.repeat(64)}), {mode:0o600});
+    assert.equal(A.gatesCovered(f.root, m.receiptFile).covered, false);
+    fs.writeFileSync(f.record, JSON.stringify({...record, outputSha256: 'e'.repeat(64)}), {mode:0o600});
+    assert.equal(A.gatesCovered(f.root, m.receiptFile).covered, false);
+    fs.writeFileSync(f.record, JSON.stringify(record)); fs.chmodSync(f.record, 0o644);
+    assert.throws(() => A.gatesCovered(f.root, m.receiptFile), /insecure/);
+  });
+  test('changed bytes after the recorded pass are never covered', () => {
+    const f = gatedMerge('gates-changed-output');
+    const m = A.prepare(f.root);
+    write(path.join(f.root, 'dist/index.html'), 'changed after review');
+    assert.throws(() => A.gatesCovered(f.root, m.receiptFile), /output changed/);
+  });
   test('merge with new content falls back to fresh composite build', () => {
     const f = reviewedBranch('changed-merge', {differentBase:true});
     assert.equal(require('./render-source').renderSource(f.root).content, git(f.root,'rev-parse','HEAD'));

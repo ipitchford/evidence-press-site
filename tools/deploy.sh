@@ -92,22 +92,30 @@ echo "==> [2/9] exact protocol release-integrity gate"
 node protocols/tools/check-release-integrity.js
 
 echo "==> [3/9] site metadata, rendering, and link gates"
-node tools/check-operating-model.js
-node tools/test-operating-model.js
-node tools/test-atlas-roadmap.js
-node tools/test-atlas-memory.js
-node tools/test-atlas-campaign.js
-node tools/test-atlas-delivery.js
-node tools/test-static-hosting.js
-node tools/test-atlas-proposals.js --built
-node tools/test-research-graph.js --built
-node tools/test-claim-assurance.js --built
-node tools/test-baseline-receipt.js
-node tools/test-implementation-status.js
-node tools/test-render.js
-node tools/test-articles.js
-node tools/test-metadata.js
-node tools/check-links.js
+# Every gate below is also in tools/prepush.sh --built (tools/test-deploy-build-artifact.js
+# enforces the subset). When that script already passed on exactly these source and output
+# bytes (recorded at the reviewed B build and bound to its receipt), rerunning it here
+# would repeat it on unchanged inputs. A cold build, or any mismatch, runs every gate.
+if node tools/build-artifact.js gates-covered --receipt "$BUILD_RECEIPT"; then
+  echo "    not rerun: tools/prepush.sh --built passed on these exact bytes before review"
+else
+  node tools/check-operating-model.js
+  node tools/test-operating-model.js
+  node tools/test-atlas-roadmap.js
+  node tools/test-atlas-memory.js
+  node tools/test-atlas-campaign.js
+  node tools/test-atlas-delivery.js
+  node tools/test-static-hosting.js
+  node tools/test-atlas-proposals.js --built
+  node tools/test-research-graph.js --built
+  node tools/test-claim-assurance.js --built
+  node tools/test-baseline-receipt.js
+  node tools/test-implementation-status.js
+  node tools/test-render.js
+  node tools/test-articles.js
+  node tools/test-metadata.js
+  node tools/check-links.js
+fi
 
 echo "==> [4/9] live publication-preservation gates"
 node tools/check-published.js --live
@@ -119,8 +127,9 @@ npx wrangler whoami
 echo "==> [6/9] deploy to Cloudflare Pages"
 # Recheck after all local/live pre-upload gates and authentication: they must
 # not mutate either the source, the checked dist tree, or the preserved copy.
-BUILD_ARTIFACT="$(node tools/build-artifact.js verify --receipt "$BUILD_RECEIPT" --print-artifact)"
-# The verify call immediately above scanned this exact frozen tree.
+# Byte identity only: step [1/9] (or, for a promoted merge, the reviewed build's own
+# preparation) scanned these exact hash-identical bytes for public text.
+BUILD_ARTIFACT="$(node tools/build-artifact.js verify --receipt "$BUILD_RECEIPT" --integrity-only --print-artifact)"
 # The owner has not authorised billable Cloudflare compute or new services.
 node tools/check-static-hosting.js "$BUILD_ARTIFACT"
 # macOS ships Bash 3.2, where an empty array trips nounset with the usual form.

@@ -25,6 +25,7 @@ function run(name, env = {}, args = []) {
           if (args.includes('--print-artifact')) console.log('/fixture/sha256-reviewed');
         }
         if (args[1] === 'deployment-result') console.log('/fixture/deployment.json');
+        if (args[1] === 'gates-covered') process.exit({covered:0, crash:2}[process.env.EP_TEST_GATES_COVERED] ?? 1);
       } else {
         if (process.env.EP_TEST_TEXT_FAIL === '1' && args[0] === 'tools/check-public-text.js') process.exit(2);
         if (process.env.EP_TEST_STATIC_FAIL === '1' && args[0] === 'tools/check-static-hosting.js') process.exit(2);
@@ -74,6 +75,53 @@ try {
       assert.notEqual(r.status, 0); assert(!has(r, 'deploy')); assert(!has(r, 'deployment-result'));
     });
   }
+  const STEP3 = (() => {
+    const text = fs.readFileSync(path.join(__dirname, 'deploy.sh'), 'utf8');
+    const block = text.slice(text.indexOf('==> [3/9]'), text.indexOf('==> [4/9]'));
+    return [...block.matchAll(/^\s*node (tools\/(?!build-artifact)[\w.-]+\.js(?: --[\w-]+)*)\s*$/gm)].map(m => m[1]);
+  })();
+  test('step-3 gates are all contained in tools/prepush.sh --built (so a recorded pass covers them)', () => {
+    const text = fs.readFileSync(path.join(__dirname, 'prepush.sh'), 'utf8');
+    const loop = (text.match(/for t in ([^;]*); do/) || [])[1].split(/\s+/).filter(Boolean);
+    const explicit = [...text.matchAll(/^\s*node (tools\/[\w.-]+\.js(?: --[\w-]+)*)/gm)].map(m => m[1]);
+    assert(STEP3.length >= 16, STEP3.join(','));
+    for (const gate of STEP3) {
+      const [file, ...flags] = gate.split(' ');
+      const name = path.basename(file, '.js');
+      assert(explicit.includes(gate) || (!flags.length && loop.includes(name)), `deploy gate not in prepush --built: ${gate}`);
+    }
+    assert(text.indexOf('record-gates') > text.lastIndexOf('node tools/check-published.js'), 'the pass is recorded only after every built gate');
+  });
+  test('cold build (no recorded pass) runs every step-3 gate before upload', () => {
+    const r = run('cold-gates', {}, ['--branch', 'main']);
+    assert.equal(r.status, 0, r.stderr);
+    const upload = r.calls.findIndex(c => c.kind === 'npx' && c.args.includes('deploy'));
+    for (const gate of STEP3) {
+      const at = r.calls.findIndex(c => c.kind === 'node' && c.args.join(' ') === gate);
+      assert(at >= 0 && at < upload, `cold build skipped ${gate}`);
+    }
+  });
+  test('recorded pass on the promoted bytes skips step 3 only', () => {
+    const r = run('covered-gates', { EP_TEST_GATES_COVERED: 'covered' }, ['--branch', 'main']);
+    assert.equal(r.status, 0, r.stderr);
+    for (const gate of STEP3) assert(!r.calls.some(c => c.kind === 'node' && c.args.join(' ') === gate), `reran ${gate}`);
+    assert(r.stdout.includes('not rerun: tools/prepush.sh --built passed on these exact bytes'));
+    for (const kept of ['tools/check-published.js', 'tools/check-publication-integrity.js', 'protocols/tools/check-release-integrity.js', 'tools/check-static-hosting.js'])
+      assert(r.calls.some(c => c.args[0] === kept), `skipped ${kept}`);
+    assert(r.calls.some(c => c.args.includes('--live') && c.args[0] === 'tools/check-published.js'));
+  });
+  test('a failing coverage check fails safe into running every gate', () => {
+    const r = run('crashed-gates', { EP_TEST_GATES_COVERED: 'crash', EP_TEST_LOCAL_FAIL: '1' });
+    assert.notEqual(r.status, 0); assert(has(r, 'tools/test-metadata.js')); assert(!has(r, 'deploy'));
+  });
+  test('only the pre-upload recheck skips the public-text rescan', () => {
+    const r = run('integrity-only', {}, ['--build-receipt', '/reviewed/receipt.json', '--branch', 'main']);
+    assert.equal(r.status, 0, r.stderr);
+    const verifies = r.calls.filter(c => c.args[1] === 'verify');
+    assert.equal(verifies.length, 2);
+    assert(!verifies[0].args.includes('--integrity-only'));
+    assert(verifies[1].args.includes('--integrity-only') && verifies[1].args.includes('--print-artifact'));
+  });
   test('upload failure cannot claim readback or discovery', () => {
     const r = run('upload-failure', { EP_TEST_UPLOAD_FAIL: '1' });
     assert.notEqual(r.status, 0); assert(has(r, 'deploy')); assert(!has(r, '--post-deploy')); assert(!has(r, 'tools/indexnow-submit.js'));

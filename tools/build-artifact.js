@@ -169,31 +169,36 @@ function readReceipt(file, expectedFileSha256) {
   return record;
 }
 
-function verify(root, receiptFile) {
+// options.rescan=false (deploy.sh's pre-upload recheck only) re-proves byte identity
+// with the receipt but does not rescan public text that an earlier verification in the
+// same deployment already scanned in these exact (hash-identical) bytes.
+function verify(root, receiptFile, options = {}) {
   root = fs.realpathSync(root);
   receiptFile = externalPath(root, receiptFile);
-  return verifyRecord(root, receiptFile, readReceipt(receiptFile));
+  return verifyRecord(root, receiptFile, readReceipt(receiptFile), options);
 }
 
-function verifyRecord(root, receiptFile, receipt) {
+function verifyRecord(root, receiptFile, receipt, options = {}) {
   const currentInput = snapshot(root);
   if (digest(currentInput) !== receipt.inputSha256 || digest(receipt.input) !== receipt.inputSha256) {
     const changed = [...new Set([...Object.keys(currentInput), ...Object.keys(receipt.input)])]
       .filter(key => digest(currentInput[key] ?? null) !== digest(receipt.input[key] ?? null));
     throw new Error(`build inputs changed (${changed.join(', ') || 'receipt input digest'}); prepare and review a new composite artifact`);
   }
-  return verifyOutput(root, receiptFile, receipt);
+  return verifyOutput(root, receiptFile, receipt, options);
 }
 
-function verifyOutput(root, receiptFile, receipt) {
+function verifyOutput(root, receiptFile, receipt, { rescan = true } = {}) {
   const output = outputSnapshot(root);
   if (digest(output) !== digest(receipt.output)) throw new Error('generated output changed after build; reviewed artifact cannot be reused');
   const artifact = path.join(path.dirname(receiptFile), `sha256-${receipt.output.dist.sha256}`);
   if (fs.realpathSync(artifact) !== artifact || inventory(artifact).sha256 !== receipt.output.dist.sha256) {
     throw new Error('content-addressed artifact changed after build');
   }
-  require('./check-public-text').check(root, 'source', undefined, { env: receipt.input.environment });
-  require('./check-public-text').check(root, 'built', artifact, { env: receipt.input.environment });
+  if (rescan) {
+    require('./check-public-text').check(root, 'source', undefined, { env: receipt.input.environment });
+    require('./check-public-text').check(root, 'built', artifact, { env: receipt.input.environment });
+  }
   return { receipt, receiptFile, artifact };
 }
 
@@ -238,11 +243,14 @@ function promote(root, input) {
       reviewed.inputSha256 !== digest({...input, head:render.content, shortHead:render.short, sourceDate:render.date})) return null;
   const receiptFile = externalPath(root, path.join(path.dirname(reviewedFile), 'merge-' + input.head + '.json'));
   if (fs.existsSync(receiptFile)) {
-    const previous = verify(root, receiptFile);
+    const previous = verify(root, receiptFile, { rescan: false });
     if (previous.receipt.reviewed?.fileSha256 !== pin.sha256 || digest(previous.receipt.output) !== digest(reviewed.output)) throw new Error('merge receipt does not match reviewed build');
     return { ...previous, reused:true };
   }
-  const checked = verifyOutput(root, reviewedFile, reviewed);
+  // prepare wrote the pinned reviewed receipt only after the public-text source and
+  // built-payload scans passed on these bytes; the identical tree carries the same
+  // scanner and the input digest above fixes its environment, so they are not rerun.
+  const checked = verifyOutput(root, reviewedFile, reviewed, { rescan: false });
   if (digest(snapshot(root)) !== digest(input)) throw new Error('source/environment changed during merge promotion');
   const payload = {schemaVersion: VERSION, kind:'local-composite-merge-promotion', createdAt:new Date().toISOString(),
     inputSha256:digest(input), input, output:reviewed.output, gates:reviewed.gates, assurance:reviewed.assurance,
@@ -250,6 +258,74 @@ function promote(root, input) {
   const receipt = {...payload, receiptSha256:digest(payload)};
   fs.writeFileSync(receiptFile, JSON.stringify(receipt, null, 2) + '\n', {flag:'wx', mode:0o600});
   return {receiptFile, receipt, artifact:checked.artifact, reused:true};
+}
+
+function readPin(file) {
+  const st = fs.lstatSync(file);
+  if (!st.isFile() || (st.mode & 0o077) || st.uid !== process.getuid()) throw new Error('insecure tested-build record');
+  return JSON.parse(fs.readFileSync(file, 'utf8'));
+}
+
+// The receipted build pinned for HEAD by prepare, if the checkout still matches it
+// byte for byte (hash-only: source, toolchain, environment, outputs and frozen artifact).
+function current(root) {
+  root = fs.realpathSync(root);
+  const input = snapshot(root);
+  const pointer = pointerPath(root, input.head, input.environment);
+  if (!fs.existsSync(pointer)) return null;
+  const pin = readPin(pointer);
+  if (!/^[a-f0-9]{64}$/.test(pin.sha256 || '')) throw new Error('invalid tested-build pointer');
+  const receiptFile = externalPath(root, pin.receiptFile);
+  if (!fs.existsSync(receiptFile)) return null;
+  const receipt = readReceipt(receiptFile, pin.sha256);
+  if (receipt.kind !== 'local-composite-build' || receipt.inputSha256 !== digest(input)) {
+    throw new Error('checkout differs from the build receipted for HEAD; prepare a new build');
+  }
+  const checked = verifyOutput(root, receiptFile, receipt, { rescan: false });
+  return { ...checked, fileSha256: pin.sha256 };
+}
+
+// tools/prepush.sh --built records its pass for the receipted build of HEAD, so a
+// deployment of exactly those bytes need not rerun the same gates (deploy.sh step 3).
+const GATE_SET = 'tools/prepush.sh --built';
+const gatesPath = (root, head, env) => pointerPath(root, head, env).replace(/\.json$/, '.gates.json');
+function recordGates(root, expectInput) {
+  const built = current(root);
+  if (!built) return null;
+  if (!expectInput || expectInput !== built.receipt.inputSha256) {
+    throw new Error('the gates did not start on this receipted build, or its inputs changed while they ran; no gate record written');
+  }
+  const input = built.receipt.input;
+  const record = { schemaVersion: VERSION, kind: 'site-gates', gateSet: GATE_SET, head: input.head,
+    receiptFileSha256: built.fileSha256, inputSha256: built.receipt.inputSha256, outputSha256: digest(built.receipt.output),
+    recordedAt: new Date().toISOString() };
+  const file = gatesPath(root, input.head, input.environment);
+  const tmp = file + '.' + crypto.randomBytes(12).toString('hex');
+  fs.writeFileSync(tmp, JSON.stringify(record), { flag: 'wx', mode: 0o600 });
+  fs.renameSync(tmp, file);
+  return file;
+}
+
+// True only when the deployment receipt (already verified against the checkout by
+// deploy.sh step 1) names bytes on which tools/prepush.sh --built passed: a reviewed B
+// build promoted to an identical-tree merge, or that B build itself.
+function gatesCovered(root, receiptFile) {
+  root = fs.realpathSync(root);
+  receiptFile = externalPath(root, receiptFile);
+  const receipt = readReceipt(receiptFile);
+  verifyRecord(root, receiptFile, receipt, { rescan: false });
+  let head, fileSha256;
+  if (receipt.kind === 'local-composite-merge-promotion') ({ head, fileSha256 } = receipt.reviewed);
+  else if (receipt.kind === 'local-composite-build') { head = receipt.input.head; fileSha256 = sha(fs.readFileSync(receiptFile)); }
+  else return { covered: false, reason: `unknown receipt kind ${receipt.kind}` };
+  const file = gatesPath(root, head, receipt.input.environment);
+  if (!fs.existsSync(file)) return { covered: false, reason: `no ${GATE_SET} record for ${head}` };
+  const record = readPin(file);
+  if (record.kind !== 'site-gates' || record.gateSet !== GATE_SET || record.head !== head ||
+      record.receiptFileSha256 !== fileSha256 || record.outputSha256 !== digest(receipt.output)) {
+    return { covered: false, reason: `the ${GATE_SET} record for ${head} does not match these bytes` };
+  }
+  return { covered: true, reason: `${GATE_SET} passed on these exact source and output bytes at ${head} (${record.recordedAt})` };
 }
 
 function run(root, env, command, args) {
@@ -318,15 +394,40 @@ function main(argv) {
   const options = {};
   while (argv.length) {
     const key = argv.shift();
-    if (['--print-receipt', '--print-artifact'].includes(key)) options[key] = true;
-    else if (['--receipt', '--discovery'].includes(key) && argv.length) options[key] = argv.shift();
+    if (['--print-receipt', '--print-artifact', '--integrity-only', '--print-input-digest'].includes(key)) options[key] = true;
+    else if (['--receipt', '--discovery', '--expect-input'].includes(key) && argv.length) options[key] = argv.shift();
     else throw new Error(`unknown or incomplete argument: ${key}`);
   }
-  if (!['prepare', 'verify', 'deployment-result'].includes(command)) throw new Error('usage: build-artifact.js prepare|verify [--receipt /outside/path.json] [--print-receipt|--print-artifact]');
-  if (command !== 'prepare' && !options['--receipt']) throw new Error('--receipt is required');
+  if (!['prepare', 'verify', 'deployment-result', 'current', 'record-gates', 'gates-covered'].includes(command)) {
+    throw new Error('usage: build-artifact.js prepare|verify [--receipt /outside/path.json] [--print-receipt|--print-artifact] [--integrity-only] | current [--print-receipt|--print-input-digest] | record-gates --expect-input DIGEST | gates-covered --receipt R');
+  }
+  if (['verify', 'deployment-result', 'gates-covered'].includes(command) && !options['--receipt']) throw new Error('--receipt is required');
+  if (options['--integrity-only'] && command !== 'verify') throw new Error('--integrity-only applies to verify');
   if (command === 'deployment-result') { console.log(deploymentResult(options['--receipt'], options['--discovery'])); return; }
-  const result = command === 'prepare' ? prepare(ROOT, options['--receipt']) : verify(ROOT, options['--receipt']);
-  console.error(`build-artifact: ${command === 'verify' ? 'verified' : result.reused ? 'reused (no rebuild)' : 'built and preserved'} ${result.receipt.output.dist.sha256}`);
+  if (command === 'current') {
+    const built = current(ROOT);
+    if (!built) { console.error('build-artifact: no receipted build for HEAD'); process.exitCode = 3; return; }
+    console.error(`build-artifact: checkout matches the receipted build ${built.receipt.output.dist.sha256}`);
+    console.log(options['--print-input-digest'] ? built.receipt.inputSha256 : built.receiptFile);
+    return;
+  }
+  if (command === 'record-gates') {
+    const file = recordGates(ROOT, options['--expect-input']);
+    console.error(file ? `build-artifact: recorded ${GATE_SET} pass for this receipted build (${file})` : 'build-artifact: no receipted build for HEAD; no gate record written');
+    return;
+  }
+  if (command === 'gates-covered') {
+    const result = gatesCovered(ROOT, options['--receipt']);
+    console.error(`build-artifact: ${result.covered ? 'site gates already passed: ' : 'site gates required: '}${result.reason}`);
+    if (!result.covered) process.exitCode = 1;
+    return;
+  }
+  const result = command === 'prepare' ? prepare(ROOT, options['--receipt'])
+    : verify(ROOT, options['--receipt'], { rescan: !options['--integrity-only'] });
+  const how = command === 'verify' ? (options['--integrity-only'] ? 'verified byte identity (public text scanned earlier in this deployment)' : 'verified')
+    : result.receipt.kind === 'local-composite-merge-promotion' ? `promoted reviewed build of ${result.receipt.reviewed.head} (no rebuild)`
+    : result.reused ? 'reused (no rebuild)' : 'built and preserved';
+  console.error(`build-artifact: ${how} ${result.receipt.output.dist.sha256}`);
   console.log(options['--print-receipt'] ? result.receiptFile : options['--print-artifact'] ? result.artifact : JSON.stringify({ receipt: result.receiptFile, artifact: result.artifact, sha256: result.receipt.output.dist.sha256 }));
 }
 
@@ -334,4 +435,4 @@ if (require.main === module) {
   try { main(process.argv.slice(2)); }
   catch (error) { console.error(`build-artifact: REFUSED: ${error.message}`); process.exitCode = 1; }
 }
-module.exports = { prepare, verify, snapshot, inventory, outputSnapshot, deploymentResult, digest, buildEnvironment };
+module.exports = { prepare, verify, current, recordGates, gatesCovered, snapshot, inventory, outputSnapshot, deploymentResult, digest, buildEnvironment };
