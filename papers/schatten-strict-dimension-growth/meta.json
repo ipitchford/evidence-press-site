@@ -1,0 +1,209 @@
+{
+  "slug": "schatten-strict-dimension-growth",
+  "title": "Lee's Schatten-norm constant grows strictly with the dimension when 1<p<2",
+  "subtitle": "No finite matrix size attains the best constant, and rank-one examples are never optimal, for every exponent between 1 and 2",
+  "shortTitle": "Lee's matrix constant keeps growing with dimension (1<p<2)",
+  "oneLine": "For matrices the sum can be bigger than the sum of absolute values, and Lee asked by how much at worst in Schatten p-norms; this candidate proves that for every exponent between 1 and 2 the worst case gets strictly worse each time the matrix size grows by one, so no finite size attains it and rank-one examples are never optimal",
+  "abstract": "For numbers, the size of a sum is at most the sum of the sizes; for matrices, with the modulus |A| = (A*A)^(1/2), the sum of m matrices can exceed the sum of their moduli in Schatten p-norm, and Lee asked for the best constant. It is known for p = 2 (Lin and Zhang; Tang and Zhang) and for p ≥ 2 (Qiu), where the worst case already occurs for m matrices of size m; for 1 < p < 2 the conjectured formula is false and the constant is open. T. Zhang asked how the best constant C_p(m,n) depends on the matrix size n, and an earlier Evidence Press release found it exactly when n ≤ m. This candidate proves Qiu's remark that, for 1 < p < 2, the extremal value increases with the dimension: for every m ≥ 2 and every n, C_p(m,n+1) > C_p(m,n), over the real and the complex field. Consequently every maximiser in a fixed size has the sum and the sum of moduli invertible, the dimension-free constant is attained in no finite size, extremising families need unbounded ranks, and rank-one families are never optimal, for every exponent in (1,2) and every m. The proof perturbs one summand into a new coordinate: the numerator gains to first order in the mixing parameter, the denominator only to second order. An explicit increment inequality, evaluated in 120-digit interval arithmetic, certifies the first jump from n = m to m + 1 for m = 2, 3, 4 at nine exponents from 1.1 to 1.9; the certified jumps are tiny (about 1e-7 at best, about 1e-22 at p = 1.9, m = 4). The constant itself remains open. AI-assisted, unrefereed candidate; no external peer review, independent reproduction or formal verification is claimed.",
+  "datePublished": "2026-12-02",
+  "version": "0.1.0-candidate",
+  "authors": [
+    "Anonymous"
+  ],
+  "status": "unrefereed-candidate",
+  "math": true,
+  "keywords": [
+    "Schatten norms",
+    "matrix triangle inequality",
+    "matrix modulus",
+    "Lee's conjecture",
+    "dimension dependence",
+    "interval arithmetic",
+    "operator theory"
+  ],
+  "repoUrl": "https://github.com/ipitchford/schatten-strict-dimension-growth",
+  "releaseUrl": "https://github.com/ipitchford/schatten-strict-dimension-growth/releases/tag/v0.1.0-candidate",
+  "pdfUrl": "https://github.com/ipitchford/schatten-strict-dimension-growth/releases/download/v0.1.0-candidate/schatten-strict-dimension-growth-0.1.0-candidate.pdf",
+  "doi": "10.5281/zenodo.24732498",
+  "conceptDoi": "10.5281/zenodo.24732497",
+  "zenodoUrl": "https://zenodo.org/records/24732498",
+  "citeText": "Anonymous (2026). Lee's Schatten-norm constant grows strictly with the dimension when 1<p<2. Version 0.1.0-candidate. Evidence Press. https://doi.org/10.5281/zenodo.24732498",
+  "evidence": "An 11-page paper with a context-first introduction, written proofs, a worked example and an AI-use statement. Two Python programs using mpmath 1.3.0 support the computational claims: gap_bounds.py evaluates the increment inequality on explicit rank-one extremisers in 120-digit interval arithmetic and bounds the rank-one constant from above by interval branch and bound, certifying 27 positive lower bounds for the first jump (m = 2, 3, 4; p = 1.1, 1.2, ..., 1.9); perturbation_examples.py reproduces the worked example at 50 digits. Neither relies on assert; both print a failure status and exit non-zero on failure, also under python -O. A clean release replay reproduced every output byte for byte; a negative control that raises the rank-one bound by 1e-15 makes the certificate fail; GitHub CI on Linux reruns both programs, the output comparison and three negative controls. Theorem 1 and its corollaries rest on the written proofs.",
+  "statusDetail": "Unrefereed AI-assisted mathematical candidate with written proofs and interval-arithmetic certificates. Internal AI-assisted review: a combined Claude review panel in five roles, one revision round with extensions, a re-review and a line-by-line proof audit of every new or rewritten proof (two rounds for the increment inequality); none found a correctness error. No second-model (Astra or Codex) review ran. External specialist review, independent reproduction and formal verification have not been established.",
+  "pageStructureVersion": "2.0",
+  "pageStructureVariant": "canonical-theorem",
+  "pageStructureWaivers": [],
+  "recordMaturity": "current",
+  "grandfatheredAtSchemaVersion": null,
+  "metadataProvenance": "Prepared from the final manuscript (11 pages, with the release DOI), its programs and recorded outputs, the claim-to-output binding and the frozen release archive. The versioned GitHub and Zenodo research archives were checked against the frozen release assets on 1 December 2026.",
+  "keyResults": [
+    "Theorem 1 (proof): for every m ≥ 2, n ≥ 1 and 1 < p < 2, the best constant satisfies C_p(m,n+1) > C_p(m,n), over the real and the complex field; this proves Qiu's remark and answers T. Zhang's Problem 1.14 on the dimension dependence for 1 < p < 2.",
+    "Corollary 5 (proof): every maximiser in a fixed size has the sum and the sum of moduli invertible; the dimension-free constant c_p(m) is attained in no finite size; along every extremising sequence the ranks tend to infinity.",
+    "Corollary 6 (proof): rank-one families are never optimal, c_p(m) ≥ C_p(m,m+1) > D_{p,m}, for every m ≥ 2 and every 1 < p < 2 (previously certified only at nine exponents for two matrices).",
+    "Proposition 4 (proof): an explicit increment inequality bounds C_p(m,n+1) from below in terms of any family of n×n matrices.",
+    "Corollary 10 and Table 1 (interval computation): certified positive lower bounds for the first jump C_p(m,m+1) − C_p(m,m) at m = 2, 3, 4 and p = 1.1, ..., 1.9, about 1e-7 at best and about 1e-22 at p = 1.9, m = 4.",
+    "Scope: the value of the constant for 1 < p < 2, the rate of growth, attainment by infinite-dimensional operators and p ≥ 2 with n < m remain open; p = 1 never grows and p ≥ 2 stops at n = m."
+  ],
+  "provenance": {
+    "aiGenerated": true,
+    "aiAssisted": true,
+    "generatedBy": [
+      "AI-assisted mathematical research",
+      "AI-assisted internal review (a combined Claude review panel, proof audit and re-review)",
+      "Claude Code: publication packaging and release"
+    ],
+    "humanRole": "Publication authority only; no human research contribution inferred.",
+    "reviewStatus": "Internal AI-assisted review, not external peer review."
+  },
+  "assurance": {
+    "availability": {
+      "state": "passed",
+      "note": "The versioned research package and paper are publicly archived on GitHub and Zenodo. Provider asset parity was checked against frozen local files by full download; availability does not establish correctness or peer review."
+    },
+    "internalReplay": {
+      "state": "passed",
+      "note": "Both programs were rerun from a fresh copy before release in optimised mode; every output was byte-identical to the recorded results. A negative control raising the rank-one bound by 1e-15 makes the certificate fail. GitHub CI on Linux reruns both programs, the output comparison (declared fallback: relative 1e-20 on printed decimals; outputs were byte-identical) and three negative controls."
+    },
+    "independentRerun": {
+      "state": "not-assessed",
+      "note": "No unaffiliated rerun has been established."
+    },
+    "independentReimplementation": {
+      "state": "not-assessed",
+      "note": "An internal reimplementation of the increment bound agreed during the proof audit; no unaffiliated reimplementation has been established."
+    },
+    "formalVerification": {
+      "state": "not-assessed",
+      "note": "No proof-assistant formalisation of these results."
+    },
+    "specialistReview": {
+      "state": "not-assessed",
+      "note": "AI-assisted internal review is not external specialist review."
+    },
+    "editorialPeerReview": {
+      "state": "not-assessed",
+      "note": "No external editorial peer review."
+    },
+    "dataEnvironmentReproducibility": {
+      "state": "passed",
+      "note": "Pure Python with mpmath 1.3.0 pinned in requirements.txt; no NumPy or BLAS. The local replay used CPython 3.12; CI ran on Linux with CPython 3.12.16. Not a locked container."
+    }
+  },
+  "relatedWorks": [
+    {
+      "citation": "Lee (2012), How to compare the absolute values of operator sums and the sums of absolute values? The question this line of work answers.",
+      "url": "https://doi.org/10.7153/oam-06-42"
+    },
+    {
+      "citation": "Lin and Zhang (2022), A proof of Lee's conjecture on the sum of absolute values of matrices. The case p = 2.",
+      "url": "https://doi.org/10.1016/j.jmaa.2022.126542"
+    },
+    {
+      "citation": "Tang and Zhang (2026), Generalizing Lee's conjecture on the sum of absolute values of matrices. The case p = 2 for many matrices.",
+      "url": "https://doi.org/10.1016/j.laa.2025.11.015"
+    },
+    {
+      "citation": "Zhang (2026), Operator symmetric moduli and sharp triangle inequalities. Poses Problem 1.14 on the dependence on the matrix size.",
+      "url": "https://doi.org/10.1112/jlms.70672",
+      "pageOnly": true,
+      "pageOnlyReason": "Cited in the manuscript bibliography with this DOI (repository refs.bib); the PDF bibliography wraps the DOI suffix onto a new line, which the PDF-text check reads as 10.1112/jlms, so the DOI is linked as cited rather than re-matched from the PDF text."
+    },
+    {
+      "citation": "Bourin and Zhang (2026), Matrix Triangle Inequalities: Past, Present, and Future. Survey restating the question as Problem 5.9.",
+      "url": "https://doi.org/10.1142/S0129055X26500236"
+    },
+    {
+      "citation": "Evidence Press (2026), Sharp constants for sums of matrix moduli when 1<p<2. The direct predecessor: exact constants when m ≥ n, the rank-one solution and a nine-exponent certificate.",
+      "url": "https://doi.org/10.5281/zenodo.24237738"
+    },
+    {
+      "citation": "Qiu (2026), Sharp quasi-reverse Minkowski inequality for Schatten norms. arXiv:2608.17565. Solves p ≥ 2 and remarks that the extremal value may increase with the dimension for 1 < p < 2.",
+      "url": "https://arxiv.org/abs/2608.17565v2",
+      "pageOnly": true,
+      "pageOnlyReason": "Cited in the manuscript bibliography as an arXiv preprint without a DOI; linked to the cited arXiv record, so the DOI gate does not apply."
+    },
+    {
+      "citation": "Pang (2026), Counterexamples to a conjectured Schatten norm inequality. arXiv:2608.18112. The type of extremal family used here.",
+      "url": "https://arxiv.org/abs/2608.18112",
+      "pageOnly": true,
+      "pageOnlyReason": "Cited in the manuscript bibliography as an arXiv preprint without a DOI; linked to the cited arXiv record, so the DOI gate does not apply."
+    }
+  ],
+  "operatingModel": {
+    "version": "1.0",
+    "workId": "ep-work:schatten-strict-dimension-growth",
+    "attemptIds": [
+      "ep-attempt:schatten-strict-dimension-growth-publication"
+    ],
+    "aims": [
+      "science"
+    ],
+    "artifactRoles": [
+      "research-output",
+      "communication"
+    ],
+    "lineageId": null,
+    "accelerationPrimitives": [
+      "adversarial-controls",
+      "assurance-vector",
+      "agent-readable-research-object"
+    ],
+    "decisionObject": {
+      "type": "other",
+      "description": "Decide whether, for Schatten exponents between 1 and 2, the best constant in the matrix triangle inequality with moduli keeps growing with the matrix size or is reached in some finite size.",
+      "scope": "Lee's Schatten-norm constant for 1 < p < 2, every number of matrices m ≥ 2 and every size n; the value of the constant, the growth rate and infinite-dimensional attainment are open."
+    },
+    "bottleneckTargeted": [
+      "assurance",
+      "publication"
+    ],
+    "semanticBridge": {
+      "state": "explicit",
+      "description": "The introduction states the problem, what was known (Lin and Zhang, Tang and Zhang, Qiu, Zhang, the earlier release) and what is new; AI_INDEX.md maps each claim to its proof and interval certificate.",
+      "remainingRisks": [
+        "The proofs have been checked by AI-assisted reading only.",
+        "The interval certificates cover finitely many exponents and trust mpmath's interval elementary functions; the theorem rests on the written proofs.",
+        "The certified jumps are tiny and say nothing about the size of later steps."
+      ]
+    },
+    "humanJudgmentGates": [
+      "Publication is authorised; scientific endorsement is not inferred.",
+      "External specialist review and independent reproduction remain open."
+    ],
+    "parentLinks": [
+      {
+        "relation": "extends-result",
+        "workId": null,
+        "legacyReleaseSlug": null,
+        "externalUrl": "https://doi.org/10.5281/zenodo.24237738",
+        "inheritedClaim": "The earlier release's exact constants for m ≥ n, its rank-one solution D_{p,m} and its nine-exponent certificate that 3×3 pairs beat rank one.",
+        "inheritedAssuranceCeiling": "Unrefereed Evidence Press candidate; this follow-up remains unrefereed."
+      }
+    ],
+    "assuranceTarget": {
+      "dimensions": [
+        "specialistReview",
+        "independentRerun",
+        "formalVerification",
+        "priorityAssessment"
+      ],
+      "nextAction": "Have a specialist in matrix inequalities check the splitting and full-rank lemmas and the increment inequality, and rerun the interval certificate.",
+      "claimCeiling": "Written proof that Lee's Schatten-norm constant grows strictly with the matrix size for every exponent between 1 and 2, with interval-certified first jumps at finitely many exponents; internal verification is not external assurance."
+    },
+    "impactClaims": [
+      {
+        "id": "schatten-strict-dimension-growth-no-impact",
+        "aim": "science",
+        "outcome": "An openly inspectable proof that fixed-size searches cannot attain Lee's constant for 1 < p < 2, with replayable interval certificates.",
+        "setting": "AI-assisted research in matrix analysis",
+        "status": "NO_IMPACT_EVIDENCE",
+        "designClass": "none",
+        "comparator": "None registered.",
+        "estimand": "No research-speed or scientific-impact effect is estimated.",
+        "evidenceRefs": [],
+        "registeredDesignRef": null,
+        "independentAssessment": null
+      }
+    ]
+  }
+}
