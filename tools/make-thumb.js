@@ -81,6 +81,15 @@ const savedPalettes = require('./thumbnail-palettes');
 /* One spec per video. `hero` is raw HTML so each release can state its own
    result in its own notation. */
 const SPECS = {
+  'wakhare-entropy-polynomial-root-counts': {
+    palette: 'auto',
+    kicker: ['RESEARCH RELEASE · 2 DECEMBER 2026', 'INFORMATION THEORY · ENTROPY INEQUALITIES'],
+    head: ['Meant to have 2 roots', '<em>At 1600: at least 16</em>'],
+    headSize: 60,
+    sub: 'The two-root route to a true entropy inequality fails with unboundedly many roots.',
+    tag: 'UNREFEREED CANDIDATE',
+    hero: require('./wakhare-roots-art').thumbnailHero()
+  },
   'consecutive-pattern-popularity-deletion': {
     palette: 'auto',
     kicker: ['RESEARCH RELEASE · 2 DECEMBER 2026', 'COMBINATORICS · PERMUTATION PATTERNS'],

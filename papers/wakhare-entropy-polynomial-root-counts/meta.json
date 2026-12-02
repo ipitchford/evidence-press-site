@@ -1,0 +1,215 @@
+{
+  "slug": "wakhare-entropy-polynomial-root-counts",
+  "title": "The two-root conjectures of Yuster and Wakhare fail with unboundedly many roots",
+  "subtitle": "A proposed route to a binary-entropy inequality breaks down without bound, though the inequality itself is true",
+  "shortTitle": "Entropy polynomials with unboundedly many roots",
+  "oneLine": "The polynomials that Yuster and Wakhare conjectured to have exactly two roots in (0, 1), which would have proved a binary-entropy inequality now known to be true, have unboundedly many: at least of order √r for exponents k/r in a fixed range, and of order √(k / log k) for whole-number exponents; exact counts find the first failures at 11/8, 11/9 and 11/10 and show that 48 is the first whole-number failure, and interval certificates give at least 16 roots at exponent 1600",
+  "abstract": "For λ > 1 the binary-entropy inequality α_λ H(x^λ) ≥ x^(λ−1) H(x), whose case λ = 2 drove the 2022 progress on Frankl's union-closed sets conjecture, would follow if certain explicit polynomials always had exactly two roots in (0, 1). Yuster conjectured this for whole-number exponents and Wakhare for rational exponents k/r. Ho has since proved the inequality directly for every real exponent, and Kang certified four roots for Yuster's polynomial at exponent 48. This candidate shows that the two-root route fails without bound. For exponents k/r in any fixed range above 1 the number of roots is at least of order √r; for whole-number exponents it is at least of order √(k / log k), with at least three roots for every exponent from 3600 on. Exact root isolation shows that every pair with k ≤ 10 has exactly two roots, that the first failures are 11/8, 11/9 and 11/10 with exactly four, that for 11 ≤ k ≤ 24 the failures are exactly the pairs with r at or above a threshold, and that 48 is the first whole-number failure, with exactly Kang's four roots. Interval-arithmetic sign certificates give at least 16 roots at exponent 1600 and at least 12 at 257/128. Nothing changes for the inequality itself or for Frankl's conjecture; no upper bound beyond the degree is given. The scripts use exact or outward-rounded interval arithmetic and fail under python -O on any mismatch. AI-assisted, unrefereed candidate; no external peer review, independent reproduction or formal verification is claimed.",
+  "datePublished": "2026-12-02",
+  "version": "0.1.0-candidate",
+  "authors": [
+    "Anonymous"
+  ],
+  "status": "unrefereed-candidate",
+  "math": true,
+  "keywords": [
+    "binary entropy",
+    "entropy inequalities",
+    "union-closed sets conjecture",
+    "real roots of polynomials",
+    "root counting",
+    "interval arithmetic",
+    "certified computation",
+    "information theory"
+  ],
+  "repoUrl": "https://github.com/ipitchford/wakhare-entropy-polynomial-root-counts",
+  "releaseUrl": "https://github.com/ipitchford/wakhare-entropy-polynomial-root-counts/releases/tag/v0.1.0-candidate",
+  "pdfUrl": "https://github.com/ipitchford/wakhare-entropy-polynomial-root-counts/releases/download/v0.1.0-candidate/wakhare-entropy-polynomial-root-counts-0.1.0-candidate.pdf",
+  "doi": "10.5281/zenodo.24735481",
+  "conceptDoi": "10.5281/zenodo.24735480",
+  "zenodoUrl": "https://zenodo.org/records/24735481",
+  "citeText": "Anonymous (2026). The two-root conjectures of Yuster and Wakhare fail with unboundedly many roots. Version 0.1.0-candidate. Evidence Press. https://doi.org/10.5281/zenodo.24735481",
+  "evidence": "A 9-page paper with a context-first introduction, written proofs and an AI-use statement. Three Python scripts: exact_counts.py (standard library) builds each polynomial in exact rational arithmetic, checks it against the double-sum definition and counts roots in (0, 1) by exact Vincent–Collins–Akritas isolation; sign_certificates.py certifies sign changes with mpmath interval arithmetic at 60 digits and rigorous tail bounds; verify_entropy.py is a first, independent certificate for k ≤ 11. None relies on assert; each exits 1 on a failed check, also under python -O, and a negative control (expected count four changed to two for (11, 8)) makes verify_entropy.py fail. A clean release replay under CPython 3.12.11 and 3.14.7 reproduced every shipped output exactly, apart from interpreter and timing fields; GitHub CI on Linux reruns all four commands, the comparison and the negative controls.",
+  "statusDetail": "Unrefereed AI-assisted mathematical candidate with written proofs and exact or interval computational checks. Internal AI-assisted review: a combined Claude review panel in five roles, a clean replay, one revision round with a bounded extension, and a re-review and proof audit of every new and rewritten proof, which found no correctness issue. No second-model (Astra or Codex) review ran. External specialist review, independent reproduction and formal verification have not been established.",
+  "pageStructureVersion": "2.0",
+  "pageStructureVariant": "canonical-theorem",
+  "pageStructureWaivers": [],
+  "recordMaturity": "current",
+  "grandfatheredAtSchemaVersion": null,
+  "metadataProvenance": "Prepared from the final manuscript (9 pages, with the release DOI), its scripts and recorded outputs, the claim-to-output binding and the frozen release archive. The versioned GitHub and Zenodo research archives were checked against the frozen release assets on 2 December 2026.",
+  "keyResults": [
+    "Theorem A (proof): for 1 < a ≤ b there are c > 0 and R such that Wakhare's polynomial p_{k,r} has at least c√r roots in (0, 1) whenever r ≥ R and a ≤ k/r ≤ b, so Wakhare's Conjecture 2 fails with unboundedly many roots.",
+    "Theorem B (proof): for k ≥ 20, p_{k,1} has at least 2L(k) − 1 roots, with L(k) explicit; at least three for every k ≥ 3600, and (2L(k) − 1)/√(k / log k) → 2/√15, so Yuster's Conjecture 3.9 fails with unboundedly many roots.",
+    "Theorem C (exact computation): every pair 1 ≤ r < k ≤ 10 has exactly two roots; the first failures are (11, 8), (11, 9) and (11, 10) with exactly four; for 11 ≤ k ≤ 24 the failures are exactly the pairs with r ≥ r*(k), each with four roots; p_{k,1} has exactly two roots for 2 ≤ k ≤ 47 and exactly four at k = 48.",
+    "Proposition 6.1 (interval certificates): at least 4, 6, 8, 12, 16 roots at (100, 1), (200, 1), (400, 1), (800, 1), (1600, 1), and at least 6, 8, 12 at (65, 32), (129, 64), (257, 128).",
+    "Scope: the entropy inequality is already proved (Ho) and Frankl's conjecture is unaffected; no upper bound beyond the degree; the true growth order is open; the asymptotic theorems have large constants and the small-case failures come from exact computation."
+  ],
+  "provenance": {
+    "aiGenerated": true,
+    "aiAssisted": true,
+    "generatedBy": [
+      "AI-assisted mathematical research",
+      "AI-assisted internal review (a Claude review panel, proof audit and re-review)",
+      "Claude Code: publication packaging and release"
+    ],
+    "humanRole": "Publication authority only; no human research contribution inferred.",
+    "reviewStatus": "Internal AI-assisted review, not external peer review."
+  },
+  "assurance": {
+    "availability": {
+      "state": "passed",
+      "note": "The versioned research package and paper are publicly archived on GitHub and Zenodo. Provider asset parity was checked against frozen local files by full download; availability does not establish correctness or peer review."
+    },
+    "internalReplay": {
+      "state": "passed",
+      "note": "All four commands were rerun from fresh copies before release in optimised mode under CPython 3.12.11 and 3.14.7; every output matched the shipped files exactly apart from interpreter and timing fields. A negative control (expected count four changed to two for (11, 8)) makes verify_entropy.py fail. GitHub CI on Linux (CPython 3.12) reruns the commands, the comparison and the negative controls."
+    },
+    "independentRerun": {
+      "state": "not-assessed",
+      "note": "No unaffiliated rerun has been established."
+    },
+    "independentReimplementation": {
+      "state": "not-assessed",
+      "note": "No unaffiliated reimplementation has been established; the review panel's separate exact counter is internal."
+    },
+    "formalVerification": {
+      "state": "not-assessed",
+      "note": "No proof-assistant formalisation of these results."
+    },
+    "specialistReview": {
+      "state": "not-assessed",
+      "note": "AI-assisted internal review is not external specialist review."
+    },
+    "editorialPeerReview": {
+      "state": "not-assessed",
+      "note": "No external editorial peer review."
+    },
+    "dataEnvironmentReproducibility": {
+      "state": "passed",
+      "note": "exact_counts.py and verify_entropy.py need only the Python standard library; sign_certificates.py needs mpmath 1.3.0. Local replay used CPython 3.12.11 and 3.14.7; CI ran on Linux with CPython 3.12. Not a locked container."
+    }
+  },
+  "relatedWorks": [
+    {
+      "citation": "Wakhare (2025), Iterated entropy derivatives and binary entropy inequalities. Journal of Approximation Theory 307, 106143. The reduction to a two-root statement and Conjecture 2.",
+      "url": "https://doi.org/10.1016/j.jat.2025.106143"
+    },
+    {
+      "citation": "Kang (2026), Four interior roots in Yuster's entropy polynomial. Zenodo. The first certificate of four roots, at exponent 48.",
+      "url": "https://doi.org/10.5281/zenodo.23718195"
+    },
+    {
+      "citation": "Ho (2026), A generalization of Boppana's entropy inequality. arXiv:2601.19327 (preprint). Proves the inequality for every real exponent.",
+      "url": "https://arxiv.org/abs/2601.19327v1",
+      "pageOnly": true,
+      "pageOnlyReason": "Cited in the manuscript bibliography as an arXiv preprint without a DOI; linked to its arXiv record."
+    },
+    {
+      "citation": "Yuster (2023), Almost k-union closed set systems. arXiv:2302.12276 (preprint). States the integer conjecture (Conjecture 3.9).",
+      "url": "https://arxiv.org/abs/2302.12276v1",
+      "pageOnly": true,
+      "pageOnlyReason": "Cited in the manuscript bibliography as an arXiv preprint without a DOI; linked to its arXiv record."
+    },
+    {
+      "citation": "Yuster (2024), An entropy inequality and almost k-union closed set systems. Combinatorics Seminar abstract, Technion, 13 November 2024.",
+      "url": "https://math.technion.ac.il/en/events/raphael-yuster/",
+      "pageOnly": true,
+      "pageOnlyReason": "Cited in the manuscript bibliography as a seminar abstract without a DOI; linked to its web page."
+    },
+    {
+      "citation": "Boppana (2023), A useful inequality for the binary entropy function. arXiv:2301.09664 (preprint). The case of exponent 2.",
+      "url": "https://arxiv.org/abs/2301.09664",
+      "pageOnly": true,
+      "pageOnlyReason": "Cited in the manuscript bibliography as an arXiv preprint without a DOI; linked to its arXiv record."
+    },
+    {
+      "citation": "Gilmer (2022), A constant lower bound for the union-closed sets conjecture. arXiv:2211.09055 (preprint).",
+      "url": "https://arxiv.org/abs/2211.09055",
+      "pageOnly": true,
+      "pageOnlyReason": "Cited in the manuscript bibliography as an arXiv preprint without a DOI; linked to its arXiv record."
+    },
+    {
+      "citation": "Alweiss, Huang and Sellke (2022), Improved lower bound for Frankl's union-closed sets conjecture. arXiv:2211.11731 (preprint). The case of exponent 2.",
+      "url": "https://arxiv.org/abs/2211.11731",
+      "pageOnly": true,
+      "pageOnlyReason": "Cited in the manuscript bibliography as an arXiv preprint without a DOI; linked to its arXiv record."
+    }
+  ],
+  "operatingModel": {
+    "version": "1.0",
+    "workId": "ep-work:wakhare-entropy-polynomial-root-counts",
+    "attemptIds": [
+      "ep-attempt:wakhare-entropy-polynomial-root-counts-publication"
+    ],
+    "aims": [
+      "science"
+    ],
+    "artifactRoles": [
+      "research-output",
+      "communication"
+    ],
+    "lineageId": null,
+    "accelerationPrimitives": [
+      "adversarial-controls",
+      "assurance-vector",
+      "agent-readable-research-object"
+    ],
+    "decisionObject": {
+      "type": "other",
+      "description": "Decide how far the two-root sufficient condition of Yuster and Wakhare is from the truth, now that the entropy inequality it was meant to prove is known to hold.",
+      "scope": "Lower bounds on root counts for fixed ratios k/r and for whole-number exponents, exact counts for k ≤ 24 and k ≤ 48 (r = 1), and certified lower bounds for larger cases; no upper bound beyond the degree."
+    },
+    "bottleneckTargeted": [
+      "assurance",
+      "publication"
+    ],
+    "semanticBridge": {
+      "state": "explicit",
+      "description": "The introduction states the inequality, the two-root route, what was known and what is new; AI_INDEX.md maps each claim to its proof or check.",
+      "remainingRisks": [
+        "The proofs have been checked by AI-assisted reading only.",
+        "The asymptotic theorems have large, unoptimised constants.",
+        "Counts beyond the exact range are certified lower bounds only."
+      ]
+    },
+    "humanJudgmentGates": [
+      "Publication is authorised; scientific endorsement is not inferred.",
+      "External specialist review and independent reproduction remain open."
+    ],
+    "parentLinks": [
+      {
+        "relation": "extends-result",
+        "workId": null,
+        "legacyReleaseSlug": null,
+        "externalUrl": "https://doi.org/10.1016/j.jat.2025.106143",
+        "inheritedClaim": "Wakhare's reduction of the binary-entropy inequality for rational exponents to a two-root statement, and his Conjecture 2.",
+        "inheritedAssuranceCeiling": "Peer-reviewed journal results; these answers remain an unrefereed candidate."
+      }
+    ],
+    "assuranceTarget": {
+      "dimensions": [
+        "specialistReview",
+        "independentRerun",
+        "formalVerification",
+        "priorityAssessment"
+      ],
+      "nextAction": "Have a specialist in entropy inequalities check the proofs of Theorems A and B, and rerun the exact counts and certificates.",
+      "claimCeiling": "Written proofs of unbounded root growth with exact and interval-certified counts; internal verification is not external assurance."
+    },
+    "impactClaims": [
+      {
+        "id": "wakhare-entropy-polynomial-root-counts-no-impact",
+        "aim": "science",
+        "outcome": "An openly inspectable measurement of how far the two-root route is from the truth, with replayable exact and certified counts.",
+        "setting": "AI-assisted research in information-theoretic inequalities",
+        "status": "NO_IMPACT_EVIDENCE",
+        "designClass": "none",
+        "comparator": "None registered.",
+        "estimand": "No research-speed or scientific-impact effect is estimated.",
+        "evidenceRefs": [],
+        "registeredDesignRef": null,
+        "independentAssessment": null
+      }
+    ]
+  }
+}
