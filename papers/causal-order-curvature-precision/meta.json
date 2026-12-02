@@ -1,0 +1,289 @@
+{
+  "slug": "causal-order-curvature-precision",
+  "title": "How precisely does causal order determine curvature?",
+  "subtitle": "Exact pointwise fluctuations of the causal-set wave operator, and optimal curvature estimation at a marked event of a two-dimensional causal diamond",
+  "shortTitle": "Causal-set curvature noise: an exact variance law for one sprinkling",
+  "oneLine": "On a single sprinkled causal set the smeared causal-set wave operator at the tip of a fixed two-dimensional causal diamond has variance asymptotic to 96 times (2 − p) to the power −5, times the squared field value, times K cubed over ρ, times the logarithm of KV, with a Gaussian limit, so the standard curvature estimator is consistent exactly when K cubed times log(KV) over ρ tends to zero; yet the noise is not intrinsic to the order, because the whole order with the tip marked determines the curvature at the minimax rate that full coordinates would allow",
+  "abstract": "Causal-set theory models spacetime by a random discrete order, and the smeared causal-set wave operator of Sorkin and of Benincasa and Dowker reproduces the continuum wave operator and the scalar curvature on average. On a single sprinkled causal set its value fluctuates, and Sorkin remarked in 2007 that it should be possible to estimate these fluctuations analytically. This candidate does so at the future tip of a fixed, smooth two-dimensional causal diamond. With sprinkling density ρ, smearing density K ≤ ρ, p = K/ρ and T = KV the diamond volume in units of 1/K, the variance of the operator applied to a field φ with φ(x) ≠ 0 is asymptotic to 96(2 − p)⁻⁵ φ(x)² (K³/ρ) log T, uniformly in 0 < p ≤ 1, and the centred error is asymptotically Gaussian; for the constant field in flat space the Kolmogorov error is O((log T)^(−1/2)) uniformly in p, and this order cannot be improved at p = 1. Without smearing the standard deviation grows like ρ(log ρV)^(1/2); at a fixed smearing scale it decays like ρ^(−1/2), as Sorkin observed numerically; and the standard curvature estimator is consistent exactly when K³ log T/ρ → 0. For the constant field, as p → 0 with p log T → 0, the variance is 3(K³/ρ)(log T + β + o(1)) with β = γ + log 2 − 13/12 = 0.18702951…. The paper also gives the laws for fields vanishing at the event or on both of its past null rays (one of them non-Gaussian), the covariant logarithmic bias, and the correlations between smearing scales, which put the cost of a three-scale bias correction at about 9.65 times the variance. Finally, given the whole order of the diamond, the marked tip and the density, the minimax squared error for the scalar curvature at the tip over positive C^s chart densities, s > 2, is of order ρ^(−(s−2)/(s+1)), the same rate as when every point's coordinates are observed; an estimator that reads coordinate ranks from comparisons with two auxiliary incomparable events attains it. Two dimensions only; one fixed diamond with a marked tip; sampling noise on a fixed background, not quantum fluctuations; the order-only estimator is an asymptotic device whose output is set mainly by its clipping bound at simulated densities; the near-optimality of extrapolated smeared operators rests on a bias expansion proved as a detailed outline. Nine Python scripts check the exact law, the constants and the estimator's rank-extraction rule and fail under python -O on any mismatch. AI-assisted, unrefereed candidate; no external peer review, independent reproduction or formal verification is claimed.",
+  "datePublished": "2026-12-02",
+  "version": "0.1.0-candidate",
+  "authors": [
+    "Anonymous"
+  ],
+  "status": "unrefereed-candidate",
+  "math": true,
+  "keywords": [
+    "causal sets",
+    "causal-set d'Alembertian",
+    "scalar curvature",
+    "Poisson sprinkling",
+    "fluctuations",
+    "sequential ranks",
+    "minimax estimation",
+    "mathematical physics"
+  ],
+  "repoUrl": "https://github.com/ipitchford/causal-order-curvature-precision",
+  "releaseUrl": "https://github.com/ipitchford/causal-order-curvature-precision/releases/tag/v0.1.0-candidate",
+  "pdfUrl": "https://github.com/ipitchford/causal-order-curvature-precision/releases/download/v0.1.0-candidate/causal-order-curvature-precision-0.1.0-candidate.pdf",
+  "doi": "10.5281/zenodo.24750790",
+  "conceptDoi": "10.5281/zenodo.24750789",
+  "zenodoUrl": "https://zenodo.org/records/24750790",
+  "citeText": "Anonymous (2026). How precisely does causal order determine curvature? Version 0.1.0-candidate. Evidence Press. https://doi.org/10.5281/zenodo.24750790",
+  "evidence": "A 28-page paper with a context-first introduction, a notation table, a practical summary for simulation work, written proofs, two figures, a section of exact and numerical checks, open problems and an AI-use statement. Nine Python check scripts: check.py (the exact finite law by enumerating every permutation of up to seven points at p = 1, 1/2 and 1/5, the slope 6.31871 against 6.32099, the exact mean 2K(T − 1)e^(−T) and quadrature of the leading projections), check_bias.py (the curved-space bias against its predicted log coefficient −2.8667), check_sorkin.py (standard deviation 1.33207 at Sorkin's 512-point benchmark against his simulated 1.32, and its decay at fixed K), check_second_order.py (β to 30 digits and exact-to-formula variance ratios 1.137, 1.068, 1.043, 1.027, and 1.043, 1.026, 1.0026, 1.0003 with the second-order term), check_berry_esseen.py (the lattice Kolmogorov distance at p = 1), check_multiscale.py (the multiplier 156361541/5400000 in exact arithmetic), order_curvature.py and check_anchor_ranks.py (the rank-extraction rule: 120 rank pairs, 5,328 integer ranks, relabelling invariance) and check_order_risk.py (descriptive: the order-only estimator at its theoretical bandwidth is clipped in a third of 24 runs at ρ = 800 and in 7 of 12 at ρ = 3200). None relies on assert; each exits non-zero on a failed check, also under python -O, and negative controls make them fail. A clean release replay under CPython 3.12.11 reproduced every shipped output byte for byte; GitHub CI on Linux (CPython 3.12) reruns the scripts, compares the outputs under declared tolerances and runs the negative controls.",
+  "statusDetail": "Unrefereed AI-assisted mathematical candidate with written proofs and exact and numerical checks. Internal AI-assisted review: a five-role Claude review panel, an AI-assisted adversarial review of the original by Codex (gpt-6-astra), a clean replay, one revision round with extensions, a re-review with proof audit, and a Codex (gpt-6-astra) audit of the new and rewritten proofs whose findings were all applied; no open correctness issue. Theorem 9(b), and hence Proposition 13, is proved as a detailed outline. External specialist review, independent reproduction and formal verification have not been established.",
+  "pageStructureVersion": "2.0",
+  "pageStructureVariant": "canonical-theorem",
+  "pageStructureWaivers": [],
+  "recordMaturity": "current",
+  "grandfatheredAtSchemaVersion": null,
+  "metadataProvenance": "Prepared from the final manuscript (28 pages, with the release DOI), its scripts and recorded outputs, the claim-to-output binding and the frozen release archive. The versioned GitHub and Zenodo research archives were checked against the frozen release assets on 2 December 2026.",
+  "keyResults": [
+    "Theorem 1 (proof): at the future tip of a fixed two-dimensional causal diamond, for a Lipschitz field with φ(x) ≠ 0 and T → ∞, Var(Bφ) = 96(2 − p)⁻⁵ φ(x)² (K³/ρ) log T (1 + o(1)) uniformly in 0 < p ≤ 1, with a Gaussian limit; the exact flat law comes from the independence of sequential ranks.",
+    "Corollaries 2 and 3 (proof): without smearing Var(B1) ~ 96ρ² log(ρV); at fixed K the variance is O(K³/ρ); without an infrared cutoff it grows like log V; for C⁴ data the operator, and the curvature estimator −2B1, converge exactly when K³ log T/ρ → 0.",
+    "Propositions 4 and 5 (proof): for the constant field in flat space the Kolmogorov error is O((p/log T)^(1/2) + e^(−cT)), sharp at p = 1; as p → 0 with p log T → 0, Var(B1) = 3(K³/ρ)(log T + β + o(1)) with β = γ + log 2 − 13/12 = 0.18702951…, which brings the formula to within a few per cent of the exact variance at Sorkin's size.",
+    "Theorem 6, Propositions 7–8, Theorems 9–10 and Remark 11 (proof; Theorem 9(b) as a detailed outline): laws for fields vanishing at the event (one non-Gaussian), the covariant logarithmic bias coefficient, cross-scale covariances 96(r_i r_j)⁴/(r_i + r_j)⁵, and a three-scale bias correction costing 156361541/5400000 ≈ 28.96, about 9.65 times the single-scale variance.",
+    "Theorem 12 (proof): from the sprinkled order with the tip marked and ρ known, the minimax squared error for R(x) over C^s chart densities, s > 2, is of order ρ^(−(s−2)/(s+1)), the rate with full coordinates; an estimator using two auxiliary incomparable events attains it. Proposition 13 (resting on Theorem 9(b)): extrapolated smeared operators attain it up to logarithms for even integer s ≥ 4. Proposition 14: an unmarked target is not identifiable from the order.",
+    "Scope: two dimensions; one fixed diamond with a marked tip; sampling noise on a fixed background, not quantum fluctuations; nothing about the whole-past operator, higher dimensions or the integrated action; the order-only estimator is an asymptotic device whose output at simulated densities is set mainly by its clipping bound."
+  ],
+  "provenance": {
+    "aiGenerated": true,
+    "aiAssisted": true,
+    "generatedBy": [
+      "AI-assisted mathematical research",
+      "AI-assisted internal review (a Claude review panel, an AI-assisted adversarial review and proof audit by Codex gpt-6-astra, proof audit)",
+      "Claude Code: publication packaging and release"
+    ],
+    "humanRole": "Publication authority only; no human research contribution inferred.",
+    "reviewStatus": "Internal AI-assisted review, not external peer review."
+  },
+  "assurance": {
+    "availability": {
+      "state": "passed",
+      "note": "The versioned research package and paper are publicly archived on GitHub and Zenodo. Provider asset parity was checked against frozen local files by full download; availability does not establish correctness or peer review."
+    },
+    "internalReplay": {
+      "state": "passed",
+      "note": "All nine check scripts were rerun from a fresh copy before release in optimised mode under CPython 3.12.11 with numpy 2.3.5, scipy 1.17.0, mpmath 1.3.0 and matplotlib 3.10.8; every output matched the shipped files byte for byte. Negative controls (check_multiscale, check_second_order, check.py) make the scripts fail. GitHub CI on Linux (CPython 3.12) reruns the scripts and compares the outputs, with declared tolerances for the two deterministic-quadrature outputs."
+    },
+    "independentRerun": {
+      "state": "not-assessed",
+      "note": "No unaffiliated rerun has been established."
+    },
+    "independentReimplementation": {
+      "state": "not-assessed",
+      "note": "No unaffiliated reimplementation has been established; the reviewers' independent recomputations of the constants are internal."
+    },
+    "formalVerification": {
+      "state": "not-assessed",
+      "note": "No proof-assistant formalisation of these results."
+    },
+    "specialistReview": {
+      "state": "not-assessed",
+      "note": "AI-assisted internal review and AI-assisted adversarial review are not external specialist review."
+    },
+    "editorialPeerReview": {
+      "state": "not-assessed",
+      "note": "No external editorial peer review."
+    },
+    "dataEnvironmentReproducibility": {
+      "state": "passed",
+      "note": "The scripts need Python 3.12 with numpy 2.3.5, scipy 1.17.0, mpmath 1.3.0 and matplotlib 3.10.8 (requirements.txt). Local replay used CPython 3.12.11 on macOS; CI ran on Linux with CPython 3.12. Not a locked container."
+    }
+  },
+  "relatedWorks": [
+    {
+      "citation": "Sorkin (2009), Does locality fail at intermediate length scales? In Approaches to Quantum Gravity, Cambridge University Press, 26–43. The smeared operator, the two-dimensional fluctuation benchmark and the remark that the fluctuations should be computable analytically (page numbers as in arXiv:gr-qc/0703099).",
+      "url": "https://doi.org/10.1017/CBO9780511575549.004"
+    },
+    {
+      "citation": "Benincasa and Dowker (2010), Scalar curvature of a causal set. Physical Review Letters 104, 181301. The curvature estimator.",
+      "url": "https://doi.org/10.1103/PhysRevLett.104.181301"
+    },
+    {
+      "citation": "Dowker and Glaser (2013), Causal set d'Alembertians for various dimensions. Classical and Quantum Gravity 30, 195016.",
+      "url": "https://doi.org/10.1088/0264-9381/30/19/195016"
+    },
+    {
+      "citation": "Aslanbeigi, Saravani and Sorkin (2014), Generalized causal set d'Alembertians. Journal of High Energy Physics 2014(6), 24. The thinning-average prescription (App. D) and the open question of damping.",
+      "url": "https://doi.org/10.1007/JHEP06(2014)024"
+    },
+    {
+      "citation": "Johnston (2015), Correction terms for propagators and d'Alembertians due to spacetime discreteness. Classical and Quantum Gravity 32, 195020. The flat logarithmic bias term.",
+      "url": "https://doi.org/10.1088/0264-9381/32/19/195020"
+    },
+    {
+      "citation": "Belenchia, Benincasa and Liberati (2015), Nonlocal scalar quantum field theory from causal sets. Journal of High Energy Physics 2015(3), 36.",
+      "url": "https://doi.org/10.1007/JHEP03(2015)036"
+    },
+    {
+      "citation": "Belenchia, Benincasa and Dowker (2016), The continuum limit of a 4-dimensional causal set scalar d'Alembertian. Classical and Quantum Gravity 33, 245018.",
+      "url": "https://doi.org/10.1088/0264-9381/33/24/245018"
+    },
+    {
+      "citation": "Moradi, Yazdi and Zilhão (2025), Fluctuations and correlations in causal set theory. Classical and Quantum Gravity 42, 045017. Fluctuations of the integrated action.",
+      "url": "https://doi.org/10.1088/1361-6382/adacd4"
+    },
+    {
+      "citation": "de Brito, Eichhorn and Pfeiffer (2023), Higher-order curvature operators in causal set quantum gravity. The European Physical Journal Plus 138, 592.",
+      "url": "https://doi.org/10.1140/epjp/s13360-023-04202-y"
+    },
+    {
+      "citation": "Boguñá and Krioukov (2026), Local d'Alembertian for causal sets. Physical Review D 113, 024046. The order of the large-density and infrared limits, and a local order-based operator.",
+      "url": "https://doi.org/10.1103/np89-qzjp"
+    },
+    {
+      "citation": "Roy, Sinha and Surya (2013), Discrete geometry of a small causal diamond. Physical Review D 87, 044046.",
+      "url": "https://doi.org/10.1103/PhysRevD.87.044046"
+    },
+    {
+      "citation": "Glaser and Surya (2013), Towards a definition of locality in a manifoldlike causal set. Physical Review D 88, 124026.",
+      "url": "https://doi.org/10.1103/PhysRevD.88.124026"
+    },
+    {
+      "citation": "Tian (2026), Recovering Lorentzian curvature from finite volumes and paired ranks. SSRN preprint. The same exponent for the curvature at a fixed marginal-volume coordinate from paired ranks in two labelled null directions, without assuming recovery from the partial order alone.",
+      "url": "https://doi.org/10.2139/ssrn.7472426"
+    },
+    {
+      "citation": "Brightwell, Henson and Surya (2008), A 2D model of causal set quantum gravity: the emergence of the continuum. Classical and Quantum Gravity 25, 105025.",
+      "url": "https://doi.org/10.1088/0264-9381/25/10/105025"
+    },
+    {
+      "citation": "Surya (2012), Evidence for the continuum in 2D causal set quantum gravity. Classical and Quantum Gravity 29, 132001.",
+      "url": "https://doi.org/10.1088/0264-9381/29/13/132001"
+    },
+    {
+      "citation": "Glaser, O'Connor and Surya (2018), Finite size scaling in 2d causal set quantum gravity. Classical and Quantum Gravity 35, 045006.",
+      "url": "https://doi.org/10.1088/1361-6382/aa9540"
+    },
+    {
+      "citation": "Gnedin (2008), Corners and records of the Poisson process in quadrant. Electronic Communications in Probability 13, 187–193. Planar k-records.",
+      "url": "https://doi.org/10.1214/ECP.v13-1351"
+    },
+    {
+      "citation": "Bai, Hwang, Liang and Tsai (2001), Limit theorems for the number of maxima in random samples from planar regions. Electronic Journal of Probability 6, 1–41.",
+      "url": "https://doi.org/10.1214/EJP.v6-76"
+    },
+    {
+      "citation": "Last and Penrose (2011), Poisson process Fock space representation, chaos expansion and covariance inequalities. Probability Theory and Related Fields 150, 663–690.",
+      "url": "https://doi.org/10.1007/s00440-010-0288-5"
+    },
+    {
+      "citation": "Stone (1980), Optimal rates of convergence for nonparametric estimators. The Annals of Statistics 8, 1348–1360. The classical exponent.",
+      "url": "https://doi.org/10.1214/aos/1176345206"
+    },
+    {
+      "citation": "Massart (1990), The tight constant in the Dvoretzky–Kiefer–Wolfowitz inequality. The Annals of Probability 18, 1269–1283.",
+      "url": "https://doi.org/10.1214/aop/1176990746"
+    },
+    {
+      "citation": "Zwane (2017), Cosmological tests of causal set phenomenology. Doctoral dissertation, University of Waterloo. The finite-diamond boundary term in the mean (Eq. 3.23).",
+      "url": "https://uwspace.uwaterloo.ca/items/fb57adaf-2d43-4f57-822d-5e62380661d7",
+      "pageOnly": true,
+      "pageOnlyReason": "Cited in the manuscript bibliography as a doctoral thesis without a DOI; linked to its repository record."
+    },
+    {
+      "citation": "Shuman (2024), Partial derivatives on causal sets. arXiv:2405.10574 (preprint).",
+      "url": "https://arxiv.org/abs/2405.10574",
+      "pageOnly": true,
+      "pageOnlyReason": "Cited in the manuscript bibliography as an arXiv preprint without a DOI; linked to its arXiv record."
+    },
+    {
+      "citation": "Madsen (2026), Reconstruction of the Riemann tensor from causal order and element counts. arXiv:2610.36695 (preprint).",
+      "url": "https://arxiv.org/abs/2610.36695",
+      "pageOnly": true,
+      "pageOnlyReason": "Cited in the manuscript bibliography as an arXiv preprint without a DOI; linked to its arXiv record."
+    },
+    {
+      "citation": "Reeve (2024), A short proof of the Dvoretzky–Kiefer–Wolfowitz–Massart inequality. arXiv:2403.16651 (preprint).",
+      "url": "https://arxiv.org/abs/2403.16651",
+      "pageOnly": true,
+      "pageOnlyReason": "Cited in the manuscript bibliography as an arXiv preprint without a DOI; linked to its arXiv record."
+    },
+    {
+      "citation": "Evidence Press (2026), What the causal set action measures at a spacetime boundary. The action built from the same layer counts, at boundaries and corners.",
+      "url": "https://evidencepress.org/releases/causal-set-action-boundary-joints/",
+      "pageOnly": true,
+      "pageOnlyReason": "Related Evidence Press release linked by the page; not cited in the frozen manuscript."
+    },
+    {
+      "citation": "Evidence Press (2026), Horizon area and curvature from one sprinkled causal set. Also asks what one sprinkling determines, for horizons.",
+      "url": "https://evidencepress.org/releases/horizon-molecules-single-sprinkling/",
+      "pageOnly": true,
+      "pageOnlyReason": "Related Evidence Press release linked by the page; not cited in the frozen manuscript."
+    },
+    {
+      "citation": "Evidence Press (2026), How often does causal-set growth look like percolation after a cosmic bounce? Same field, different question: growth dynamics rather than sprinkled geometry.",
+      "url": "https://evidencepress.org/releases/causal-set-growth-percolation-density/",
+      "pageOnly": true,
+      "pageOnlyReason": "Related Evidence Press release linked by the page; not cited in the frozen manuscript."
+    }
+  ],
+  "operatingModel": {
+    "version": "1.0",
+    "workId": "ep-work:causal-order-curvature-precision",
+    "attemptIds": [
+      "ep-attempt:causal-order-curvature-precision-publication"
+    ],
+    "aims": [
+      "science"
+    ],
+    "artifactRoles": [
+      "research-output",
+      "communication"
+    ],
+    "lineageId": null,
+    "accelerationPrimitives": [
+      "adversarial-controls",
+      "assurance-vector",
+      "agent-readable-research-object"
+    ],
+    "decisionObject": {
+      "type": "other",
+      "description": "Decide how large the pointwise noise of the smeared causal-set wave operator and curvature estimator is on a single sprinkling, when the estimator is consistent, and whether that noise is intrinsic to the order data.",
+      "scope": "A fixed smooth two-dimensional causal diamond with a marked tip, Poisson sprinkling on a fixed background, Lipschitz or smooth fields; chart-density smoothness classes for the minimax theorem; not quantum fluctuations, higher dimensions, the whole-past operator or the integrated action."
+    },
+    "bottleneckTargeted": [
+      "assurance",
+      "publication"
+    ],
+    "semanticBridge": {
+      "state": "explicit",
+      "description": "The introduction states the problem, why it matters, what was known and what is new; a notation table and a practical summary for simulation work precede the proofs; AI_INDEX.md maps each claim to its proof or check.",
+      "remainingRisks": [
+        "The proofs have been checked by AI-assisted reading only.",
+        "Theorem 9(b), on which Proposition 13 rests, is proved as a detailed outline.",
+        "The order-only estimator is an asymptotic device; at simulated densities its output is set mainly by its clipping bound."
+      ]
+    },
+    "humanJudgmentGates": [
+      "Publication is authorised; scientific endorsement is not inferred.",
+      "External specialist review and independent reproduction remain open."
+    ],
+    "parentLinks": [],
+    "assuranceTarget": {
+      "dimensions": [
+        "specialistReview",
+        "independentRerun",
+        "formalVerification",
+        "priorityAssessment"
+      ],
+      "nextAction": "Have a specialist in causal-set theory or Poisson limit theorems check the proofs of Theorem 1, Theorem 9 and Theorem 12, and rerun the scripts.",
+      "claimCeiling": "Written proofs with exact and numerical checks of the finite law and constants; internal verification is not external assurance."
+    },
+    "impactClaims": [
+      {
+        "id": "causal-order-curvature-precision-no-impact",
+        "aim": "science",
+        "outcome": "An openly inspectable exact fluctuation law for the causal-set wave operator, a consistency criterion and an order-only minimax rate, with replayable checks.",
+        "setting": "AI-assisted research in mathematical physics",
+        "status": "NO_IMPACT_EVIDENCE",
+        "designClass": "none",
+        "comparator": "None registered.",
+        "estimand": "No research-speed or scientific-impact effect is estimated.",
+        "evidenceRefs": [],
+        "registeredDesignRef": null,
+        "independentAssessment": null
+      }
+    ]
+  }
+}
