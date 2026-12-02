@@ -2636,6 +2636,9 @@ const treeAmplitudeArt = require('./tree-amplitude-zero-art');
 const schattenGrowthArt = require('./schatten-dimension-growth-art');
 const boundedDomPeaksArt = require('./bounded-domination-peaks-art');
 const cliqueCoronaArt = require('./clique-corona-art');
+const reggeAreasArt = require('./regge-areas-art');
+art['regge-triangle-areas-unique-metric'] = reggeAreasArt.draw;
+palette['regge-triangle-areas-unique-metric'] = reggeAreasArt.colors;
 const csgDiamondArt = require('./csg-diamond-art');
 art['causal-set-growth-percolation-density'] = csgDiamondArt.draw;
 palette['causal-set-growth-percolation-density'] = csgDiamondArt.colors;
@@ -2721,6 +2724,7 @@ for (const [slug, fn] of Object.entries(art)) {
   if (slug === 'bounded-degree-domination-peaks') svg = withDescription(svg, boundedDomPeaksArt.description);
   if (slug === 'clique-corona-unimodality-thresholds') svg = withDescription(svg, cliqueCoronaArt.description);
   if (slug === 'integrated-hausdorff-moment-singular-values') svg = withDescription(svg, hausdorffMomentArt.description);
+  if (slug === 'regge-triangle-areas-unique-metric') svg = withDescription(svg, reggeAreasArt.description);
   if (slug === 'causal-set-growth-percolation-density') svg = withDescription(svg, csgDiamondArt.description);
   if (slug === 'airy-edge-replica-moments') svg = withDescription(svg, airyReplicasArt.description);
   if (slug === 'wakhare-entropy-polynomial-root-counts') svg = withDescription(svg, wakhareRootsArt.description);
