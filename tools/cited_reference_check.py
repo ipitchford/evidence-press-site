@@ -365,10 +365,23 @@ class Bibliography:
         joined = '\n'.join(self.entries)
         self._compact = re.sub(r'\s+', '', joined).lower()    # PDF text breaks DOIs across lines
         self.dois = {d.lower() for d in extract_dois(joined)} | {d.lower() for d in extract_dois(self._compact)}
+        self._extracted = '\n'.join(e for (path, text) in sources if not path.endswith(('.bib', '.tex', '.bbl'))
+                                    for e in bibliography_entries(text, 'text'))
+
+    def _underscore_as_space(self, doi):
+        """pdftotext renders an underscore in a typeset DOI/URL as a space: '10.1007/978-3-0348-7943-9_3'
+        is extracted as '...7943-9 3'. Accept exactly that rendering in PDF/plain-text sources: every '_' must
+        appear as '_' or as spaces, every other character verbatim (line breaks allowed as for any wrapped DOI),
+        and the DOI must end there. Anything else (a different digit, a missing separator) still fails."""
+        if '_' not in doi or not self._extracted:
+            return False
+        part = lambda chunk: r'\s*'.join(map(re.escape, chunk))
+        pattern = r'(?:_|[ \t]+)'.join(part(chunk) for chunk in doi.split('_'))
+        return re.search(r'(?<![0-9a-z._-])' + pattern + r'(?![0-9a-z_/-]|\.[0-9a-z])', self._extracted, re.I) is not None
 
     def membership(self, doi, meta):
         """('doi'|'arxiv'|'title', None) when present; (None, other_doi) when the entry lists another DOI."""
-        if doi in self.dois or re.sub(r'\s+', '', doi) in self._compact:
+        if doi in self.dois or re.sub(r'\s+', '', doi) in self._compact or self._underscore_as_space(doi):
             return 'doi', None
         ax = arxiv_id(doi)
         if ax and re.search(r'(?<![\d.])' + re.escape(ax.lower()) + r'(?!\d)', self._compact):
