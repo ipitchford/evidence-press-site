@@ -1,0 +1,232 @@
+{
+  "slug": "bilayer-causal-set-path-sums",
+  "title": "Exact two-level causal-set path sums and the leading-entropy suppression estimate",
+  "subtitle": "None of four standard weightings follows the predicted rate; the symmetry factor decides between decay and growth",
+  "shortTitle": "Causal-set path sums: no counting rule gives the predicted suppression",
+  "oneLine": "Loomis and Carlip predicted that interference suppresses two-level causal sets like exp(−bn²) for n events, but the exact path sums, computed with proofs for four standard ways of weighting histories, never follow that rate: with labels or the symmetry factor 1/|Aut| the quadratic rate is zero at almost every coupling, while with one count per order the sum grows, like 2 to the power n²/8 at the alternating phase and along infinitely many n on a positive-measure set of couplings inside the claimed range, so the symmetry factor decides between decay and growth",
+  "abstract": "In causal set theory the gravitational path integral over n-element causal sets is a finite sum over partial orders, and most orders look nothing like spacetime. Loomis and Carlip estimated the Lorentzian path sum over two-level orders (no chain of three events) by replacing exact counts with their leading entropy, and predicted decay like exp[(n²/4) log|1+ζ|], where ζ is the phase carried by each causal link and |1+ζ| < 1 in a range of couplings. This candidate evaluates the exact sums for four standard ways of weighting histories: unit weight per order, inverse-automorphism weight, arbitrary labels and natural labels. None follows the estimate throughout the claimed range. On the open arc |1+ζ| < 1 the three labelled or symmetry-weighted sums have quadratic rate zero outside a set of couplings of Hausdorff dimension zero. The unit-weight sum grows instead: at the alternating phase ζ = −1 its logarithm is (log 2)n²/8 + O(n log n), and for each fixed γ < (log 2)/8 the Loomis–Carlip range contains a set of couplings of positive measure on which |U_n| ≥ exp(γn²) for infinitely many n. With inverse-automorphism weight the sector still vanishes, but at almost every coupling no faster than exp(−O(n log n)). The failing step is the replacement of an oscillating sum by its largest term: on one fixed, labelled, balanced pair of layers the exact sum matches the exponential factor of the estimate, yet summing the same count over layer sizes already gives a limit of 2. Relative to the unsigned count, every weighting still suppresses the sector on |1+ζ| ≤ 1, by at least exp[−(log 2)n²/8 + O(n log n)]. The same distinctions hold when isolated events are excluded. The results concern only the two-level sector with the link action at fixed size; they do not decide whether two-level orders dominate the full path sum or which weighting is physically right, and pointwise growth at a named interior coupling is a conjecture. Exact integer checks and 50-digit numerics accompany the proofs and fail under python -O on any mismatch. AI-assisted, unrefereed candidate; no external peer review, independent reproduction or formal verification is claimed.",
+  "datePublished": "2026-12-02",
+  "version": "0.1.0-candidate",
+  "authors": [
+    "Anonymous"
+  ],
+  "status": "unrefereed-candidate",
+  "math": true,
+  "keywords": [
+    "causal sets",
+    "quantum gravity",
+    "path integral",
+    "two-level orders",
+    "destructive interference",
+    "self-complementary bipartite graphs",
+    "Remez inequality",
+    "mathematical physics"
+  ],
+  "repoUrl": "https://github.com/ipitchford/bilayer-causal-set-path-sums",
+  "releaseUrl": "https://github.com/ipitchford/bilayer-causal-set-path-sums/releases/tag/v0.1.0-candidate",
+  "pdfUrl": "https://github.com/ipitchford/bilayer-causal-set-path-sums/releases/download/v0.1.0-candidate/bilayer-causal-set-path-sums-0.1.0-candidate.pdf",
+  "doi": "10.5281/zenodo.24751936",
+  "conceptDoi": "10.5281/zenodo.24751935",
+  "zenodoUrl": "https://zenodo.org/records/24751936",
+  "citeText": "Anonymous (2026). Exact two-level causal-set path sums and the leading-entropy suppression estimate. Version 0.1.0-candidate. Evidence Press. https://doi.org/10.5281/zenodo.24751936",
+  "evidence": "A 12-page paper with a context-first introduction, written proofs, two tables, open problems and an AI-use statement. Two Python programs check the finite ingredients. verify.py (standard library, exact integer arithmetic) enumerates all two-level orders for n ≤ 7 by brute force, identifies isomorphic orders and their automorphisms exactly, and compares the complete edge-count polynomials of all four weightings and their isolate-free versions with the closed formulas; it evaluates the alternating sums for n ≤ 24, positivity of U_n(−1) for n ≤ 40 except n = 2, and agreement with Quinn's table as recorded by Farrugia. numerics.py (mpmath 1.3.0, 50 digits) produces Table 1, the continuum-integral values of Remark 6 (cross-checked against real-axis quadrature to 1e−20) and the constants of the Loomis–Carlip range. Neither relies on assert; each exits non-zero on a failed check, also under python -O, and two negative controls make the checker fail. A clean release replay under CPython 3.12.11 reproduced every shipped output byte for byte; GitHub CI on Linux (CPython 3.12) reruns both programs, the comparison and the negative controls.",
+  "statusDetail": "Unrefereed AI-assisted mathematical candidate with written proofs, exact integer checks and 50-digit numerics. Internal AI-assisted review: a combined five-role Claude review, an AI-assisted adversarial review of the original by Codex (gpt-6-astra), a clean replay, one revision round with extensions, a Claude re-review and a Codex audit of the new and rewritten proofs, and a targeted Codex re-check; no open correctness issue. External specialist review, independent reproduction and formal verification have not been established.",
+  "pageStructureVersion": "2.0",
+  "pageStructureVariant": "canonical-theorem",
+  "pageStructureWaivers": [],
+  "recordMaturity": "current",
+  "grandfatheredAtSchemaVersion": null,
+  "metadataProvenance": "Prepared from the final manuscript (12 pages, with the release DOI), its scripts and recorded outputs, the claim-to-output binding and the frozen release archive. The versioned GitHub and Zenodo research archives were checked against the frozen release assets on 2 December 2026.",
+  "keyResults": [
+    "Theorem 1 (proof): G_n(−1) = (−1)^(n+1)/n! and N_n(−1) = 0 for n ≥ 2; for large n, U_n(−1) > 0 and log U_n(−1) = (log 2)n²/8 + O(n log n); exact computation gives U_n(−1) > 0 for every n ≤ 40 except n = 2; on |1+ζ| ≤ 1, |L_n|, |N_n| ≤ 3^n and |G_n| ≤ 3^n/n!.",
+    "Theorem 2 (proof): on the open arc |1+ζ| < 1, outside a set of Hausdorff dimension zero, the labelled, naturally labelled and symmetry-weighted sums have quadratic rate zero; at almost every coupling their logarithms are O(n log n).",
+    "Theorem 3 (proof): for 0 < γ < (log 2)/8 and every interval I = [−1, −1+h] of y = cos φ, the set where |U_n| ≥ exp(γn²) for infinitely many n has measure at least |I| tanh²((log 2 − 8γ)/2) (about 2.94% of I at γ = (log 2)/16), and with h = y* + 1 it lies in the Loomis–Carlip range y < y* ≈ −0.51149; for h ≤ 1/2 the mean of |U_n|² over I has quadratic rate (log 2)/4.",
+    "Corollary 4 (proof): no weighting follows the leading-entropy rate (1/4) log|1+ζ| throughout the open arc; with the symmetry factor the sector tends to zero, with unit weight it does not; relative to the unsigned counts every weighting is suppressed, by at least exp[−(log 2)n²/8 + O(n log n)].",
+    "Proposition 5 (proof): on one fixed, labelled, balanced pair of layers the exact sum (1+ζ)^(n²/4) has the modulus of the Loomis–Carlip exponential, but the labelled two-colour sum over layer sizes tends to 2 whenever |1+ζ| < 1.",
+    "Table 1 and Remark 6 (numerical): at φ/π = 0.68, 0.75, 0.85 and 0.95 the predicted rate is −0.0093, −0.0668, −0.1904 and −0.4630 while n^(−2) log|U_n| at n = 26 is +0.0366, +0.0298, +0.0423 and +0.0550; in the continuum integral N|I| = 0.62, 0.28, 0.23 and 0.19 at β/π = 0.36 and n = 10, 20, 40 and 80.",
+    "Scope: the two-level sector with the link action at fixed size only; pointwise growth at a named interior coupling is Conjecture 7; dominance relative to manifold-like orders and the physically right weighting are not decided."
+  ],
+  "provenance": {
+    "aiGenerated": true,
+    "aiAssisted": true,
+    "generatedBy": [
+      "AI-assisted mathematical research",
+      "AI-assisted internal review (a Claude review panel, an AI-assisted adversarial review and proof audit by Codex gpt-6-astra, proof audit)",
+      "Claude Code: publication packaging and release"
+    ],
+    "humanRole": "Publication authority only; no human research contribution inferred.",
+    "reviewStatus": "Internal AI-assisted review, not external peer review."
+  },
+  "assurance": {
+    "availability": {
+      "state": "passed",
+      "note": "The versioned research package and paper are publicly archived on GitHub and Zenodo. Provider asset parity was checked against frozen local files by full download; availability does not establish correctness or peer review."
+    },
+    "internalReplay": {
+      "state": "passed",
+      "note": "Both programs were rerun from a fresh copy before release in optimised mode under CPython 3.12.11 with mpmath 1.3.0; every output matched the shipped files byte for byte. Two negative controls (a tampered Quinn table entry and a tampered labelled-sum formula) make the checker fail. GitHub CI on Linux (CPython 3.12) reruns the programs, the comparison and the negative controls."
+    },
+    "independentRerun": {
+      "state": "not-assessed",
+      "note": "No unaffiliated rerun has been established."
+    },
+    "independentReimplementation": {
+      "state": "not-assessed",
+      "note": "No unaffiliated reimplementation has been established."
+    },
+    "formalVerification": {
+      "state": "not-assessed",
+      "note": "No proof-assistant formalisation of these results."
+    },
+    "specialistReview": {
+      "state": "not-assessed",
+      "note": "AI-assisted internal review and AI-assisted adversarial review are not external specialist review."
+    },
+    "editorialPeerReview": {
+      "state": "not-assessed",
+      "note": "No external editorial peer review."
+    },
+    "dataEnvironmentReproducibility": {
+      "state": "passed",
+      "note": "verify.py needs only the Python 3.12 standard library; numerics.py needs mpmath 1.3.0 (requirements.txt). Local replay used CPython 3.12.11 on macOS; CI ran on Linux with CPython 3.12. Not a locked container."
+    }
+  },
+  "relatedWorks": [
+    {
+      "citation": "Loomis and Carlip (2018), Suppression of non-manifold-like sets in the causal set path integral. Classical and Quantum Gravity 35, 024002. The leading-entropy estimate tested here; their fixed-layer count reproduces its exponential factor exactly.",
+      "url": "https://doi.org/10.1088/1361-6382/aa980b",
+      "bibliographySource": "refs.bib"
+    },
+    {
+      "citation": "Mathur, Singh and Surya (2021), Entropy and the link action in the causal set path-sum. Classical and Quantum Gravity 38, 045017. Anticipated the importance of non-dominant two-level orders; KR orders with dust are not suppressed.",
+      "url": "https://doi.org/10.1088/1361-6382/abd300",
+      "bibliographySource": "refs.bib"
+    },
+    {
+      "citation": "Carlip, Carlip and Surya (2023), Path integral suppression of badly behaved causal sets. Classical and Quantum Gravity 40, 095004.",
+      "url": "https://doi.org/10.1088/1361-6382/acc50c",
+      "bibliographySource": "refs.bib"
+    },
+    {
+      "citation": "Carlip, Carlip and Surya (2024), The Einstein–Hilbert action for entropically dominant causal sets. Classical and Quantum Gravity 41, 145005. The n! step from labelled to unlabelled counts.",
+      "url": "https://doi.org/10.1088/1361-6382/ad506e",
+      "bibliographySource": "refs.bib"
+    },
+    {
+      "citation": "Carlip (2024), Causal sets and an emerging continuum. General Relativity and Gravitation 56, 95. Review presenting the suppression factor exp(−bn²).",
+      "url": "https://doi.org/10.1007/s10714-024-03281-1",
+      "bibliographySource": "refs.bib"
+    },
+    {
+      "citation": "Henson, Rideout, Sorkin and Surya (2017), Onset of the asymptotic regime for (uniformly random) finite orders. Experimental Mathematics 26, 253–266.",
+      "url": "https://doi.org/10.1080/10586458.2016.1158134",
+      "bibliographySource": "refs.bib"
+    },
+    {
+      "citation": "Dowker, Liu and Lloyd-Jones (2025), Timelike boundary and corner terms in the causal set action. Classical and Quantum Gravity 42, 205006. The path sum over isomorphism classes with an optional symmetry factor.",
+      "url": "https://doi.org/10.1088/1361-6382/ae0be5",
+      "bibliographySource": "refs.bib"
+    },
+    {
+      "citation": "Harary (1958), On the number of bi-colored graphs. Pacific Journal of Mathematics 8, 743–755. The counting method for bicoloured graphs.",
+      "url": "https://doi.org/10.2140/pjm.1958.8.743",
+      "bibliographySource": "refs.bib"
+    },
+    {
+      "citation": "Quinn (1979), Factorisation of complete bipartite graphs into two isomorphic subgraphs. In Combinatorial Mathematics VI, Lecture Notes in Mathematics 748, 98–111. Generating function and table of self-complementary bipartite graphs, as recorded in Farrugia, Sec. 7.37, Table 7.6.",
+      "url": "https://doi.org/10.1007/BFb0102688",
+      "bibliographySource": "refs.bib"
+    },
+    {
+      "citation": "Brudnyi and Yomdin (2016), Norming sets and related Remez-type inequalities. Journal of the Australian Mathematical Society 100, 163–181. The Remez inequality used in Theorem 3.",
+      "url": "https://doi.org/10.1017/S1446788715000488",
+      "bibliographySource": "refs.bib"
+    },
+    {
+      "citation": "Farrugia (1999), Self-complementary graphs and generalisations: a comprehensive reference manual. MSc thesis, University of Malta. Sec. 7.37 and Table 7.6 record Quinn's enumeration, which the release's exact values match.",
+      "url": "https://alastairfarrugia.net/sc-graph/sc-graph-survey.pdf",
+      "pageOnly": true,
+      "pageOnlyReason": "Cited in the manuscript bibliography as an MSc thesis without a DOI; linked to the URL given there."
+    },
+    {
+      "citation": "Evidence Press (2026), How often does causal-set growth look like percolation after a cosmic bounce? A release on causal-set growth dynamics, a different question from the path sum studied here.",
+      "url": "https://evidencepress.org/releases/causal-set-growth-percolation-density/",
+      "pageOnly": true,
+      "pageOnlyReason": "Related Evidence Press release linked by the page; not cited in the frozen manuscript."
+    },
+    {
+      "citation": "Evidence Press (2026), Sharp area comparisons for causal diamonds in plane waves. A tangentially related release on continuum causal diamonds.",
+      "url": "https://evidencepress.org/releases/causal-diamond/",
+      "pageOnly": true,
+      "pageOnlyReason": "Related Evidence Press release linked by the page; not cited in the frozen manuscript."
+    }
+  ],
+  "operatingModel": {
+    "version": "1.0",
+    "workId": "ep-work:bilayer-causal-set-path-sums",
+    "attemptIds": [
+      "ep-attempt:bilayer-causal-set-path-sums-publication"
+    ],
+    "aims": [
+      "science"
+    ],
+    "artifactRoles": [
+      "research-output",
+      "communication"
+    ],
+    "lineageId": null,
+    "accelerationPrimitives": [
+      "adversarial-controls",
+      "assurance-vector",
+      "agent-readable-research-object"
+    ],
+    "decisionObject": {
+      "type": "other",
+      "description": "Decide whether the exact Lorentzian path sums over two-level causal sets follow the leading-entropy suppression rate predicted by Loomis and Carlip, for each standard way of weighting histories.",
+      "scope": "The two-level sector with the link action at fixed size, for unit, inverse-automorphism, labelled and naturally labelled weights; interior unit-weight growth on a positive-measure set of couplings; no decision on dominance relative to manifold-like orders or on the physically right weighting."
+    },
+    "bottleneckTargeted": [
+      "assurance",
+      "publication"
+    ],
+    "semanticBridge": {
+      "state": "explicit",
+      "description": "The introduction states the problem, why it matters, what was known and what is new; the results section precedes the proofs, each section opens with its idea, and AI_INDEX.md maps each claim to its proof or check.",
+      "remainingRisks": [
+        "The proofs have been checked by AI-assisted reading only.",
+        "Interior unit-weight growth is proved on a positive-measure set of couplings only; pointwise growth is conjectural.",
+        "The results do not say which weighting the causal-set dynamics selects."
+      ]
+    },
+    "humanJudgmentGates": [
+      "Publication is authorised; scientific endorsement is not inferred.",
+      "External specialist review and independent reproduction remain open."
+    ],
+    "parentLinks": [],
+    "assuranceTarget": {
+      "dimensions": [
+        "specialistReview",
+        "independentRerun",
+        "formalVerification",
+        "priorityAssessment"
+      ],
+      "nextAction": "Have a specialist in causal-set quantum dynamics check the proofs of Theorems 2 and 3 and Proposition 5 and the reading of the Loomis–Carlip argument, and rerun the programs.",
+      "claimCeiling": "Written proofs with exact integer checks and 50-digit numerics; internal verification is not external assurance."
+    },
+    "impactClaims": [
+      {
+        "id": "bilayer-causal-set-path-sums-no-impact",
+        "aim": "science",
+        "outcome": "An openly inspectable evaluation of the exact two-level causal-set path sums under four weightings, with replayable checks.",
+        "setting": "AI-assisted research in mathematical physics",
+        "status": "NO_IMPACT_EVIDENCE",
+        "designClass": "none",
+        "comparator": "None registered.",
+        "estimand": "No research-speed or scientific-impact effect is estimated.",
+        "evidenceRefs": [],
+        "registeredDesignRef": null,
+        "independentAssessment": null
+      }
+    ]
+  }
+}

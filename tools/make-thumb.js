@@ -81,6 +81,51 @@ const savedPalettes = require('./thumbnail-palettes');
 /* One spec per video. `hero` is raw HTML so each release can state its own
    result in its own notation. */
 const SPECS = {
+  'causal-set-action-boundary-joints': {
+    palette: 'auto',
+    kicker: ['RESEARCH RELEASE · 2 DECEMBER 2026', 'MATHEMATICAL PHYSICS · CAUSAL SETS'],
+    head: ['coth θ → 2.2720 λ¼', '<em>The causal set action at a corner</em>'],
+    headSize: 56,
+    sub: 'Each joint counts coth θ, now proved for curved regions; a joint that closes to a tangent grows like the fourth root of the density.',
+    tag: 'UNREFEREED CANDIDATE',
+    hero: require('./csb-joints-art').thumbnailHero()
+  },
+  'causal-order-curvature-precision': {
+    palette: 'auto',
+    kicker: ['RESEARCH RELEASE · 2 DECEMBER 2026', 'MATHEMATICAL PHYSICS · CAUSAL SETS'],
+    head: ['How noisy is curvature?', '<em>One causal set, exact variance</em>'],
+    headSize: 58,
+    sub: 'On one sprinkling the wave operator\'s variance is 96(2 − p)⁻⁵ (K³/ρ) log(KV); the constant 0.187 brings it within a few per cent.',
+    tag: 'UNREFEREED CANDIDATE',
+    hero: require('./curvature-noise-art').thumbnailHero()
+  },
+  'holographic-contraction-proof-extension': {
+    palette: 'auto',
+    kicker: ['RESEARCH RELEASE · 2 DECEMBER 2026', 'MATHEMATICAL PHYSICS · HOLOGRAPHY'],
+    head: ['Partial proofs extend', '<em>to the full cube</em>'],
+    headSize: 60,
+    sub: 'Exactly for equal coefficients; after a bounded rescaling otherwise.',
+    tag: 'UNREFEREED CANDIDATE',
+    hero: require('./holographic-fold-art').thumbnailHero()
+  },
+  'horizon-molecules-single-sprinkling': {
+    palette: 'auto',
+    kicker: ['RESEARCH RELEASE · 2 DECEMBER 2026', 'MATHEMATICAL PHYSICS · CAUSAL SETS'],
+    head: ['+0.389, not −0.056', '<em>One causal set measures a horizon</em>'],
+    headSize: 60,
+    sub: 'A missing area factor explained the sign puzzle in black-hole causal-set simulations.',
+    tag: 'UNREFEREED CANDIDATE',
+    hero: require('./horizon-molecules-art').thumbnailHero()
+  },
+  'bilayer-causal-set-path-sums': {
+    palette: 'auto',
+    kicker: ['RESEARCH RELEASE · 2 DECEMBER 2026', 'MATHEMATICAL PHYSICS · CAUSAL SETS'],
+    head: ['Predicted: decay', '<em>Computed: growth</em>'],
+    headSize: 60,
+    sub: 'Exact two-level causal-set path sums: no counting rule gives the predicted suppression, and the symmetry factor decides between decay and growth.',
+    tag: 'UNREFEREED CANDIDATE',
+    hero: require('./bilayer-sums-art').thumbnailHero()
+  },
   'regge-triangle-areas-unique-metric': {
     palette: 'auto',
     kicker: ['RESEARCH RELEASE · 2 DECEMBER 2026', 'MATHEMATICAL PHYSICS · REGGE CALCULUS'],

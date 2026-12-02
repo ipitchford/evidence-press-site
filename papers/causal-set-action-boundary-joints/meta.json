@@ -1,0 +1,249 @@
+{
+  "slug": "causal-set-action-boundary-joints",
+  "title": "What the causal set action measures at a spacetime boundary",
+  "subtitle": "Curved two-dimensional regions, kinked and tangent joints, and timelike walls",
+  "shortTitle": "Causal set action at boundaries: the coth-angle law proved, and what replaces it",
+  "oneLine": "In two-dimensional causal set theory the mean Benincasa–Dowker–Glaser action of a curved lens-shaped region tends to half its integrated curvature plus the hyperbolic cotangent of the Lorentzian angle at each joint, as Dowker, Liu and Lloyd-Jones conjectured, with kinks in the faces adding nothing; when the two faces meet tangentially the action instead grows like a power of the density (the fourth root for ordinary contact, with limit ratio 2.2720 in an exact flat family with two such joints), two embedded timelike walls give the square root of π/8 times the square root of the density times their proper time plus the curvature with no net corner term, and one dense sprinkling suffices after smearing",
+  "abstract": "In causal set theory a spacetime region is replaced by a random sample of its events, and the Benincasa–Dowker–Glaser action is a signed count of ordered pairs of sampled events. Dowker, Liu and Lloyd-Jones conjectured from flat examples that, as the sampling density λ grows, the mean action of a two-dimensional region tends to half its integrated scalar curvature plus coth θ at each joint where a past and a future spacelike boundary meet at Lorentzian angle θ. This candidate proves the formula, with error O(λ⁻¹ log λ), for every lens-shaped region of a single double-null chart with an arbitrary smooth positive conformal factor, bounded by one past and one future spacelike face that are piecewise smooth and meet transversally at two joints; the error order is attained, and null rectangles give the known joint value one. Kinks inside a face contribute nothing, so the class contains the lozenges and spacelike triangles from which the conjecture was inferred. When the two faces meet tangentially with contact of finite order m ≥ 2, the mean instead grows as λ to the power (m − 1)/(2m) with an explicit positive coefficient; in an exact flat family with quadratic contact at both joints the mean divided by λ to the power 1/4 tends to 2.2720140772 (interval-certified). The same family shows how a small opening angle cuts this growth off, and infinitely flat contacts with identical Taylor series can give different logarithmic laws. For two timelike walls with null end caps, in the embedded regime in which interval points outside the region are counted, the mean is √(πλ/8) times the walls' proper time plus the curvature term, with no net contribution from the four corners; in flat space the next term measures the walls' acceleration. A variance bound for the conditionally smeared action shows that both terms can be recovered from one dense sprinkling at an intermediate smearing scale. All results concern the intrinsic order of one double-null chart, which coincides with the ambient causal order under a stated convexity condition. Constants are certified in ball arithmetic; finite-density quadrature checks are floating point. AI-assisted, unrefereed candidate; no external peer review, independent reproduction or formal verification is claimed.",
+  "datePublished": "2026-12-02",
+  "version": "0.1.0-candidate",
+  "authors": [
+    "Anonymous"
+  ],
+  "status": "unrefereed-candidate",
+  "math": true,
+  "keywords": [
+    "causal sets",
+    "Benincasa–Dowker–Glaser action",
+    "boundary terms",
+    "joint terms",
+    "Lorentzian angles",
+    "Poisson sprinkling",
+    "Mellin transform",
+    "mathematical physics"
+  ],
+  "repoUrl": "https://github.com/ipitchford/causal-set-action-boundary-joints",
+  "releaseUrl": "https://github.com/ipitchford/causal-set-action-boundary-joints/releases/tag/v0.1.0-candidate",
+  "pdfUrl": "https://github.com/ipitchford/causal-set-action-boundary-joints/releases/download/v0.1.0-candidate/causal-set-action-boundary-joints-0.1.0-candidate.pdf",
+  "doi": "10.5281/zenodo.24749935",
+  "conceptDoi": "10.5281/zenodo.24749934",
+  "zenodoUrl": "https://zenodo.org/records/24749935",
+  "citeText": "Anonymous (2026). What the causal set action measures at a spacetime boundary. Version 0.1.0-candidate. Evidence Press. https://doi.org/10.5281/zenodo.24749935",
+  "evidence": "An 18-page paper with a context-first introduction, a figure of the four region types, written proofs, numerical checks, open problems and an AI-use statement. Nine Python programs: certify_constants.py (ball-arithmetic and exact-rational certificates of every quoted closed-form constant, including the tangency coefficients 2.2720140772, 1.5948248162 and 1.2333327710, Φ₂(1) = 1.947375983 ± 6 × 10⁻¹⁰ and the table limits), check.py (deterministic Gauss–Legendre quadrature for a curved diamond, lens and timelike strip at two orders, agreeing within 10⁻⁷), kink_check.py (a curved kinked lens approaching 4.1415164), strip_check.py (the exact flat strip with no net corner term), tangency_check.py (Mellin, direct and Dawson evaluations of the flat tangency family), flat_contact.py (the infinitely flat example), wall_acceleration.py (the flat acceleration correction approaching −√π/70), sampling_check.py (900 seeded sprinklings at each of four densities for the smeared action) and figures.py. None relies on assert; each exits non-zero on a failed check, also under python -O, and negative controls make the certificate and strip checks fail. A clean release replay under CPython 3.11.14 reproduced every shipped output byte for byte; GitHub CI on Linux (CPython 3.11) reruns all programs, compares outputs byte for byte or within declared tolerances and runs the negative controls.",
+  "statusDetail": "Unrefereed AI-assisted mathematical-physics candidate with written proofs, interval-certified constants and floating-point finite-density checks. Internal AI-assisted review: a five-role Claude review panel with recomputation and citation checks, an AI-assisted adversarial review of the original by Codex (gpt-6-astra) and its proof audit of the new and rewritten proofs, one revision round with extensions, a re-review with proof audit, and clean replays with negative controls; no open correctness issue. External specialist review, independent reproduction and formal verification have not been established.",
+  "pageStructureVersion": "2.0",
+  "pageStructureVariant": "canonical-theorem",
+  "pageStructureWaivers": [],
+  "recordMaturity": "current",
+  "grandfatheredAtSchemaVersion": null,
+  "metadataProvenance": "Prepared from the final manuscript (18 pages, with the release DOI), its scripts and recorded outputs, the claim-to-output binding and the frozen release archive. The versioned GitHub and Zenodo research archives were checked against the frozen release assets on 2 December 2026.",
+  "keyResults": [
+    "Theorem 1 (proof): for a null rectangle or a spacelike lens in one double-null chart with smooth positive conformal factor, E S = ½∫R dV + J_D + O(λ⁻¹ log λ), with J_D = 2 for a null rectangle and coth θ_a + coth θ_b for a lens, proving the conjecture of Dowker, Liu and Lloyd-Jones (their Eq. 67) for this class.",
+    "Theorem 2 and Proposition 1 (proof): kinks inside a face contribute nothing, so DLL's lozenges and spacelike triangles are covered for any smooth positive conformal factor; the λ⁻¹ log λ term has coefficient −8D₃, and D₃ = η/2 + O(η²) for f = 1 + ηuv, so the error order is attained.",
+    "Theorem 3 and Proposition 2 (proof; constants certified): at a tangential joint with contact of order m ≥ 2 the mean grows as K_j λ^((m−1)/(2m)) with explicit K_j > 0; in an exact flat family with quadratic contact at both joints E S/λ^(1/4) → 2K_j = 2.2720140772, and an opening angle ε with ελ^δ → η gives the crossover Φ_m(η), with Φ₂(1) = 1.947375983 and ηΦ_m(η) → 4.",
+    "Theorem 4 (proof): for infinitely flat contacts whose width has a regularly varying density near zero, E S ~ 2L^(1−ν) ℓ(L) I_ν with L = √λ; contacts with identical Taylor series can give different logarithmic laws.",
+    "Theorem 5 and Proposition 3 (proof): for two timelike walls with null caps in the embedded regime, E S = √(π/8) T √λ + ½∫R dV + O(λ^(−1/2)), with no net corner contribution; in flat space the λ^(−1/2) coefficient is an acceleration functional, −√π/70 in a worked example.",
+    "Theorem 6 and Corollary 1 (proof): the conditionally smeared action has E S_(ρ,K) = E S_K exactly and variance at most C K²(1 + log K)²/ρ, so one dense sprinkling recovers the limits, and two smearing scales separate proper time from curvature.",
+    "Scope: two dimensions and one double-null chart; null-edge pieces, null–spacelike joints, individual timelike-wall corner terms and the isolated regime are open; the variance bound is not sharp and says nothing about the unsmeared action; quadrature tables are floating point."
+  ],
+  "provenance": {
+    "aiGenerated": true,
+    "aiAssisted": true,
+    "generatedBy": [
+      "AI-assisted mathematical research",
+      "AI-assisted internal review (a Claude review panel, an AI-assisted adversarial review and proof audit by Codex gpt-6-astra, proof audit)",
+      "Claude Code: publication packaging and release"
+    ],
+    "humanRole": "Publication authority only; no human research contribution inferred.",
+    "reviewStatus": "Internal AI-assisted review, not external peer review."
+  },
+  "assurance": {
+    "availability": {
+      "state": "passed",
+      "note": "The versioned research package and paper are publicly archived on GitHub and Zenodo. Provider asset parity was checked against frozen local files by full download; availability does not establish correctness or peer review."
+    },
+    "internalReplay": {
+      "state": "passed",
+      "note": "All eleven commands were rerun from a fresh copy before release in optimised mode under CPython 3.11.14 with the pinned packages; every output matched the shipped files byte for byte. Negative controls (a perturbed certified constant, a tightened strip tolerance) make the scripts fail. GitHub CI on Linux (CPython 3.11) reruns the programs, compares the certificate, strip and sampling outputs byte for byte and the quadrature outputs within declared tolerances, and runs the negative controls."
+    },
+    "independentRerun": {
+      "state": "not-assessed",
+      "note": "No unaffiliated rerun has been established."
+    },
+    "independentReimplementation": {
+      "state": "not-assessed",
+      "note": "No unaffiliated reimplementation has been established; the review panel's recomputations are internal."
+    },
+    "formalVerification": {
+      "state": "not-assessed",
+      "note": "No proof-assistant formalisation of these results."
+    },
+    "specialistReview": {
+      "state": "not-assessed",
+      "note": "AI-assisted internal review and AI-assisted adversarial review are not external specialist review."
+    },
+    "editorialPeerReview": {
+      "state": "not-assessed",
+      "note": "No external editorial peer review."
+    },
+    "dataEnvironmentReproducibility": {
+      "state": "passed",
+      "note": "The programs need Python 3.11 with numpy 2.3.5, scipy 1.17.0, matplotlib 3.10.7, mpmath 1.3.0 and python-flint 0.7.1 (requirements.txt). Local replay used CPython 3.11.14 on macOS; CI ran on Linux with CPython 3.11. Not a locked container."
+    }
+  },
+  "relatedWorks": [
+    {
+      "citation": "Dowker, Liu and Lloyd-Jones (2025), Timelike boundary and corner terms in the causal set action. Classical and Quantum Gravity 42, 205006. The coth-angle conjecture (their Eq. 67), the flat lozenge and triangle examples, the timelike coefficient √(π/8), the embedded and isolated regimes and the smeared action; equation numbers follow arXiv:2501.00139v2.",
+      "url": "https://doi.org/10.1088/1361-6382/ae0be5"
+    },
+    {
+      "citation": "Benincasa and Dowker (2010), The scalar curvature of a causal set. Physical Review Letters 104, 181301. The origin of the action.",
+      "url": "https://doi.org/10.1103/PhysRevLett.104.181301"
+    },
+    {
+      "citation": "Benincasa, Dowker and Schmitzer (2011), The random discrete action for two-dimensional spacetime. Classical and Quantum Gravity 28, 105018. The flat-diamond limit and exact flat mean.",
+      "url": "https://doi.org/10.1088/0264-9381/28/10/105018"
+    },
+    {
+      "citation": "Buck, Dowker, Jubb and Surya (2015), Boundary terms for causal sets. Classical and Quantum Gravity 32, 205004. For flat intervals in every dimension the limit is the volume of the joint.",
+      "url": "https://doi.org/10.1088/0264-9381/32/20/205004"
+    },
+    {
+      "citation": "Dowker (2021), Boundary contributions in the causal set action. Classical and Quantum Gravity 38, 075018.",
+      "url": "https://doi.org/10.1088/1361-6382/abc2fd"
+    },
+    {
+      "citation": "Machet and Wang (2021), On the continuum limit of Benincasa–Dowker–Glaser causal set action. Classical and Quantum Gravity 38, 015010.",
+      "url": "https://doi.org/10.1088/1361-6382/abc274"
+    },
+    {
+      "citation": "Lehner, Myers, Poisson and Sorkin (2016), Gravitational action with null boundaries. Physical Review D 94, 084046. The continuum boundary and Hayward joint terms compared in the discussion.",
+      "url": "https://doi.org/10.1103/PhysRevD.94.084046"
+    },
+    {
+      "citation": "Moradi, Yazdi and Zilhão (2025), Fluctuations and correlations in causal set theory. Classical and Quantum Gravity 42, 045017.",
+      "url": "https://doi.org/10.1088/1361-6382/adacd4"
+    },
+    {
+      "citation": "Surya (2019), The causal set approach to quantum gravity. Living Reviews in Relativity 22, 5.",
+      "url": "https://doi.org/10.1007/s41114-019-0023-1"
+    },
+    {
+      "citation": "Last and Penrose (2017), Lectures on the Poisson process. Cambridge University Press. The Mecke formula and the Poisson Poincaré inequality.",
+      "url": "https://doi.org/10.1017/9781316104477"
+    },
+    {
+      "citation": "Sorkin (2007), Does locality fail at intermediate length-scales? arXiv:gr-qc/0703099 (preprint). The smearing at an intermediate scale.",
+      "url": "https://arxiv.org/abs/gr-qc/0703099",
+      "pageOnly": true,
+      "pageOnlyReason": "Cited in the manuscript bibliography as an arXiv preprint without a DOI; linked to its arXiv record."
+    },
+    {
+      "citation": "Sorkin (2019), Lorentzian angles and trigonometry including lightlike vectors. arXiv:1908.10022 (preprint). The Lorentzian angles used for the joint terms.",
+      "url": "https://arxiv.org/abs/1908.10022",
+      "pageOnly": true,
+      "pageOnlyReason": "Cited in the manuscript bibliography as an arXiv preprint without a DOI; linked to its arXiv record."
+    },
+    {
+      "citation": "q5m-ai (2026), Continuum limits, formal proofs, and emergent dynamics in causal set theory. Public research repository, commit 99a48ae. Restricted higher-dimensional results under different hypotheses.",
+      "url": "https://github.com/q5m-ai/causal-sets",
+      "pageOnly": true,
+      "pageOnlyReason": "Cited in the manuscript bibliography as a public research repository without a DOI; linked to the URL given there."
+    },
+    {
+      "citation": "Evidence Press (2026), How precisely does causal order determine curvature? Studies the pointwise noise of the same Benincasa–Dowker/Sorkin layer-count operator whose integral is the action.",
+      "url": "https://evidencepress.org/releases/causal-order-curvature-precision/",
+      "pageOnly": true,
+      "pageOnlyReason": "Related Evidence Press release linked by the page; not cited in the frozen manuscript."
+    },
+    {
+      "citation": "Evidence Press (2026), Horizon area and curvature from one sprinkled causal set. Asks whether one sprinkling suffices, as the variance bound here does for the smeared action.",
+      "url": "https://evidencepress.org/releases/horizon-molecules-single-sprinkling/",
+      "pageOnly": true,
+      "pageOnlyReason": "Related Evidence Press release linked by the page; not cited in the frozen manuscript."
+    },
+    {
+      "citation": "Evidence Press (2026), How often does causal-set growth look like percolation after a cosmic bounce? Same field, different question: classical sequential growth dynamics rather than the action of a sprinkled region.",
+      "url": "https://evidencepress.org/releases/causal-set-growth-percolation-density/",
+      "pageOnly": true,
+      "pageOnlyReason": "Related Evidence Press release linked by the page; not cited in the frozen manuscript."
+    }
+  ],
+  "operatingModel": {
+    "version": "1.0",
+    "workId": "ep-work:causal-set-action-boundary-joints",
+    "attemptIds": [
+      "ep-attempt:causal-set-action-boundary-joints-publication"
+    ],
+    "aims": [
+      "science"
+    ],
+    "artifactRoles": [
+      "research-output",
+      "communication"
+    ],
+    "lineageId": null,
+    "accelerationPrimitives": [
+      "adversarial-controls",
+      "assurance-vector",
+      "agent-readable-research-object"
+    ],
+    "decisionObject": {
+      "type": "other",
+      "description": "Decide what the mean causal set action of a sprinkled two-dimensional region measures at its boundary: joint angles, kinks, tangential and infinitely flat joints, and timelike walls, and whether one sprinkling suffices.",
+      "scope": "Two-dimensional regions in one double-null chart with smooth positive conformal factor: transverse spacelike lenses (possibly kinked) and null rectangles, tangential and infinitely flat joints, two timelike walls with null caps in the embedded regime, and the conditionally smeared action; null-edge pieces, null–spacelike joints and the isolated regime excluded."
+    },
+    "bottleneckTargeted": [
+      "assurance",
+      "publication"
+    ],
+    "semanticBridge": {
+      "state": "explicit",
+      "description": "The introduction states the problem, why it matters, what was known and what is new, with a method paragraph and roadmap; Figure 1 shows the four region types; AI_INDEX.md maps each claim to its proof or check.",
+      "remainingRisks": [
+        "The proofs have been checked by AI-assisted reading only.",
+        "The results hold in two dimensions and one double-null chart; several boundary types remain open.",
+        "The finite-density quadrature tables are floating-point evidence, not part of any proof."
+      ]
+    },
+    "humanJudgmentGates": [
+      "Publication is authorised; scientific endorsement is not inferred.",
+      "External specialist review and independent reproduction remain open."
+    ],
+    "parentLinks": [
+      {
+        "relation": "extends-result",
+        "workId": null,
+        "legacyReleaseSlug": null,
+        "externalUrl": "https://doi.org/10.1088/1361-6382/ae0be5",
+        "inheritedClaim": "Dowker, Liu and Lloyd-Jones's exact flat joint terms on lozenges and spacelike triangles, their conjectured coth-angle formula (Eq. 67), the embedded timelike coefficient √(π/8) for special flat walls, and the smeared action.",
+        "inheritedAssuranceCeiling": "Peer-reviewed journal results; the proofs here for curved regions remain an unrefereed candidate."
+      }
+    ],
+    "assuranceTarget": {
+      "dimensions": [
+        "specialistReview",
+        "independentRerun",
+        "formalVerification",
+        "priorityAssessment"
+      ],
+      "nextAction": "Have a specialist in causal set theory check the proofs of Lemma 2 and Theorems 1, 3 and 5, and rerun the programs.",
+      "claimCeiling": "Written proofs with interval-certified constants and floating-point finite-density checks; internal verification is not external assurance."
+    },
+    "impactClaims": [
+      {
+        "id": "causal-set-action-boundary-joints-no-impact",
+        "aim": "science",
+        "outcome": "An openly inspectable proof of the coth-angle joint law for curved two-dimensional regions, with tangential, infinitely flat and timelike-wall laws and replayable checks.",
+        "setting": "AI-assisted research in mathematical physics",
+        "status": "NO_IMPACT_EVIDENCE",
+        "designClass": "none",
+        "comparator": "None registered.",
+        "estimand": "No research-speed or scientific-impact effect is estimated.",
+        "evidenceRefs": [],
+        "registeredDesignRef": null,
+        "independentAssessment": null
+      }
+    ]
+  }
+}

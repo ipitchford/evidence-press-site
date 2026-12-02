@@ -1,0 +1,282 @@
+{
+  "slug": "horizon-molecules-single-sprinkling",
+  "title": "Horizon area and curvature from one sprinkled causal set",
+  "subtitle": "One random causal set measures a horizon's area; curvature needs smoothing; and the published first-order constants need a missing area factor",
+  "shortTitle": "One causal set suffices for horizon area, and a corrected curvature constant",
+  "oneLine": "In causal set theory, the horizon-molecule counts of a single Poisson sprinkling, given the horizon and slice labels, estimate a horizon's area with Gaussian fluctuations and a universal covariance (in four dimensions the single-link area estimate has standard deviation about 2.60 discreteness lengths times the square root of the area); the proposed curvature contrast never settles in four dimensions, but an exact average over random thinnings of the same causal set recovers the integrated curvature; only two of three curvature combinations are visible; and the published first-order constants omit the change of tangential area along the normals to the cut, whose restoration turns the Schwarzschild link coefficient from −0.0558 into +0.38945, consistent with the simulation fit 0.4 ± 0.2",
+  "abstract": "In causal set theory, spacetime is replaced by a random discrete set of events that keeps only their causal order. Barton, Counsell, Dowker, Gould, Taylor and Jubb showed that counting horizon molecules, small configurations straddling a horizon, measures the horizon's area on average, and asked whether a single random realisation is enough. This candidate proves that it is. For a regular spacelike cut of a causal horizon in spacetime dimension d ≥ 3, under localisation and global-control conditions stated in the paper, and given the causal set together with the labels saying on which side of the horizon and of the slice each event lies, the molecule counts estimate the area in mean square; their covariance obeys an area law with a positive-definite matrix of universal constants, and they have a joint Gaussian limit. In four dimensions the area estimate from single links has standard deviation about 2.60 ℓ√A. In four dimensions the sampling noise has the same order as the first curvature correction, so the curvature contrast proposed by Barton et al. keeps a random error of the same size as its signal however fine the discreteness. A smoothed statistic computed from the same causal set, the exact average over random thinnings, recovers the integrated curvature consistently when the smoothing length h shrinks slowly enough; for the two-count contrast its variance is asymptotic to 0.659 A/(ρh⁴). In every dimension the first-order means determine exactly two combinations of the three curvature scalars; separating them is consistent asymptotically, but with variance constants about 1330 and 2205 (correlation 0.97) only the two-count contrast is accurately determined at moderate densities. The published first-order constants omit the change of tangential area along the normals to the cut, a factor dropped when Florides–Synge coordinates are replaced by Riemann normal coordinates; restoring it multiplies the null-expansion coefficient by seven and changes the extrinsic-curvature coefficients, and dropping it reproduces all nine printed constants. On the Schwarzschild slice studied by Homšak and Veroni the corrected link coefficient is +0.38945, against their simulation fit 0.4 ± 0.2 and the value −0.0558 obtained from the published constants. New direct simulations at an expanding null sphere exclude the published constants and agree closely with the corrected ones on a flat slice, and to within a few per cent, with some tension in the higher counts, on a curved slice. The results do not locate a horizon in an unlabelled causal set or derive black-hole entropy, and the Schwarzschild comparison is retrospective. AI-assisted, unrefereed candidate; no external peer review, independent reproduction or formal verification is claimed.",
+  "datePublished": "2026-12-02",
+  "version": "0.1.0-candidate",
+  "authors": [
+    "Anonymous"
+  ],
+  "status": "unrefereed-candidate",
+  "math": true,
+  "keywords": [
+    "causal sets",
+    "horizon molecules",
+    "black-hole entropy",
+    "Poisson sprinkling",
+    "central limit theorem",
+    "Poisson chaos expansion",
+    "extrinsic curvature",
+    "mathematical physics"
+  ],
+  "repoUrl": "https://github.com/ipitchford/horizon-molecules-single-sprinkling",
+  "releaseUrl": "https://github.com/ipitchford/horizon-molecules-single-sprinkling/releases/tag/v0.1.0-candidate",
+  "pdfUrl": "https://github.com/ipitchford/horizon-molecules-single-sprinkling/releases/download/v0.1.0-candidate/horizon-molecules-single-sprinkling-0.1.0-candidate.pdf",
+  "doi": "10.5281/zenodo.24752581",
+  "conceptDoi": "10.5281/zenodo.24752580",
+  "zenodoUrl": "https://zenodo.org/records/24752581",
+  "citeText": "Anonymous (2026). Horizon area and curvature from one sprinkled causal set. Version 0.1.0-candidate. Evidence Press. https://doi.org/10.5281/zenodo.24752581",
+  "evidence": "A 22-page paper with a context-first introduction, written proofs, two figures (a one-molecule and the Schwarzschild coefficient chart), a scope section and an AI-use statement. Python check scripts and two C++ simulation programs: barton_coefficients.py reproduces all nine printed first-order constants of Barton et al. in exact arithmetic without the tube density and gives the corrected table with it; schwarzschild_check.py gives the Schwarzschild curvatures and the coefficients +0.38945, +0.15995 and +0.08822 exactly; curvature_rank.py and independent_conformal_check.py give the four-dimensional coefficient rows, the minor 307/11440000 and the lost direction (−13, 8, 6); independent_spherical_check.py and recheck_sphere.py give the sevenfold identity and the spherical slopes; check_thinning.py checks the thinning identity on an eight-point causal set; quadratures give the covariance constants (S11, S12, S22) = (0.20282, 0.00854, 0.10177) and B_w = 0.659255; sprinkle4.cpp and sphere4.cpp produced the planar noise check and the expanding-null-sphere simulations (one row per realisation in data/, fixed seeds); schwarzschild_archive_refit.py refits the means reconstructed from Homšak and Veroni's archived figures. The exact scripts do not rely on assert; each exits non-zero on a failed check, also under python -O, and negative controls make them fail. A clean release replay under CPython 3.12.11 reproduced the eleven replayed outputs byte for byte; GitHub CI on Linux (CPython 3.12) reruns them with declared float tolerances and runs the negative controls. The long quadratures and the C++ simulations were not rerun at release; their outputs are archived.",
+  "statusDetail": "Unrefereed AI-assisted mathematical-physics candidate with written proofs, exact symbolic checks, quadratures and direct simulations. Internal AI-assisted review: a five-role Claude review panel, an AI-assisted adversarial review of the original manuscript by Codex (gpt-6-astra), one revision round with extensions, a re-review and proof audit with no open correctness issue, a Codex audit of the new and rewritten material and a targeted Codex recheck of the corrected simulation shell, and clean replays with negative controls. The curved-slice simulations show a residual 1.2 to 3.5 standard-error tension in the higher smoothed counts, reported as is. External specialist review, independent reproduction and formal verification have not been established.",
+  "pageStructureVersion": "2.0",
+  "pageStructureVariant": "canonical-theorem",
+  "pageStructureWaivers": [],
+  "recordMaturity": "current",
+  "grandfatheredAtSchemaVersion": null,
+  "metadataProvenance": "Prepared from the final manuscript (22 pages, with the release DOI), its scripts, simulation data and recorded outputs, the claim-to-output binding and the frozen release archive. The versioned GitHub and Zenodo research archives were checked against the frozen release assets on 2 December 2026.",
+  "keyResults": [
+    "Theorem 1 (proof): for a regular spacelike cut in d ≥ 3 under (H1)–(H2), given the causal order and the horizon and slice labels, ℓ^m E H_n → A a_n, ℓ^m Cov(H_i, H_j) → A S_ij with S a universal positive-definite matrix, and the counts have a joint Gaussian limit; in d = 4 the area estimate from H_1 has standard deviation about 2.60 ℓ√A.",
+    "Proposition 1 (proof): an area-cancelling contrast of the raw counts has variance asymptotic to A (wᵀSw) ℓ^(d−4); in d = 4 it keeps a Gaussian error of the same order as the curvature signal (wᵀSw ≈ 17.52 for the contrast of Barton et al.).",
+    "Theorem 2, Corollary 1 and Proposition 2 (proof): the exact average over independent p-thinnings has variance p h^(−m){A B_w + o(1)} and a Gaussian limit as h → 0 and p → 0, with B_w ≈ 0.659255 for the two-count contrast in d = 4, and recovers the integrated curvature consistently when h → 0 and ρh⁴ → ∞.",
+    "Theorems 3 and 4 (proof): in every d ≥ 3 the first-order means determine exactly the area and two integrated curvature combinations; in d = 4 every count is blind to the direction (−13, 8, 6) in (K11, K∥, Θ), realised by explicit geometries; the separate estimators have variance constants about 1330 and 2205 (correlation 0.97).",
+    "Section 6 (proof and exact check): the published first-order constants omit the tube density of the normal planes; restoring it multiplies the null-expansion coefficient by seven for every n and changes the extrinsic-curvature coefficients, with the total coefficient of K11 unchanged; dropping it reproduces all nine printed constants.",
+    "Sections 7 and 8: on the Schwarzschild slice t* = 0 the corrected link coefficient is +0.38945 against −0.0558 from the published constants and the fitted 0.4 ± 0.2; new simulations at an expanding null sphere exclude the published constants (by at least 23 standard errors on a flat slice and 9 on a curved slice) and agree with the corrected ones, with a 1.2 to 3.5 standard-error tension in the higher smoothed counts on the curved slice.",
+    "Scope: Poisson sprinklings of a fixed spacetime, a spacelike slice, a regular cut and known labels; no horizon is located in an unlabelled causal set and no black-hole entropy is derived; the Schwarzschild comparison is retrospective and uses figure-reconstructed means."
+  ],
+  "provenance": {
+    "aiGenerated": true,
+    "aiAssisted": true,
+    "generatedBy": [
+      "AI-assisted mathematical research",
+      "AI-assisted internal review (a Claude review panel, an AI-assisted adversarial review, audit and simulation recheck by Codex gpt-6-astra, proof audit)",
+      "Claude Code: publication packaging and release"
+    ],
+    "humanRole": "Publication authority only; no human research contribution inferred.",
+    "reviewStatus": "Internal AI-assisted review, not external peer review."
+  },
+  "assurance": {
+    "availability": {
+      "state": "passed",
+      "note": "The versioned research package and paper are publicly archived on GitHub and Zenodo. Provider asset parity was checked against frozen local files by full download; availability does not establish correctness or peer review."
+    },
+    "internalReplay": {
+      "state": "passed",
+      "note": "The exact checks, the spherical recheck, the three-count first-response quadrature, the simulation analyses and the Schwarzschild refit were rerun from a fresh copy before release in optimised mode under CPython 3.12.11 with the pinned packages; all eleven outputs matched the shipped files byte for byte. Negative controls (a changed corrected-constant row, a changed rank minor) make the scripts fail. GitHub CI on Linux (CPython 3.12) reruns them with declared float tolerances. The long quadratures and the C++ simulations were not rerun at release."
+    },
+    "independentRerun": {
+      "state": "not-assessed",
+      "note": "No unaffiliated rerun has been established."
+    },
+    "independentReimplementation": {
+      "state": "not-assessed",
+      "note": "No unaffiliated reimplementation has been established; the independent conformal and spherical checks in the package are internal."
+    },
+    "formalVerification": {
+      "state": "not-assessed",
+      "note": "No proof-assistant formalisation of these results."
+    },
+    "specialistReview": {
+      "state": "not-assessed",
+      "note": "AI-assisted internal review and AI-assisted adversarial review are not external specialist review."
+    },
+    "editorialPeerReview": {
+      "state": "not-assessed",
+      "note": "No external editorial peer review."
+    },
+    "dataEnvironmentReproducibility": {
+      "state": "passed",
+      "note": "The Python checks need Python 3.12 with NumPy 2.3.5, SciPy 1.17.0 and SymPy 1.14.0 (requirements.txt); the simulation programs are C++ with fixed seeds, and their per-realisation data are shipped. Local replay used CPython 3.12.11 on macOS; CI ran on Linux with CPython 3.12. Not a locked container."
+    }
+  },
+  "relatedWorks": [
+    {
+      "citation": "Barton, Counsell, Dowker, Gould, Taylor and Jubb (2019), Horizon molecules in causal set theory. Physical Review D 100, 126008. Defines horizon molecules, proves the mean area law, builds the first-order framework and asks the single-realisation question answered here; the corrected constants restore a factor omitted before their Eq. (4.22).",
+      "url": "https://doi.org/10.1103/PhysRevD.100.126008"
+    },
+    {
+      "citation": "Homšak and Veroni (2024), Boltzmannian state counting for black hole entropy in causal set theory. Physical Review D 110, 026015. The Schwarzschild simulations and the sign discrepancy compared in Section 8.",
+      "url": "https://doi.org/10.1103/PhysRevD.110.026015"
+    },
+    {
+      "citation": "Dou and Sorkin (2003), Black-hole entropy as causal links. Foundations of Physics 33, 279–296. The link-counting proposal.",
+      "url": "https://doi.org/10.1023/A:1023781022519"
+    },
+    {
+      "citation": "Dou (2024), On horizon molecules and entropy in causal sets. In Handbook of Quantum Gravity, Springer, 3053–3094. Review of horizon molecules.",
+      "url": "https://doi.org/10.1007/978-981-99-7681-2_75"
+    },
+    {
+      "citation": "Surya (2019), The causal set approach to quantum gravity. Living Reviews in Relativity 22, 5.",
+      "url": "https://doi.org/10.1007/s41114-019-0023-1"
+    },
+    {
+      "citation": "Machet and Wang (2021), On the horizon entropy of a causal set. Classical and Quantum Gravity 38, 085004. Nonlocal contributions to the mean on null slices.",
+      "url": "https://doi.org/10.1088/1361-6382/abe957"
+    },
+    {
+      "citation": "Buck, Dowker, Jubb and Surya (2015), Boundary terms for causal sets. Classical and Quantum Gravity 32, 205004. Fluctuations of a codimension-one boundary count and the small-cone volume expansion.",
+      "url": "https://doi.org/10.1088/0264-9381/32/20/205004"
+    },
+    {
+      "citation": "Moradi, Yazdi and Zilhão (2025), Fluctuations and correlations in causal set theory. Classical and Quantum Gravity 42, 045017.",
+      "url": "https://doi.org/10.1088/1361-6382/adacd4"
+    },
+    {
+      "citation": "Jubb (2017), The geometry of small causal cones. Classical and Quantum Gravity 34, 094005.",
+      "url": "https://doi.org/10.1088/1361-6382/aa68b7"
+    },
+    {
+      "citation": "Gibbons and Solodukhin (2007), The geometry of small causal diamonds. Physics Letters B 649, 317–324.",
+      "url": "https://doi.org/10.1016/j.physletb.2007.03.068"
+    },
+    {
+      "citation": "Khetrapal and Surya (2013), Boundary term contribution to the volume of a small causal diamond. Classical and Quantum Gravity 30, 065005.",
+      "url": "https://doi.org/10.1088/0264-9381/30/6/065005"
+    },
+    {
+      "citation": "Florides and Synge (1971), Coordinate conditions in a Riemannian space for coordinates based on a subspace. Proceedings of the Royal Society of London A 323, 1–10. The normal coordinates whose volume factor carries the tube density.",
+      "url": "https://doi.org/10.1098/rspa.1971.0085"
+    },
+    {
+      "citation": "Benincasa and Dowker (2010), Scalar curvature of a causal set. Physical Review Letters 104, 181301. Nonlocal causal-set operators with a second length scale.",
+      "url": "https://doi.org/10.1103/PhysRevLett.104.181301"
+    },
+    {
+      "citation": "Sorkin (2009), Does locality fail at intermediate length scales? In Approaches to Quantum Gravity, Cambridge University Press, 26–43.",
+      "url": "https://doi.org/10.1017/CBO9780511575549.004"
+    },
+    {
+      "citation": "Yukich (2015), Surface order scaling in stochastic geometry. Annals of Applied Probability 25, 177–210.",
+      "url": "https://doi.org/10.1214/13-AAP992"
+    },
+    {
+      "citation": "Lachièze-Rey, Schulte and Yukich (2019), Normal approximation for stabilizing functionals. Annals of Applied Probability 29, 931–993.",
+      "url": "https://doi.org/10.1214/18-AAP1405"
+    },
+    {
+      "citation": "Last and Penrose (2011), Poisson process Fock space representation, chaos expansion and covariance inequalities. Probability Theory and Related Fields 150, 663–690. The chaos expansion behind the thinning identity.",
+      "url": "https://doi.org/10.1007/s00440-010-0288-5"
+    },
+    {
+      "citation": "Janson (1988), Normal convergence by higher semiinvariants with applications to sums of dependent random variables and random graphs. Annals of Probability 16, 305–312. The cumulant criterion for the Gaussian limit.",
+      "url": "https://doi.org/10.1214/aop/1176991903"
+    },
+    {
+      "citation": "Marr (2007), Black hole entropy from causal sets. PhD thesis, Imperial College London.",
+      "url": "http://hdl.handle.net/10044/1/11818",
+      "pageOnly": true,
+      "pageOnlyReason": "Cited in the manuscript bibliography as a thesis without a DOI; linked to its repository handle."
+    },
+    {
+      "citation": "Homšak and Veroni (2024), MSci_Schwarzschild_Causets: code, notebooks and figures accompanying their 2024 paper. GitHub repository, commit 72eebab (BSD-3-Clause). Source of the archived figures from which the simulation means were reconstructed.",
+      "url": "https://github.com/vidh2000/MSci_Schwarzschild_Causets",
+      "pageOnly": true,
+      "pageOnlyReason": "Cited in the manuscript bibliography as a software repository without a DOI; linked to the repository given there."
+    },
+    {
+      "citation": "Evidence Press (2026), Sharp area comparisons for causal diamonds in plane waves. Continuum causal-diamond geometry; context only.",
+      "url": "https://evidencepress.org/releases/causal-diamond/",
+      "pageOnly": true,
+      "pageOnlyReason": "Related Evidence Press release linked by the page; not cited in the frozen manuscript."
+    },
+    {
+      "citation": "Evidence Press (2026), How often does causal-set growth look like percolation after a cosmic bounce?. Same field, different question: causal-set growth dynamics.",
+      "url": "https://evidencepress.org/releases/causal-set-growth-percolation-density/",
+      "pageOnly": true,
+      "pageOnlyReason": "Related Evidence Press release linked by the page; not cited in the frozen manuscript."
+    },
+    {
+      "citation": "Evidence Press (2026), How precisely does causal order determine curvature?. Also asks what one sprinkling determines, for curvature at a point rather than along a horizon.",
+      "url": "https://evidencepress.org/releases/causal-order-curvature-precision/",
+      "pageOnly": true,
+      "pageOnlyReason": "Related Evidence Press release linked by the page; not cited in the frozen manuscript."
+    },
+    {
+      "citation": "Evidence Press (2026), What the causal set action measures at a spacetime boundary. Boundary terms of the causal set action.",
+      "url": "https://evidencepress.org/releases/causal-set-action-boundary-joints/",
+      "pageOnly": true,
+      "pageOnlyReason": "Related Evidence Press release linked by the page; not cited in the frozen manuscript."
+    }
+  ],
+  "operatingModel": {
+    "version": "1.0",
+    "workId": "ep-work:horizon-molecules-single-sprinkling",
+    "attemptIds": [
+      "ep-attempt:horizon-molecules-single-sprinkling-publication"
+    ],
+    "aims": [
+      "science"
+    ],
+    "artifactRoles": [
+      "research-output",
+      "communication"
+    ],
+    "lineageId": null,
+    "accelerationPrimitives": [
+      "adversarial-controls",
+      "assurance-vector",
+      "agent-readable-research-object"
+    ],
+    "decisionObject": {
+      "type": "other",
+      "description": "Decide whether one labelled sprinkled causal set determines a horizon's area and curvature through horizon-molecule counts, and which first-order constants simulations should be compared with.",
+      "scope": "Poisson sprinklings of a fixed spacetime, regular spacelike cuts in d ≥ 3 with known horizon and slice labels under (H1)–(H2); first-order curvature constants in d = 4 and their rank in every d ≥ 3; a retrospective Schwarzschild comparison and new flat-spacetime simulations; no horizon finding and no entropy derivation."
+    },
+    "bottleneckTargeted": [
+      "assurance",
+      "publication"
+    ],
+    "semanticBridge": {
+      "state": "explicit",
+      "description": "The introduction states the problem, why one realisation matters, what was known and what is new; a dictionary links the curvature scalars to those of Barton et al. and Homšak and Veroni; AI_INDEX.md maps each claim to its proof or check.",
+      "remainingRisks": [
+        "The proofs have been checked by AI-assisted reading only.",
+        "The check of hypothesis (H1) for general horizons is a sketch.",
+        "The curved-slice simulations show an unexplained 1.2 to 3.5 standard-error tension in the higher smoothed counts.",
+        "The Schwarzschild comparison is retrospective and uses means reconstructed from archived figures."
+      ]
+    },
+    "humanJudgmentGates": [
+      "Publication is authorised; scientific endorsement is not inferred.",
+      "External specialist review and independent reproduction remain open."
+    ],
+    "parentLinks": [
+      {
+        "relation": "extends-result",
+        "workId": null,
+        "legacyReleaseSlug": null,
+        "externalUrl": "https://doi.org/10.1103/PhysRevD.100.126008",
+        "inheritedClaim": "Barton et al.'s definition of horizon molecules, their mean area law and first-order framework, and their single-realisation question; their first-order constants are corrected here by restoring the tube density.",
+        "inheritedAssuranceCeiling": "Peer-reviewed journal results; the fluctuation theorem and the corrected constants here remain an unrefereed candidate."
+      }
+    ],
+    "assuranceTarget": {
+      "dimensions": [
+        "specialistReview",
+        "independentRerun",
+        "formalVerification",
+        "priorityAssessment"
+      ],
+      "nextAction": "Have a causal-set specialist check the correction in Section 6 and the proofs of Theorems 1 and 2, and run a prospective Schwarzschild simulation of the H_2 and H_3 counts grouped by their outside anchor.",
+      "claimCeiling": "Written proofs with exact symbolic checks, quadratures and direct simulations; internal verification is not external assurance."
+    },
+    "impactClaims": [
+      {
+        "id": "horizon-molecules-single-sprinkling-no-impact",
+        "aim": "science",
+        "outcome": "An openly inspectable single-realisation area law for horizon molecules, a consistent curvature estimator and corrected first-order constants with replayable checks.",
+        "setting": "AI-assisted research in mathematical physics",
+        "status": "NO_IMPACT_EVIDENCE",
+        "designClass": "none",
+        "comparator": "None registered.",
+        "estimand": "No research-speed or scientific-impact effect is estimated.",
+        "evidenceRefs": [],
+        "registeredDesignRef": null,
+        "independentAssessment": null
+      }
+    ]
+  }
+}

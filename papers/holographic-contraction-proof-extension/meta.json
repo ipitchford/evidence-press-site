@@ -1,0 +1,269 @@
+{
+  "slug": "holographic-contraction-proof-extension",
+  "title": "Extending contraction proofs of holographic entropy inequalities",
+  "subtitle": "Proofs found on the realizable bit strings extend to the full cube: exactly for equal coefficients, after a bounded rescaling otherwise",
+  "shortTitle": "When a partial contraction proof extends to the full cube",
+  "oneLine": "A contraction proof of a holographic entropy inequality found only on the realizable bit strings extends to the full cube without any change when the left-hand coefficients are equal, and after multiplying the scale by at most the least common multiple D of the reduced coefficients otherwise, which gives full-cube proofs of the six-region inequality U6 at every even scale and of the seven-region facet F7 at scale four; a linear-programming duality also yields an independent completeness proof with rescaling and a face test that finds two failing printed five-party hypergraph maps and repairs them",
+  "abstract": "A contraction proof of a holographic entropy inequality is a table that sends bit strings, one bit per left-hand term, to outputs for the right-hand terms without increasing a weighted Hamming distance. Nesting and disjointness of minimal cuts show that only the realizable bit strings ever occur, and Avis and Hernández-Cuenca showed that a table on those strings already proves the inequality. Grimaldi, Headrick, Hubeny and Shteyner asked whether such a restricted table extends directly to the full cube; Bao and Naskar had observed that the extra strings never seemed to matter and left a proof for future work. This candidate answers both. If the distinct left-hand terms have equal coefficients, an explicit retraction of the cube onto the realizable strings extends every restricted table, at every hyperedge rank, without changing any value or the proof's integer scale. For commensurate unequal coefficients a threshold average extends every table after multiplying the scale by at most the least common multiple D of the reduced coefficients, so D·spec_A(Q) ⊆ spec(Q) ⊆ spec_A(Q), and an explicit graph inequality with left coefficients (1, 2, 1, 1, 1) has a scale-one realizable proof but least full-cube scale two. Consequences for Hippeläinen's examples: the six-region inequality U6 has full-cube graph proofs exactly at the even scales; the seven-region facet F7 has an explicit full-cube proof at scale four, checked on all 10,485,760 cube edges, so 1 ≤ k_min(F7) ≤ 4; every superbalanced inequality with large forced scaling has a finite full-cube scale, with 3 ≤ k_min(C1) ≤ 466,830. Splitting a repeated left-hand term into independent unit bits can destroy an unscaled proof; with two distinct right-hand terms a lattice extension theorem of Chandgotia, Pak and Tassy repairs the fully split presentation at scale two. A linear-programming duality identifies the sharp constant for hypergraph cuts of bounded rank; at rank two it gives an independent proof that every valid rational graph inequality has an integer contraction proof at some scale, and at unbounded rank it reduces checking a map to its cube faces. Applied to the 24 printed five-party hypergraph maps of Bao, Cheng, Hernández-Cuenca and Su, the face test shows that 22 contract at every rank and two first fail at rank five; corrected maps are given. The graph results concern static, leading-order holographic states; results above rank two concern non-holographic hypergraph and stabilizer models; the scales concern the form of a proof, not which states obey an inequality. Exact-arithmetic Python verifiers fail under python -O on any mismatch. AI-assisted, unrefereed candidate; no external peer review, independent reproduction or formal verification is claimed.",
+  "datePublished": "2026-12-02",
+  "version": "0.1.0-candidate",
+  "authors": [
+    "Anonymous"
+  ],
+  "status": "unrefereed-candidate",
+  "math": true,
+  "keywords": [
+    "holographic entropy inequalities",
+    "holographic entropy cone",
+    "contraction maps",
+    "Ryu-Takayanagi formula",
+    "median graphs",
+    "hypercube retracts",
+    "hypergraph entropy cone",
+    "mathematical physics"
+  ],
+  "repoUrl": "https://github.com/ipitchford/holographic-contraction-proof-extension",
+  "releaseUrl": "https://github.com/ipitchford/holographic-contraction-proof-extension/releases/tag/v0.1.0-candidate",
+  "pdfUrl": "https://github.com/ipitchford/holographic-contraction-proof-extension/releases/download/v0.1.0-candidate/holographic-contraction-proof-extension-0.1.0-candidate.pdf",
+  "doi": "10.5281/zenodo.24752793",
+  "conceptDoi": "10.5281/zenodo.24752792",
+  "zenodoUrl": "https://zenodo.org/records/24752793",
+  "citeText": "Anonymous (2026). Extending contraction proofs of holographic entropy inequalities. Version 0.1.0-candidate. Evidence Press. https://doi.org/10.5281/zenodo.24752793",
+  "evidence": "A 16-page paper with a context-first introduction, a conventions table, written proofs, worked examples, open problems and an AI-use statement. Exact-arithmetic Python verifiers: verify_extension.py (the published U6 table on all 580 realizable words and 167,910 pairs, then the retraction on all 96,468,992 edges of the 2^23-word cube, largest output change 2), extend_f7.py (the threshold extension of the published scale-one F7 table from 11,046 realizable words to all 10,485,760 edges of the 20-dimensional cube at scale 4), verify_five_party.py (157,464 face comparisons for the 24 printed five-party maps, eight failing faces each for Q23 and Q24, and the corrected maps on all 19,683 faces), verify_merged_obstruction.py, verify_split.py (including the McShane construction and the scale-three certificate on 245,760 edges), verify_reduced_pins.py, check_examples.py and face_factor.py (the sharp factor 4/3 for monogamy of mutual information at rank four). The face programme uses floating point only to propose candidates, which are verified exactly. None relies on assert; each exits non-zero on a failed check, also under python -O, and two negative controls are rejected. A clean release replay of all nine runs under CPython 3.12.11 reproduced every shipped output byte for byte; GitHub CI on Linux (CPython 3.12) reruns them and the negative controls. An optional time-limited OR-Tools search for F7 ships with its archived outputs; only its verified lines are claimed.",
+  "statusDetail": "Unrefereed AI-assisted mathematical candidate with written proofs and exact computational checks. Internal AI-assisted review: a five-role Claude review panel, an AI-assisted adversarial review of the original by Codex (gpt-6-astra), a clean replay, one revision round with a bounded extension (the F7 full-cube proof), and a Claude re-review with proof audit alongside a Codex (gpt-6-astra) audit of the new and rewritten proofs; every item from both verification reports was applied and no correctness issue is open. External specialist review, independent reproduction and formal verification have not been established.",
+  "pageStructureVersion": "2.0",
+  "pageStructureVariant": "canonical-theorem",
+  "pageStructureWaivers": [],
+  "recordMaturity": "current",
+  "grandfatheredAtSchemaVersion": null,
+  "metadataProvenance": "Prepared from the final manuscript (16 pages, with the release DOI), its scripts and recorded outputs, the claim-to-output binding and the frozen release archive. The versioned GitHub and Zenodo research archives were checked against the frozen release assets on 2 December 2026.",
+  "keyResults": [
+    "Theorem 3.1 (proof): every real contraction map on the realizable words extends to the full cube with the same values and the contraction condition at every hyperedge rank; with equal left-hand coefficients one retraction ρ of the cube onto the realizable words gives the extension f∘ρ, and with coefficients g·a_l (a_l positive integers with greatest common divisor one) each extended value is an average of D = lcm(a_l) values of f.",
+    "Corollary 3.5 (proof): for rational coefficients D·spec_A(Q) ⊆ spec(Q) ⊆ spec_A(Q), so k_min^A ≤ k_min ≤ D·k_min^A, with equality of the spectra for equal left-hand coefficients; this proves the redundancy observed by Bao and Naskar for equal coefficients and bounds its cost otherwise.",
+    "Corollaries 4.1–4.3 (proof with exact checks): spec(U6) = spec_A(U6) = the even positive integers for graph maps (96,468,992 full-cube edges checked); the threshold extension of Hippeläinen's scale-one F7 table is an integer map for 4F7 on all 10,485,760 cube edges, so 1 ≤ k_min(F7) ≤ 4; every superbalanced inequality of Hippeläinen's second paper has a finite full-cube scale, and 3 ≤ k_min(C1) ≤ 466,830 with D = 155,610.",
+    "Propositions 5.1–5.2 and Corollary 5.3 (proof with exact checks): a graph inequality with left coefficients (1, 2, 1, 1, 1) has k_min^A = 1 but k_min = 2; splitting a coefficient-two term into two unit bits can destroy a scale-one full-cube proof; for valid graph inequalities with integer coefficients and two distinct right-hand terms, the fully split presentation always has a proof at scale two (an application of Chandgotia, Pak and Tassy).",
+    "Theorem 6.1 and Corollary 6.2 (proof): the sharp constant for rank-h models is a min-max over pinned maps equal to a maximum over weighted universal models; at rank two a rational inequality is valid if and only if some integer multiple has an integer contraction map on the full cube, an independent proof of the existential form of the Bao–Furuya–Naskar completeness statement; at unbounded rank a map need only be checked on cube faces.",
+    "Proposition 7.1 (exact check): of the 24 printed five-party hypergraph maps of Bao, Cheng, Hernandez-Cuenca and Su, Q1–Q22 contract at every rank (15 newly certified) and Q23 and Q24 first fail at rank five, each on eight faces by one unit; corrected maps pass all 19,683 faces.",
+    "Scope: graph results concern static, leading-order holographic states; results above rank two concern non-holographic hypergraph and stabilizer models; the scales concern the form of a proof; k_min(F7) is known only to lie between 1 and 4 and k_min(C1) between 3 and 466,830; three or more right-hand terms in the fully split presentation remain open; the separating examples are not known to be facets."
+  ],
+  "provenance": {
+    "aiGenerated": true,
+    "aiAssisted": true,
+    "generatedBy": [
+      "AI-assisted mathematical research",
+      "AI-assisted internal review (a Claude review panel, an AI-assisted adversarial review and proof audit by Codex gpt-6-astra, proof audit)",
+      "Claude Code: publication packaging and release"
+    ],
+    "humanRole": "Publication authority only; no human research contribution inferred.",
+    "reviewStatus": "Internal AI-assisted review, not external peer review."
+  },
+  "assurance": {
+    "availability": {
+      "state": "passed",
+      "note": "The versioned research package and paper are publicly archived on GitHub and Zenodo. Provider asset parity was checked against frozen local files by full download; availability does not establish correctness or peer review."
+    },
+    "internalReplay": {
+      "state": "passed",
+      "note": "All nine verifier runs were rerun from a fresh copy before release in optimised mode under CPython 3.12.11 with numpy 2.3.5 and scipy 1.17.0; every output matched the shipped files byte for byte. Two negative controls (one flipped output bit of a five-party map, one changed count in the scale-three table) make the verifiers fail. GitHub CI on Linux (CPython 3.12) reruns the verifiers, the byte comparison and the negative controls."
+    },
+    "independentRerun": {
+      "state": "not-assessed",
+      "note": "No unaffiliated rerun has been established."
+    },
+    "independentReimplementation": {
+      "state": "not-assessed",
+      "note": "No unaffiliated reimplementation has been established."
+    },
+    "formalVerification": {
+      "state": "not-assessed",
+      "note": "No proof-assistant formalisation of these results."
+    },
+    "specialistReview": {
+      "state": "not-assessed",
+      "note": "AI-assisted internal review and AI-assisted adversarial review are not external specialist review."
+    },
+    "editorialPeerReview": {
+      "state": "not-assessed",
+      "note": "No external editorial peer review."
+    },
+    "dataEnvironmentReproducibility": {
+      "state": "passed",
+      "note": "The verifiers need Python 3.12 with numpy 2.3.5 and scipy 1.17.0 (requirements.txt); the optional F7 search needs OR-Tools. Local replay used CPython 3.12.11 on macOS; CI ran on Linux with CPython 3.12. Every output is exact and compared byte for byte. Not a locked container."
+    }
+  },
+  "relatedWorks": [
+    {
+      "citation": "Ryu and Takayanagi (2006), Holographic derivation of entanglement entropy from the anti-de Sitter space/conformal field theory correspondence. Physical Review Letters 96, 181602. The minimal-surface formula for entanglement entropy.",
+      "url": "https://doi.org/10.1103/PhysRevLett.96.181602"
+    },
+    {
+      "citation": "Bao, Nezami, Ooguri, Stoica, Sully and Walter (2015), The holographic entropy cone. Journal of High Energy Physics 2015(9), 130. Graph models of the static holographic entropy cone and the proof-by-contraction method.",
+      "url": "https://doi.org/10.1007/JHEP09(2015)130"
+    },
+    {
+      "citation": "Avis and Hernández-Cuenca (2023), On the foundations and extremal structure of the holographic entropy cone. Discrete Applied Mathematics 328, 16–39. The realizable domain and the validity of contraction maps restricted to it (Thm 4).",
+      "url": "https://doi.org/10.1016/j.dam.2022.11.016"
+    },
+    {
+      "citation": "Bao and Naskar (2024), Properties of the contraction map for holographic entanglement entropy inequalities. Journal of High Energy Physics 2024(6), 39. The observation (Sec. 3.5) that unrealizable words never seemed to matter, proved here for equal coefficients.",
+      "url": "https://doi.org/10.1007/JHEP06(2024)039"
+    },
+    {
+      "citation": "Bao, Furuya and Naskar (2025), Towards a complete classification of holographic entropy inequalities. Journal of High Energy Physics 2025(3), 117. Contraction maps and partial cubes.",
+      "url": "https://doi.org/10.1007/JHEP03(2025)117"
+    },
+    {
+      "citation": "Bao, Furuya and Naskar (2025), On the completeness of contraction map proof method for holographic entropy inequalities. Journal of High Energy Physics 2025(12), 140. The completeness statement whose existential form Corollary 6.2 proves independently (cited in its arXiv version 2506.18086v3).",
+      "url": "https://doi.org/10.1007/JHEP12(2025)140"
+    },
+    {
+      "citation": "Bao, Cheng, Hernandez-Cuenca and Su (2020), The quantum entropy cone of hypergraphs. SciPost Physics 9(5), 067. The 24 printed five-party hypergraph maps audited in Section 7.",
+      "url": "https://doi.org/10.21468/SciPostPhys.9.5.067"
+    },
+    {
+      "citation": "Walter and Witteveen (2021), Hypergraph min-cuts from quantum entropies. Journal of Mathematical Physics 62(9), 092203.",
+      "url": "https://doi.org/10.1063/5.0043993"
+    },
+    {
+      "citation": "Bandelt (1984), Retracts of hypercubes. Journal of Graph Theory 8(4), 501–510. Median graphs as hypercube retracts; the equal-weight extension is an explicit retraction of this kind.",
+      "url": "https://doi.org/10.1002/jgt.3190080407"
+    },
+    {
+      "citation": "Bandelt and Chepoi (2008), Metric graph theory and geometry: a survey. Contemporary Mathematics 453, 49–86.",
+      "url": "https://doi.org/10.1090/conm/453/08795"
+    },
+    {
+      "citation": "Schaefer (1978), The complexity of satisfiability problems. Proceedings of the Tenth Annual ACM Symposium on Theory of Computing, 216–226.",
+      "url": "https://doi.org/10.1145/800133.804350"
+    },
+    {
+      "citation": "Cohen, Cooper, Creed, Jeavons and Živný (2013), An algebraic theory of complexity for discrete optimization. SIAM Journal on Computing 42(5), 1915–1939. Fractional polymorphisms, the analogue of the weighted extension.",
+      "url": "https://doi.org/10.1137/130906398"
+    },
+    {
+      "citation": "Chandgotia, Pak and Tassy (2019), Kirszbraun-type theorems for graphs. Journal of Combinatorial Theory, Series B 137, 10–24. The lattice extension theorem (Thm 4.6, Cor. 4.8) behind the scale-two repair.",
+      "url": "https://doi.org/10.1016/j.jctb.2018.11.007"
+    },
+    {
+      "citation": "McShane (1934), Extension of range of functions. Bulletin of the American Mathematical Society 40(12), 837–842.",
+      "url": "https://doi.org/10.1090/S0002-9904-1934-05978-0"
+    },
+    {
+      "citation": "Engelhardt and Wall (2015), Quantum extremal surfaces: holographic entanglement entropy beyond the classical regime. Journal of High Energy Physics 2015(1), 73.",
+      "url": "https://doi.org/10.1007/JHEP01(2015)073"
+    },
+    {
+      "citation": "Grimaldi, Headrick, Hubeny and Shteyner (2026), Combinatorial properties of holographic entropy inequalities. arXiv:2601.09987v2 (preprint). The extension question and the presentation labels (App. A.1).",
+      "url": "https://arxiv.org/abs/2601.09987v2",
+      "pageOnly": true,
+      "pageOnlyReason": "Cited in the manuscript bibliography as an arXiv preprint without a DOI; linked to its arXiv record."
+    },
+    {
+      "citation": "Hippeläinen (2026a), Holographic entropy inequalities without unscaled contraction proofs. Hexagon preprint hexagon:2611.00252v1. The count-map conventions, U6, F7, the odd-scale obstruction for U6 and the restricted tables.",
+      "url": "https://hexagonmath.org/2611.00252v1",
+      "pageOnly": true,
+      "pageOnlyReason": "Cited in the manuscript bibliography as a Hexagon preprint without a DOI; linked to its Hexagon record."
+    },
+    {
+      "citation": "Hippeläinen (2026b), Balanced and superbalanced holographic entropy inequalities with arbitrarily large contraction scaling. Hexagon preprint hexagon:2611.00946v1. The superbalanced inequalities, C1 and the open question of Sec. 10.",
+      "url": "https://hexagonmath.org/2611.00946v1",
+      "pageOnly": true,
+      "pageOnlyReason": "Cited in the manuscript bibliography as a Hexagon preprint without a DOI; linked to its Hexagon record."
+    },
+    {
+      "citation": "Hippeläinen (2026), Code and certificates for “Holographic entropy inequalities without unscaled contraction proofs”. MIT licence, commit 8ec61d9; the tables 2U6_realizable_integer.tsv and F7_realizable_integer.tsv used as inputs.",
+      "url": "https://github.com/ahippelainen/unscaled-contraction-public",
+      "pageOnly": true,
+      "pageOnlyReason": "Cited in the manuscript bibliography as a software repository without a DOI; linked to the repository."
+    },
+    {
+      "citation": "Bao, Cheng, Hernandez-Cuenca and Su (2020), A gap between the hypergraph and stabilizer entropy cones. arXiv:2006.16292v2 (preprint). The validity route for the five-party inequalities (Sec. 4.2).",
+      "url": "https://arxiv.org/abs/2006.16292v2",
+      "pageOnly": true,
+      "pageOnlyReason": "Cited in the manuscript bibliography as an arXiv preprint without a DOI; linked to its arXiv record."
+    },
+    {
+      "citation": "Hein, Setzer, Jost and Rangapuram (2013), The total variation on hypergraphs – learning on hypergraphs revisited. Advances in Neural Information Processing Systems 26. arXiv:1312.5179. The hypergraph coarea formula used in the duality.",
+      "url": "https://arxiv.org/abs/1312.5179",
+      "pageOnly": true,
+      "pageOnlyReason": "Cited in the manuscript bibliography by its arXiv record without a DOI; linked to its arXiv record."
+    }
+  ],
+  "operatingModel": {
+    "version": "1.0",
+    "workId": "ep-work:holographic-contraction-proof-extension",
+    "attemptIds": [
+      "ep-attempt:holographic-contraction-proof-extension-publication"
+    ],
+    "aims": [
+      "science"
+    ],
+    "artifactRoles": [
+      "research-output",
+      "communication"
+    ],
+    "lineageId": null,
+    "accelerationPrimitives": [
+      "adversarial-controls",
+      "assurance-vector",
+      "agent-readable-research-object"
+    ],
+    "decisionObject": {
+      "type": "other",
+      "description": "Decide whether a contraction map found on the realizable bit strings extends to the full cube, at what cost in scale, and what follows for published inequalities and printed maps.",
+      "scope": "Merged-left contraction maps with repeated right-hand terms on the full cube and the realizable domain; graph results for static, leading-order holographic states; hypergraph results for non-holographic models; scales concern the form of a proof only."
+    },
+    "bottleneckTargeted": [
+      "assurance",
+      "publication"
+    ],
+    "semanticBridge": {
+      "state": "explicit",
+      "description": "The introduction states the problem, why the full cube matters, what was known and what is new; Table 1 places each result in the presentation labels of Grimaldi et al.; a two-term example precedes the extension theorem; AI_INDEX.md maps each claim to its proof or check.",
+      "remainingRisks": [
+        "The proofs have been checked by AI-assisted reading only.",
+        "The factor D is an upper bound; the least factor for a given coefficient pattern is open.",
+        "k_min(F7) and k_min(C1) are bracketed, not determined; the fully split case with three or more right-hand terms is open."
+      ]
+    },
+    "humanJudgmentGates": [
+      "Publication is authorised; scientific endorsement is not inferred.",
+      "External specialist review and independent reproduction remain open."
+    ],
+    "parentLinks": [
+      {
+        "relation": "extends-result",
+        "workId": null,
+        "legacyReleaseSlug": null,
+        "externalUrl": "https://doi.org/10.1016/j.dam.2022.11.016",
+        "inheritedClaim": "Avis and Hernández-Cuenca's theorem that a contraction map defined only on the realizable words proves a holographic entropy inequality (Thm 4).",
+        "inheritedAssuranceCeiling": "Peer-reviewed published result; the extension theorem here remains an unrefereed candidate."
+      }
+    ],
+    "assuranceTarget": {
+      "dimensions": [
+        "specialistReview",
+        "independentRerun",
+        "formalVerification",
+        "priorityAssessment"
+      ],
+      "nextAction": "Have a specialist in holographic entropy inequalities check Lemma 3.3, the proof of Theorem 3.1 and Proposition 5.1, and rerun the verifiers.",
+      "claimCeiling": "Written proofs with exact computational checks; internal verification is not external assurance."
+    },
+    "impactClaims": [
+      {
+        "id": "holographic-contraction-proof-extension-no-impact",
+        "aim": "science",
+        "outcome": "An openly inspectable extension theorem for contraction proofs with full-cube proofs of published examples, corrected five-party maps and replayable exact checks.",
+        "setting": "AI-assisted research in mathematical physics",
+        "status": "NO_IMPACT_EVIDENCE",
+        "designClass": "none",
+        "comparator": "None registered.",
+        "estimand": "No research-speed or scientific-impact effect is estimated.",
+        "evidenceRefs": [],
+        "registeredDesignRef": null,
+        "independentAssessment": null
+      }
+    ]
+  }
+}
