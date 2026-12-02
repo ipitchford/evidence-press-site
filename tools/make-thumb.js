@@ -81,6 +81,15 @@ const savedPalettes = require('./thumbnail-palettes');
 /* One spec per video. `hero` is raw HTML so each release can state its own
    result in its own notation. */
 const SPECS = {
+  'consecutive-pattern-popularity-deletion': {
+    palette: 'auto',
+    kicker: ['RESEARCH RELEASE · 2 DECEMBER 2026', 'COMBINATORICS · PERMUTATION PATTERNS'],
+    head: ['Forbid a rare pattern', '<em>and every frequency moves</em>'],
+    headSize: 60,
+    sub: 'A popularity-zero shape can still move every frequency at width four, but never at width three.',
+    tag: 'UNREFEREED CANDIDATE',
+    hero: require('./consecutive-patterns-art').thumbnailHero()
+  },
   'integrated-hausdorff-moment-singular-values': {
     palette: 'auto',
     kicker: ['RESEARCH RELEASE · 2 DECEMBER 2026', 'ANALYSIS · INVERSE PROBLEMS'],
