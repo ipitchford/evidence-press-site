@@ -1,0 +1,209 @@
+{
+  "slug": "consecutive-pattern-popularity-deletion",
+  "title": "Deleting a rare consecutive pattern: counterexamples, the width-three picture, and non-convergence",
+  "subtitle": "A Hassler–Kirgizov conjecture fails at width four, holds at width three, and two open classes are solved exactly",
+  "shortTitle": "When deleting a rare pattern changes everything",
+  "oneLine": "Forbidding a consecutive pattern of asymptotic popularity zero can move every other popularity (1/2 → 1/3 at width four), but never at width three, where every popularity exists; two open width-three classes are solved exactly (4/π² and 1/2 − 2/π²; 1/2, 1/2 and 0), and from width five popularities can oscillate with any period",
+  "abstract": "Keep only the permutations of 1, …, n in which every block of m neighbouring entries has an allowed up-down shape, and ask how often each shape occurs per position in a uniformly random member: its asymptotic popularity. Hassler and Kirgizov computed these popularities for 13 of the 18 classes obtained by forbidding at least two patterns of length three, left 5 open, asked whether popularities can be irrational or fail to converge, and conjectured that forbidding a pattern of popularity zero changes nothing. This candidate shows that the conjecture fails at width four: in a class with n members, deleting a pattern of popularity zero leaves 3 members and moves the popularity of 1234 from 1/2 to 1/3 (and, in a second class, from 1/2 to 0), because the deleted pattern occurs in almost every member. It proves that the conjecture holds for widths at most three, where every popularity exists, so four is the least width at which it fails. Two of the five open classes are solved exactly: Av(123, 231, 312) has popularities 4/π² and 1/2 − 2/π² (twice), from an explicit sine eigenfunction of the Ehrenborg–Kitaev–Perry transfer operator, and Av(123, 132, 312) has 1/2, 1/2 and 0, by an exact tiling count; the remaining three have positive limits given numerically. At width four the class of all five Fibonacci patterns has the algebraic irrational popularity 1 − 2/√5, and for every d ≥ 2 a class of width 2d + 1 has a popularity that oscillates with least period d. The counterexample and oscillating classes are very small. Exact computational checks in standard-library Python fail under python -O on any mismatch. AI-assisted, unrefereed candidate; no external peer review, independent reproduction or formal verification is claimed.",
+  "datePublished": "2026-12-02",
+  "version": "0.1.0-candidate",
+  "authors": [
+    "Anonymous"
+  ],
+  "status": "unrefereed-candidate",
+  "math": true,
+  "keywords": [
+    "consecutive patterns",
+    "pattern avoidance",
+    "random permutations",
+    "asymptotic popularity",
+    "Fibonacci permutations",
+    "transfer operators",
+    "local limits",
+    "combinatorics"
+  ],
+  "repoUrl": "https://github.com/ipitchford/consecutive-pattern-popularity-deletion",
+  "releaseUrl": "https://github.com/ipitchford/consecutive-pattern-popularity-deletion/releases/tag/v0.1.0-candidate",
+  "pdfUrl": "https://github.com/ipitchford/consecutive-pattern-popularity-deletion/releases/download/v0.1.0-candidate/consecutive-pattern-popularity-deletion-0.1.0-candidate.pdf",
+  "doi": "10.5281/zenodo.24735020",
+  "conceptDoi": "10.5281/zenodo.24735019",
+  "zenodoUrl": "https://zenodo.org/records/24735020",
+  "citeText": "Anonymous (2026). Deleting a rare consecutive pattern: counterexamples, the width-three picture, and non-convergence. Version 0.1.0-candidate. Evidence Press. https://doi.org/10.5281/zenodo.24735020",
+  "evidence": "A 12-page paper with a context-first introduction, written proofs, a TikZ figure of the word graph and an AI-use statement. A standard-library Python script (verify.py) uses exact integer and rational arithmetic to brute-force the width-four and periodic classes for small n, check walk counts, the primitivity certificates, the Class 10 tiling count, the Class 12 count and its popularities against 4/π², the eigenfunction by quadrature, Table 1 and every deletion identification in Theorem 4.8. It does not rely on assert and exits 1 on a failed check, also under python -O; shifting the target 4/π² by 10⁻⁹ makes it fail. A clean release replay under CPython 3.12.11 and 3.14.7 reproduced the shipped output byte for byte; GitHub CI on Linux reruns the script, the output comparison (one quadrature residual compared with tolerance 10⁻³, everything else exact) and the negative controls.",
+  "statusDetail": "Unrefereed AI-assisted mathematical candidate with written proofs and exact computational checks. Internal AI-assisted review: a Claude review panel in five roles, a clean replay, one revision round with a substantial extension, and a verification re-review with a proof audit, which found one critical misidentification and two overclaims, all fixed and rechecked. No second-model (Astra or Codex) review ran. External specialist review, independent reproduction and formal verification have not been established.",
+  "pageStructureVersion": "2.0",
+  "pageStructureVariant": "canonical-theorem",
+  "pageStructureWaivers": [],
+  "recordMaturity": "current",
+  "grandfatheredAtSchemaVersion": null,
+  "metadataProvenance": "Prepared from the final manuscript (12 pages, with the release DOI), its verification script and recorded output, the claim-to-output binding and the frozen release archive. The versioned GitHub and Zenodo research archives were checked against the frozen release assets on 2 December 2026.",
+  "keyResults": [
+    "Theorem 3.2 (proof): for P = {1234, 1243, 1324, 2143}, |A_n(P)| = n, POP(1243) = 0 and POP(1234) = 1/2; deleting 1243 leaves 3 members and every popularity becomes 1/3, refuting Hassler–Kirgizov Conjecture 5.1 at width four. Example 3.3: a class with 2^(n−2) + 1 members where the same deletion moves POP(1234) from 1/2 to 0.",
+    "Theorems 4.2 and 4.8 (proof): for widths m ≤ 3 every popularity exists and the conjecture holds, so width four is least; primitive width-three classes have positive popularities.",
+    "Theorem 4.4 (proof): for Av(123, 231, 312), POP(321) = 4/π² ≈ 0.405 and POP(132) = POP(213) = 1/2 − 2/π² ≈ 0.297.",
+    "Theorem 4.7 (proof): for Av(123, 132, 312), POP(213) = POP(231) = 1/2 and POP(321) = 0; the decay of the vanishing frequency like 1/log n is numerical only.",
+    "Theorem 5.1 (proof): for the class of all five Fibonacci patterns of length four, POP(2143) = 1 − 2/√5 ≈ 0.106.",
+    "Theorem 6.1 (proof): for every d ≥ 2 a class of width 2d + 1 has a popularity with no limit, oscillating with least period d.",
+    "Scope: the counterexample and oscillating classes are very small; three of the five open width-three classes have numerical values only; non-convergence at width four is open."
+  ],
+  "provenance": {
+    "aiGenerated": true,
+    "aiAssisted": true,
+    "generatedBy": [
+      "AI-assisted mathematical research",
+      "AI-assisted internal review (a Claude review panel, proof audits and re-review)",
+      "Claude Code: publication packaging and release"
+    ],
+    "humanRole": "Publication authority only; no human research contribution inferred.",
+    "reviewStatus": "Internal AI-assisted review, not external peer review."
+  },
+  "assurance": {
+    "availability": {
+      "state": "passed",
+      "note": "The versioned research package and paper are publicly archived on GitHub and Zenodo. Provider asset parity was checked against frozen local files by full download; availability does not establish correctness or peer review."
+    },
+    "internalReplay": {
+      "state": "passed",
+      "note": "verify.py was rerun from a fresh copy before release in optimised mode under CPython 3.12.11 and 3.14.7; its output was byte-identical to the shipped file. A negative control (the target 4/π² shifted by 10⁻⁹) makes it fail. GitHub CI on Linux (CPython 3.12) reruns the script, the output comparison and the negative controls."
+    },
+    "independentRerun": {
+      "state": "not-assessed",
+      "note": "No unaffiliated rerun has been established."
+    },
+    "independentReimplementation": {
+      "state": "not-assessed",
+      "note": "No unaffiliated reimplementation has been established."
+    },
+    "formalVerification": {
+      "state": "not-assessed",
+      "note": "No proof-assistant formalisation of these results."
+    },
+    "specialistReview": {
+      "state": "not-assessed",
+      "note": "AI-assisted internal review is not external specialist review."
+    },
+    "editorialPeerReview": {
+      "state": "not-assessed",
+      "note": "No external editorial peer review."
+    },
+    "dataEnvironmentReproducibility": {
+      "state": "passed",
+      "note": "verify.py needs only the Python standard library. Local replay used CPython 3.12.11 and 3.14.7; CI ran on Linux with CPython 3.12. Not a locked container."
+    }
+  },
+  "relatedWorks": [
+    {
+      "citation": "Hassler and Kirgizov (2026), Emerging consecutive pattern avoidance. Discrete Mathematics & Theoretical Computer Science 28(1), Permutation Patterns 2025. Defines popularity, solves 13 classes and states the conjecture and questions answered here.",
+      "url": "https://doi.org/10.46298/dmtcs.16861"
+    },
+    {
+      "citation": "Ehrenborg, Kitaev and Perry (2011), A spectral approach to consecutive pattern-avoiding permutations. Journal of Combinatorics 2(3), 305–353. The spectral method used at width three.",
+      "url": "https://doi.org/10.4310/JOC.2011.v2.n3.a1"
+    },
+    {
+      "citation": "Diaconis, Graham and Holmes (2001), Statistical problems involving permutations with restricted positions. IMS Lecture Notes Monograph Series, 195–222. The Fibonacci-word encoding.",
+      "url": "https://doi.org/10.1214/lnms/1215090070"
+    },
+    {
+      "citation": "Baril, Kirgizov and Vajnovszki (2022), Asymptotic bit frequency in Fibonacci words. Pure Mathematics and Applications 30(1), 23–30.",
+      "url": "https://doi.org/10.2478/puma-2022-0005"
+    },
+    {
+      "citation": "Borga and Penaguião (2020), The feasible region for consecutive patterns of permutations is a cycle polytope. Algebraic Combinatorics 3(6), 1259–1281.",
+      "url": "https://doi.org/10.5802/alco.135"
+    },
+    {
+      "citation": "Borga (2019), Local convergence for permutations and local limits for uniform ρ-avoiding permutations with |ρ| = 3. Probability Theory and Related Fields 176, 449–531 (cited in the paper as 2020, the volume year).",
+      "url": "https://doi.org/10.1007/s00440-019-00922-4"
+    },
+    {
+      "citation": "Baril, Burstein and Kirgizov (2021), Pattern statistics in faro words and permutations. Discrete Mathematics 344(8), 112464.",
+      "url": "https://doi.org/10.1016/j.disc.2021.112464"
+    },
+    {
+      "citation": "Kitaev (2003), Multi-avoidance of generalised patterns. Discrete Mathematics 260(1–3), 89–100. The class numbering used by Hassler and Kirgizov.",
+      "url": "https://doi.org/10.1016/S0012-365X(02)00452-1"
+    },
+    {
+      "citation": "Flajolet and Sedgewick (2009), Analytic Combinatorics. Cambridge University Press. The transfer-matrix argument behind the convergence criterion.",
+      "url": "https://doi.org/10.1017/CBO9780511801655"
+    }
+  ],
+  "operatingModel": {
+    "version": "1.0",
+    "workId": "ep-work:consecutive-pattern-popularity-deletion",
+    "attemptIds": [
+      "ep-attempt:consecutive-pattern-popularity-deletion-publication"
+    ],
+    "aims": [
+      "science"
+    ],
+    "artifactRoles": [
+      "research-output",
+      "communication"
+    ],
+    "lineageId": null,
+    "accelerationPrimitives": [
+      "adversarial-controls",
+      "assurance-vector",
+      "agent-readable-research-object"
+    ],
+    "decisionObject": {
+      "type": "other",
+      "description": "Decide whether forbidding a consecutive pattern of asymptotic popularity zero can change the other popularities, and compute the popularities left open for width-three classes.",
+      "scope": "Exact results at widths three and four and for periodic classes at widths 2d + 1; three open width-three classes are settled numerically only and non-convergence at width four is open."
+    },
+    "bottleneckTargeted": [
+      "assurance",
+      "publication"
+    ],
+    "semanticBridge": {
+      "state": "explicit",
+      "description": "The introduction states the question, Hassler and Kirgizov's results and what is new; AI_INDEX.md maps each claim to its proof or check.",
+      "remainingRisks": [
+        "The proofs have been checked by AI-assisted reading only.",
+        "The counterexample and oscillating classes are very small.",
+        "Three open classes have numerical values only."
+      ]
+    },
+    "humanJudgmentGates": [
+      "Publication is authorised; scientific endorsement is not inferred.",
+      "External specialist review and independent reproduction remain open."
+    ],
+    "parentLinks": [
+      {
+        "relation": "extends-result",
+        "workId": null,
+        "legacyReleaseSlug": null,
+        "externalUrl": "https://doi.org/10.46298/dmtcs.16861",
+        "inheritedClaim": "Hassler and Kirgizov's asymptotic popularities for 13 width-three classes, their Conjecture 5.1 and their open questions.",
+        "inheritedAssuranceCeiling": "Peer-reviewed journal results; these answers remain an unrefereed candidate."
+      }
+    ],
+    "assuranceTarget": {
+      "dimensions": [
+        "specialistReview",
+        "independentRerun",
+        "formalVerification",
+        "priorityAssessment"
+      ],
+      "nextAction": "Have a specialist in consecutive patterns check the width-three theorem (Theorem 4.8) and the Class 10 tiling argument, and rerun verify.py.",
+      "claimCeiling": "Written proofs of the width-four counterexamples, the width-three stability theorem, two exact popularity values and periodic non-convergence, with exact checks; internal verification is not external assurance."
+    },
+    "impactClaims": [
+      {
+        "id": "consecutive-pattern-popularity-deletion-no-impact",
+        "aim": "science",
+        "outcome": "Openly inspectable answers to Hassler and Kirgizov's popularity conjecture and questions, with replayable exact checks.",
+        "setting": "AI-assisted research in enumerative and probabilistic combinatorics",
+        "status": "NO_IMPACT_EVIDENCE",
+        "designClass": "none",
+        "comparator": "None registered.",
+        "estimand": "No research-speed or scientific-impact effect is estimated.",
+        "evidenceRefs": [],
+        "registeredDesignRef": null,
+        "independentAssessment": null
+      }
+    ]
+  }
+}
