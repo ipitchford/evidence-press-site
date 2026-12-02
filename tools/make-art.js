@@ -2635,6 +2635,9 @@ palette['tree-independence-polynomial-antichains'] = treeAntichainsArt.colors;
 const treeAmplitudeArt = require('./tree-amplitude-zero-art');
 const schattenGrowthArt = require('./schatten-dimension-growth-art');
 const boundedDomPeaksArt = require('./bounded-domination-peaks-art');
+const cliqueCoronaArt = require('./clique-corona-art');
+art['clique-corona-unimodality-thresholds'] = cliqueCoronaArt.draw;
+palette['clique-corona-unimodality-thresholds'] = cliqueCoronaArt.colors;
 art['bounded-degree-domination-peaks'] = boundedDomPeaksArt.draw;
 palette['bounded-degree-domination-peaks'] = boundedDomPeaksArt.colors;
 art['schatten-strict-dimension-growth'] = schattenGrowthArt.draw;
@@ -2701,6 +2704,7 @@ for (const [slug, fn] of Object.entries(art)) {
   if (slug === 'tree-amplitude-zeros-path-modulus-bound') svg = withDescription(svg, treeAmplitudeArt.description);
   if (slug === 'schatten-strict-dimension-growth') svg = withDescription(svg, schattenGrowthArt.description);
   if (slug === 'bounded-degree-domination-peaks') svg = withDescription(svg, boundedDomPeaksArt.description);
+  if (slug === 'clique-corona-unimodality-thresholds') svg = withDescription(svg, cliqueCoronaArt.description);
   if (slug === 'renyi-heat-first-failing-derivative') svg = withDescription(svg, require('./renyi-first-fail-art').description);
   if (slug === 'rademacher-stop-loss-concave-comparison') svg = withDescription(svg, require('./rademacher-overshoot-art').description);
   if (slug === 'best-worst-voting-approval-winners') svg = withDescription(svg, require('./best-worst-art').description);

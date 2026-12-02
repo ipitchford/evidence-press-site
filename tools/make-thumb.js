@@ -81,6 +81,15 @@ const savedPalettes = require('./thumbnail-palettes');
 /* One spec per video. `hero` is raw HTML so each release can state its own
    result in its own notation. */
 const SPECS = {
+  'clique-corona-unimodality-thresholds': {
+    palette: 'auto',
+    kicker: ['RESEARCH RELEASE · 2 DECEMBER 2026', 'COMBINATORICS · INDEPENDENCE POLYNOMIALS'],
+    head: ['One peak', '<em>once p ≈ ∛n</em>'],
+    headSize: 64,
+    sub: 'Clique coronas: private cliques of size about the cube root of n force a single peak, and that is sharp.',
+    tag: 'UNREFEREED CANDIDATE',
+    hero: require('./clique-corona-art').thumbnailHero()
+  },
   'bounded-degree-domination-peaks': {
     palette: 'auto',
     kicker: ['RESEARCH RELEASE · 2 DECEMBER 2026', 'COMBINATORICS · DOMINATION POLYNOMIALS'],
