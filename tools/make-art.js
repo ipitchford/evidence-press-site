@@ -2632,6 +2632,9 @@ palette['renyi-entropy-growth-exponential-transition'] = renyiGrowthArt.colors;
 const treeAntichainsArt = require('./tree-antichains-art');
 art['tree-independence-polynomial-antichains'] = treeAntichainsArt.draw;
 palette['tree-independence-polynomial-antichains'] = treeAntichainsArt.colors;
+const treeAmplitudeArt = require('./tree-amplitude-zero-art');
+art['tree-amplitude-zeros-path-modulus-bound'] = treeAmplitudeArt.draw;
+palette['tree-amplitude-zeros-path-modulus-bound'] = treeAmplitudeArt.colors;
 art['renyi-heat-first-failing-derivative'] = require('./renyi-first-fail-art').draw;
 palette['renyi-heat-first-failing-derivative'] = require('./renyi-first-fail-art').colors;
 art['rademacher-stop-loss-concave-comparison'] = require('./rademacher-overshoot-art').draw;
@@ -2689,6 +2692,7 @@ for (const [slug, fn] of Object.entries(art)) {
   if (slug === 'absolute-stable-portfolio-crossings') svg = withDescription(svg, absStableArt.description);
   if (slug === 'renyi-entropy-growth-exponential-transition') svg = withDescription(svg, renyiGrowthArt.description);
   if (slug === 'tree-independence-polynomial-antichains') svg = withDescription(svg, treeAntichainsArt.description);
+  if (slug === 'tree-amplitude-zeros-path-modulus-bound') svg = withDescription(svg, treeAmplitudeArt.description);
   if (slug === 'renyi-heat-first-failing-derivative') svg = withDescription(svg, require('./renyi-first-fail-art').description);
   if (slug === 'rademacher-stop-loss-concave-comparison') svg = withDescription(svg, require('./rademacher-overshoot-art').description);
   if (slug === 'best-worst-voting-approval-winners') svg = withDescription(svg, require('./best-worst-art').description);
