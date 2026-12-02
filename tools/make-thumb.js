@@ -81,6 +81,15 @@ const savedPalettes = require('./thumbnail-palettes');
 /* One spec per video. `hero` is raw HTML so each release can state its own
    result in its own notation. */
 const SPECS = {
+  'causal-set-growth-percolation-density': {
+    palette: 'auto',
+    kicker: ['RESEARCH RELEASE · 2 DECEMBER 2026', 'MATHEMATICAL PHYSICS · CAUSAL SETS'],
+    head: ['15.44% vs 8.192%', '<em>Diamonds between cosmic bounces</em>'],
+    headSize: 60,
+    sub: 'After a cosmic bounce, causal-set growth looks like percolation except at logarithmically rare epochs.',
+    tag: 'UNREFEREED CANDIDATE',
+    hero: require('./csg-diamond-art').thumbnailHero()
+  },
   'airy-edge-replica-moments': {
     palette: 'auto',
     kicker: ['RESEARCH RELEASE · 2 DECEMBER 2026', 'MATHEMATICAL PHYSICS · JT GRAVITY'],
