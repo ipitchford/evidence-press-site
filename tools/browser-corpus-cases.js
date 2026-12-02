@@ -88,4 +88,12 @@ async function caseRunner(root,shared,type,viewport,configure,env=process.env){
     }finally{await ctx.close();}
   };
 }
-module.exports={corpus,inventory,inventorySha256,select,beginTrace,caseRunner};
+// A whole-corpus test loops over every selected case inside one Playwright test,
+// so its limit scales with the case count. The global per-test limit stays the
+// floor; other tests keep it unchanged.
+const BASE_TIMEOUT_MS=120000;
+function corpusTimeout(count,perCaseMs){
+  if(!Number.isInteger(count)||count<0||!Number.isFinite(perCaseMs)||perCaseMs<=0) throw Error('Invalid corpus timeout inputs');
+  return Math.max(BASE_TIMEOUT_MS,Math.ceil(count*perCaseMs));
+}
+module.exports={corpus,inventory,inventorySha256,select,beginTrace,caseRunner,corpusTimeout,BASE_TIMEOUT_MS};

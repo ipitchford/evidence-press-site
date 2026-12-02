@@ -1,6 +1,9 @@
 const { test, expect } = require('@playwright/test');
 const path = require('node:path');
-const { corpus,select,caseRunner } = require('../tools/browser-corpus-cases');
+const { corpus,select,caseRunner,corpusTimeout } = require('../tools/browser-corpus-cases');
+// Same traced per-case allowance as tests/release-corpus.spec.js (measured
+// about 325 ms/case locally with tracing on 2026-12-02).
+const CASE_MS = 1500;
 
 const root = path.resolve(__dirname, '..');
 const full=corpus(root), selected=new Set(select(root,full.inventory).articlePaths);
@@ -10,7 +13,8 @@ for (const viewport of [
   { name: 'desktop', width: 1440, height: 1000 },
   { name: 'mobile', width: 390, height: 844 }
 ]) {
-  test(`all articles satisfy the communication-layer browser contract at ${viewport.name}`, async ({ page }) => {
+  test(`all articles satisfy the communication-layer browser contract at ${viewport.name}`, async ({ page }, testInfo) => {
+    testInfo.setTimeout(corpusTimeout(articles.length, CASE_MS));
     await page.setViewportSize({ width: viewport.width, height: viewport.height });
     const runCase=await caseRunner(root,page,'article-page',viewport.name,p=>p.route('**/*', route => {
       const url = new URL(route.request().url());

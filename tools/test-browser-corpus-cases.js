@@ -15,6 +15,8 @@ function unit(){
   assert.deepEqual(C.select(root,i,env({...base,mode:'full',...i})),i);
   for(const patch of [{inventorySha256:'stale'}, {mode:'full'}, {mode:'maybe'}, {releasePages:['unknown']},{releaseHeroes:['one','one']},{articlePaths:undefined}])assert.throws(()=>C.select(root,i,env({...base,...patch})),/Invalid|stale/);
   assert.throws(()=>C.select(root,i,{EP_BROWSER_CORPUS_PLAN:planFile}),/binding/);
+  assert.equal(C.corpusTimeout(0,1000),C.BASE_TIMEOUT_MS);assert.equal(C.corpusTimeout(342,1500),513000);
+  for(const [n,ms] of [[-1,1000],[1.5,1000],[10,0],[10,NaN]])assert.throws(()=>C.corpusTimeout(n,ms),/Invalid corpus timeout/);
   const old=env(base);fs.appendFileSync(planFile,' ');assert.throws(()=>C.select(root,i,old),/digest/);
   assert.throws(()=>C.select(root,i,env(base,path.join(root,'untrusted.json'))),/outside/);
   const abc={releasePages:['one'],releaseHeroes:['one'],articlePaths:['/observatory/assurance/','/articles/test/'].sort()};
@@ -51,7 +53,8 @@ async function browserTest(){
     };
     try{
       const page=await ctx.newPage();
-      let failure;try{await run({page});}catch(e){failure=e;}
+      let failure,limit;try{await run({page},{setTimeout:ms=>{limit=ms;}});}catch(e){failure=e;}
+      assert(Number.isInteger(limit)&&limit>=C.BASE_TIMEOUT_MS,'whole-corpus test must set a scaled limit no lower than the global one');
       const seen=fs.readdirSync(traces).map(n=>JSON.parse(fs.readFileSync(path.join(traces,n))));return {failure,seen,visited};
     }finally{browser.newContext=open;await ctx.close();}
   }
