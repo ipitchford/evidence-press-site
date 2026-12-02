@@ -81,6 +81,15 @@ const savedPalettes = require('./thumbnail-palettes');
 /* One spec per video. `hero` is raw HTML so each release can state its own
    result in its own notation. */
 const SPECS = {
+  'schatten-strict-dimension-growth': {
+    palette: 'auto',
+    kicker: ['RESEARCH RELEASE · 2 DECEMBER 2026', 'MATRIX ANALYSIS · SCHATTEN NORMS'],
+    head: ['Bigger matrices', '<em>always do worse</em>'],
+    headSize: 60,
+    sub: 'For 1 &lt; p &lt; 2 the best constant in the matrix triangle inequality grows at every matrix size.',
+    tag: 'UNREFEREED CANDIDATE',
+    hero: require('./schatten-dimension-growth-art').thumbnailHero()
+  },
   'tree-amplitude-zeros-path-modulus-bound': {
     palette: 'auto',
     kicker: ['RESEARCH RELEASE · 1 DECEMBER 2026', 'GEOMETRY · ATIYAH CONFIGURATIONS'],
