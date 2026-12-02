@@ -3,14 +3,21 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const root = path.resolve(__dirname, '..');
-const { inventory,select,caseRunner } = require('../tools/browser-corpus-cases');
+const { inventory,select,caseRunner,corpusTimeout } = require('../tools/browser-corpus-cases');
 const cases=select(root, inventory(root));
+// Per-case allowance for the traced, context-isolated whole-corpus tests.
+// Measured 2026-12-02 (342 cases per test): about 316 ms/case locally with
+// tracing, about 307 ms/case on the passing PR run 46953159246, and more than
+// 351 ms/case on main run 46955726154 (120000 ms exhausted). 1500 ms/case is
+// over 4x the slowest measured bound; the limit never falls below 120000 ms.
+const CASE_MS = 1500;
 
 for (const viewport of [
   { name: 'desktop', width: 1440, height: 1000 },
   { name: 'mobile', width: 390, height: 844 }
 ]) {
-  test(`all releases satisfy the browser contract at ${viewport.name}`, async ({ page }) => {
+  test(`all releases satisfy the browser contract at ${viewport.name}`, async ({ page }, testInfo) => {
+    testInfo.setTimeout(corpusTimeout(cases.releasePages.length, CASE_MS));
     await page.setViewportSize({ width: viewport.width, height: viewport.height });
     const runCase=await caseRunner(root,page,'release-page',viewport.name,p=>p.route('**/*', route => {
       const request = route.request();
@@ -68,7 +75,8 @@ for (const viewport of [
   });
 }
 
-test('all release hero SVG text remains inside its viewBox', async ({ page }) => {
+test('all release hero SVG text remains inside its viewBox', async ({ page }, testInfo) => {
+  testInfo.setTimeout(corpusTimeout(cases.releaseHeroes.length, CASE_MS));
   const failures = [];
 
   // Playwright routing disables the HTTP cache; each case trace must observe
