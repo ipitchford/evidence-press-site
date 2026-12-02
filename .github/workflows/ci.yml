@@ -226,10 +226,12 @@ jobs:
         # The build must not depend on the wall clock or on any other state that
         # varies between runs: rebuild and require byte-identical output.
         run: |
-          find dist -type f -exec sha256sum {} \; | sort -k2 > /tmp/first.sha
+          set -o pipefail
+          hash_files() { find dist -type f -exec sha256sum {} + | LC_ALL=C sort -k2; }
+          hash_files > /tmp/first.sha
           rm -rf dist
           REQUIRE_COMMITTED_MANIFESTS=1 ./protocols/deploy/integrate.sh --public-text-report > /tmp/public-text-rebuild.json
-          find dist -type f -exec sha256sum {} \; | sort -k2 > /tmp/second.sha
+          hash_files > /tmp/second.sha
           diff /tmp/first.sha /tmp/second.sha && echo "Byte-identical rebuild."
 
       - name: Retain the two successful joined-payload scan reports
@@ -290,6 +292,10 @@ jobs:
 
   accessibility:
     name: Accessibility (axe via pa11y-ci)
+    permissions:
+      contents: read
+      actions: read
+      pull-requests: read
     needs: equivalence
     if: needs.equivalence.outputs.redundant != 'true'
     runs-on: ubuntu-latest
@@ -337,10 +343,12 @@ jobs:
           fi
 
       - name: Serve dist/
-        run: npx --yes http-server dist -p 8080 --silent &
+        run: |
+          npm install --prefix "$RUNNER_TEMP/ep-browser-server" --ignore-scripts --no-package-lock --no-audit --no-fund http-server@14.1.1
+          node "$RUNNER_TEMP/ep-browser-server/node_modules/http-server/bin/http-server" dist -p 8080 --silent &
 
       - name: Wait for the server
-        run: npx --yes wait-on http://127.0.0.1:8080 --timeout 60000
+        run: curl --fail --silent --output /dev/null --connect-timeout 2 --max-time 3 --retry 30 --retry-all-errors --retry-delay 1 --retry-max-time 60 http://127.0.0.1:8080/
 
       - name: Run pa11y-ci with the axe runner
         # Automated checks catch roughly a third of WCAG failures. They are a
@@ -348,5 +356,31 @@ jobs:
         # are recorded separately in docs/ACCESSIBILITY.md.
         run: npx --yes pa11y-ci --config .pa11yci.json
 
+      - name: Browser evidence controls
+        run: |
+          node tools/test-browser-corpus-ci.js
+          node tools/test-browser-corpus-cases.js --browser
+          node tools/test-browser-corpus-plan.js
+
+      - name: Select browser cases from verified prior evidence
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node tools/browser-corpus-ci.js prepare "$RUNNER_TEMP/ep-browser-corpus"
+
       - name: Audit every release at desktop and mobile widths
         run: npm run test:release-corpus
+
+      - name: Seal completed browser coverage
+        id: corpus
+        run: node tools/browser-corpus-ci.js receipt "$RUNNER_TEMP/ep-browser-corpus"
+
+      # The rendered step name binds the exact file digest to this successful
+      # hosted JOB. The archive digest alone would authenticate only the run.
+      - name: Browser corpus receipt ${{ steps.corpus.outputs.receipt_sha256 }}
+        if: steps.corpus.outputs.receipt_sha256 != ''
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: ep-browser-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/ep-browser-corpus/browser-receipt.json
+          if-no-files-found: error
+          retention-days: 14
