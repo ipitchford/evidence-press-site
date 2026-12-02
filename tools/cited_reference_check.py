@@ -311,6 +311,28 @@ def read_manuscript(path):
         return f.read()
 
 
+_DOI_CUT = re.compile(r'10\.\d{4,9}/\S*[.\-_/]$')
+_ENTRY_NUM = re.compile(r'^\s*(?:\[(\d+)\]|(\d+)\.[ \t]+\S)')
+
+
+def _rejoin_wrapped_dois(body):
+    """Rejoin a line onto the previous one when pdftotext wrapped a DOI mid-way, e.g.
+    'doi:10.1016/j.dam.2016.01.' then '030. Preprint: ...', which would otherwise split as entry 30.
+    A line that is exactly the next entry number in sequence ('7. Author' after entry 6) stays a new entry."""
+    out, last = [], None
+    for line in body.split('\n'):
+        m = _ENTRY_NUM.match(line)
+        num = (m.group(1) or m.group(2)) if m else None
+        if out and _DOI_CUT.search(out[-1].rstrip()) and re.match(r'\s*[0-9A-Za-z]', line) \
+                and not (num is not None and last is not None and num == str(last + 1)):
+            out[-1] = out[-1].rstrip() + line.lstrip()
+            continue
+        if num is not None:
+            last = int(num)
+        out.append(line)
+    return '\n'.join(out)
+
+
 def bibliography_entries(text, kind):
     """Split a manuscript bibliography into entries. kind: bib, tex, or text."""
     if kind == 'bib':
@@ -326,6 +348,7 @@ def bibliography_entries(text, kind):
     body = text[m.end():] if m else text
     # A numbered entry ('12. Author') starts with text on the same line; a bare 'N.' line is the tail of a
     # DOI or page range broken by pdftotext (for example 'doi: 10.5802/crmath.' then '747.').
+    body = _rejoin_wrapped_dois(body)
     parts = re.split(r'(?m)^\s*(?:\[\d+\]|\d+\.[ \t]+(?=\S)|\[[A-Z][A-Za-z+]*\d*\])', body)
     if len(parts) < 3:
         parts = re.split(r'\n\s*\n', body)

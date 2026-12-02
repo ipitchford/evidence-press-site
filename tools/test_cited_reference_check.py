@@ -110,6 +110,31 @@ class DoiExtraction(unittest.TestCase):
         numbered = crc.bibliography_entries('References\n1. Alpha. Title one.\n2. Beta. Title two.\n', 'text')
         self.assertEqual(len(numbered), 2)
 
+    def test_wrapped_doi_tail_followed_by_text_is_rejoined(self):
+        text = ('References\n28. A. Author. Something. 2015.\n'
+                '29. X. Zhu. Unimodality of independence polynomials. Discrete Appl. Math., doi:10.1016/j.dam.2016.01.\n'
+                '030. Preprint: arXiv:1309.7673\n30. B. Other. Next entry. 2019.\n')
+        entries = crc.bibliography_entries(text, 'text')
+        self.assertEqual(len(entries), 3)
+        self.assertIn('10.1016/j.dam.2016.01.030', entries[1])
+        self.assertIn('Next entry', entries[2])
+        bib = crc.Bibliography([('paper.pdf', text)])
+        self.assertEqual(bib.membership('10.1016/j.dam.2016.01.030', None), ('doi', None))
+
+    def test_numbered_list_after_doi_ending_in_dot_still_splits(self):
+        text = ('References\n1. Alpha. Title one. doi:10.1000/abc.\n2. Beta. Title two. doi:10.1000/def-\n'
+                '3. Gamma. Title three.\n')
+        entries = crc.bibliography_entries(text, 'text')
+        self.assertEqual(len(entries), 3)
+        self.assertIn('Gamma', entries[2])
+        self.assertNotIn('Beta', entries[0])
+
+    def test_wrapped_doi_does_not_admit_absent_doi(self):
+        text = ('References\n1. X. Zhu. Unimodality. doi:10.1016/j.dam.2016.01.\n030. Preprint: arXiv:1309.7673\n'
+                '2. B. Other. Next entry. 2019.\n')
+        bib = crc.Bibliography([('paper.pdf', text)])
+        self.assertEqual(bib.membership('10.1016/j.dam.2016.01.031', None), (None, None))
+
 
 class Gate(Scratch):
     def test_correct_reference_passes(self):
