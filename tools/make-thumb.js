@@ -81,6 +81,15 @@ const savedPalettes = require('./thumbnail-palettes');
 /* One spec per video. `hero` is raw HTML so each release can state its own
    result in its own notation. */
 const SPECS = {
+  'airy-edge-replica-moments': {
+    palette: 'auto',
+    kicker: ['RESEARCH RELEASE · 2 DECEMBER 2026', 'MATHEMATICAL PHYSICS · JT GRAVITY'],
+    head: ['Same integer replicas', '<em>Different free energy</em>'],
+    headSize: 60,
+    sub: 'At the Airy edge, integer replicas leave a half-line of free energies open; continuous boundary lengths fix it.',
+    tag: 'UNREFEREED CANDIDATE',
+    hero: require('./airy-replicas-art').thumbnailHero()
+  },
   'wakhare-entropy-polynomial-root-counts': {
     palette: 'auto',
     kicker: ['RESEARCH RELEASE · 2 DECEMBER 2026', 'INFORMATION THEORY · ENTROPY INEQUALITIES'],
