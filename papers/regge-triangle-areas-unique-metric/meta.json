@@ -1,0 +1,206 @@
+{
+  "slug": "regge-triangle-areas-unique-metric",
+  "title": "When triangle areas determine the metric of a four-dimensional Regge complex",
+  "subtitle": "Gluing removes the 64-fold ambiguity of a single four-simplex: one shared edge leaves only the global sign",
+  "shortTitle": "Triangle areas fix a glued Regge geometry up to sign",
+  "oneLine": "The ten triangle areas of one four-simplex allow 64 sets of squared edge lengths, but once four-simplices share even one edge, generic compatible areas leave only the true lengths and their global sign flip, so a Euclidean (or fixed-convention Lorentzian) Regge geometry, when one exists for the given areas, is determined by them away from an exceptional set that includes symmetric backgrounds used in practice",
+  "abstract": "In four-dimensional Regge calculus a geometry is specified by the squared lengths of the edges of a triangulation; area-based formulations motivated by spin foams use the areas of the triangles instead. A single four-simplex has ten edges and ten triangles, yet Gaifullin showed that its ten areas generically fix the squared edge lengths only up to 64 complex possibilities. This candidate asks what remains of the ambiguity when simplices are glued and neighbours must agree on their common edges. For a finite simplicial complex whose maximal simplices all have dimension at least four, join two maximal simplices when they share an edge. If the resulting graph has s components consisting of a single four-simplex and c other components, the labelled triangle-area map has generic degree 64^s 2^c: on every other component the only alternative to the true assignment is its global negative, and comparison on a single shared edge already excludes all other local choices. So on a complex with at least two maximal simplices, all connected through shared edges, generic area data that come from a Euclidean edge assignment (or a Lorentzian one with a fixed sign convention) determine that assignment uniquely. The proof combines Gaifullin's analysis of the equi-area fibre with an exact first-order computation: for each alternative branch, perturbing a suitable edge private to that simplex moves the branch on every shared edge. By-products are an algebraic reconstruction of each edge as a quadratic greatest common divisor, an explicit formula for the four-to-two Pachner move, a second proof of Gaifullin's degree-two theorem that needs only 18 of the 20 areas of a five-simplex, a pointwise matching tolerance, and an exactly glued pair of Euclidean simplices with two metrics showing that genericity cannot be dropped. The exceptional set contains the symmetric equi-area background (176 solutions) and Zhang's flexible Lorentzian simplices; matching is ill-conditioned near right-angle configurations; neutral (2,2) signature is not fixed by a sign convention; the result says nothing about spin-foam amplitudes. Three Python programs (an exact certificate, an independent SymPy check and a 60-digit homotopy check at 20 random cases) fail under python -O on any mismatch. AI-assisted, unrefereed candidate; no external peer review, independent reproduction or formal verification is claimed.",
+  "datePublished": "2026-12-02",
+  "version": "0.1.0-candidate",
+  "authors": [
+    "Anonymous"
+  ],
+  "status": "unrefereed-candidate",
+  "math": true,
+  "keywords": [
+    "Regge calculus",
+    "area Regge calculus",
+    "spin foams",
+    "discrete gravity",
+    "triangle areas",
+    "generic global rigidity",
+    "algebraic geometry",
+    "mathematical physics"
+  ],
+  "repoUrl": "https://github.com/ipitchford/regge-triangle-areas-unique-metric",
+  "releaseUrl": "https://github.com/ipitchford/regge-triangle-areas-unique-metric/releases/tag/v0.1.0-candidate",
+  "pdfUrl": "https://github.com/ipitchford/regge-triangle-areas-unique-metric/releases/download/v0.1.0-candidate/regge-triangle-areas-unique-metric-0.1.0-candidate.pdf",
+  "doi": "10.5281/zenodo.24748164",
+  "conceptDoi": "10.5281/zenodo.24748163",
+  "zenodoUrl": "https://zenodo.org/records/24748164",
+  "citeText": "Anonymous (2026). When triangle areas determine the metric of a four-dimensional Regge complex. Version 0.1.0-candidate. Evidence Press. https://doi.org/10.5281/zenodo.24748164",
+  "evidence": "An 11-page paper with a context-first introduction, written proofs, two tables, a section on interpretation and scope, and an AI-use statement. Three Python programs: certificate.py (standard library, exact rationals: the 64 equi-area points, their distinctness and nonsingular differential, the five orbits, Table 2, the counts 176 and 1,072, and the exceptional Euclidean pair), independent_derivative_check.py (SymPy, written independently: all 4,096 germ pairs for two, three and four shared vertices, with exactly two surviving at first order, plus the Pachner identity and the Remark 4 elimination) and homotopy_check.py (NumPy and mpmath: 20 random complex and real cases refined in 60-digit arithmetic, residuals below 2e-59, exactly two matches on every shared edge in the 15 cases with one; numerical, with declared tolerances). None relies on assert; each exits non-zero on a failed check, also under python -O, and negative controls make the comparator and the certificate fail. A clean release replay under CPython 3.12.11 reproduced every shipped output byte for byte; GitHub CI on Linux (CPython 3.12) reruns the three programs, the comparison and the negative controls.",
+  "statusDetail": "Unrefereed AI-assisted mathematical candidate with written proofs and exact computational checks. Internal AI-assisted review: a combined five-role Claude review panel, an AI-assisted adversarial review of the original by Codex (gpt-6-astra) and its audit of the new and rewritten proofs, a clean replay, one revision round with extensions, and a re-review with proof audit; no open correctness issue. External specialist review, independent reproduction and formal verification have not been established.",
+  "pageStructureVersion": "2.0",
+  "pageStructureVariant": "canonical-theorem",
+  "pageStructureWaivers": [],
+  "recordMaturity": "current",
+  "grandfatheredAtSchemaVersion": null,
+  "metadataProvenance": "Prepared from the final manuscript (11 pages, with the release DOI), its scripts and recorded outputs, the claim-to-output binding and the frozen release archive. The versioned GitHub and Zenodo research archives were checked against the frozen release assets on 2 December 2026.",
+  "keyResults": [
+    "Theorem 1 (proof): if the shared-edge graph of the maximal simplices has s components consisting of a single four-simplex and c other components, the labelled triangle-area map has generic degree 64^s 2^c; for generic compatible data each non-isolated component admits only the true assignment x and its negative -x, and two maximal simplices sharing an edge e admit only the pairs (x_L, x_R) and (-x_L, -x_R) that agree on e.",
+    "Consequence: on a complex with at least two maximal simplices, all connected through shared edges, generic compatible areas realised by a Euclidean (or fixed-convention Lorentzian) geometry are realised by exactly one; a connected triangulated four-manifold with at least two four-simplices has generic degree 2.",
+    "Lemma 2 (proof with exact computation): at the equi-area point every alternative branch moves on every edge of the base tetrahedron when a suitable private apex edge is varied, already at first order (Table 2).",
+    "Corollary 5 and Section 7 (proof): for two four-simplices sharing e the local minimal polynomials of x_e have greatest common divisor T^2 - x_e^2, so solve-and-match returns exactly one sign pair on generic compatible data; the four-to-two Pachner move has the closed formula q = [h_i - h_j + (a_i - b_i)^2 - (a_j - b_j)^2] / [2(S_i - S_j)].",
+    "Remark 4 (proof): in dimension five, 18 of the 20 triangle areas already fix all squared edge lengths up to sign, giving a second proof of Gaifullin's degree-two theorem.",
+    "Scope: generic compatible data only; the exceptional set contains the symmetric equi-area background (176 solutions), an exactly glued Euclidean pair with two metrics (q = 3/2 and 5/2) and Zhang's flexible Lorentzian simplices; matching is ill-conditioned near right-angle configurations (det DH = 49152 q^2 (q - 2) on Tuckey's family); neutral (2,2) signature is not fixed by a sign convention; all triangle areas are needed; nothing about spin-foam amplitudes or quantum states."
+  ],
+  "provenance": {
+    "aiGenerated": true,
+    "aiAssisted": true,
+    "generatedBy": [
+      "AI-assisted mathematical research",
+      "AI-assisted internal review (a Claude review panel, an AI-assisted adversarial review and proof audit by Codex gpt-6-astra, proof audit)",
+      "Claude Code: publication packaging and release"
+    ],
+    "humanRole": "Publication authority only; no human research contribution inferred.",
+    "reviewStatus": "Internal AI-assisted review, not external peer review."
+  },
+  "assurance": {
+    "availability": {
+      "state": "passed",
+      "note": "The versioned research package and paper are publicly archived on GitHub and Zenodo. Provider asset parity was checked against frozen local files by full download; availability does not establish correctness or peer review."
+    },
+    "internalReplay": {
+      "state": "passed",
+      "note": "All three programs were rerun from a fresh copy before release in optimised mode under CPython 3.12.11 with numpy 2.3.5, mpmath 1.3.0 and sympy 1.14.0; every output matched the shipped files byte for byte (homotopy environment fields excluded and float diagnostics compared with the declared tolerance). Negative controls make the comparator and the certificate fail. GitHub CI on Linux (CPython 3.12) reruns the programs, the comparison and the negative controls."
+    },
+    "independentRerun": {
+      "state": "not-assessed",
+      "note": "No unaffiliated rerun has been established."
+    },
+    "independentReimplementation": {
+      "state": "not-assessed",
+      "note": "No unaffiliated reimplementation has been established; the independently written SymPy check is internal."
+    },
+    "formalVerification": {
+      "state": "not-assessed",
+      "note": "No proof-assistant formalisation of these results."
+    },
+    "specialistReview": {
+      "state": "not-assessed",
+      "note": "AI-assisted internal review and AI-assisted adversarial review are not external specialist review."
+    },
+    "editorialPeerReview": {
+      "state": "not-assessed",
+      "note": "No external editorial peer review."
+    },
+    "dataEnvironmentReproducibility": {
+      "state": "passed",
+      "note": "The programs need Python 3.12 with numpy 2.3.5, mpmath 1.3.0 and sympy 1.14.0 (requirements.txt); certificate.py needs only the standard library. Local replay used CPython 3.12.11 on macOS; CI ran on Linux with CPython 3.12. Not a locked container."
+    }
+  },
+  "relatedWorks": [
+    {
+      "citation": "Barrett, Roček and Williams (1999), A note on area variables in Regge calculus. Classical and Quantum Gravity 16, 1373–1376. Tuckey's example of two four-simplices with the same areas, and a glued pair whose shapes on the shared tetrahedron differ.",
+      "url": "https://doi.org/10.1088/0264-9381/16/4/025"
+    },
+    {
+      "citation": "Gaifullin (2014), Volume of a simplex as a multivalued algebraic function of the areas of its two-faces. American Mathematical Society Translations, Series 2, vol. 234, 201–221. The 64 solutions for one four-simplex, degree two in higher dimensions, and the local-branch method (theorem numbers as in arXiv:1310.3417).",
+      "url": "https://doi.org/10.1090/trans2/234/10"
+    },
+    {
+      "citation": "Asante, Dittrich and Haggard (2018), The degrees of freedom of area Regge calculus: dynamics, non-metricity, and broken diffeomorphisms. Classical and Quantum Gravity 35, 135009. Non-metric area configurations and the four-to-two move background.",
+      "url": "https://doi.org/10.1088/1361-6382/aac588"
+    },
+    {
+      "citation": "Asante, Dittrich and Haggard (2020), Effective spin foam models for four-dimensional quantum gravity. Physical Review Letters 125, 231301.",
+      "url": "https://doi.org/10.1103/PhysRevLett.125.231301"
+    },
+    {
+      "citation": "Asante and Brysiewicz (2024), Solving the area-length systems in discrete gravity using homotopy continuation. Classical and Quantum Gravity 41, 185006. The solve-and-match algorithm, the 176 matched solutions and the numerical monodromy.",
+      "url": "https://doi.org/10.1088/1361-6382/ad6dcc"
+    },
+    {
+      "citation": "Asante, Brysiewicz and Hatzel (2025), The algebraic matroid of the Heron variety. Acta Universitatis Sapientiae, Mathematica 17, 6.",
+      "url": "https://doi.org/10.1007/s44426-025-00006-y"
+    },
+    {
+      "citation": "Gortler, Healy and Thurston (2010), Characterizing generic global rigidity. American Journal of Mathematics 132, 897–939. The analogous theorem for bar frameworks.",
+      "url": "https://doi.org/10.1353/ajm.0.0132"
+    },
+    {
+      "citation": "Zhang (2025), Simplices with fixed volumes of codimension 2 faces in a continuous deformation. arXiv:2307.15817v3 (preprint). Continuously flexible Lorentzian four-simplices with all areas fixed.",
+      "url": "https://arxiv.org/abs/2307.15817",
+      "pageOnly": true,
+      "pageOnlyReason": "Cited in the manuscript bibliography as an arXiv preprint without a DOI; linked to its arXiv record."
+    }
+  ],
+  "operatingModel": {
+    "version": "1.0",
+    "workId": "ep-work:regge-triangle-areas-unique-metric",
+    "attemptIds": [
+      "ep-attempt:regge-triangle-areas-unique-metric-publication"
+    ],
+    "aims": [
+      "science"
+    ],
+    "artifactRoles": [
+      "research-output",
+      "communication"
+    ],
+    "lineageId": null,
+    "accelerationPrimitives": [
+      "adversarial-controls",
+      "assurance-vector",
+      "agent-readable-research-object"
+    ],
+    "decisionObject": {
+      "type": "other",
+      "description": "Decide whether triangle areas determine the edge lengths of a glued four-dimensional Regge complex, and what ambiguity remains.",
+      "scope": "Finite labelled complexes whose maximal simplices have dimension at least four, generic compatible area data, all triangle areas; classical metric configurations only, not spin-foam amplitudes."
+    },
+    "bottleneckTargeted": [
+      "assurance",
+      "publication"
+    ],
+    "semanticBridge": {
+      "state": "explicit",
+      "description": "The introduction states the problem, why it matters, what was known and what is new, with a roadmap; Table 1 gives the counts; AI_INDEX.md maps each claim to its proof or check.",
+      "remainingRisks": [
+        "The proofs have been checked by AI-assisted reading only.",
+        "The exceptional set is not described and contains configurations used in practice.",
+        "The homotopy check is numerical evidence with declared tolerances, not part of the proof."
+      ]
+    },
+    "humanJudgmentGates": [
+      "Publication is authorised; scientific endorsement is not inferred.",
+      "External specialist review and independent reproduction remain open."
+    ],
+    "parentLinks": [
+      {
+        "relation": "extends-result",
+        "workId": null,
+        "legacyReleaseSlug": null,
+        "externalUrl": "https://doi.org/10.1090/trans2/234/10",
+        "inheritedClaim": "Gaifullin's results for one four-simplex: algebraic independence of the areas, the 64 equi-area preimages with nonsingular differential, generic degree 64, and degree two in dimension at least five.",
+        "inheritedAssuranceCeiling": "Peer-reviewed published results; the gluing theorem here remains an unrefereed candidate."
+      }
+    ],
+    "assuranceTarget": {
+      "dimensions": [
+        "specialistReview",
+        "independentRerun",
+        "formalVerification",
+        "priorityAssessment"
+      ],
+      "nextAction": "Have a specialist in discrete gravity or rigidity theory check Lemma 2 and the proof of Theorem 1, and rerun the programs.",
+      "claimCeiling": "Written proofs with exact computational checks and a numerical homotopy check; internal verification is not external assurance."
+    },
+    "impactClaims": [
+      {
+        "id": "regge-triangle-areas-unique-metric-no-impact",
+        "aim": "science",
+        "outcome": "An openly inspectable generic uniqueness theorem for area Regge geometries with replayable checks.",
+        "setting": "AI-assisted research in mathematical physics",
+        "status": "NO_IMPACT_EVIDENCE",
+        "designClass": "none",
+        "comparator": "None registered.",
+        "estimand": "No research-speed or scientific-impact effect is estimated.",
+        "evidenceRefs": [],
+        "registeredDesignRef": null,
+        "independentAssessment": null
+      }
+    ]
+  }
+}

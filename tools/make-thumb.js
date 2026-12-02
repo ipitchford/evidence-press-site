@@ -81,6 +81,15 @@ const savedPalettes = require('./thumbnail-palettes');
 /* One spec per video. `hero` is raw HTML so each release can state its own
    result in its own notation. */
 const SPECS = {
+  'regge-triangle-areas-unique-metric': {
+    palette: 'auto',
+    kicker: ['RESEARCH RELEASE · 2 DECEMBER 2026', 'MATHEMATICAL PHYSICS · REGGE CALCULUS'],
+    head: ['64 shapes → 2', '<em>Triangle areas fix a glued geometry</em>'],
+    headSize: 60,
+    sub: 'One four-simplex: 64 sets of edge lengths. Two sharing an edge: only the true one and its sign flip.',
+    tag: 'UNREFEREED CANDIDATE',
+    hero: require('./regge-areas-art').thumbnailHero()
+  },
   'causal-set-growth-percolation-density': {
     palette: 'auto',
     kicker: ['RESEARCH RELEASE · 2 DECEMBER 2026', 'MATHEMATICAL PHYSICS · CAUSAL SETS'],
