@@ -1,0 +1,256 @@
+{
+  "slug": "causal-set-growth-percolation-density",
+  "title": "How often does causal-set growth look like percolation after a cosmic bounce?",
+  "subtitle": "A sharp answer to the density conjecture of Martín, O'Connor, Rideout and Sorkin, with observable exceptions and complex growth laws",
+  "shortTitle": "Cosmic bounces in causal-set growth: percolation except at O(log N) epochs",
+  "oneLine": "In the classical sequential growth models of causal-set theory, the couplings renormalised by a cosmic bounce (a post) look like those of transitive percolation at all but O(log N) of the first N possible ancestor counts, as Martín, O'Connor, Rideout and Sorkin conjectured in 2001, and this rate is attained; whole histories after a post are close to percolation with a constant independent of the couplings, the exceptions can be seen in a single history (a diamond between consecutive posts 15.44% of the time against at most 8.192% for any percolation law), and complex growth amplitudes extend even when their phases wind for ever",
+  "abstract": "In the classical sequential growth models of causal-set theory, a universe that passes through a cosmic bottleneck (a post) restarts with renormalised couplings. Martín, O'Connor, Rideout and Sorkin showed in 2001 that these couplings need not converge, and conjectured that they nevertheless look like those of transitive percolation for all but a vanishing fraction of the possible numbers of ancestors of the post. This candidate proves the conjecture in a sharp form: for every nonnegative coupling sequence with positive first coupling, at most O(log N) of the first N ancestor counts fail any fixed finite ratio test, and a strictly positive coupling sequence attains this order. The proof combines a monotonicity lemma of Brightwell and Georgiou with an exact telescoping identity, read through a finite exchangeable law. Summed over the first N ancestor counts, the total-variation error between the first H births after the post and percolation is at most 27H³[1 + log(N + H)], with a constant that does not depend on the couplings. Under a lower bound on coupling ratios, a positive fraction of any prescribed sequence of indices are realised as posts, and in one such model a four-element diamond between consecutive posts occurs with limiting frequency 15.44% at specified exceptional posts, whereas no percolation law, or mixture of percolation laws, exceeds 8.192%. For complex (quantum) sequential growth with geometric coupling moduli, a phase-energy condition makes the amplitudes extend to infinite histories even though the coupling phases wind indefinitely, the whole future of a late post then approaches percolation in variation, and interference can cancel the amplitude of a unique origin at any prescribed birth after the first. The effective percolation parameter need not converge, the window exponent 3 is not known to be optimal, the 15.44% and 1/2 models are constructed witnesses, and nothing here is an observational prediction. Six Python programs check the finite ingredients in exact arithmetic and fail under python -O on any mismatch. AI-assisted, unrefereed candidate; no external peer review, independent reproduction or formal verification is claimed.",
+  "datePublished": "2026-12-02",
+  "version": "0.1.0-candidate",
+  "authors": [
+    "Anonymous"
+  ],
+  "status": "unrefereed-candidate",
+  "math": true,
+  "keywords": [
+    "causal sets",
+    "classical sequential growth",
+    "transitive percolation",
+    "cosmic renormalisation",
+    "posts",
+    "exchangeability",
+    "quantum measure",
+    "mathematical physics"
+  ],
+  "repoUrl": "https://github.com/ipitchford/causal-set-growth-percolation-density",
+  "releaseUrl": "https://github.com/ipitchford/causal-set-growth-percolation-density/releases/tag/v0.1.0-candidate",
+  "pdfUrl": "https://github.com/ipitchford/causal-set-growth-percolation-density/releases/download/v0.1.0-candidate/causal-set-growth-percolation-density-0.1.0-candidate.pdf",
+  "doi": "10.5281/zenodo.24748076",
+  "conceptDoi": "10.5281/zenodo.24748075",
+  "zenodoUrl": "https://zenodo.org/records/24748076",
+  "citeText": "Anonymous (2026). How often does causal-set growth look like percolation after a cosmic bounce? Version 0.1.0-candidate. Evidence Press. https://doi.org/10.5281/zenodo.24748076",
+  "evidence": "A 21-page paper with a context-first introduction, a notation table, written proofs, two figures, open problems and an AI-use statement, plus Supplement S1 (a model with infinitely many posts of vanishing density). Six Python programs check the finite ingredients, in exact rational arithmetic except for the winding-phase amplitude (multiple precision at two agreeing precisions) and the logarithmic bounds in the window check (floating point): window_check.py (the one-birth, variation and summed window bounds on eleven test inputs and 54 large-n cases), check_cosmic.py (729 coupling vectors, 10,509 Pascal checks, 3,645 population checks and the spiked witness approaching 16/75), diamond.py (the enclosure 0.1544423180749142 < θ < 0.1544423180749143), reproduce.py (the sharp limits 19/7 and 63/19, the data of Figure 1 and the originary complex amplitude at two precisions), independent.py (the exchangeable identities on 40,190 cases, four-element shape probabilities and the complex transition amplitudes on 357 histories) and audit_checks.py (48,204 drift checks, 574/4653 against the percolation ceiling 3/25, and finite-n approach to the sharp limits). None relies on assert; each exits non-zero on a failed check, also under python -O, and three negative controls make them fail. A clean release replay under CPython 3.12.11 reproduced every shipped output byte for byte; GitHub CI on Linux (CPython 3.12) reruns all six programs, the comparison and the negative controls.",
+  "statusDetail": "Unrefereed AI-assisted mathematical candidate with written proofs and exact computational checks of identities, constants and indexing. Internal AI-assisted review: a five-role Claude review panel, an AI-assisted adversarial review of the original drafts by Codex (gpt-6-astra) and its audit of the new and rewritten proofs, one revision round with extensions, a re-review and proof audit including an independent exact attack on the window theorem, and clean replays with negative controls; no open correctness issue. External specialist review, independent reproduction and formal verification have not been established.",
+  "pageStructureVersion": "2.0",
+  "pageStructureVariant": "canonical-theorem",
+  "pageStructureWaivers": [],
+  "recordMaturity": "current",
+  "grandfatheredAtSchemaVersion": null,
+  "metadataProvenance": "Prepared from the final manuscript (21 pages, with the release DOI), Supplement S1, its scripts and recorded outputs, the claim-to-output binding and the frozen release archive. The versioned GitHub and Zenodo research archives were checked against the frozen release assets on 2 December 2026.",
+  "keyResults": [
+    "Theorem 3.1 (proof): for every nonnegative coupling sequence with t_1 > 0 and every fixed m, the spread of the first m compact ratios h_i(n) summed over n < N is O(log N), so at most O(log N) of the first N ancestor counts fail the test of the conjecture of Martín, O'Connor, Rideout and Sorkin, which therefore holds.",
+    "Theorem 6.1 (proof): a strictly positive input has r_1(n) → 19/7, r_2(n) → 63/19 and h_2(n) − h_1(n) → 20/533 along n = 3·2^j − 3, so the logarithmic order is attained.",
+    "Theorem 4.6 (proof): for every admissible input, all N ≥ 1 and H ≥ 2, the total-variation distances between the first H births after a post with n ancestors and originary percolation at h_1(n), summed over n < N, are at most 27H³[1 + log(N + H)]; the mean error vanishes when H = o((N/log N)^{1/3}).",
+    "Corollary 5.1, Proposition 5.2, Corollary 6.2 and Proposition 6.3 (proof): in any realisation few posts are exceptional; under t_{k+1} ≥ a t_k a positive fraction of any prescribed indices are posts; in one model the diamond between consecutive posts has limiting frequency θ = 0.154442318074… at specified exceptional posts, against at most 256/3125 = 8.192% for every percolation law or mixture, and other models approach the ceiling 1/2.",
+    "Theorem 7.2 and Proposition 7.3 (proof): for complex couplings with geometric moduli and nonzero normalisers, finite phase energy gives an amplitude measure on infinite histories even with indefinitely winding phases, and the future of a late post approaches originary percolation; for every d ≥ 2 a model with all couplings nonzero cancels the amplitude of a unique origin at birth d.",
+    "Scope: closeness to the percolation family, not convergence to one parameter; the window exponent 3 is not known to be optimal; sampling at realised posts needs a lower ratio bound; the 15.44% and 1/2 models are constructed witnesses; CSG is a precursor model and nothing here is an observational prediction."
+  ],
+  "provenance": {
+    "aiGenerated": true,
+    "aiAssisted": true,
+    "generatedBy": [
+      "AI-assisted mathematical research",
+      "AI-assisted internal review (a Claude review panel, an AI-assisted adversarial review and proof audit by Codex gpt-6-astra, proof audit)",
+      "Claude Code: publication packaging and release"
+    ],
+    "humanRole": "Publication authority only; no human research contribution inferred.",
+    "reviewStatus": "Internal AI-assisted review, not external peer review."
+  },
+  "assurance": {
+    "availability": {
+      "state": "passed",
+      "note": "The versioned research package and paper are publicly archived on GitHub and Zenodo. Provider asset parity was checked against frozen local files by full download; availability does not establish correctness or peer review."
+    },
+    "internalReplay": {
+      "state": "passed",
+      "note": "All six programs were rerun from a fresh copy before release in optimised mode under CPython 3.12.11 with the pinned packages; every output matched the shipped files byte for byte. Three negative controls (diamond normaliser, summed-bound constant, witness ceiling) make the scripts fail. GitHub CI on Linux (CPython 3.12) reruns the programs, the comparison and the negative controls."
+    },
+    "independentRerun": {
+      "state": "not-assessed",
+      "note": "No unaffiliated rerun has been established."
+    },
+    "independentReimplementation": {
+      "state": "not-assessed",
+      "note": "No unaffiliated reimplementation has been established; the reviewers' independent exact attack on the window theorem is internal."
+    },
+    "formalVerification": {
+      "state": "not-assessed",
+      "note": "No proof-assistant formalisation of these results."
+    },
+    "specialistReview": {
+      "state": "not-assessed",
+      "note": "AI-assisted internal review and AI-assisted adversarial review are not external specialist review."
+    },
+    "editorialPeerReview": {
+      "state": "not-assessed",
+      "note": "No external editorial peer review."
+    },
+    "dataEnvironmentReproducibility": {
+      "state": "passed",
+      "note": "The programs need Python 3.12; reproduce.py needs mpmath 1.3.0 and the figures need matplotlib 3.10.8 and numpy 2.3.5 (requirements.txt). Local replay used CPython 3.12.11 on macOS; CI ran on Linux with CPython 3.12. Not a locked container."
+    }
+  },
+  "relatedWorks": [
+    {
+      "citation": "Martín, O'Connor, Rideout and Sorkin (2001), “Renormalization” transformations induced by cycles of expansion and contraction in causal set cosmology. Physical Review D 63, 084026. Poses the density conjecture proved here, the renormalisation map and the oscillating example.",
+      "url": "https://doi.org/10.1103/PhysRevD.63.084026"
+    },
+    {
+      "citation": "Rideout and Sorkin (1999), Classical sequential growth dynamics for causal sets. Physical Review D 61, 024002. The growth models studied here.",
+      "url": "https://doi.org/10.1103/PhysRevD.61.024002"
+    },
+    {
+      "citation": "Brightwell and Georgiou (2010), Continuum limits for classical sequential growth models. Random Structures & Algorithms 36, 218–250. Lemma 5.1, the monotone-mean inequality used in the proof.",
+      "url": "https://doi.org/10.1002/rsa.20278"
+    },
+    {
+      "citation": "Alon, Bollobás, Brightwell and Janson (1994), Linear extensions of a random partial order. Annals of Applied Probability 4, 108–123. The density of posts.",
+      "url": "https://doi.org/10.1214/aoap/1177005202"
+    },
+    {
+      "citation": "Surya and Zalel (2020), A criterion for covariance in complex sequential growth models. Classical and Quantum Gravity 37, 195030. The extension criterion for complex growth and the expectation confirmed by Proposition 7.3.",
+      "url": "https://doi.org/10.1088/1361-6382/ab987f"
+    },
+    {
+      "citation": "Dowker, Johnston and Surya (2010), On extending the quantum measure. Journal of Physics A: Mathematical and Theoretical 43, 505305. Complex percolation does not extend.",
+      "url": "https://doi.org/10.1088/1751-8113/43/50/505305"
+    },
+    {
+      "citation": "Surya (2019), The causal set approach to quantum gravity. Living Reviews in Relativity 22, 5. Records the conjecture as open.",
+      "url": "https://doi.org/10.1007/s41114-019-0023-1"
+    },
+    {
+      "citation": "Ash and McDonald (2003), Moment problems and the causal set approach to quantum gravity. Journal of Mathematical Physics 44, 1666–1678. Couplings with arbitrarily long prehistories.",
+      "url": "https://doi.org/10.1063/1.1519668"
+    },
+    {
+      "citation": "Ash and McDonald (2005), Random partial orders, posts, and the causal set approach to discrete quantum gravity. Journal of Mathematical Physics 46, 062502.",
+      "url": "https://doi.org/10.1063/1.1922070"
+    },
+    {
+      "citation": "Brightwell, Dowker, García, Henson and Sorkin (2003), “Observables” in causal set cosmology. Physical Review D 67, 084031.",
+      "url": "https://doi.org/10.1103/PhysRevD.67.084031"
+    },
+    {
+      "citation": "Brightwell and Luczak (2016), The mathematics of causal sets. In Recent Trends in Combinatorics, IMA Volumes in Mathematics and its Applications 159, 339–365.",
+      "url": "https://doi.org/10.1007/978-3-319-24298-9_15"
+    },
+    {
+      "citation": "Dowker and Zalel (2017), Evolution of universes in causal set cosmology. Comptes Rendus Physique 18, 246–253.",
+      "url": "https://doi.org/10.1016/j.crhy.2017.03.002"
+    },
+    {
+      "citation": "Dowker and Zalel (2023), Observables for cyclic causal set cosmologies. Classical and Quantum Gravity 40, 155015.",
+      "url": "https://doi.org/10.1088/1361-6382/ace149"
+    },
+    {
+      "citation": "Sorkin (2000), Indications of causal set cosmology. International Journal of Theoretical Physics 39, 1731–1736.",
+      "url": "https://doi.org/10.1023/A:1003629312096"
+    },
+    {
+      "citation": "Foss and Konstantopoulos (2018), Limiting properties of random graph models with vertex and edge weights. Journal of Statistical Physics 173, 626–643.",
+      "url": "https://doi.org/10.1007/s10955-018-2080-3"
+    },
+    {
+      "citation": "Diaconis and Freedman (1980), Finite exchangeable sequences. Annals of Probability 8, 745–764.",
+      "url": "https://doi.org/10.1214/aop/1176994663"
+    },
+    {
+      "citation": "Stam (1978), Distance between sampling with and without replacement. Statistica Neerlandica 32, 81–91.",
+      "url": "https://doi.org/10.1111/j.1467-9574.1978.tb01387.x"
+    },
+    {
+      "citation": "Steele (1986), An Efron–Stein inequality for nonsymmetric statistics. Annals of Statistics 14, 753–758.",
+      "url": "https://doi.org/10.1214/aos/1176349952"
+    },
+    {
+      "citation": "Bombelli, Seggev and Watson (2008), A computation of the expected number of posts in a finite random graph order. arXiv:0809.2258 (preprint).",
+      "url": "https://arxiv.org/abs/0809.2258",
+      "pageOnly": true,
+      "pageOnlyReason": "Cited in the manuscript bibliography as an arXiv preprint without a DOI; linked to its arXiv record."
+    },
+    {
+      "citation": "Dowker (2025), A dialogue between the mathematics and physics of discrete spacetime. Lecture slides, International Centre for Theoretical Sciences, Bengaluru. Lists related questions on posts and self-tuning dynamics as open.",
+      "url": "https://www.icts.res.in/sites/default/files/seminar%20doc%20files/ICTS%20Bengaluru%202025%20new%20%281%29.pdf",
+      "pageOnly": true,
+      "pageOnlyReason": "Cited in the manuscript bibliography as lecture slides without a DOI; linked to the URL given there."
+    }
+  ],
+  "operatingModel": {
+    "version": "1.0",
+    "workId": "ep-work:causal-set-growth-percolation-density",
+    "attemptIds": [
+      "ep-attempt:causal-set-growth-percolation-density-publication"
+    ],
+    "aims": [
+      "science"
+    ],
+    "artifactRoles": [
+      "research-output",
+      "communication"
+    ],
+    "lineageId": null,
+    "accelerationPrimitives": [
+      "adversarial-controls",
+      "assurance-vector",
+      "agent-readable-research-object"
+    ],
+    "decisionObject": {
+      "type": "other",
+      "description": "Decide how often cosmic renormalisation after a post leaves classical sequential growth far from transitive percolation, and whether the exceptions are visible in a single history.",
+      "scope": "Nonnegative coupling sequences with t_1 > 0 (O(log N) exceptional ancestor counts, sharp; a coupling-uniform window bound), realised posts under a lower ratio bound, constructed observable witnesses, and complex growth with geometric moduli; no observational prediction."
+    },
+    "bottleneckTargeted": [
+      "assurance",
+      "publication"
+    ],
+    "semanticBridge": {
+      "state": "explicit",
+      "description": "The introduction states the problem, why it matters, what was known and what is new; a notation table and the idea of the proof precede the sections; AI_INDEX.md maps each claim to its proof or check.",
+      "remainingRisks": [
+        "The proofs have been checked by AI-assisted reading only.",
+        "The window exponent 3 is not known to be optimal.",
+        "The observable exceptions come from constructed witnesses, not typical models."
+      ]
+    },
+    "humanJudgmentGates": [
+      "Publication is authorised; scientific endorsement is not inferred.",
+      "External specialist review and independent reproduction remain open."
+    ],
+    "parentLinks": [
+      {
+        "relation": "extends-result",
+        "workId": null,
+        "legacyReleaseSlug": null,
+        "externalUrl": "https://doi.org/10.1103/PhysRevD.63.084026",
+        "inheritedClaim": "Martín, O'Connor, Rideout and Sorkin's renormalisation map for couplings after a post, their convergence and oscillation results, and their density conjecture.",
+        "inheritedAssuranceCeiling": "Peer-reviewed journal results; the proof of the conjecture here remains an unrefereed candidate."
+      }
+    ],
+    "assuranceTarget": {
+      "dimensions": [
+        "specialistReview",
+        "independentRerun",
+        "formalVerification",
+        "priorityAssessment"
+      ],
+      "nextAction": "Have a specialist in causal-set dynamics check the proofs of Theorems 3.1 and 4.6 and Corollary 6.2, and rerun the programs.",
+      "claimCeiling": "Written proofs with exact computational checks of identities, constants and indexing; internal verification is not external assurance."
+    },
+    "impactClaims": [
+      {
+        "id": "causal-set-growth-percolation-density-no-impact",
+        "aim": "science",
+        "outcome": "An openly inspectable proof of the density conjecture with a sharp rate, coupling-uniform history bounds and replayable checks.",
+        "setting": "AI-assisted research in mathematical physics",
+        "status": "NO_IMPACT_EVIDENCE",
+        "designClass": "none",
+        "comparator": "None registered.",
+        "estimand": "No research-speed or scientific-impact effect is estimated.",
+        "evidenceRefs": [],
+        "registeredDesignRef": null,
+        "independentAssessment": null
+      }
+    ]
+  }
+}
