@@ -1,0 +1,224 @@
+{
+  "slug": "integrated-hausdorff-moment-singular-values",
+  "title": "How fast do the singular values of the integrated Hausdorff moment operator decay?",
+  "subtitle": "A sharp counting law for weighted Cauchy matrices and their finite sections",
+  "shortTitle": "Sharp singular-value decay for the integrated Hausdorff moment problem",
+  "oneLine": "When only the moments of a curve are measured but the target is its slope or m-th derivative, this candidate proves that the n-th singular value falls like exp(−π√(mn)) on the logarithmic scale, with a matching lower bound, so about log²(1/δ)/(mπ²) features survive noise δ, and that keeping only the first δ^(−κ) moments retains the fraction 1 − (1 − mκ)₊²",
+  "abstract": "Recovering a function from the moments ∫₀¹ x^(j−1) g(x) dx of its antiderivative is a classical ill-posed problem. Gerth and Hofmann asked whether it is only mildly (polynomially) or severely (exponentially) ill-posed. This candidate proves that the n-th singular value s_n of the moment operator composed with m integrations satisfies log s_n = −π√(mn) + o(√n). The same law holds for the moment operator restricted to the Sobolev space H^m(0,1) and for the moment operator followed by the diagonal weights j^(−m), which settles the corresponding questions of Mathé–Hofmann and Kindermann. Earlier control-theoretic results already imply an upper bound of the form e^(−c√n); the new information is the matching lower bound and the exact constant. Among the singular values above a threshold δ, the fraction that survives when only the first M = δ^(−κ+o(1)) moments are kept tends to 1 − (1 − mκ)₊². For a point sensor in a one-dimensional heat equation the coefficient is π/2. All of these follow from one counting law for Cauchy matrices w_i w_j/(x_i + x_j) with power-law nodes and weights, proved by writing the determinant of I + e^(tL)G as a sum over principal minors and estimating that sum as a one-dimensional gas of repelling particles. The results are first order on the logarithmic scale, with no prefactor. AI-assisted, unrefereed candidate; no external peer review, independent reproduction or formal verification is claimed.",
+  "datePublished": "2026-12-02",
+  "version": "0.1.0-candidate",
+  "authors": [
+    "Anonymous"
+  ],
+  "status": "unrefereed-candidate",
+  "math": true,
+  "keywords": [
+    "Hausdorff moment problem",
+    "ill-posed problems",
+    "singular values",
+    "Cauchy matrices",
+    "Hilbert matrix",
+    "Hankel operators",
+    "eigenvalue counting",
+    "heat equation observability"
+  ],
+  "repoUrl": "https://github.com/ipitchford/integrated-hausdorff-moment-singular-values",
+  "releaseUrl": "https://github.com/ipitchford/integrated-hausdorff-moment-singular-values/releases/tag/v0.1.0-candidate",
+  "pdfUrl": "https://github.com/ipitchford/integrated-hausdorff-moment-singular-values/releases/download/v0.1.0-candidate/integrated-hausdorff-moment-singular-values-0.1.0-candidate.pdf",
+  "doi": "10.5281/zenodo.24734348",
+  "conceptDoi": "10.5281/zenodo.24734347",
+  "zenodoUrl": "https://zenodo.org/records/24734348",
+  "citeText": "Anonymous (2026). How fast do the singular values of the integrated Hausdorff moment operator decay? A sharp counting law for weighted Cauchy matrices and their finite sections. Version 0.1.0-candidate. Evidence Press. https://doi.org/10.5281/zenodo.24734348",
+  "evidence": "A 14-page paper with a context-first introduction, written proofs, a figure (the truncation curve) and an AI-use statement. Two standard-library Python scripts (code/checks.py and code/check_generating_polynomial.py) use only exact rational arithmetic to check the Cauchy minor formula, the integration identities, the projected Gram matrix, the intertwining DH = HC* on monomials, exact inertia counts of finite sections, the certificate table, the truncation integrals and the principal-minor expansion of the determinant. They do not rely on assert and exit 1 on a failed check, also under python -O; negative controls (a false certificate, a corrupted pair factor) make them fail. A clean release replay under CPython 3.12.11 and 3.14.7 reproduced both shipped outputs byte for byte; GitHub CI on Linux reruns both scripts, the exact output comparison and the negative controls. The asymptotic theorems rest on the written proofs; the finite counts illustrate scale only.",
+  "statusDetail": "Unrefereed AI-assisted mathematical candidate with written proofs and exact computational checks. Internal AI-assisted review: a Claude review panel in five roles, a clean replay, one revision round with extensions, and a verification re-review with a proof audit. No second-model (Astra or Codex) review ran. External specialist review, independent reproduction and formal verification have not been established.",
+  "pageStructureVersion": "2.0",
+  "pageStructureVariant": "canonical-theorem",
+  "pageStructureWaivers": [],
+  "recordMaturity": "current",
+  "grandfatheredAtSchemaVersion": null,
+  "metadataProvenance": "Prepared from the final manuscript (14 pages, with the release DOI and a recorded typesetting correction), its scripts and recorded outputs, the claim-to-output binding and the frozen release archive. The versioned GitHub and Zenodo research archives were checked against the frozen release assets on 2 December 2026.",
+  "keyResults": [
+    "Theorem 1 (proof): for every integer m ≥ 1, −log s_n(HJ^m)/√n → π√m, where H is the Hausdorff moment operator and J integration; equivalently about log²(1/δ)/(mπ²) singular values exceed δ.",
+    "Theorem 1, truncation (proof): if only the first M moments are kept and log M/log(1/δ) → κ, the fraction of singular values above δ that survives tends to 1 − (1 − mκ)₊²: three quarters at κ = 1/(2m), all once κ ≥ 1/m.",
+    "Corollary 2 (proof): the same law holds for the Sobolev-space version (Mathé–Hofmann) and for D^m H with D = diag(1/j) (Kindermann); Kindermann's matrix 1/[ij(i+j−1)] has −log λ_n ~ 2π√n.",
+    "Theorem 3 (proof): a two-sided counting law for weighted Cauchy matrices w_i w_j/(x_i + x_j) with power-law nodes and weights and their finite sections, including the critical non-trace-class case that contains the finite Hilbert matrix.",
+    "Corollary 6 (proof): a single interior sensor of the Dirichlet heat equation on (0, π) gives log s_n = −(π/2)√n + o(√n) for every sensor position; after a delay τ > 0, −log s_n ~ τn²/d², where d is the density of modes the sensor sees.",
+    "Scope: first order on the logarithmic scale only (no prefactor, no rate for the error term); only the data are truncated, not the unknown; the finite certificate (exact counts 2 above δ = 1/10 and 3 above δ = 1/35 at m = 1 with 32 moments) works only for small counts; the qualitative e^(−c√n) upper bound was implicit in earlier control theory."
+  ],
+  "provenance": {
+    "aiGenerated": true,
+    "aiAssisted": true,
+    "generatedBy": [
+      "AI-assisted mathematical research",
+      "AI-assisted internal review (a Claude review panel, proof audits and re-review)",
+      "Claude Code: publication packaging and release"
+    ],
+    "humanRole": "Publication authority only; no human research contribution inferred.",
+    "reviewStatus": "Internal AI-assisted review, not external peer review."
+  },
+  "assurance": {
+    "availability": {
+      "state": "passed",
+      "note": "The versioned research package and paper are publicly archived on GitHub and Zenodo. Provider asset parity was checked against frozen local files by full download; availability does not establish correctness or peer review."
+    },
+    "internalReplay": {
+      "state": "passed",
+      "note": "code/checks.py and code/check_generating_polynomial.py were rerun from a fresh copy before release in optimised mode under CPython 3.12.11 and 3.14.7; both outputs were byte-identical to the shipped files. Negative controls (a false certificate, a corrupted pair factor) make them fail. GitHub CI on Linux (CPython 3.12) reruns both scripts, the exact output comparison and the negative controls."
+    },
+    "independentRerun": {
+      "state": "not-assessed",
+      "note": "No unaffiliated rerun has been established."
+    },
+    "independentReimplementation": {
+      "state": "not-assessed",
+      "note": "No unaffiliated reimplementation has been established."
+    },
+    "formalVerification": {
+      "state": "not-assessed",
+      "note": "No proof-assistant formalisation of these results."
+    },
+    "specialistReview": {
+      "state": "not-assessed",
+      "note": "AI-assisted internal review is not external specialist review."
+    },
+    "editorialPeerReview": {
+      "state": "not-assessed",
+      "note": "No external editorial peer review."
+    },
+    "dataEnvironmentReproducibility": {
+      "state": "passed",
+      "note": "Both check scripts need only the Python standard library; plot_budget.py pins matplotlib and numpy in requirements.txt. Local replay used CPython 3.12.11 and 3.14.7; CI ran on Linux with CPython 3.12. Not a locked container."
+    }
+  },
+  "relatedWorks": [
+    {
+      "citation": "Gerth and Hofmann (Chemnitz University of Technology, Germany; 2022), A note on open questions asked to analysis and numerics concerning the Hausdorff moment problem. Eurasian Journal of Mathematical and Computer Applications 10(1), 40–50. Poses the question answered here (Open Question 2).",
+      "url": "https://doi.org/10.32523/2306-6172-2022-10-1-40-50"
+    },
+    {
+      "citation": "Hofmann and Mathé (2022), The degree of ill-posedness of composite linear ill-posed problems with focus on the impact of the non-compact Hausdorff moment operator. Electronic Transactions on Numerical Analysis 57, 1–16. The earlier bounds between n^(−3/2) and e^(−cn).",
+      "url": "https://doi.org/10.1553/etna_vol57s1"
+    },
+    {
+      "citation": "Kindermann (2024), On the type of ill-posedness of generalized Hilbert matrices and related operators. Numerical Functional Analysis and Optimization 45, 484–505. The weighted Hilbert matrix question settled here.",
+      "url": "https://doi.org/10.1080/01630563.2024.2384869"
+    },
+    {
+      "citation": "Kindermann and Hofmann (2024), Curious ill-posedness phenomena in the composition of non-compact linear operators in Hilbert spaces. Journal of Inverse and Ill-posed Problems.",
+      "url": "https://doi.org/10.1515/jiip-2024-0007"
+    },
+    {
+      "citation": "Mathé and Hofmann (2025), Comparing the ill-posedness for linear operators in Hilbert spaces. Advances in Operator Theory 10(2), Article 36. The Sobolev-space version settled here.",
+      "url": "https://doi.org/10.1007/s43036-025-00422-4"
+    },
+    {
+      "citation": "Opmeer (2015), Decay of singular values of the Gramians of infinite-dimensional systems. 2015 European Control Conference, 1183–1188. Theorem 11 implies the root-exponential upper bound.",
+      "url": "https://doi.org/10.1109/ECC.2015.7330700"
+    },
+    {
+      "citation": "Grubišić and Kressner (2014), On the eigenvalue decay of solutions to operator Lyapunov equations. Systems & Control Letters 73, 42–47. Remark 3.3 gives the upper bound with the explicit constant π/(2√2).",
+      "url": "https://doi.org/10.1016/j.sysconle.2014.09.006"
+    },
+    {
+      "citation": "Beckermann and Townsend (2017), On the singular values of matrices with displacement structure. SIAM Journal on Matrix Analysis and Applications 38(4), 1227–1248. Bound (4.8) gives the upper count for finite Hilbert matrices.",
+      "url": "https://doi.org/10.1137/16M1096426"
+    },
+    {
+      "citation": "Laptev (1974), Spectral asymptotic behavior of a class of integral operators. Mathematical Notes 16(5), 1038–1043. The exact counting constant for a continuous cousin.",
+      "url": "https://doi.org/10.1007/BF01149794"
+    },
+    {
+      "citation": "Widom (1966), Hankel matrices. Transactions of the American Mathematical Society 121(1), 1–35. A discrete law with a constant of the same type for Hankel matrices.",
+      "url": "https://doi.org/10.1090/S0002-9947-1966-0187099-X"
+    },
+    {
+      "citation": "Tantalakis (2023), Eigenvalue asymptotics for a class of multi-variable Hankel matrices. Concrete Operators 10(1).",
+      "url": "https://doi.org/10.1515/conop-2022-0137"
+    },
+    {
+      "citation": "Fedele (2019), The spectral density of Hankel operators with piecewise continuous symbols. Integral Equations and Operator Theory 92(1), Article 1 (cited in the paper as 2020, the volume year). Extends Widom's fixed-threshold density for the finite Hilbert matrix.",
+      "url": "https://doi.org/10.1007/s00020-019-2556-9"
+    },
+    {
+      "citation": "Queffélec and Seip (2015), Decay rates for approximation numbers of composition operators. Journal d'Analyse Mathématique 125, 371–399. Root-exponential approximation numbers for composition operators.",
+      "url": "https://doi.org/10.1007/s11854-015-0012-6"
+    }
+  ],
+  "operatingModel": {
+    "version": "1.0",
+    "workId": "ep-work:integrated-hausdorff-moment-singular-values",
+    "attemptIds": [
+      "ep-attempt:integrated-hausdorff-moment-singular-values-publication"
+    ],
+    "aims": [
+      "science"
+    ],
+    "artifactRoles": [
+      "research-output",
+      "communication"
+    ],
+    "lineageId": null,
+    "accelerationPrimitives": [
+      "adversarial-controls",
+      "assurance-vector",
+      "agent-readable-research-object"
+    ],
+    "decisionObject": {
+      "type": "other",
+      "description": "Decide how fast the singular values of the Hausdorff moment operator composed with integration decay, and so how many components of a function are recoverable from noisy moment data.",
+      "scope": "First-order asymptotics on the logarithmic scale; the prefactor, the error rate and discretisation of the unknown are open."
+    },
+    "bottleneckTargeted": [
+      "assurance",
+      "publication"
+    ],
+    "semanticBridge": {
+      "state": "explicit",
+      "description": "The introduction states the problem, what earlier work already implied and what is new; AI_INDEX.md maps each claim to its proof or check.",
+      "remainingRisks": [
+        "The proofs have been checked by AI-assisted reading only.",
+        "The results give no prefactor or error rate.",
+        "The finite certificate reaches only small counts."
+      ]
+    },
+    "humanJudgmentGates": [
+      "Publication is authorised; scientific endorsement is not inferred.",
+      "External specialist review and independent reproduction remain open."
+    ],
+    "parentLinks": [
+      {
+        "relation": "extends-result",
+        "workId": null,
+        "legacyReleaseSlug": null,
+        "externalUrl": "https://doi.org/10.32523/2306-6172-2022-10-1-40-50",
+        "inheritedClaim": "Gerth and Hofmann's open question whether the integrated Hausdorff moment problem is mildly or severely ill-posed, with the earlier bounds of Hofmann and Mathé.",
+        "inheritedAssuranceCeiling": "Peer-reviewed journal results; this answer remains an unrefereed candidate."
+      }
+    ],
+    "assuranceTarget": {
+      "dimensions": [
+        "specialistReview",
+        "independentRerun",
+        "formalVerification",
+        "priorityAssessment"
+      ],
+      "nextAction": "Have a specialist in spectral asymptotics or inverse problems check the gas free-energy bounds of Theorem 3 and rerun the exact checks.",
+      "claimCeiling": "Written proofs of the exact first-order decay rate exp(−π√(mn)) and the truncation law, with exact checks of the finite identities and counts; internal verification is not external assurance."
+    },
+    "impactClaims": [
+      {
+        "id": "integrated-hausdorff-moment-singular-values-no-impact",
+        "aim": "science",
+        "outcome": "An openly inspectable exact decay rate for the integrated Hausdorff moment problem with replayable exact checks.",
+        "setting": "AI-assisted research in operator theory and inverse problems",
+        "status": "NO_IMPACT_EVIDENCE",
+        "designClass": "none",
+        "comparator": "None registered.",
+        "estimand": "No research-speed or scientific-impact effect is estimated.",
+        "evidenceRefs": [],
+        "registeredDesignRef": null,
+        "independentAssessment": null
+      }
+    ]
+  }
+}

@@ -81,6 +81,15 @@ const savedPalettes = require('./thumbnail-palettes');
 /* One spec per video. `hero` is raw HTML so each release can state its own
    result in its own notation. */
 const SPECS = {
+  'integrated-hausdorff-moment-singular-values': {
+    palette: 'auto',
+    kicker: ['RESEARCH RELEASE · 2 DECEMBER 2026', 'ANALYSIS · INVERSE PROBLEMS'],
+    head: ['Moments of a slope', '<em>fall like e<sup>−π√n</sup></em>'],
+    headSize: 60,
+    sub: 'The exact decay rate for the integrated Hausdorff moment problem, and how many moments are worth measuring.',
+    tag: 'UNREFEREED CANDIDATE',
+    hero: require('./hausdorff-moment-art').thumbnailHero()
+  },
   'clique-corona-unimodality-thresholds': {
     palette: 'auto',
     kicker: ['RESEARCH RELEASE · 2 DECEMBER 2026', 'COMBINATORICS · INDEPENDENCE POLYNOMIALS'],
