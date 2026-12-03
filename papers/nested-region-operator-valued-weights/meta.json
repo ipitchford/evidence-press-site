@@ -1,0 +1,235 @@
+{
+  "slug": "nested-region-operator-valued-weights",
+  "title": "When nested regions admit no operator-valued weight",
+  "subtitle": "Ergodic symmetries, horizon cuts and finite causal diamonds",
+  "shortTitle": "Why nested horizon cuts admit no operator-valued weight",
+  "oneLine": "A proposed route to a generalised second law for horizons needs an operator-valued weight, an unnormalised averaging map, between the algebras of nested regions; a symmetry test shows that none exists for nested flat horizon cuts in three or more spacetime dimensions, and none for round balls in conformal theories once they touch at a single point",
+  "abstract": "In quantum field theory the observables of a spacetime region form a von Neumann algebra, and nested regions give nested algebras. Recent work on horizon entropy passes to crossed products, which carry traces, and Faulkner and Speranza showed that a generalised second law in that language would follow from a normal faithful semifinite operator-valued weight from the algebra of an earlier horizon cut onto that of a later one; they conjectured that one exists and asked whether half-sided modular inclusions admit one. Cao, Faulkner and Wang asked the same for finite regions whose boundaries touch along part of a sphere. This candidate proves a criterion: if a group of automorphisms preserves a faithful normal state, preserves the smaller algebra and acts ergodically on the larger one, a weight exists exactly when a state-preserving conditional expectation does, and with a common cyclic vacuum only for equal algebras. The weight need not respect the symmetry. Translations along the edge then exclude weights for every nested pair of wedges with distinct algebras in a local net in dimension at least three, including the null-shifted pairs that model nested Rindler horizon cuts; in chiral theories the answer is positive (Weiner). In globally conformal nets with the split property, nested round balls on one time slice admit a weight exactly when the smaller closed ball lies in the larger open one, so tangency at one point already excludes it; nested double cones whose edges touch admit none, and spherical lenses admit none. For a free scalar, infinite repetition of one transverse mode destroys the weight, and the intrinsic algebras of distinct ordered continuous null cuts admit none. Two statements of Morinelli, Tanimoto and Wegener are corrected: the identification of null-cut algebras with spacetime algebras needs quadratic growth bounds, and a deformed-wedge identity fails for every nonconstant profile with those bounds. The results concern undressed field algebras and core embeddings respecting the dual action; enlarged gravitational algebras, massive or interacting theories on finite regions and compact horizons are not covered, and the semiclassical generalised second law is untouched. Supplementary scripts check the coordinate geometry in exact rational arithmetic and the overlap formula of a four-level example numerically. AI-assisted, unrefereed candidate; no external peer review, independent reproduction or formal verification is claimed.",
+  "datePublished": "2026-12-03",
+  "version": "0.1.0-candidate",
+  "authors": [
+    "Anonymous"
+  ],
+  "status": "unrefereed-candidate",
+  "math": true,
+  "keywords": [
+    "operator-valued weights",
+    "von Neumann algebras",
+    "modular theory",
+    "crossed products",
+    "generalised second law",
+    "half-sided modular inclusions",
+    "conformal nets",
+    "mathematical physics"
+  ],
+  "repoUrl": "https://github.com/ipitchford/nested-region-operator-valued-weights",
+  "releaseUrl": "https://github.com/ipitchford/nested-region-operator-valued-weights/releases/tag/v0.1.0-candidate",
+  "pdfUrl": "https://github.com/ipitchford/nested-region-operator-valued-weights/releases/download/v0.1.0-candidate/nested-region-operator-valued-weights-0.1.0-candidate.pdf",
+  "doi": "10.5281/zenodo.24763739",
+  "conceptDoi": "10.5281/zenodo.24763738",
+  "zenodoUrl": "https://zenodo.org/records/24763739",
+  "citeText": "Anonymous (2026). When nested regions admit no operator-valued weight. Version 0.1.0-candidate. Evidence Press. https://doi.org/10.5281/zenodo.24763739",
+  "evidence": "An 18-page paper with a context-first introduction, written proofs, one figure (three time-zero sections: gap, tangency, lens), a section on consequences and limits, and an AI-use statement. Four Python scripts check the coordinate geometry and one formula: check_contact.py (exact rationals: 10,920 ball and 3,640 lens membership checks), geometry.py (exact rationals: 9,816 point and displacement tests for double cones with a common future tip), edge_contact.py (exact rationals: 1,371,573 checks of the edge-contact classification, sufficiency direction sampled, and 1,762,260 checks over 40 random pairs of double cones whose edges share two points, 214 sampled points) and overlap.py (floating point, tolerance 1e-12: the overlap formula of Section 7 against a direct singular-value computation for one to five sites, giving 1/2, 1/4 and 1/8 for one, two and three sites). They do not test operator-algebraic statements. None relies on assert; each exits non-zero on a failed check, also under python -O, and two negative controls are rejected. A clean release replay under CPython 3.12.11 reproduced every shipped output apart from its final timing line; GitHub CI on Linux (CPython 3.12) reruns the scripts and the negative controls.",
+  "statusDetail": "Unrefereed AI-assisted mathematical candidate with written proofs and exact computational checks of the geometry. Internal AI-assisted review: a combined five-role Claude review panel, an AI-assisted adversarial review of the original by Codex (gpt-6-astra), a clean replay, one revision round with bounded extensions, a Claude re-review with proof audit and two Codex (gpt-6-astra) proof audits; every correctness item was applied. The classical sources were checked against the originals: Haagerup I and II by Codex and the lead, Takesaki (1972) by Codex only. External specialist review, independent reproduction and formal verification have not been established.",
+  "pageStructureVersion": "2.0",
+  "pageStructureVariant": "canonical-theorem",
+  "pageStructureWaivers": [],
+  "recordMaturity": "current",
+  "grandfatheredAtSchemaVersion": null,
+  "metadataProvenance": "Prepared from the final manuscript (18 pages, with the release DOI), its scripts and recorded outputs, the claim-to-output binding and the frozen release archive. The versioned GitHub and Zenodo research archives were checked against the frozen release assets on 2 December 2026.",
+  "keyResults": [
+    "Theorem 2.3 (proof): if a group preserves a faithful normal state on M, preserves N and acts ergodically on M, then a normal faithful semifinite operator-valued weight M to N exists if and only if the modular groups agree on N, if and only if a state-preserving normal conditional expectation exists, if and only if a compatible embedding of continuous cores exists; with a common cyclic vacuum, only when N = M. The weight need not be invariant.",
+    "Theorem 3.2 (proof): in a local translation-covariant net in its vacuum representation in dimension d ≥ 3, no nested pair of wedges with distinct algebras admits a weight or a compatible core embedding; this includes null-shifted half-sided modular inclusions such as nested Rindler horizon cuts (Remark 3.3), where the chiral answer is positive.",
+    "Theorems 4.3 and 4.4 (proof): in a globally conformal net with the split property, nested round balls on one time slice with radii r < R and centres at distance s admit a weight exactly when s + r < R; nested double cones whose edges have a common point admit neither a weight nor a compatible embedding.",
+    "Theorem 4.5 and Corollary 4.6 (proof): the intersection of two double cones whose edges share two points admits no weight into one of them that contains a point spacelike to the other; spherical lenses and clipped balls are examples, giving a negative answer to the partial-contact question of Cao, Faulkner and Wang for conformal nets.",
+    "Corollary 5.1 and Theorems 6.1 and 6.2 (proof): an infinite tensor power of an inclusion has a weight exactly when one site has a state-preserving expectation; for one free scalar of any mass, bounded null patches and the intrinsic algebras of distinct ordered continuous null cuts admit no weight.",
+    "Propositions 6.3 and 6.5 (proof): the spacetime algebra of a null cut equals its intrinsic algebra exactly under two-sided quadratic growth bounds, correcting Theorem 3.12 of Morinelli, Tanimoto and Wegener, and their deformed-wedge identity (Proposition 3.13) fails for every nonconstant profile with those bounds.",
+    "Theorem A.1 (proof): for a compact set of chiral cuts, a strictly composing choice of core embeddings exists exactly when the set is finite.",
+    "Scope: undressed field algebras and core embeddings respecting the dual action; enlarged gravitational algebras, massive or interacting theories on finite regions, double cones meeting only along null generators and compact horizons are not covered; the semiclassical generalised second law is untouched."
+  ],
+  "provenance": {
+    "aiGenerated": true,
+    "aiAssisted": true,
+    "generatedBy": [
+      "AI-assisted mathematical research",
+      "AI-assisted internal review (a Claude review panel, an AI-assisted adversarial review and two proof audits by Codex gpt-6-astra, a Claude re-review with proof audit)",
+      "Claude Code: publication packaging and release"
+    ],
+    "humanRole": "Publication authority only; no human research contribution inferred.",
+    "reviewStatus": "Internal AI-assisted review, not external peer review."
+  },
+  "assurance": {
+    "availability": {
+      "state": "passed",
+      "note": "The versioned research package and paper are publicly archived on GitHub and Zenodo. Provider asset parity was checked against frozen local files by full download; availability does not establish correctness or peer review."
+    },
+    "internalReplay": {
+      "state": "passed",
+      "note": "All four scripts were rerun from a fresh copy before release in optimised mode under CPython 3.12.11 with numpy 2.5.5 and matplotlib 3.11.2; every output matched the shipped files apart from the final line, which records the producer's command and run time. Two negative controls (a changed overlap formula, a changed translation vector) are rejected. GitHub CI on Linux (CPython 3.12) reruns the scripts, the comparison and the negative controls."
+    },
+    "independentRerun": {
+      "state": "not-assessed",
+      "note": "No unaffiliated rerun has been established."
+    },
+    "independentReimplementation": {
+      "state": "not-assessed",
+      "note": "No unaffiliated reimplementation has been established."
+    },
+    "formalVerification": {
+      "state": "not-assessed",
+      "note": "No proof-assistant formalisation of these results."
+    },
+    "specialistReview": {
+      "state": "not-assessed",
+      "note": "AI-assisted internal review and AI-assisted adversarial review are not external specialist review."
+    },
+    "editorialPeerReview": {
+      "state": "not-assessed",
+      "note": "No external editorial peer review."
+    },
+    "dataEnvironmentReproducibility": {
+      "state": "passed",
+      "note": "The scripts need Python 3.12; geometry.py, overlap.py and contact.py also need numpy 2.5.5 and matplotlib 3.11.2 (requirements.txt). Local replay used CPython 3.12.11 on macOS; CI ran on Linux with CPython 3.12. Not a locked container."
+    }
+  },
+  "relatedWorks": [
+    {
+      "citation": "Faulkner and Speranza (2024), Gravitational algebras and the generalized second law. Journal of High Energy Physics 2024(11), 99. The conjectured operator-valued weight and the half-sided modular question.",
+      "url": "https://doi.org/10.1007/JHEP11(2024)099"
+    },
+    {
+      "citation": "Cao, Faulkner and Wang (2025), Gravitational algebras with two areas. arXiv:2512.04435v2 (preprint). Weights across a gap and the partial-contact question.",
+      "url": "https://arxiv.org/abs/2512.04435",
+      "pageOnly": true,
+      "pageOnlyReason": "Cited in the manuscript bibliography as an arXiv preprint without a DOI; linked to its arXiv record."
+    },
+    {
+      "citation": "Weiner (2005), Conformal covariance and related properties of chiral QFT. Doctoral thesis, Università di Roma Tor Vergata, arXiv:math/0703336. The positive chiral answer.",
+      "url": "https://arxiv.org/abs/math/0703336",
+      "pageOnly": true,
+      "pageOnlyReason": "Cited in the manuscript bibliography as a doctoral thesis on arXiv without a DOI; linked to its arXiv record."
+    },
+    {
+      "citation": "Haagerup (1979), Operator valued weights in von Neumann algebras, I. Journal of Functional Analysis 32, 175–206.",
+      "url": "https://doi.org/10.1016/0022-1236(79)90053-3"
+    },
+    {
+      "citation": "Haagerup (1979), Operator valued weights in von Neumann algebras, II. Journal of Functional Analysis 33, 339–361.",
+      "url": "https://doi.org/10.1016/0022-1236(79)90072-7"
+    },
+    {
+      "citation": "Takesaki (1972), Conditional expectations in von Neumann algebras. Journal of Functional Analysis 9, 306–321.",
+      "url": "https://doi.org/10.1016/0022-1236(72)90004-3"
+    },
+    {
+      "citation": "Connes (1973), Une classification des facteurs de type III. Annales scientifiques de l'École normale supérieure 6, 133–252.",
+      "url": "https://doi.org/10.24033/asens.1247"
+    },
+    {
+      "citation": "Yamagami (1992), Algebraic aspects in modular theory. Publications of the Research Institute for Mathematical Sciences 28, 1075–1106.",
+      "url": "https://doi.org/10.2977/PRIMS/1195167738"
+    },
+    {
+      "citation": "Pavlov (2017), Algebraic tensor products and internal homs of noncommutative Lp-spaces. Journal of Mathematical Analysis and Applications 456, 229–244.",
+      "url": "https://doi.org/10.1016/j.jmaa.2016.11.060"
+    },
+    {
+      "citation": "Bannon, Cameron and Mukherjee (2018), On noncommutative joinings. International Mathematics Research Notices 2018(15), 4734–4779.",
+      "url": "https://doi.org/10.1093/imrn/rnx024"
+    },
+    {
+      "citation": "Brunetti, Guido and Longo (1993), Modular structure and duality in conformal quantum field theory. Communications in Mathematical Physics 156, 201–219.",
+      "url": "https://doi.org/10.1007/BF02096738"
+    },
+    {
+      "citation": "Longo, Morinelli, Preta and Rehren (2019), Split property for free massless finite helicity fields. Annales Henri Poincaré 20, 2555–2584.",
+      "url": "https://doi.org/10.1007/s00023-019-00820-4"
+    },
+    {
+      "citation": "Morinelli, Tanimoto and Wegener (2022), Modular operator for null plane algebras in free fields. Communications in Mathematical Physics 395, 331–363. Two statements corrected here.",
+      "url": "https://doi.org/10.1007/s00220-022-04432-8"
+    },
+    {
+      "citation": "Del Vecchio, Iovieno and Tanimoto (2020), Solitons and nonsmooth diffeomorphisms in conformal nets. Communications in Mathematical Physics 375, 391–427.",
+      "url": "https://doi.org/10.1007/s00220-019-03419-2"
+    },
+    {
+      "citation": "Kirklin (2025), Generalised second law beyond the semiclassical regime. Journal of High Energy Physics 2025(7), 192.",
+      "url": "https://doi.org/10.1007/JHEP07(2025)192"
+    },
+    {
+      "citation": "Chandrasekaran and Flanagan (2026), Subregion algebras in classical and quantum gravity. arXiv:2601.07915 (preprint). Nested algebras obtained by adjoining corner degrees of freedom.",
+      "url": "https://arxiv.org/abs/2601.07915",
+      "pageOnly": true,
+      "pageOnlyReason": "Cited in the manuscript bibliography as an arXiv preprint without a DOI; linked to its arXiv record."
+    }
+  ],
+  "operatingModel": {
+    "version": "1.0",
+    "workId": "ep-work:nested-region-operator-valued-weights",
+    "attemptIds": [
+      "ep-attempt:nested-region-operator-valued-weights-publication"
+    ],
+    "aims": [
+      "science"
+    ],
+    "artifactRoles": [
+      "research-output",
+      "communication"
+    ],
+    "lineageId": null,
+    "accelerationPrimitives": [
+      "adversarial-controls",
+      "assurance-vector",
+      "agent-readable-research-object"
+    ],
+    "decisionObject": {
+      "type": "other",
+      "description": "Decide whether the quantum-field algebras of nested horizon cuts and of nested or touching finite regions admit an operator-valued weight, the mechanism proposed for nesting their crossed products.",
+      "scope": "Undressed field algebras and core embeddings respecting the dual action: wedges in local nets in dimension at least three, balls, double cones and lenses in conformal nets, null cuts of one free scalar; not enlarged gravitational algebras or compact horizons."
+    },
+    "bottleneckTargeted": [
+      "assurance",
+      "publication"
+    ],
+    "semanticBridge": {
+      "state": "explicit",
+      "description": "The introduction states the question, what was known and what is new, with a scope paragraph and a roadmap; Figure 1 shows the three basic configurations; Section 8 states consequences and limits; AI_INDEX.md maps each claim to its proof or check.",
+      "remainingRisks": [
+        "The proofs have been checked by AI-assisted reading only.",
+        "Takesaki's 1972 theorem was checked against the original by Codex only.",
+        "The scripts check coordinate geometry on samples, not operator-algebraic statements."
+      ]
+    },
+    "humanJudgmentGates": [
+      "Publication is authorised; scientific endorsement is not inferred.",
+      "External specialist review and independent reproduction remain open."
+    ],
+    "parentLinks": [],
+    "assuranceTarget": {
+      "dimensions": [
+        "specialistReview",
+        "independentRerun",
+        "formalVerification",
+        "priorityAssessment"
+      ],
+      "nextAction": "Have a specialist in operator algebras or algebraic quantum field theory check Lemma 2.2, Theorem 2.3 and the transport argument of Section 4.",
+      "claimCeiling": "Written proofs with exact computational checks of the geometry; internal verification is not external assurance."
+    },
+    "impactClaims": [
+      {
+        "id": "nested-region-operator-valued-weights-no-impact",
+        "aim": "science",
+        "outcome": "An openly inspectable obstruction to operator-valued weights between nested region algebras, with replayable geometry checks.",
+        "setting": "AI-assisted research in mathematical physics",
+        "status": "NO_IMPACT_EVIDENCE",
+        "designClass": "none",
+        "comparator": "None registered.",
+        "estimand": "No research-speed or scientific-impact effect is estimated.",
+        "evidenceRefs": [],
+        "registeredDesignRef": null,
+        "independentAssessment": null
+      }
+    ]
+  }
+}

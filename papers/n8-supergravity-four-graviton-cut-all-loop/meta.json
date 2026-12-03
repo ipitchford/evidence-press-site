@@ -1,0 +1,249 @@
+{
+  "slug": "n8-supergravity-four-graviton-cut-all-loop",
+  "title": "The all-loop scaling of a four-graviton cut in N = 8 supergravity",
+  "subtitle": "A proof, for every loop order, of the t⁻⁵ law observed through seven loops",
+  "shortTitle": "Maximal supergravity cuts fall as t⁻⁵ at every loop order",
+  "oneLine": "Cut the four-graviton amplitude of maximal supergravity into two trees joined by L + 1 on-shell lines and push the cut momenta to infinity: the complete cut falls one power faster than any single integral, as t⁻⁵, at every loop order and for every external state allowed by supersymmetry, as observed through seven loops; the same method gives the leading power in every pure supergravity and shows that Einstein gravity rises to t⁴ from three loops when each side of the cut carries one graviton of each helicity, while a seven-loop wheel graph shows that such cuts alone cannot fix the seven-loop divergence",
+  "abstract": "In four dimensions, maximal (N = 8) supergravity has no ultraviolet divergence through five loops, and seven loops is the first order at which symmetry still allows one; a direct seven-loop calculation is out of reach. One therefore studies the integrand before integration. Cut the four-graviton amplitude into two tree amplitudes joined by L + 1 on-shell lines, deform the momenta of the cut lines by a parameter t, and ask how fast the cut decays as t grows. Individual Feynman integrals give t⁻⁴. Herrmann and Trnka observed t⁻⁵ for the complete cut at two loops, and Edison, Herrmann, Parra-Martinez and Trnka observed it numerically through seven loops. This candidate proves that the balanced cut of N = 8 supergravity falls exactly as t⁻⁵ for every L ≥ 2, with a generically nonzero leading coefficient, for every external component allowed by supersymmetry. After a change of variables the limit becomes a finite boundary point; supersymmetry removes eight powers, each tree has at most a simple pole, and the would-be double pole cancels because both residues are invariant under one shared supersymmetry translation, whose Berezin integral vanishes. Sharpness follows from an exact two-loop value (27/800 at a rational point) and a soft-graviton insertion that carries a nonzero coefficient from one loop order to the next. The same method gives the leading power in every pure supergravity with ν ≤ 6 supersymmetries: t to the power 3 − ν when each tree carries two external gravitons of equal helicity, matching the t³ law observed in Einstein gravity; with one graviton of each helicity on each tree every supersymmetric theory keeps the same power, but Einstein gravity rises to t⁴ from three loops. A recurrence fixes the seven-loop helicity-sector residues, and a seven-loop wheel graph with a nonzero ultraviolet pole (residue 132 ζ(11) times the local D⁸R⁴ tensor) vanishes on every balanced cut, so the cut law is a constraint on integrands and by itself cannot fix the seven-loop D⁸R⁴ coefficient. The results concern four-dimensional, unintegrated cuts at generic complex kinematics; the three-loop Einstein-gravity t⁴ base case rests on exact finite-field evaluation at two random points by two independent codes. Python checks (exact rationals and prime-field residues, one finite-scale soft test with a declared tolerance) fail under python -O on any mismatch. AI-assisted, unrefereed candidate; no external peer review, independent reproduction or formal verification is claimed.",
+  "datePublished": "2026-12-03",
+  "version": "0.1.0-candidate",
+  "authors": [
+    "Anonymous"
+  ],
+  "status": "unrefereed-candidate",
+  "math": true,
+  "keywords": [
+    "N = 8 supergravity",
+    "scattering amplitudes",
+    "unitarity cuts",
+    "ultraviolet divergences",
+    "on-shell superspace",
+    "Einstein gravity",
+    "loop integrands",
+    "mathematical physics"
+  ],
+  "repoUrl": "https://github.com/ipitchford/n8-supergravity-four-graviton-cut-all-loop",
+  "releaseUrl": "https://github.com/ipitchford/n8-supergravity-four-graviton-cut-all-loop/releases/tag/v0.1.0-candidate",
+  "pdfUrl": "https://github.com/ipitchford/n8-supergravity-four-graviton-cut-all-loop/releases/download/v0.1.0-candidate/n8-supergravity-four-graviton-cut-all-loop-0.1.0-candidate.pdf",
+  "doi": "10.5281/zenodo.24763616",
+  "conceptDoi": "10.5281/zenodo.24763615",
+  "zenodoUrl": "https://zenodo.org/records/24763616",
+  "citeText": "Anonymous (2026). The all-loop scaling of a four-graviton cut in N = 8 supergravity. Version 0.1.0-candidate. Evidence Press. https://doi.org/10.5281/zenodo.24763616",
+  "evidence": "A 15-page paper with a context-first introduction, a notation table, written proofs, several tables, one figure, a section on what the seven-loop cut leaves undetermined and an AI-use statement, plus three supplements (the Grassmann details of the bridge identity, the seven-loop wheel and zigzag graphs, and the three-loop validation). Twelve Python check programs run from checks/run_checks.py (SymPy 1.14.0 and the standard library): the exact two-loop cut by the Kawai–Lewellen–Tye formula and Hodges' determinant (27/800 and the Einstein-gravity coefficient 129/200), the exact two-loop truncation coefficients in both arrangements with 6,561 index routings, the extremal sectors through nine loops, the full three-loop cut over the prime field of order 1,000,003 by two independent methods at three random points, the three-loop powers in both arrangements and the Einstein-gravity fixed-helicity resolution by two independent codes, a soft insertion in the defining order (exact Laurent coefficient at three finite scales, declared tolerance), a p-adic soft rung modulo 101, 103 and 107, channel enumeration and the bridge identity from three to nine loops, the seven-loop sector residues and the wheel and zigzag graph statements. None relies on assert; each exits non-zero on a failed check, also under python -O, and two sabotaged copies are rejected. A clean release replay under CPython 3.12.11 reproduced the recorded transcript byte for byte; GitHub CI on Linux (CPython 3.12) reruns the suite, the comparison and the negative controls.",
+  "statusDetail": "Unrefereed AI-assisted mathematical-physics candidate with written proofs and exact computational checks. Internal AI-assisted review: a Claude review panel in five reviewer roles, an AI-assisted adversarial review of the original by Codex (gpt-6-astra) and its proof audit of the new and rewritten proofs, a clean replay, one revision round with extensions, and a re-review with proof audit; no open correctness issue. External specialist review, independent reproduction and formal verification have not been established.",
+  "pageStructureVersion": "2.0",
+  "pageStructureVariant": "canonical-theorem",
+  "pageStructureWaivers": [],
+  "recordMaturity": "current",
+  "grandfatheredAtSchemaVersion": null,
+  "metadataProvenance": "Prepared from the final manuscript (15 pages, with the release DOI), its supplements, check programs and recorded transcript, the claim-to-output binding and the frozen release archive. The versioned GitHub and Zenodo research archives were checked against the frozen release assets on 2 December 2026.",
+  "keyResults": [
+    "Theorem 1 (proof): for every L ≥ 2 and generic data, the balanced four-graviton cut of N = 8 supergravity in arrangement A (1⁻2⁻ | 3⁺4⁺) satisfies C_{L+1}(t) = t⁻⁵ A_{L+1} + O(t⁻⁶) with A_{L+1} a nonzero rational function of the data; the same holds after relabelling the external legs and for the parity-conjugate cut.",
+    "Corollary 2 (proof): the supercut is the external supermomentum delta function times one function, so every external component with a nonzero coefficient in that delta function decays exactly as t⁻⁵ with a common nonzero factor; arrangement B (1⁻2⁺ | 3⁻4⁺) obeys Theorem 1.",
+    "Mechanism (Lemmas 6 and 7, proof): each tree has at most a simple pole at the boundary, and the double pole cancels because both residues are invariant under one shared Grassmann translation, whose Berezin integral vanishes; sharpness from the exact two-loop value A_3 = 1/32 + 1/400 = 27/800 and a soft-graviton insertion (Proposition 9, Lemmas 10 and 11).",
+    "Theorem 3 (proof, with one finite-field base case): in pure supergravity with ν ≤ 6 supersymmetries the leading power is t to the power 3 − ν in arrangement A for all L ≥ 2 and in arrangement B for ν ≥ 1; ν = 7, 8 give t⁻⁵; Einstein gravity in arrangement B gives t³ at two loops and t⁴ for every L ≥ 3, the L = 3 base case resting on exact finite-field evaluation at two random points by two independent codes.",
+    "Section 7 (proof): a recurrence for the helicity sectors fixes the seven iterated seven-loop sector residues 1/1024, 127/25600, 13/1280, 27/2560, 29/5120, 7/5120 and 1/12800, summing to 27/800 at the base point.",
+    "Section 9 (proof): a seven-loop wheel graph with a nonzero primitive ultraviolet pole (period 924 ζ(11), residue 132 ζ(11) times the local D⁸R⁴ tensor in the paper's normalisation) vanishes on every balanced cut, so balanced-cut data alone cannot fix the seven-loop coefficient; the wheel is a test-space graph, not a candidate term of the N = 8 integrand.",
+    "Scope: four-dimensional, unintegrated cuts at generic complex kinematics, for the balanced cut and the stated deformation; does not determine the seven-loop divergence; the general-dimensional t⁻⁴ law and external configurations outside the two balanced arrangements are not addressed."
+  ],
+  "provenance": {
+    "aiGenerated": true,
+    "aiAssisted": true,
+    "generatedBy": [
+      "AI-assisted mathematical research",
+      "AI-assisted internal review (a Claude review panel, an AI-assisted adversarial review and proof audit by Codex gpt-6-astra, proof audit)",
+      "Claude Code: publication packaging and release"
+    ],
+    "humanRole": "Publication authority only; no human research contribution inferred.",
+    "reviewStatus": "Internal AI-assisted review, not external peer review."
+  },
+  "assurance": {
+    "availability": {
+      "state": "passed",
+      "note": "The versioned research package and paper are publicly archived on GitHub and Zenodo. Provider asset parity was checked against frozen local files by full download; availability does not establish correctness or peer review."
+    },
+    "internalReplay": {
+      "state": "passed",
+      "note": "The complete check suite was rerun from a fresh copy before release in optimised mode under CPython 3.12.11 with sympy 1.14.0; the transcript matched the recorded one byte for byte (the three soft-order lines are compared with a declared absolute tolerance of 1e-12). Two sabotaged copies are rejected. GitHub CI on Linux (CPython 3.12) reruns the suite, the comparison and the negative controls."
+    },
+    "independentRerun": {
+      "state": "not-assessed",
+      "note": "No unaffiliated rerun has been established."
+    },
+    "independentReimplementation": {
+      "state": "not-assessed",
+      "note": "No unaffiliated reimplementation has been established; the independent three-loop codes in the package are internal."
+    },
+    "formalVerification": {
+      "state": "not-assessed",
+      "note": "No proof-assistant formalisation of these results."
+    },
+    "specialistReview": {
+      "state": "not-assessed",
+      "note": "AI-assisted internal review and AI-assisted adversarial review are not external specialist review."
+    },
+    "editorialPeerReview": {
+      "state": "not-assessed",
+      "note": "No external editorial peer review."
+    },
+    "dataEnvironmentReproducibility": {
+      "state": "passed",
+      "note": "The checks need Python 3.12 with sympy 1.14.0 (requirements.txt). Local replay used CPython 3.12.11 on macOS; CI ran on Linux with CPython 3.12. Not a locked container."
+    }
+  },
+  "relatedWorks": [
+    {
+      "citation": "Beisert, Elvang, Freedman, Kiermaier, Morales and Stieberger (2010), E7(7) constraints on counterterms in N = 8 supergravity. Physics Letters B 694, 265–271. Symmetry constraints on the seven-loop counterterm.",
+      "url": "https://doi.org/10.1016/j.physletb.2010.09.069"
+    },
+    {
+      "citation": "Bossard, Howe, Stelle and Vanhove (2011), The vanishing volume of D = 4 superspace. Classical and Quantum Gravity 28, 215005. A supersymmetric, duality-invariant seven-loop counterterm candidate.",
+      "url": "https://doi.org/10.1088/0264-9381/28/21/215005"
+    },
+    {
+      "citation": "Bern, Carrasco, Chen, Edison, Johansson, Parra-Martinez, Roiban and Zeng (2018), Ultraviolet properties of N = 8 supergravity at five loops. Physical Review D 98, 086021. No four-dimensional divergence through five loops; the first five-loop divergence is in D = 24/5.",
+      "url": "https://doi.org/10.1103/PhysRevD.98.086021"
+    },
+    {
+      "citation": "Edison, Herrmann, Parra-Martinez and Trnka (2021), Gravity loop integrands from the ultraviolet. SciPost Physics 10, 016. The deformation, the t⁻⁵ and t³ laws observed through seven loops, and the point that seven-loop integrands are not cut-constructible.",
+      "url": "https://doi.org/10.21468/SciPostPhys.10.1.016"
+    },
+    {
+      "citation": "Herrmann and Trnka (2019), UV cancellations in gravity loop integrands. Journal of High Energy Physics 2019(2), 84. The t⁻⁵ law observed at two loops.",
+      "url": "https://doi.org/10.1007/JHEP02(2019)084"
+    },
+    {
+      "citation": "Bourjaily, Herrmann and Trnka (2019), Maximally supersymmetric amplitudes at infinite loop momentum. Physical Review D 99, 066006. Poles at infinite loop momentum on more highly cut functions.",
+      "url": "https://doi.org/10.1103/PhysRevD.99.066006"
+    },
+    {
+      "citation": "Arkani-Hamed, Cachazo and Kaplan (2010), What is the simplest quantum field theory? Journal of High Energy Physics 2010(9), 16. On-shell superspace state sums and supersymmetric recursion.",
+      "url": "https://doi.org/10.1007/JHEP09(2010)016"
+    },
+    {
+      "citation": "Bern, Carrasco, Ita, Johansson and Roiban (2009), Structure of supersymmetric sums in multiloop unitarity cuts. Physical Review D 80, 065029. Supersymmetric state sums on cuts.",
+      "url": "https://doi.org/10.1103/PhysRevD.80.065029"
+    },
+    {
+      "citation": "Liu (2015), Soft theorems in maximally supersymmetric theories. The European Physical Journal C 75, 105. Soft scaling of the states of the multiplet.",
+      "url": "https://doi.org/10.1140/epjc/s10052-015-3304-1"
+    },
+    {
+      "citation": "Heslop and Lipstein (2016), On-shell diagrams for N = 8 supergravity amplitudes. Journal of High Energy Physics 2016(6), 69. The gravitational bridge identity.",
+      "url": "https://doi.org/10.1007/JHEP06(2016)069"
+    },
+    {
+      "citation": "Elvang, Huang and Peng (2011), On-shell superamplitudes in N < 4 SYM. Journal of High Energy Physics 2011(9), 31. Truncated superfields.",
+      "url": "https://doi.org/10.1007/JHEP09(2011)031"
+    },
+    {
+      "citation": "Bourjaily (2026), Supersymmetry of cuts in pure gauge theory and gravity. Physical Review D 114, 092014. The state-sum rule for truncations.",
+      "url": "https://doi.org/10.1103/wxp1-wzkp"
+    },
+    {
+      "citation": "Brown and Schnetz (2025), The wheel classes in the locally finite homology of GL_n(Z), canonical integrals and zeta values. Geometry & Topology 29, 4389–4447. The wheel period.",
+      "url": "https://doi.org/10.2140/gt.2025.29.4389"
+    },
+    {
+      "citation": "Brown and Schnetz (2015), Single-valued multiple polylogarithms and a proof of the zig–zag conjecture. Journal of Number Theory 148, 478–506. The zigzag periods.",
+      "url": "https://doi.org/10.1016/j.jnt.2014.09.007"
+    },
+    {
+      "citation": "Dixon and von Hippel (2014), Bootstrapping an NMHV amplitude through three loops. Journal of High Energy Physics 2014(10), 65. Momentum-twistor invariants used in the three-loop check.",
+      "url": "https://doi.org/10.1007/JHEP10(2014)065"
+    },
+    {
+      "citation": "Bjerrum-Bohr, Damgaard, Søndergaard and Vanhove (2011), The momentum kernel of gauge and gravity theories. Journal of High Energy Physics 2011(1), 1. The Kawai–Lewellen–Tye kernel used in the checks.",
+      "url": "https://doi.org/10.1007/JHEP01(2011)001"
+    },
+    {
+      "citation": "Lemmon and Trnka (2025), Tree-level gravity amplitudes at infinity. arXiv:2512.11787 (preprint). Single gravity trees under the same deformation: the limiting spinors and the factorisation used in the proof.",
+      "url": "https://arxiv.org/abs/2512.11787",
+      "pageOnly": true,
+      "pageOnlyReason": "Cited in the manuscript bibliography as an arXiv preprint without a DOI; linked to its arXiv record."
+    },
+    {
+      "citation": "Hodges (2012), A simple formula for gravitational MHV amplitudes. arXiv:1204.1930 (preprint). The determinant formula used for the second evaluation of the two-loop base value.",
+      "url": "https://arxiv.org/abs/1204.1930",
+      "pageOnly": true,
+      "pageOnlyReason": "Cited in the manuscript bibliography as an arXiv preprint without a DOI; linked to its arXiv record."
+    }
+  ],
+  "operatingModel": {
+    "version": "1.0",
+    "workId": "ep-work:n8-supergravity-four-graviton-cut-all-loop",
+    "attemptIds": [
+      "ep-attempt:n8-supergravity-four-graviton-cut-all-loop-publication"
+    ],
+    "aims": [
+      "science"
+    ],
+    "artifactRoles": [
+      "research-output",
+      "communication"
+    ],
+    "lineageId": null,
+    "accelerationPrimitives": [
+      "adversarial-controls",
+      "assurance-vector",
+      "agent-readable-research-object"
+    ],
+    "decisionObject": {
+      "type": "other",
+      "description": "Decide whether the improved large-t decay of the balanced four-graviton cut of N = 8 supergravity, observed through seven loops, holds at every loop order, and what the analogous powers are in theories with fewer supersymmetries.",
+      "scope": "Four-dimensional, unintegrated balanced cuts at generic complex kinematics under the stated deformation; external gravitons in the two balanced arrangements; not the seven-loop ultraviolet divergence or the general-dimensional law."
+    },
+    "bottleneckTargeted": [
+      "assurance",
+      "publication"
+    ],
+    "semanticBridge": {
+      "state": "explicit",
+      "description": "The introduction states the problem, why it matters, what was known and what is new, with a roadmap and a notation table; the Theorem 3 table gives the leading powers; AI_INDEX.md maps each claim to its proof or check.",
+      "remainingRisks": [
+        "The proofs have been checked by AI-assisted reading only.",
+        "The three-loop Einstein-gravity t⁴ base case in arrangement B rests on finite-field evaluation at two random points.",
+        "The results concern unintegrated cuts and do not determine the seven-loop divergence."
+      ]
+    },
+    "humanJudgmentGates": [
+      "Publication is authorised; scientific endorsement is not inferred.",
+      "External specialist review and independent reproduction remain open."
+    ],
+    "parentLinks": [
+      {
+        "relation": "extends-result",
+        "workId": null,
+        "legacyReleaseSlug": null,
+        "externalUrl": "https://doi.org/10.21468/SciPostPhys.10.1.016",
+        "inheritedClaim": "Edison, Herrmann, Parra-Martinez and Trnka's deformation of the balanced cut and their numerical observation of the t⁻⁵ law for N = 8 supergravity and the t³ law for Einstein gravity through seven loops.",
+        "inheritedAssuranceCeiling": "Peer-reviewed published observations; the all-loop proof here remains an unrefereed candidate."
+      }
+    ],
+    "assuranceTarget": {
+      "dimensions": [
+        "specialistReview",
+        "independentRerun",
+        "formalVerification",
+        "priorityAssessment"
+      ],
+      "nextAction": "Have a specialist in scattering amplitudes check Lemma 7 (the shared translation), Lemma 11 (limit interchange) and the arrangement-B analysis of Theorem 3, and rerun the checks.",
+      "claimCeiling": "Written proofs with exact computational checks, and one finite-field base case; internal verification is not external assurance."
+    },
+    "impactClaims": [
+      {
+        "id": "n8-supergravity-four-graviton-cut-all-loop-no-impact",
+        "aim": "science",
+        "outcome": "An openly inspectable all-loop proof of the t⁻⁵ law for balanced four-graviton cuts of N = 8 supergravity, with replayable checks.",
+        "setting": "AI-assisted research in mathematical physics",
+        "status": "NO_IMPACT_EVIDENCE",
+        "designClass": "none",
+        "comparator": "None registered.",
+        "estimand": "No research-speed or scientific-impact effect is estimated.",
+        "evidenceRefs": [],
+        "registeredDesignRef": null,
+        "independentAssessment": null
+      }
+    ]
+  }
+}

@@ -1,0 +1,255 @@
+{
+  "slug": "observer-rule-closed-universes",
+  "title": "Normalised observer overlaps in a closed-universe model",
+  "subtitle": "Exact probabilities and uniform preservation of prescribed matter spaces",
+  "shortTitle": "When can a closed-universe observer tell states apart?",
+  "oneLine": "In the closed-universe observer prescription of Harlow, Usatyuk and Zhao, two perfectly distinct matter preparations acquire random norms and a random overlap; in the free-worldline topological model, the probability of confusing them after normalising both in the same realisation follows a classical correlation law in each gravitational sector, and the unchanged encoding keeps every state of a growing prescribed matter space distinct exactly when its dimension is small compared with both the sector size and one over the largest observer weight, so observers with the same purity can have different worst-case errors",
+  "abstract": "Harlow, Usatyuk and Zhao (HUZ) propose that an observer in a closed universe can recover a quantum description of matter by keeping a copy of its classical record when computing inner products. Two perfectly distinguishable matter preparations with real amplitudes then acquire random lengths and a random overlap, and HUZ left the probability of confusing them after normalising both states in the same realisation unevaluated. This candidate evaluates it by summing surfaces with any number of handles under HUZ's rules for noninteracting particle paths, conditional on nonzero preparation norms. The amplitudes are the known Peng–Tian–Yu Poisson mixture of Gaussian-product (doubleton) ensembles, with Poisson mean λ = 1/[x(1−x)] and x = exp(−2S₀). For r equally weighted observer records and sector size n, the squared overlap follows a classical correlation distribution whose law is symmetric in r and n; summed over sectors it has an atom at one, and its residual mean as r grows is the conditional mean of 1/N, about 0.3296264 at the smallest allowed mean λ = 4, whereas weighting realisations by their norms gives 0.2. For a prescribed matter space of dimension k → ∞, chosen independently of the amplitudes, the encoding preserves every state uniformly if and only if k/n → 0 and k times the largest observer weight → 0, with an analogous criterion for Hermitian observer densities as a mathematical extension. Observers with the same purity can therefore have different uniform errors (limits 0 and 1/9 in an exact construction), and finitely many heavy weights give the explicit limiting worst squared overlap [C/(2+C)]². With h² taken outside, the connected four-boundary coefficient is x(1−x) under the stated surface rules, a discrepancy with the printed HUZ coefficient x(1+x) confined to the genus factor. Scope: a free-worldline topological model with independent real Gaussian amplitudes and deterministic weights; the fixed encoding, not optimised observer operations; the thermal example assumes a joint Gaussian probe law; no universal limit on observers in interacting quantum gravity. Eight Python programs check finite cases with explicit gates active under python -O. AI-assisted, unrefereed candidate; no external peer review, independent reproduction or formal verification is claimed.",
+  "datePublished": "2026-12-03",
+  "version": "0.1.0-candidate",
+  "authors": [
+    "Anonymous"
+  ],
+  "status": "unrefereed-candidate",
+  "math": true,
+  "keywords": [
+    "closed universes",
+    "observers in quantum gravity",
+    "baby universes",
+    "topological gravity",
+    "random matrices",
+    "correlation coefficient",
+    "Wishart concentration",
+    "mathematical physics"
+  ],
+  "repoUrl": "https://github.com/ipitchford/observer-rule-closed-universes",
+  "releaseUrl": "https://github.com/ipitchford/observer-rule-closed-universes/releases/tag/v0.1.0-candidate",
+  "pdfUrl": "https://github.com/ipitchford/observer-rule-closed-universes/releases/download/v0.1.0-candidate/observer-rule-closed-universes-0.1.0-candidate.pdf",
+  "doi": "10.5281/zenodo.24763828",
+  "conceptDoi": "10.5281/zenodo.24763827",
+  "zenodoUrl": "https://zenodo.org/records/24763828",
+  "citeText": "Anonymous (2026). Normalised observer overlaps in a closed-universe model. Version 0.1.0-candidate. Evidence Press. https://doi.org/10.5281/zenodo.24763828",
+  "evidence": "A 15-page paper with a context-first introduction, written proofs, one figure, a table of representative checks, a section on verification and physical scope, and an AI-use statement. Eight Python programs run by a sequential driver (run_checks.py) check finite cases: verify_four_boundary.py (exact enumeration of labelled four-boundary partitions and a symbolic genus sum: connected series 1, 1, 1, … against the printed 1, 3, 5, …), verify_surface_and_thermal.py (exact repeated-label surface moments through eight boundaries and a direct thermal trace), verify_observer_overlap.py (direct integration of the sector density, exchanged means and 7 × 70,000 Monte Carlo draws), verify_analytic_benchmarks.py (log 2, 2(1 − log 2), the floor 0.3296264 at λ = 4, the norm-weighted 1/5, Catalan's constant and the same-purity residual 0), verify_general_observer.py (three-variable quadrature for Hermitian observer densities; baseline 5 × 120,000 draws and a 5 × 1,000,000-draw validation with a four-standard-error gate), verify_observer_purity.py (reference-purity moments, 6 × 50,000 draws), verify_capacity.py (same-purity simulations, median worst probability 0.0150 flat against 0.1129 heavy at k = 256) and verify_finite_spikes.py (finite-heavy-weight samples and extremal-angle witnesses). Every check raises explicitly, also under python -O; 2,728 checks per suite. Quadrature and Monte Carlo values are floating-point evidence, not interval-certified. A clean release replay under CPython 3.11.14 reproduced all nine generated outputs byte for byte in normal and optimised mode, and deliberately wrong four-boundary and Hermitian values were rejected; GitHub Actions on Linux (CPython 3.11) reruns both suites and compares floats within a relative tolerance of 1e-9.",
+  "statusDetail": "Unrefereed AI-assisted mathematical-physics candidate with written proofs, exact finite checks, numerical integration and seeded simulation. Internal AI-assisted review led by Codex (gpt-6-astra): a same-model five-role review panel, one revision round with a bounded extension (Proposition 3), two further same-model proof checks and a clean replay; a cross-model proof audit by Claude, recorded as AI-assisted adversarial review, found no blocking issue and its requested actions were applied without changing any theorem. External specialist review, independent reproduction and formal verification have not been established.",
+  "pageStructureVersion": "2.0",
+  "pageStructureVariant": "canonical-theorem",
+  "pageStructureWaivers": [],
+  "recordMaturity": "current",
+  "grandfatheredAtSchemaVersion": null,
+  "metadataProvenance": "Prepared from the final manuscript (15 pages, with the release DOI), its scripts and recorded outputs, the claim-to-evidence binding and the frozen release archive. The versioned GitHub and Zenodo research archives were checked against the frozen release assets on 2 December 2026.",
+  "keyResults": [
+    "Representation (Section 2, proof): summing surfaces with any number of handles under HUZ's free-worldline rules, conditional on nonzero preparation norms, gives amplitudes Z = √x AB with independent standard real Gaussian factors and a Poisson intermediate dimension N of mean λ = 1/[x(1−x)] conditioned on N > 0, the known Peng–Tian–Yu doubleton ensemble.",
+    "Theorem 1 (proof): for r ≥ 2 equally weighted records and sector size n ≥ 2, the normalised squared overlap Q has an explicit beta-hypergeometric density, the classical correlation-coefficient law, with complementary moments given by a 3F2 series and a law symmetric under r ↔ n; F(2,2) = log 2 and F(2,3) = 2(1 − log 2).",
+    "Section 4 (proof): the sector mixture has an atom at Q = 1 of size λ/(e^λ − 1); the large-observer mean floor is L(λ) = E(1/N | N > 0), about 0.3296264 at λ = 4, a lower bound for every real spectrum and Hermitian record density; sampling in proportion to the norms instead gives the flat-observer limit 1/(λ + 1), 0.2 at λ = 4.",
+    "Theorem 2 (proof): for a prescribed k-dimensional matter space with k → ∞ and deterministic weights, ‖K − I‖ → 0 in probability, injectivity with vanishing worst overlap of orthogonal rays, and the pair of conditions k/n → 0 and k·max p → 0 are equivalent; under Poisson mixing k/n becomes k/λ, and Hermitian densities obey the analogue with k‖Ω‖ → 0.",
+    "Same purity and Proposition 3 (proof): two observers with identical purity h⁻² have limiting worst squared overlap 0 and 1/9; finitely many heavy weights with k p_j → c_j and k w_l → d_l give top eigenvalues 1 + c_j and 1 + d_l and worst squared overlap [C/(2+C)]², for example 9/49.",
+    "Four-boundary comparison (Section 2, exact enumeration and proof): with h² taken outside, the connected coefficient is x(1−x) under the stated surface rules, against the printed HUZ x(1+x); the label and pairing multiplicities agree, so the discrepancy is confined to the genus factor and leaves the leading x term of HUZ Eq. (4.12) intact.",
+    "Scope: free-worldline topological model with independent real Gaussian amplitudes; the fixed encoding, not optimised observer operations; the Hermitian treatment is a mathematical extension; the thermal example assumes a joint Gaussian probe law; no universal limit on observers in interacting quantum gravity."
+  ],
+  "provenance": {
+    "aiGenerated": true,
+    "aiAssisted": true,
+    "generatedBy": [
+      "AI-assisted mathematical research led by Codex (gpt-6-astra)",
+      "AI-assisted internal review (a same-model Codex review panel and proof checks; a cross-model proof audit by Claude recorded as AI-assisted adversarial review)",
+      "Claude Code: publication packaging and release"
+    ],
+    "humanRole": "Publication authority only; no human research contribution inferred.",
+    "reviewStatus": "Internal AI-assisted review, not external peer review."
+  },
+  "assurance": {
+    "availability": {
+      "state": "passed",
+      "note": "The versioned research package and paper are publicly archived on GitHub and Zenodo. Provider asset parity was checked against frozen local files by full download; availability does not establish correctness or peer review."
+    },
+    "internalReplay": {
+      "state": "passed",
+      "note": "All eight programs were rerun from a fresh copy before release in normal and optimised mode under CPython 3.11.14 with numpy 2.4.6, scipy 1.17.1, matplotlib 3.11.2, mpmath 1.3.0 and sympy 1.14.0; each suite enforced 2,728 checks and all nine generated outputs matched the shipped files byte for byte. Deliberately wrong four-boundary and Hermitian values were rejected in both modes. GitHub Actions on Linux (CPython 3.11) reruns both suites and compares floats within a relative tolerance of 1e-9."
+    },
+    "independentRerun": {
+      "state": "not-assessed",
+      "note": "No unaffiliated rerun has been established."
+    },
+    "independentReimplementation": {
+      "state": "not-assessed",
+      "note": "No unaffiliated reimplementation has been established; the separately implemented four-boundary enumeration and the cross-model audit's own derivations and simulations are internal."
+    },
+    "formalVerification": {
+      "state": "not-assessed",
+      "note": "No proof-assistant formalisation of these results."
+    },
+    "specialistReview": {
+      "state": "not-assessed",
+      "note": "AI-assisted internal review and AI-assisted adversarial review are not external specialist review."
+    },
+    "editorialPeerReview": {
+      "state": "not-assessed",
+      "note": "No external editorial peer review."
+    },
+    "dataEnvironmentReproducibility": {
+      "state": "passed",
+      "note": "The programs need Python 3.11 with numpy 2.4.6, scipy 1.17.1, matplotlib 3.11.2, mpmath 1.3.0 and sympy 1.14.0 (requirements.txt); the driver runs one program at a time with one numerical thread, in about half a minute. Local replay used CPython 3.11.14 on macOS; CI ran on Linux with CPython 3.11. Not a locked container."
+    }
+  },
+  "relatedWorks": [
+    {
+      "citation": "Harlow, Usatyuk and Zhao (2026), Quantum mechanics and observers for gravity in a closed universe. Journal of High Energy Physics 2026(2), 108. The record-copy observer prescription, the topological model and the unnormalised moments; the normalised mean evaluated here.",
+      "url": "https://doi.org/10.1007/JHEP02(2026)108"
+    },
+    {
+      "citation": "Akers, Bueller, DeWolfe, Higginbotham, Reinking and Rodriguez (2025), On observers in holographic maps. Journal of High Energy Physics 2025(5), 201. Compares record-copy and observer-worldline rules.",
+      "url": "https://doi.org/10.1007/JHEP05(2025)201"
+    },
+    {
+      "citation": "Higginbotham (2026), Helping observers in closed universes reach their full potential. Journal of High Energy Physics 2026(3), 183. Improved reconstruction operators beyond the fixed encoding.",
+      "url": "https://doi.org/10.1007/JHEP03(2026)183"
+    },
+    {
+      "citation": "Usatyuk, Wang and Zhao (2024), Closed universes in two dimensional gravity. SciPost Physics 17, 051. The same Poisson parameter in a single-matter model.",
+      "url": "https://doi.org/10.21468/SciPostPhys.17.2.051"
+    },
+    {
+      "citation": "Kang and Oh (2024), Spherical random projection. Journal of the Royal Statistical Society Series B 86, 1364–1382. The beta law of the squared cosine of two random directions.",
+      "url": "https://doi.org/10.1093/jrsssb/qkae035"
+    },
+    {
+      "citation": "Letac and Piccioni (2012), Random continued fractions with beta-hypergeometric distribution. Annals of Probability 40, 1105–1134. The beta-hypergeometric family.",
+      "url": "https://doi.org/10.1214/10-AOP642"
+    },
+    {
+      "citation": "Ly, Marsman and Wagenmakers (2018), Analytic posteriors for Pearson's correlation coefficient. Statistica Neerlandica 72, 4–13. The classical correlation law specialised in Theorem 1.",
+      "url": "https://doi.org/10.1111/stan.12111"
+    },
+    {
+      "citation": "Ipsen and Kieburg (2014), Weak commutation relations and eigenvalue statistics for products of rectangular random matrices. Physical Review E 89, 032106.",
+      "url": "https://doi.org/10.1103/PhysRevE.89.032106"
+    },
+    {
+      "citation": "Dürre, Tyler and Vogel (2016), On the eigenvalues of the spatial sign covariance matrix in more than two dimensions. Statistics & Probability Letters 111, 80–85. The spatial-sign integral for general observer spectra.",
+      "url": "https://doi.org/10.1016/j.spl.2016.01.009"
+    },
+    {
+      "citation": "Cui, Zhang and Liu (2019), Covariance matrix estimation from linearly-correlated Gaussian samples. IEEE Transactions on Signal Processing. Compound-Wishart concentration.",
+      "url": "https://doi.org/10.1109/TSP.2019.2903019"
+    },
+    {
+      "citation": "Jafferis et al. (2023), Matrix models for eigenstate thermalization. Physical Review X 13, 031033. Why an ETH second moment alone does not fix the joint probe law.",
+      "url": "https://doi.org/10.1103/PhysRevX.13.031033"
+    },
+    {
+      "citation": "Smith (1989), On the expectation of a ratio of quadratic forms in normal variables. Journal of Multivariate Analysis 31, 244–257. The quadratic-form ratio method behind the Hermitian integral.",
+      "url": "https://doi.org/10.1016/0047-259X(89)90065-1"
+    },
+    {
+      "citation": "Chiani (2014), Distribution of the largest eigenvalue for real Wishart and Gaussian random matrices and a simple approximation for the Tracy–Widom distribution. Journal of Multivariate Analysis 129, 69–81. The real Wishart eigenvalue density.",
+      "url": "https://doi.org/10.1016/j.jmva.2014.04.002"
+    },
+    {
+      "citation": "Harlow (2026), Observers, α-parameters, and the Hartle–Hawking state. arXiv:2602.03835 (preprint). Adds observer creation and annihilation.",
+      "url": "https://arxiv.org/abs/2602.03835",
+      "pageOnly": true,
+      "pageOnlyReason": "Cited in the manuscript bibliography with an arXiv link and no DOI; linked to its arXiv record."
+    },
+    {
+      "citation": "Peng, Tian and Yu (2021), Baby universes, ensemble averages and factorizations with matters. arXiv:2111.14856. The Poisson mixture of Gaussian-product (doubleton) ensembles.",
+      "url": "https://arxiv.org/abs/2111.14856",
+      "pageOnly": true,
+      "pageOnlyReason": "Cited in the manuscript bibliography with an arXiv link and no DOI; linked to its arXiv record."
+    },
+    {
+      "citation": "Życzkowski, Penson, Nechita and Collins (2011), Generating random density matrices. Journal of Mathematical Physics 52, 062201; arXiv:1010.3570. Random-state interpretation of trace-normalised Gaussian products.",
+      "url": "https://arxiv.org/abs/1010.3570",
+      "pageOnly": true,
+      "pageOnlyReason": "Cited in the manuscript bibliography with an arXiv link and no DOI; linked to its arXiv record."
+    },
+    {
+      "citation": "Lin and Sinnamon (2012), The generalized Wielandt inequality in inner product spaces. Eurasian Mathematical Journal 3, 72–85; arXiv:1201.6294. The sharp angle inequality.",
+      "url": "https://arxiv.org/abs/1201.6294",
+      "pageOnly": true,
+      "pageOnlyReason": "Cited in the manuscript bibliography with an arXiv link and no DOI; linked to its arXiv record."
+    },
+    {
+      "citation": "Benaych-Georges and Nadakuditi (2011), The eigenvalues and eigenvectors of finite, low rank perturbations of large random matrices. Advances in Mathematics 227, 494–521; arXiv:0910.2120. Broader finite-rank perturbation results.",
+      "url": "https://arxiv.org/abs/0910.2120",
+      "pageOnly": true,
+      "pageOnlyReason": "Cited in the manuscript bibliography with an arXiv link and no DOI; linked to its arXiv record."
+    }
+  ],
+  "operatingModel": {
+    "version": "1.0",
+    "workId": "ep-work:observer-rule-closed-universes",
+    "attemptIds": [
+      "ep-attempt:observer-rule-closed-universes-publication"
+    ],
+    "aims": [
+      "science"
+    ],
+    "artifactRoles": [
+      "research-output",
+      "communication"
+    ],
+    "lineageId": null,
+    "accelerationPrimitives": [
+      "adversarial-controls",
+      "assurance-vector",
+      "agent-readable-research-object"
+    ],
+    "decisionObject": {
+      "type": "other",
+      "description": "Decide what probability of confusing two distinct matter preparations the closed-universe observer prescription gives after normalisation, and when its fixed encoding preserves a whole growing matter space.",
+      "scope": "The free-worldline orientable topological model with independent real Gaussian amplitudes, deterministic observer weights and a matter space chosen independently of the amplitudes; the fixed encoding, not optimised observer operations; Hermitian densities as a mathematical extension."
+    },
+    "bottleneckTargeted": [
+      "assurance",
+      "publication"
+    ],
+    "semanticBridge": {
+      "state": "explicit",
+      "description": "The introduction states which probability the observer needs, why the averaging convention matters, what was known and what is new, with a roadmap and section openings; AI_INDEX.md maps each claim to its proof location and program.",
+      "remainingRisks": [
+        "The proofs have been checked by AI-assisted reading only.",
+        "The four-boundary discrepancy with the printed HUZ coefficient has not been confirmed by the original authors.",
+        "Quadrature and Monte Carlo values are floating-point evidence, not interval-certified."
+      ]
+    },
+    "humanJudgmentGates": [
+      "Publication is authorised; scientific endorsement is not inferred.",
+      "External specialist review and independent reproduction remain open."
+    ],
+    "parentLinks": [
+      {
+        "relation": "extends-result",
+        "workId": null,
+        "legacyReleaseSlug": null,
+        "externalUrl": "https://doi.org/10.1007/JHEP02(2026)108",
+        "inheritedClaim": "Harlow, Usatyuk and Zhao's record-copy observer prescription, its orientable topological model with free worldlines, and their unnormalised moments, which identify the normalised mean evaluated here.",
+        "inheritedAssuranceCeiling": "Peer-reviewed journal results; the evaluation and uniform criterion here remain an unrefereed candidate."
+      }
+    ],
+    "assuranceTarget": {
+      "dimensions": [
+        "specialistReview",
+        "independentRerun",
+        "formalVerification",
+        "priorityAssessment"
+      ],
+      "nextAction": "Have a specialist in closed-universe observer prescriptions check the four-boundary comparison and the proofs of Theorem 2 and Proposition 3, and rerun the programs.",
+      "claimCeiling": "Written proofs with exact finite checks, numerical integration and seeded simulation; internal verification is not external assurance."
+    },
+    "impactClaims": [
+      {
+        "id": "observer-rule-closed-universes-no-impact",
+        "aim": "science",
+        "outcome": "An openly inspectable evaluation of normalised observer overlaps and a uniform preservation criterion with replayable checks.",
+        "setting": "AI-assisted research in mathematical physics",
+        "status": "NO_IMPACT_EVIDENCE",
+        "designClass": "none",
+        "comparator": "None registered.",
+        "estimand": "No research-speed or scientific-impact effect is estimated.",
+        "evidenceRefs": [],
+        "registeredDesignRef": null,
+        "independentAssessment": null
+      }
+    ]
+  }
+}

@@ -1,0 +1,215 @@
+{
+  "slug": "flux-casimir-three-dimensional-instability",
+  "title": "Instability of three-dimensional de Sitter candidates supported by flux and Casimir energy",
+  "subtitle": "Mixed scalar and shape variations exclude minima in three specified leading-order compactification sectors",
+  "shortTitle": "When stabilising the volume leaves an unstable shape",
+  "oneLine": "Flux and Casimir energy can balance the size of a compact internal space, but in three specified leading-order sectors with three large spacetime dimensions no balance is a stable de Sitter vacuum: a mixed change of radius and coupling, the type II form equations, or a combined change of size and shape on the eight-torus (lightest mass squared at most about −6.16 in Hubble units) rules it out, while a conditional estimate puts the eight-torus candidates at only a few reduced Planck lengths per cycle (about 4.3 to 5.7) and no effective-theory control is claimed",
+  "abstract": "A massless field on a compact internal space can supply negative Casimir energy, and its competition with positive flux energy can stabilise the overall volume of a compactification. A stable de Sitter vacuum also needs every other scalar direction, including changes of shape and coupling, to resist perturbations. Valeixo Bento and Montero ruled out such minima in their flux–Casimir models with more than three large spacetime dimensions and left several three-dimensional cases open. This candidate excludes metastable de Sitter vacua in three specified sectors, at the order that keeps the two-derivative flux action and the free-field Casimir potential. For ungauged half-maximal parent theories in dimensions 7 to 10, a mixed radius–dilaton variation gives m_min²/H² ≤ −120/(D+6), even though both separate directions curve upwards; the bound is approached in a limit of the coefficients and attained at finite coefficients only for D = 9. For type IIA and IIB direct products on an unwarped flat seven-manifold with constant dilaton and harmonic flux, the Ramond–Ramond form equations force zero external curvature whenever the external Neveu–Schwarz three-form is nonzero; the zero-electric branch has the known dilaton instability, and a sufficient flux-to-spectral-gap condition extends the electric-branch argument to spatially varying fluxes. For eleven-dimensional supergravity on a flat eight-torus with an ordinary spin structure, the electric flux selects a transverse seven-plane; the trace over its 27 shape directions and a mixed size–shape variation give m_min²/H² ≤ −κ*, with κ* = 5098/385 − 6√24950409/4235 and 6.16476254 < κ* < 6.16476255. A conditional estimate for a cubic torus with unit magnetic flux and antiperiodic fermions puts the cycle lengths at about 4.3 to 5.7 reduced eleven-dimensional Planck lengths, only a few per cycle; it is not a constructed solution and does not by itself show that corrections are large. No effective-theory control is claimed, omitted corrections are not bounded, and flat quotients with holonomy, warping, localised sources and the four-dimensional question lie outside the scope. Three exact SymPy programs check the algebra and fail under python -O on any mismatch. AI-assisted, unrefereed candidate; no external peer review, independent reproduction or formal verification is claimed.",
+  "datePublished": "2026-12-03",
+  "version": "0.1.0-candidate",
+  "authors": [
+    "Anonymous"
+  ],
+  "status": "unrefereed-candidate",
+  "math": true,
+  "keywords": [
+    "de Sitter vacua",
+    "flux compactification",
+    "Casimir energy",
+    "moduli stability",
+    "Riemann-flat manifolds",
+    "eleven-dimensional supergravity",
+    "swampland",
+    "mathematical physics"
+  ],
+  "repoUrl": "https://github.com/ipitchford/flux-casimir-three-dimensional-instability",
+  "releaseUrl": "https://github.com/ipitchford/flux-casimir-three-dimensional-instability/releases/tag/v0.1.0-candidate",
+  "pdfUrl": "https://github.com/ipitchford/flux-casimir-three-dimensional-instability/releases/download/v0.1.0-candidate/flux-casimir-three-dimensional-instability-0.1.0-candidate.pdf",
+  "doi": "10.5281/zenodo.24763969",
+  "conceptDoi": "10.5281/zenodo.24763968",
+  "zenodoUrl": "https://zenodo.org/records/24763969",
+  "citeText": "Anonymous (2026). Instability of three-dimensional de Sitter candidates supported by flux and Casimir energy. Version 0.1.0-candidate. Evidence Press. https://doi.org/10.5281/zenodo.24763969",
+  "evidence": "A 10-page paper with a context-first introduction, a scope table, written proofs of three theorems, a figure of the eight-torus bounds, a conditional scale estimate (Section 4.1) and a verification paragraph. Three exact SymPy programs: verify_main.py (half-maximal weights, mixed Hessian, determinant and correction identity; Lorentzian exterior/Hodge tests on 175 nonzero flux pairs; the bounds −120/13, −60/7, −8, −15/2; the r = 4/5 comparison), verify_transverse.py (the exterior-cube coefficient 216/7 on all 630 basis and polarisation tests and the winding transverse trace at four rational directions) and verify_extension.py (the mixed winding derivative 1600 − 902t + 143t², the crossing polynomial and the rational enclosures 0.71737880 < r* < 0.71737882 and 6.16476254 < κ* < 6.16476255). None relies on assert; each exits non-zero on a failed check, also under python -O, and one negative control per checker makes it fail. The programs check algebra and finite examples; they do not perform the physical reductions, evaluate the infinite Casimir sum or search for vacua. A clean release replay under CPython 3.12.11 reproduced every shipped output byte for byte; GitHub CI on Linux (CPython 3.12) reruns the three programs, the comparison and the negative controls.",
+  "statusDetail": "Unrefereed AI-assisted mathematical-physics candidate with written proofs and exact algebraic checks. Internal AI-assisted review: Codex (gpt-6-astra) led the research, a combined five-role review by the same model, one revision with a bounded extension (the eight-torus bound sharpened from −4 to −κ*), a targeted same-model follow-up and a local replay; Claude then carried out a cross-model proof audit, recorded as AI-assisted adversarial review, and found no blocking issue. Two later additions, the Section 4.1 scale estimate and the Theorem 1 attainment wording, had local checks and a same-context readback, not a second Claude audit. External specialist review, independent reproduction and formal verification have not been established.",
+  "pageStructureVersion": "2.0",
+  "pageStructureVariant": "canonical-theorem",
+  "pageStructureWaivers": [],
+  "recordMaturity": "current",
+  "grandfatheredAtSchemaVersion": null,
+  "metadataProvenance": "Prepared from the final manuscript (10 pages, with the release DOI), its scripts and recorded outputs, the claim-to-evidence binding and the frozen release archive. The versioned GitHub and Zenodo research archives were checked against the frozen release assets on 3 December 2026.",
+  "keyResults": [
+    "Theorem 1 (proof): for ungauged half-maximal parent theories in dimensions D = 7, 8, 9, 10, with the radius and dilaton surviving and the stated four-term potential, every positive critical point has m_min²/H² ≤ −120/(D+6) (−120/13, −60/7, −8, −15/2), from the mixed direction 3∂x − 2∂y on which L²V = −480V; both separate directions curve upwards; the bound is approached as A/B → ∞ and attained at finite coefficients only for D = 9.",
+    "Theorem 2 (proof): for type IIA or IIB direct products with constant dilaton and harmonic flux, a nonzero external Neveu–Schwarz three-form gives R₃ = −⟨R₇⟩, so a flat internal space forces zero external curvature; the zero-electric branch has m_min²/H² ≤ −6 (the known branch of Parameswaran and Serra); a sufficient flux-to-spectral-gap condition extends the electric-branch argument to spatially varying fluxes on unwarped flat products with constant dilaton.",
+    "Theorem 3 (proof): for eleven-dimensional supergravity on a flat eight-torus with an ordinary spin structure and harmonic flux, every positive critical point obeying the four-form equation has m_min²/H² ≤ −κ* < −6, with κ* = 5098/385 − 6√24950409/4235 and 6.16476254 < κ* < 6.16476255, from the 27 transverse shape directions and a mixed size–shape direction crossing at r* ≈ 0.717379; κ* is optimal only for the two bounds used.",
+    "Comparison (proof): at r = 4/5 the full-torus shape trace and the radial test both miss the instability, while the transverse trace is at most −50714A/5775.",
+    "Section 4.1 (conditional numerical estimate): for a cubic torus with unit magnetic flux and antiperiodic fermions on all eight cycles, the radius balance gives cycle lengths of about 4.3 to 5.7 reduced eleven-dimensional Planck lengths, only a few per cycle, decreasing with more flux; not a constructed critical point, and not a proof that corrections are large.",
+    "Scope: the displayed leading potentials only; no effective-theory control is claimed; omitted corrections are not bounded; flat eight-dimensional quotients with holonomy, warping, localised sources and the four-dimensional de Sitter question are outside the scope."
+  ],
+  "provenance": {
+    "aiGenerated": true,
+    "aiAssisted": true,
+    "generatedBy": [
+      "AI-assisted mathematical research led by Codex (gpt-6-astra)",
+      "AI-assisted internal review (a same-model five-role review and follow-up by Codex gpt-6-astra; a cross-model proof audit by Claude, recorded as AI-assisted adversarial review)",
+      "Claude Code: publication packaging and release"
+    ],
+    "humanRole": "Publication authority only; no human research contribution inferred.",
+    "reviewStatus": "Internal AI-assisted review, not external peer review."
+  },
+  "assurance": {
+    "availability": {
+      "state": "passed",
+      "note": "The versioned research package and paper are publicly archived on GitHub and Zenodo. Provider asset parity was checked against frozen local files by full download; availability does not establish correctness or peer review."
+    },
+    "internalReplay": {
+      "state": "passed",
+      "note": "All three programs were rerun from a fresh copy before release in optimised mode under CPython 3.12.11 with SymPy 1.14.0; every output matched the shipped files byte for byte. Three negative controls (weight 24 to 25, coefficient 216/7 to 217/7, coefficient 1600 to 1601) make the checkers fail. GitHub CI on Linux (CPython 3.12) reruns the programs, the comparison and the negative controls."
+    },
+    "independentRerun": {
+      "state": "not-assessed",
+      "note": "No unaffiliated rerun has been established."
+    },
+    "independentReimplementation": {
+      "state": "not-assessed",
+      "note": "No unaffiliated reimplementation has been established; the cross-model audit's independent recomputation is internal."
+    },
+    "formalVerification": {
+      "state": "not-assessed",
+      "note": "No proof-assistant formalisation of these results."
+    },
+    "specialistReview": {
+      "state": "not-assessed",
+      "note": "AI-assisted internal review and AI-assisted adversarial review are not external specialist review."
+    },
+    "editorialPeerReview": {
+      "state": "not-assessed",
+      "note": "No external editorial peer review."
+    },
+    "dataEnvironmentReproducibility": {
+      "state": "passed",
+      "note": "The checkers need Python 3.12 or later with SymPy 1.14.0 (requirements.txt); the illustrative figure needs numpy and matplotlib 3.10.0 (requirements-plot.txt). Local replay used CPython 3.12.11 on macOS; CI ran on Linux with CPython 3.12. Not a locked container."
+    }
+  },
+  "relatedWorks": [
+    {
+      "citation": "Valeixo Bento and Montero (2026), de Sitter no-go's for Riemann-flat manifolds and a link to semidefinite optimisation. Journal of High Energy Physics 2026(4), 097. Rules out minima with more than three external dimensions and leaves the three-dimensional cases and an eight-torus feasibility region open.",
+      "url": "https://doi.org/10.1007/JHEP04(2026)097"
+    },
+    {
+      "citation": "Valeixo Bento and Montero (2026), An M-theory dS maximum from Casimir energies on Riemann-flat manifolds. Journal of High Energy Physics 2026(1), 099. The massless Casimir energy on general Riemann-flat manifolds and the conventions behind the scale estimate (corrected version arXiv:2507.02037v3).",
+      "url": "https://doi.org/10.1007/JHEP01(2026)099"
+    },
+    {
+      "citation": "Valeixo Bento and Montero (2026), Erratum to: An M-theory dS maximum from Casimir energies on Riemann-flat manifolds. Journal of High Energy Physics 2026(7), 191.",
+      "url": "https://doi.org/10.1007/JHEP07(2026)191"
+    },
+    {
+      "citation": "Aparici, Basile and Risso (2026), Instabilities in scale-separated Casimir vacua. Journal of High Energy Physics 2026(4), 018. Numerical shape instabilities in anti-de Sitter Casimir vacua.",
+      "url": "https://doi.org/10.1007/JHEP04(2026)018"
+    },
+    {
+      "citation": "Hohm, Sen and Zwiebach (2015), Heterotic effective action and duality symmetries revisited. Journal of High Energy Physics 2015(2), 079. The ungauged half-maximal action used for Theorem 1.",
+      "url": "https://doi.org/10.1007/JHEP02(2015)079"
+    },
+    {
+      "citation": "Parameswaran and Serra (2024), On (A)dS solutions from Scherk–Schwarz orbifolds. Journal of High Energy Physics 2024(10), 039. The type II field equations and trace, and the known zero-electric instability.",
+      "url": "https://doi.org/10.1007/JHEP10(2024)039"
+    },
+    {
+      "citation": "Figueroa-O'Farrill and Hustler (2013), Symmetric backgrounds of type IIB supergravity. Classical and Quantum Gravity 30, 045008. Mixed-flux solutions used as a check of the type II algebra.",
+      "url": "https://doi.org/10.1088/0264-9381/30/4/045008"
+    },
+    {
+      "citation": "Aparici, Basile, Valeixo Bento and Montero (2026), Scale-separated AdS vacua on Riemann-flat manifolds. arXiv:2610.27058v1 (preprint). The full torus shape-Laplacian test and the Casimir lattice formula.",
+      "url": "https://arxiv.org/abs/2610.27058",
+      "pageOnly": true,
+      "pageOnlyReason": "Cited in the manuscript bibliography as an arXiv preprint without a DOI; linked to its arXiv record."
+    },
+    {
+      "citation": "Álvarez-García, Basile, Chen and Vafa (2026), Scale-separated quasi-dS and the Swampland. arXiv:2611.10116v1 (preprint). Parametric control of quasi-de Sitter configurations, including shape limits.",
+      "url": "https://arxiv.org/abs/2611.10116",
+      "pageOnly": true,
+      "pageOnlyReason": "Cited in the manuscript bibliography as an arXiv preprint without a DOI; linked to its arXiv record."
+    },
+    {
+      "citation": "Evidence Press (2026), A gradient bound for all Bianchi-compatible fluxes in a rigid type IIA orientifold truncation. A separate de Sitter exclusion in a model with orientifold sources, which the source-free models here do not include.",
+      "url": "https://evidencepress.org/releases/rigid-orientifold-gradient-bound/",
+      "pageOnly": true,
+      "pageOnlyReason": "Related Evidence Press release linked by the page; not cited in the frozen manuscript."
+    },
+    {
+      "citation": "Evidence Press (2026), How should the repeated levels of the de Sitter static-patch spectrum be counted? Concerns the quantum spectrum of three-dimensional de Sitter gravity, not whether flux compactifications give de Sitter vacua.",
+      "url": "https://evidencepress.org/releases/ds3-static-patch-repeated-levels/",
+      "pageOnly": true,
+      "pageOnlyReason": "Related Evidence Press release linked by the page; not cited in the frozen manuscript."
+    }
+  ],
+  "operatingModel": {
+    "version": "1.0",
+    "workId": "ep-work:flux-casimir-three-dimensional-instability",
+    "attemptIds": [
+      "ep-attempt:flux-casimir-three-dimensional-instability-publication"
+    ],
+    "aims": [
+      "science"
+    ],
+    "artifactRoles": [
+      "research-output",
+      "communication"
+    ],
+    "lineageId": null,
+    "accelerationPrimitives": [
+      "adversarial-controls",
+      "assurance-vector",
+      "agent-readable-research-object"
+    ],
+    "decisionObject": {
+      "type": "other",
+      "description": "Decide whether the three-dimensional flux–Casimir de Sitter cases left open by an earlier classification can be metastable in three specified sectors.",
+      "scope": "Two-derivative flux action plus the free massless Casimir term; half-maximal parents in D = 7 to 10, type II on unwarped flat seven-manifolds with harmonic flux or the gap condition, and M-theory on flat T8 with an ordinary spin structure; finite-modulus statements, no effective-theory control, no four-dimensional conclusion."
+    },
+    "bottleneckTargeted": [
+      "assurance",
+      "publication"
+    ],
+    "semanticBridge": {
+      "state": "explicit",
+      "description": "The introduction states the question, what was known and what each proof needs; a scope table lists the ingredients of each sector; Section 4.1 places the eight-torus candidates in Planck units; AI_INDEX.md maps each claim to its proof or check.",
+      "remainingRisks": [
+        "The physical reductions have been checked by AI-assisted reading only; the scripts check algebra and finite examples.",
+        "The Section 4.1 scale estimate and the Theorem 1 attainment wording were added after the cross-model audit and had only local checks and a same-context readback.",
+        "The candidates sit at only a few reduced Planck lengths per cycle; no effective-theory control is claimed."
+      ]
+    },
+    "humanJudgmentGates": [
+      "Publication is authorised; scientific endorsement is not inferred.",
+      "External specialist review and independent reproduction remain open."
+    ],
+    "parentLinks": [],
+    "assuranceTarget": {
+      "dimensions": [
+        "specialistReview",
+        "independentRerun",
+        "formalVerification",
+        "priorityAssessment"
+      ],
+      "nextAction": "Have a specialist in string compactifications check the reductions behind Theorems 1 to 3 and the Section 4.1 estimate, and rerun the programs.",
+      "claimCeiling": "Written proofs with exact algebraic checks in specified leading-order models; internal verification is not external assurance."
+    },
+    "impactClaims": [
+      {
+        "id": "flux-casimir-three-dimensional-instability-no-impact",
+        "aim": "science",
+        "outcome": "An openly inspectable set of instability theorems for three-dimensional flux–Casimir de Sitter candidates with replayable checks.",
+        "setting": "AI-assisted research in mathematical physics",
+        "status": "NO_IMPACT_EVIDENCE",
+        "designClass": "none",
+        "comparator": "None registered.",
+        "estimand": "No research-speed or scientific-impact effect is estimated.",
+        "evidenceRefs": [],
+        "registeredDesignRef": null,
+        "independentAssessment": null
+      }
+    ]
+  }
+}
