@@ -53,9 +53,9 @@ Write $E$ for the time to death or first nonfatal event and $D$ for the time to 
 two-tier death-first rule with patients drawn independently from the two arms. The one quantity the four curves leave
 open is
 
-$$b_a(t)=\Pr(E_a\le t,\ D_a>\tau),\qquad 0\le t\le\tau,$$
+$$b_a(t)=\Pr(E_a\le t,\ D_a>\tau)$$
 
-bounded by $l_a(t)=[F_a(t)-G_a(\tau)]_+$ and $u_a(t)=\inf_{t\le s\le\tau}\{F_a(s)-G_a(s)\}$.
+for $0\le t\le\tau$, bounded by $l_a(t)=[F_a(t)-G_a(\tau)]_+$ and $u_a(t)=\inf_{t\le s\le\tau}\{F_a(s)-G_a(s)\}$.
 
 - **Theorem 1 (sharp death-first comparison).** Over all within-arm joint laws with these marginals, the survivor
   curves $(b_0,b_1)=(l_0,u_1)$ attain the smallest win probability and the largest loss probability together, and
