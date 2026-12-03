@@ -1,0 +1,250 @@
+{
+  "slug": "causal-set-action-fluctuations",
+  "title": "Fluctuations of the two-dimensional causal-set action",
+  "subtitle": "Exact variance coefficients, a smearing threshold and a Gaussian limit",
+  "shortTitle": "How much does the causal-set action fluctuate?",
+  "oneLine": "On a flat two-dimensional causal diamond the variance of the smeared Benincasa–Dowker–Glaser action is asymptotic to [c₁p + T C(p)] log T uniformly in the retention p, which is 104 T log T for the raw action; one sample estimates the mean exactly when T³ log T = o(n²), the action is asymptotically Gaussian at every retention, the bulk coefficient is the same on every curved region of the class, a spacelike face gives a √K law, and the limits are approached slowly; regions with timelike boundaries are not treated",
+  "abstract": "A causal set replaces a spacetime by a random sample of its events and keeps only the information about which events can influence which; its gravitational action is computed by counting small order intervals. On a flat two-dimensional causal diamond the mean of this action tends to a constant, yet on one dense sample the action fluctuates more and more widely, as Benincasa, Dowker and Schmitzer observed in 2011. This candidate determines these fluctuations. Sample the diamond at density ρ, keep each sampled point independently with probability p, and average the action over all such thinnings; let T be the expected number of kept points. The variance of this smeared action is asymptotic, uniformly in 0 < p ≤ 1, to [c₁p + T C(p)] log T, where c₁ = (26 − 32 log 2)/3 and C(p) = r²[12/(1 − r)⁵ + 16/(1 − r)] with r = p/2. For the unsmeared action (p = 1) this is 104 T log T. A single sample recovers the mean exactly when T³ log T = o(n²), where n is the expected number of sampled points, and the centred and scaled action is asymptotically Gaussian at every retention, with an explicit Wasserstein rate when p stays away from zero. The higher-order coefficients are the same on every curved region in the class studied. On a curved null diamond the first-order coefficient is also unchanged, whereas a spacelike boundary face changes the first-order term to an explicit constant times √K times the proper length of the face. The manuscript also gives the next constant in the first-order term and finite-density values, which show that the limiting law 104 T log T overstates the variance by about 38% at T = 16,384. Regions with timelike boundaries are not treated. AI-assisted, unrefereed candidate; no external peer review or independent external verification is claimed.",
+  "datePublished": "2026-12-03",
+  "version": "0.1.0-candidate",
+  "authors": [
+    "Anonymous"
+  ],
+  "status": "unrefereed-candidate",
+  "math": true,
+  "keywords": [
+    "causal set theory",
+    "Benincasa–Dowker–Glaser action",
+    "quantum gravity",
+    "Poisson process",
+    "chaos expansion",
+    "central limit theorem",
+    "smearing",
+    "variance asymptotics",
+    "mathematical physics"
+  ],
+  "repoUrl": "https://github.com/ipitchford/causal-set-action-fluctuations",
+  "releaseUrl": "https://github.com/ipitchford/causal-set-action-fluctuations/releases/tag/v0.1.0-candidate",
+  "pdfUrl": "https://github.com/ipitchford/causal-set-action-fluctuations/releases/download/v0.1.0-candidate/causal-set-action-fluctuations-0.1.0-candidate.pdf",
+  "doi": "10.5281/zenodo.24770870",
+  "conceptDoi": "10.5281/zenodo.24770869",
+  "zenodoUrl": "https://zenodo.org/records/24770870",
+  "citeText": "Anonymous (2026). Fluctuations of the two-dimensional causal-set action. Version 0.1.0-candidate. Evidence Press. https://doi.org/10.5281/zenodo.24770870",
+  "evidence": "A 28-page paper with a context-first abstract and introduction, written proofs, a scope section and an AI-use statement (Section 15). Ten Python check scripts (NumPy 2.3.5, SciPy 1.17.0, mpmath 1.3.0) and a C++17 sampler test the formulas at finite sizes: the first-projection integrals and the closed form of κ against direct quadrature, the higher-order bulk coefficients d₂ to d₇ in exact arithmetic, finite-density variances by scrambled Sobol quadrature, the spacelike-face constant by Mellin transform and direct spatial integration, the curved examples, the conformal response, exact rational checks of Brightwell's fixed-count mean and the thinning identity, the smeared statistic against the spectral formula, and a direct permutation sample. code/replay.py regenerates every recorded output and tools/compare_checks.py compares under a stated policy; every check exits nonzero on failure, also under python -O. A clean release replay under CPython 3.12.11 reproduced ten outputs byte for byte, one apart from a quadrature column at the 10⁻¹⁴ level, and the platform-dependent permutation sample within its standard error; three altered checks failed. GitHub CI on Linux (CPython 3.12) reruns the replay, the comparison and the negative controls.",
+  "statusDetail": "Unrefereed AI-assisted mathematical candidate with written proofs and numerical checks at finite sizes. Internal review was AI-assisted: Claude carried out a five-role review panel, a re-review after one revision round and the release replay; Codex (gpt-6-astra) carried out an adversarial review of the original and an audit of the new and rewritten proofs. These are AI-assisted checks, not human peer review; external specialist review, independent reproduction and formal verification have not been established.",
+  "pageStructureVersion": "2.0",
+  "pageStructureVariant": "canonical-theorem",
+  "pageStructureWaivers": [],
+  "recordMaturity": "current",
+  "grandfatheredAtSchemaVersion": null,
+  "metadataProvenance": "Prepared from the final manuscript (28 pages, with the release DOI), its scripts and recorded outputs, the claim-to-output binding and the frozen release archive. The versioned GitHub and Zenodo research archives were checked against the frozen release assets by full download on 3 December 2026.",
+  "keyResults": [
+    "Theorem 1 (proof): on a flat causal diamond, uniformly in 0 < p ≤ 1, Var S_{ρ,K} ~ [c₁p + T C(p)] log T with c₁ = (26 − 32 log 2)/3 and C(p) = r²[12/(1 − r)⁵ + 16/(1 − r)], r = p/2; C(1) = 104 and C(p) = 7p² + O(p³); the first projection is H₁(T) = c₁(log T + γ) + κ + O((1 + log T)/T) with κ = (24π² − 331 + 142 log 2 − 48 log² 2)/9 = −2.0849266…; the standardised action converges to N(0, 1).",
+    "Corollary 2 (proof): the smeared action converges to 2 in mean square, or in probability, exactly when p²T log T → 0, that is T³ log T = o(n²); at T = b(n²/log n)^{1/3} it converges in law to N(2, 14b³/3).",
+    "Theorem 3 (proof): on every region of the class (intervals are full coordinate rectangles in one double-null chart; Lipschitz density bounded above and below), Var S_{ρ,K} = pH₁(T) + p²T log T [C(p)/p² + o(1)] uniformly in p, with H₁ = O(√T), and the Gaussian limit holds for every retention sequence.",
+    "Theorem 4 (proof): on a curved null diamond H₁(T) = c₁ log T + O(1); with spacelike faces of total proper length ℓ_sp > 0, H₁(T) ~ (C_△/√2) ℓ_sp √K with C_△ = 3π^{3/2}(369 − 256√2)/(80√2) = 1.0278581364….",
+    "Corollary 5 (proof): the Wasserstein distance between the standardised smeared action and N(0, 1) is at most a constant times log T/√(pT) + (log T)^{3/2}/(p√T), uniformly in p.",
+    "Section 14 (numerical): the bulk coefficients d₂, …, d₇ are 7, 9.5, 12.25, 13.625, 13.375, 11.9375 (exact); the finite-density raw variance is about 75.47 T log T at T = 16,384 and 98.85 T log T at T = 10²⁴, against the limit 104 T log T.",
+    "Scope: two dimensions, Poisson sampling, fixed geometry; regions with timelike boundaries are not treated; the order-T finite-size correction is only numerical and the fixed-count variance is not de-Poissonised."
+  ],
+  "provenance": {
+    "aiGenerated": true,
+    "aiAssisted": true,
+    "generatedBy": [
+      "AI-assisted mathematical research and computation (manuscript Section 15, Data and authorship)",
+      "AI-assisted internal review led by Claude (a five-role review panel, a re-review and the release replay), with a Codex (gpt-6-astra) adversarial review and proof audit",
+      "Claude Code: publication packaging and release"
+    ],
+    "humanRole": "Publication authority only; no human research contribution inferred.",
+    "reviewStatus": "Internal AI-assisted review, not external peer review."
+  },
+  "assurance": {
+    "availability": {
+      "state": "passed",
+      "note": "The versioned research package and paper are publicly archived on GitHub and Zenodo. Provider asset parity was checked against frozen local files by full download; availability does not establish correctness or peer review."
+    },
+    "internalReplay": {
+      "state": "passed",
+      "note": "Every check was rerun from a fresh copy before release in optimised mode under CPython 3.12.11 with NumPy 2.3.5, SciPy 1.17.0 and mpmath 1.3.0 and Apple clang for the C++ sampler. Ten outputs matched the shipped files byte for byte, one differed only in a quadrature column at the 10⁻¹⁴ level, and the platform-dependent permutation sample agreed within its standard error. Three altered checks fail. GitHub CI on Linux (CPython 3.12) reruns the replay, the comparison and the negative controls."
+    },
+    "independentRerun": {
+      "state": "not-assessed",
+      "note": "No unaffiliated rerun has been established."
+    },
+    "independentReimplementation": {
+      "state": "not-assessed",
+      "note": "No unaffiliated reimplementation has been established."
+    },
+    "formalVerification": {
+      "state": "not-assessed",
+      "note": "No proof-assistant formalisation of these results."
+    },
+    "specialistReview": {
+      "state": "not-assessed",
+      "note": "AI-assisted internal review and AI-assisted adversarial review are not external specialist review."
+    },
+    "editorialPeerReview": {
+      "state": "not-assessed",
+      "note": "No external editorial peer review."
+    },
+    "dataEnvironmentReproducibility": {
+      "state": "passed",
+      "note": "The programs need Python 3.12 with NumPy 2.3.5, SciPy 1.17.0, mpmath 1.3.0 and matplotlib 3.10.8 (requirements.txt) and a C++17 compiler. Local replay used CPython 3.12.11 on macOS; CI ran on Linux with CPython 3.12. Exact outputs are compared exactly, floating-point outputs under a declared tolerance, and the permutation sample within its standard error. Not a locked container."
+    }
+  },
+  "relatedWorks": [
+    {
+      "citation": "Benincasa, Dowker and Schmitzer (2011), The random discrete action for two-dimensional spacetime. Classical and Quantum Gravity 28, 105018. Posed the fluctuation question, computed the mean action of a flat diamond and the triangle mean, and reported Brightwell's fixed-count mean.",
+      "url": "https://doi.org/10.1088/0264-9381/28/10/105018"
+    },
+    {
+      "citation": "Benincasa and Dowker (2010), Scalar curvature of a causal set. Physical Review Letters 104, 181301. The interval-counting curvature estimator behind the action.",
+      "url": "https://doi.org/10.1103/PhysRevLett.104.181301"
+    },
+    {
+      "citation": "Moradi, Yazdi and Zilhão (2025), Fluctuations and correlations in causal set theory. Classical and Quantum Gravity 42, 045017. The variance written through correlations of overlapping intervals, with its evaluation left open.",
+      "url": "https://doi.org/10.1088/1361-6382/adacd4"
+    },
+    {
+      "citation": "Dowker, Liu and Lloyd-Jones (2025), Timelike boundary and corner terms in the causal set action. Classical and Quantum Gravity 42(20), 205006. The smeared action used here and its mean boundary and corner terms.",
+      "url": "https://doi.org/10.1088/1361-6382/ae0be5"
+    },
+    {
+      "citation": "Sorkin (2009), Does locality fail at intermediate length scales? In D. Oriti (ed.), Approaches to Quantum Gravity, Cambridge University Press, 26–43. The origin of smearing over a nonlocality scale.",
+      "url": "https://doi.org/10.1017/CBO9780511575549.004"
+    },
+    {
+      "citation": "Aslanbeigi, Saravani and Sorkin (2014), Generalized causal set d'Alembertians. Journal of High Energy Physics 2014(6), 24. Smeared causal-set operators.",
+      "url": "https://doi.org/10.1007/JHEP06(2014)024"
+    },
+    {
+      "citation": "Dowker and Glaser (2013), Causal set d'Alembertians for various dimensions. Classical and Quantum Gravity 30(19), 195016. The operators behind the action in other dimensions.",
+      "url": "https://doi.org/10.1088/0264-9381/30/19/195016"
+    },
+    {
+      "citation": "Buck, Dowker, Jubb and Surya (2015), Boundary terms for causal sets. Classical and Quantum Gravity 32(20), 205004. Boundary terms of the causal-set action.",
+      "url": "https://doi.org/10.1088/0264-9381/32/20/205004"
+    },
+    {
+      "citation": "Surya (2012), Evidence for the continuum in 2D causal set quantum gravity. Classical and Quantum Gravity 29(13), 132001. Numerical study of two-dimensional causal-set actions.",
+      "url": "https://doi.org/10.1088/0264-9381/29/13/132001"
+    },
+    {
+      "citation": "Glaser and Surya (2013), Towards a definition of locality in a manifoldlike causal set. Physical Review D 88(12), 124026. Numerical study of smeared operators.",
+      "url": "https://doi.org/10.1103/PhysRevD.88.124026"
+    },
+    {
+      "citation": "Last and Penrose (2011), Poisson process Fock space representation, chaos expansion and covariance inequalities. Probability Theory and Related Fields 150, 663–690. The Poisson chaos expansion used for the variance.",
+      "url": "https://doi.org/10.1007/s00440-010-0288-5"
+    },
+    {
+      "citation": "Last (2016), Stochastic analysis for Poisson processes. In G. Peccati and M. Reitzner (eds.), Stochastic Analysis for Poisson Point Processes, Springer, 1–36. Poisson chaos tools.",
+      "url": "https://doi.org/10.1007/978-3-319-05233-5_1"
+    },
+    {
+      "citation": "Last, Peccati and Schulte (2016), Normal approximation on Poisson spaces: Mehler's formula, second order Poincaré inequalities and stabilization. Probability Theory and Related Fields 165(3–4), 667–723. The second-order Poincaré inequality behind the Gaussian limit and rate.",
+      "url": "https://doi.org/10.1007/s00440-015-0643-7"
+    },
+    {
+      "citation": "Döbler, Vidotto and Zheng (2018), Fourth moment theorems on the Poisson space in any dimension. Electronic Journal of Probability 23, 36. The fourth-moment theorem used when the bulk term dominates.",
+      "url": "https://doi.org/10.1214/18-EJP168"
+    },
+    {
+      "citation": "Yukich (2015), Surface order scaling in stochastic geometry. Annals of Applied Probability 25, 177–210. Surface-order scaling, as for the spacelike-face law.",
+      "url": "https://doi.org/10.1214/13-AAP992"
+    },
+    {
+      "citation": "Kitaev, Qiu and Xu (2026), Coincidences and growth of boxed mesh patterns. arXiv:2609.13764 (preprint). Means of boxed mesh patterns, the fixed-count counterpart of interval counts.",
+      "url": "https://arxiv.org/abs/2609.13764"
+    },
+    {
+      "citation": "Chen, Pach, Szegedy and Tardos (2009), Delaunay graphs of point sets in the plane with respect to axis-parallel rectangles. Random Structures & Algorithms 34, 11–23. A related variance bound for empty rectangles.",
+      "url": "https://doi.org/10.1002/rsa.20246"
+    },
+    {
+      "citation": "Evidence Press (2026), What the causal set action measures at a spacetime boundary. Version 0.1.0-candidate, Zenodo. Mean boundary and joint terms and the variance upper bound; its open problem on the sharp variance is answered here for regions without timelike boundaries.",
+      "url": "https://doi.org/10.5281/zenodo.24749935"
+    },
+    {
+      "citation": "Evidence Press (2026), How precisely does causal order determine curvature? Version 0.1.0-candidate, Zenodo. The pointwise variance law at a marked event, integrated here.",
+      "url": "https://doi.org/10.5281/zenodo.24750790"
+    }
+  ],
+  "operatingModel": {
+    "version": "1.0",
+    "workId": "ep-work:causal-set-action-fluctuations",
+    "attemptIds": [
+      "ep-attempt:causal-set-action-fluctuations-publication"
+    ],
+    "aims": [
+      "science"
+    ],
+    "artifactRoles": [
+      "research-output",
+      "communication"
+    ],
+    "lineageId": null,
+    "accelerationPrimitives": [
+      "adversarial-controls",
+      "assurance-vector",
+      "agent-readable-research-object"
+    ],
+    "decisionObject": {
+      "type": "other",
+      "description": "Determine the size of the fluctuations of the two-dimensional smeared causal-set action, the sampling and smearing regime in which one sample estimates the mean, and whether the action is asymptotically Gaussian.",
+      "scope": "Poisson sampling with independent thinning of fixed bounded two-dimensional regions whose intervals are full coordinate rectangles in one double-null chart; no timelike boundaries, no fixed-count variance, no higher dimensions."
+    },
+    "bottleneckTargeted": [
+      "assurance",
+      "publication"
+    ],
+    "semanticBridge": {
+      "state": "explicit",
+      "description": "The abstract and introduction state the question, what was known and what is new, with a roadmap; Section 15 interprets the results and states the scope; AI_INDEX.md maps each claim to its proof or check.",
+      "remainingRisks": [
+        "The proofs have been checked by AI-assisted reading only.",
+        "The limits are approached slowly, so finite simulations sit well below the asymptotic law.",
+        "Regions with timelike boundaries are not covered."
+      ]
+    },
+    "humanJudgmentGates": [
+      "Publication is authorised; scientific endorsement is not inferred.",
+      "External specialist review and independent reproduction remain open."
+    ],
+    "parentLinks": [
+      {
+        "relation": "extends-result",
+        "workId": "ep-work:causal-set-action-boundary-joints",
+        "legacyReleaseSlug": null,
+        "externalUrl": null,
+        "inheritedClaim": "The smeared action, its mean boundary and joint terms and the upper bound on its variance, with the sharp variance and a central limit theorem listed as an open problem.",
+        "inheritedAssuranceCeiling": "Unrefereed Evidence Press candidate; the variance law here remains an unrefereed candidate."
+      }
+    ],
+    "assuranceTarget": {
+      "dimensions": [
+        "specialistReview",
+        "independentRerun",
+        "formalVerification",
+        "priorityAssessment"
+      ],
+      "nextAction": "Have a specialist in causal sets or Poisson stochastic analysis check the proofs of Theorems 1, 3 and 4, in particular the high-order moment bounds and the spacelike-face calculation, and rerun the checks.",
+      "claimCeiling": "Written proofs with numerical checks at finite sizes; internal verification is not external assurance."
+    },
+    "impactClaims": [
+      {
+        "id": "causal-set-action-fluctuations-no-impact",
+        "aim": "science",
+        "outcome": "An openly inspectable variance law, recovery threshold and Gaussian limit for the two-dimensional smeared causal-set action, with replayable checks.",
+        "setting": "AI-assisted research in mathematical physics",
+        "status": "NO_IMPACT_EVIDENCE",
+        "designClass": "none",
+        "comparator": "None registered.",
+        "estimand": "No research-speed or scientific-impact effect is estimated.",
+        "evidenceRefs": [],
+        "registeredDesignRef": null,
+        "independentAssessment": null
+      }
+    ]
+  }
+}

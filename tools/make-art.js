@@ -2681,6 +2681,9 @@ palette['lorentzian-graviton-finite-energy-consistency'] = lorentzianSumRuleArt.
 const fluxCubicArt = require('./flux-cubic-art');
 art['flux-cubic-discriminant-de-sitter'] = fluxCubicArt.draw;
 palette['flux-cubic-discriminant-de-sitter'] = fluxCubicArt.colors;
+const causalActionVarianceArt = require('./causal-action-variance-art');
+art['causal-set-action-fluctuations'] = causalActionVarianceArt.draw;
+palette['causal-set-action-fluctuations'] = causalActionVarianceArt.colors;
 const reggeAreasArt = require('./regge-areas-art');
 art['regge-triangle-areas-unique-metric'] = reggeAreasArt.draw;
 palette['regge-triangle-areas-unique-metric'] = reggeAreasArt.colors;
@@ -2784,6 +2787,7 @@ for (const [slug, fn] of Object.entries(art)) {
   if (slug === 'ds3-static-patch-repeated-levels') svg = withDescription(svg, ds3LevelsArt.description);
   if (slug === 'lorentzian-graviton-finite-energy-consistency') svg = withDescription(svg, lorentzianSumRuleArt.description);
   if (slug === 'flux-cubic-discriminant-de-sitter') svg = withDescription(svg, fluxCubicArt.description);
+  if (slug === 'causal-set-action-fluctuations') svg = withDescription(svg, causalActionVarianceArt.description);
   if (slug === 'regge-triangle-areas-unique-metric') svg = withDescription(svg, reggeAreasArt.description);
   if (slug === 'causal-set-growth-percolation-density') svg = withDescription(svg, csgDiamondArt.description);
   if (slug === 'airy-edge-replica-moments') svg = withDescription(svg, airyReplicasArt.description);

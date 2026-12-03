@@ -81,6 +81,15 @@ const savedPalettes = require('./thumbnail-palettes');
 /* One spec per video. `hero` is raw HTML so each release can state its own
    result in its own notation. */
 const SPECS = {
+  'causal-set-action-fluctuations': {
+    palette: 'auto',
+    kicker: ['RESEARCH RELEASE · 3 DECEMBER 2026', 'MATHEMATICAL PHYSICS · CAUSAL SET THEORY'],
+    head: ['Variance ~ 104 T log T', '<em>for the raw causal-set action</em>'],
+    headSize: 58,
+    sub: 'On a flat two-dimensional diamond the limit is approached slowly: about 75.5 T log T at T = 16,384, and 98.85 T log T even at T = 10<sup>24</sup>.',
+    tag: 'UNREFEREED CANDIDATE',
+    hero: require('./causal-action-variance-art').thumbnailHero()
+  },
   'lorentzian-graviton-finite-energy-consistency': {
     palette: 'auto',
     kicker: ['RESEARCH RELEASE · 3 DECEMBER 2026', 'MATHEMATICAL PHYSICS · LORENTZIAN QUANTUM GRAVITY'],
