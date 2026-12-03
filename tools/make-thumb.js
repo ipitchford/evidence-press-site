@@ -81,6 +81,24 @@ const savedPalettes = require('./thumbnail-palettes');
 /* One spec per video. `hero` is raw HTML so each release can state its own
    result in its own notation. */
 const SPECS = {
+  'lorentzian-graviton-finite-energy-consistency': {
+    palette: 'auto',
+    kicker: ['RESEARCH RELEASE · 3 DECEMBER 2026', 'MATHEMATICAL PHYSICS · LORENTZIAN QUANTUM GRAVITY'],
+    head: ['One band overspends', '<em>the positivity budget</em>'],
+    headSize: 56,
+    sub: 'In one printed graviton flow, energies from 1 to 3 Planck masses use more than 1.558 times the inverse absorption that the massless pole allows.',
+    tag: 'UNREFEREED CANDIDATE',
+    hero: require('./lorentzian-sum-rule-art').thumbnailHero()
+  },
+  'flux-cubic-discriminant-de-sitter': {
+    palette: 'auto',
+    kicker: ['RESEARCH RELEASE · 3 DECEMBER 2026', 'MATHEMATICAL PHYSICS · DE SITTER VACUA'],
+    head: ['disc(B) &lt; 0', '<em>or no valley at positive energy</em>'],
+    headSize: 60,
+    sub: 'In the isotropic two-field flux model, a fixed cubic B allows a positive-energy minimum for some A exactly when its discriminant is negative.',
+    tag: 'UNREFEREED CANDIDATE',
+    hero: require('./flux-cubic-art').thumbnailHero()
+  },
   'classical-feedback-gravity-phase-gate': {
     palette: 'auto',
     kicker: ['RESEARCH RELEASE · 3 DECEMBER 2026', 'MATHEMATICAL PHYSICS · QUANTUM GRAVITY TESTS'],

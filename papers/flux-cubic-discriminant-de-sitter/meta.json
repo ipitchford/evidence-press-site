@@ -1,0 +1,259 @@
+{
+  "slug": "flux-cubic-discriminant-de-sitter",
+  "title": "Which flux cubics admit a de Sitter minimum in the isotropic two-field model?",
+  "subtitle": "A discriminant criterion, bulk minima at the reported tadpole values, and the undecided flux patterns of Prieto, Quirant and Shukla",
+  "shortTitle": "A discriminant test for de Sitter minima in a two-field flux model",
+  "oneLine": "In the tree-level isotropic two-field flux model with superpotential A(T) + U B(T), a fixed cubic B admits a positive-energy critical point for some A, and then a strict minimum, exactly when its discriminant is negative; integer fluxes give strict positive minima of the bulk potential at the reported Landau–Ginzburg tadpole values 12 and 20, at string coupling about 1.39 and 0.69 where a known dilaton Kähler correction is not small; and within the two-field model the 29 flux patterns left open by Prieto, Quirant and Shukla split into 16 with minima and 13 whose positive critical points are all saddles; none of these points is shown to be a de Sitter vacuum of string theory",
+  "abstract": "A common test of whether string theory allows a stable universe with positive vacuum energy asks whether the energy landscape produced by fluxes on hidden dimensions has a valley, a local minimum, at positive height. This candidate studies the tree-level four-dimensional N = 1 supergravity model with K = −3 log Im T − 4 log Im U and W = A(T) + U B(T), where A and B are real polynomials of degree at most three. This two-field model is the isotropic bulk sector of type IIB Landau–Ginzburg orientifolds without Kähler moduli and a member of a class of type IIA flux models with non-geometric fluxes. For a fixed cubic B, some choice of A gives a critical point with positive energy if and only if the discriminant of B is negative, and a strict positive minimum then also exists, even with integer coefficients in A; for nonzero fluxes, every critical point with non-negative energy, Minkowski points included, needs a negative discriminant. The proof is a sum-of-squares identity at a critical point moved to (i, i), plus the symmetries of the model. On the integer flux lattice of the bulk model, strict positive minima occur at polynomial flux charges 12 and 20, the reported orientifold tadpole values of the 1⁹ and corrected 2⁶ models, so no D3-branes are needed in the bulk tadpole equation; a lemma shows that the flux pairing used gives imaginary-self-dual flux positive charge. Both minima are stable in the eight real fields of the permutation-symmetric bulk model, but they sit at string coupling g_s ≈ 1.39 and ≈ 0.69 and are highly sensitive to a correction of the dilaton Kähler potential. Within the two-field model, all 29 flux patterns left undecided by Prieto, Quirant and Shukla admit positive critical points, 16 admit strict positive minima, and on the other 13 every critical point with positive energy is a saddle: two by an exact resultant computation and eleven by exact rational sum-of-squares certificates, found by a Codex agent and audited by Claude. None of these points is shown to be a de Sitter vacuum of string theory: the embedding into the full flux lattice, the remaining moduli and the size of corrections are not controlled. Python scripts check every computational claim in exact rational or interval arithmetic and fail under python -O on any mismatch. AI-assisted, unrefereed candidate; no external peer review or independent external verification is claimed.",
+  "datePublished": "2026-12-03",
+  "version": "0.1.0-candidate",
+  "authors": [
+    "Anonymous"
+  ],
+  "status": "unrefereed-candidate",
+  "math": true,
+  "keywords": [
+    "de Sitter vacua",
+    "flux compactification",
+    "Landau–Ginzburg orientifolds",
+    "non-geometric fluxes",
+    "discriminant criterion",
+    "sum-of-squares certificates",
+    "tadpole condition",
+    "swampland",
+    "mathematical physics"
+  ],
+  "repoUrl": "https://github.com/ipitchford/flux-cubic-discriminant-de-sitter",
+  "releaseUrl": "https://github.com/ipitchford/flux-cubic-discriminant-de-sitter/releases/tag/v0.1.0-candidate",
+  "pdfUrl": "https://github.com/ipitchford/flux-cubic-discriminant-de-sitter/releases/download/v0.1.0-candidate/flux-cubic-discriminant-de-sitter-0.1.0-candidate.pdf",
+  "doi": "10.5281/zenodo.24768093",
+  "conceptDoi": "10.5281/zenodo.24768092",
+  "zenodoUrl": "https://zenodo.org/records/24768093",
+  "citeText": "Anonymous (2026). Which flux cubics admit a de Sitter minimum in the isotropic two-field model? Version 0.1.0-candidate. Evidence Press. https://doi.org/10.5281/zenodo.24768093",
+  "evidence": "An eleven-page paper with a context-first abstract and introduction, written proofs, a scope section and an AI-use statement. Python programs check every computational claim with SymPy 1.14.0 and mpmath 1.3.0 in exact rational or interval arithmetic: verify.py (the sum-of-squares identity, the exact witness A = 341T − 377T³, B = 556 + 172T² and its Hessian, an independent F-term evaluation, the 29 contraction-box existence certificates and the 16 minima), charges.py (Table 1, the eight-field mass bounds and the Remark 4 derivatives), one_twist.py (the twisted-field masses), extensions.py (Corollary 2, Lemma 3, rows 1 and 2 of Proposition 6 and the filter count 38,200 of 50,624), and code/saddles/ (the six sum-of-squares certificates for the other eleven rows, checked by a SymPy checker and by a second implementation using only Python fractions). code/run_all.py runs every exact checker, compares each output with the shipped results byte for byte and runs two tamper controls; a seeded floating-point survey is an illustration only. Every check raises an explicit exception, so it also fails under python -O. A clean release replay under CPython 3.12.11 reproduced every output byte for byte, and two altered checkers failed; GitHub CI on Linux (CPython 3.12) reruns the exact checkers, the survey comparison and the negative controls.",
+  "statusDetail": "Unrefereed AI-assisted mathematical candidate with written proofs and exact rational and interval certificates. Internal review was AI-assisted: Claude carried out a five-role review panel, a source check of every attribution against the cited papers, a re-review after one revision round and the release replay; Codex (gpt-6-astra) carried out an adversarial review of the original and an audit of the new and rewritten proofs. The sum-of-squares certificates for eleven of the thirteen saddle-only patterns were found by a Codex agent and independently audited and integrated by Claude, which re-derived the Hessian, the extra equations and the inversion and re-expanded every certificate identity in its own exact arithmetic. These are AI-assisted checks, not human peer review; external specialist review, independent reproduction and formal verification have not been established.",
+  "pageStructureVersion": "2.0",
+  "pageStructureVariant": "canonical-theorem",
+  "pageStructureWaivers": [],
+  "recordMaturity": "current",
+  "grandfatheredAtSchemaVersion": null,
+  "metadataProvenance": "Prepared from the final manuscript (eleven pages, with the release DOI), its scripts and recorded outputs, the claim-to-output binding, the cross-model audit record of the saddle certificates and the frozen release archive. The versioned GitHub and Zenodo research archives were checked against the frozen release assets by full download on 3 December 2026.",
+  "keyResults": [
+    "Theorem 1 (proof with exact check): for a fixed real polynomial B of degree at most three in the model K = −3 log Im T − 4 log Im U, W = A(T) + U B(T), some real A gives a critical point with V > 0 if and only if some real A gives a strict minimum with V > 0 (A may be taken integral), if and only if Δ(B) < 0, that is, B has one real projective root and a non-real conjugate pair; no bound on a flux charge is imposed.",
+    "Corollary 2 (proof): for (A, B) ≠ (0, 0), every critical point with V ≥ 0, Minkowski points included, has Δ(B) < 0; in the frame where the point is (i, i) and the real root of B is at infinity, V < −Δ(B)/(3g²).",
+    "Sections 3 and 4 (exact check): the identity −V − ∂_vV/3 − ∂_sV/9 = (f² − 4eg)/3 + (72a² + 16b² + 8c² + f² + 20g²)/27 at (i, i) with h = 0, and the witness A = 341T − 377T³, B = 556 + 172T², with Δ(B) = −4·556·172³, zero gradient, V = 36,688 and a positive-definite Hessian at (i, i).",
+    "Section 5 (interval certificates): on the integer bulk flux lattice of Bardzell et al., strict positive minima at polynomial flux charges 12 (g_s ≈ 1.394, V ≈ 0.0306) and 20 (g_s ≈ 0.687, V ≈ 0.00215), the reported tadpole values of the 1⁹ and corrected 2⁶ orientifolds, so N_D3 = 0 in the bulk tadpole equation; all eight squared masses of the permutation-symmetric bulk model are bounded below by 0.119 and 0.038.",
+    "Lemma 3 (proof with exact check): with the geometric −log u, every supersymmetric Minkowski point with (A, B) ≠ (0, 0) has N_flux = 4(m² + n²)/3 > 0 in the frame (i, i), so the pairing used gives imaginary-self-dual flux positive charge.",
+    "Proposition 5 (rational certificates): within the two-field model, each of the 29 patterns of Prieto–Quirant–Shukla Table 6 admits a positive critical point, and rows 3, 4, 5, 9, 16, 18 and 20–29 admit strict positive minima.",
+    "Proposition 6 (proof with exact certificates): within the two-field model, on rows 1, 2, 6, 7, 8, 10–15, 17 and 19, with every unlisted coefficient nonzero, every critical point with V > 0 is a saddle; rows 1 and 2 by an exact resultant computation, the other eleven by exact rational sum-of-squares certificates found by a Codex agent and audited by Claude.",
+    "Scope: tree-level isotropic two-field truncation; the integer examples sit at string coupling about 1.39 and 0.69, where a known correction to the dilaton Kähler potential is not small; the embedding in the full flux lattice, the other moduli and further corrections are not controlled; the 13-pattern saddle result holds in the two-field model, not in the general type IIA class; none of these points is shown to be a de Sitter vacuum of string theory."
+  ],
+  "provenance": {
+    "aiGenerated": true,
+    "aiAssisted": true,
+    "generatedBy": [
+      "AI-assisted mathematical research and computation (manuscript Section 8); the eleven sum-of-squares saddle certificates were found by a Codex agent (gpt-6-astra)",
+      "AI-assisted internal review led by Claude (a five-role review panel, a source check, a re-review, an independent audit and integration of the saddle certificates, and the release replay), with a Codex (gpt-6-astra) adversarial review and proof audit",
+      "Claude Code: publication packaging and release"
+    ],
+    "humanRole": "Publication authority only; no human research contribution inferred.",
+    "reviewStatus": "Internal AI-assisted review, not external peer review."
+  },
+  "assurance": {
+    "availability": {
+      "state": "passed",
+      "note": "The versioned research package and paper are publicly archived on GitHub and Zenodo. Provider asset parity was checked against frozen local files by full download; availability does not establish correctness or peer review."
+    },
+    "internalReplay": {
+      "state": "passed",
+      "note": "Every script was rerun from a fresh copy before release in optimised mode under CPython 3.12.11 with SymPy 1.14.0, mpmath 1.3.0 and NumPy 2.3.5; every output, including the floating-point survey, matched the shipped files byte for byte. Two tamper controls of the saddle certificates and two altered checkers (an energy bound and the filter count) fail. GitHub CI on Linux (CPython 3.12) reruns the exact checkers, the survey comparison and the negative controls."
+    },
+    "independentRerun": {
+      "state": "not-assessed",
+      "note": "No unaffiliated rerun has been established."
+    },
+    "independentReimplementation": {
+      "state": "not-assessed",
+      "note": "No unaffiliated reimplementation has been established; the second Fraction-only checker and the cross-model audit re-derivations are internal."
+    },
+    "formalVerification": {
+      "state": "not-assessed",
+      "note": "No proof-assistant formalisation of these results."
+    },
+    "specialistReview": {
+      "state": "not-assessed",
+      "note": "AI-assisted internal review and AI-assisted adversarial review are not external specialist review."
+    },
+    "editorialPeerReview": {
+      "state": "not-assessed",
+      "note": "No external editorial peer review."
+    },
+    "dataEnvironmentReproducibility": {
+      "state": "passed",
+      "note": "The programs need Python 3.12 with SymPy 1.14.0, mpmath 1.3.0 and NumPy 2.3.5 (requirements.txt). Local replay used CPython 3.12.11 on macOS; CI ran on Linux with CPython 3.12. Exact outputs are compared byte for byte; the floating-point survey has a declared tolerance. Not a locked container."
+    }
+  },
+  "relatedWorks": [
+    {
+      "citation": "Prieto, Quirant and Shukla (2024), On the limitations of non-geometric fluxes to realize dS vacua. Journal of High Energy Physics 2024(05), 008. The type IIA class, the projected equations (A.4), the 227 excluded patterns and the 29 undecided patterns of Table 6 decided here.",
+      "url": "https://doi.org/10.1007/JHEP05(2024)008"
+    },
+    {
+      "citation": "Ishiguro and Otsuka (2021), Sharpening the boundaries between flux landscape and swampland by tadpole charge. Journal of High Energy Physics 2021(12), 017. The random search of the 1⁹ Landau–Ginzburg model, which found no stable de Sitter point at charge 12 or below.",
+      "url": "https://doi.org/10.1007/JHEP12(2021)017"
+    },
+    {
+      "citation": "Bardzell, Gonzalo, Rajaguru, Smith and Wrase (2022), Type IIB flux compactifications with h¹,¹ = 0. Journal of High Energy Physics 2022(06), 166. The bulk model, its integer flux map, the charge-30 result and the question about D3-branes.",
+      "url": "https://doi.org/10.1007/JHEP06(2022)166"
+    },
+    {
+      "citation": "Ishiguro, Kai and Otsuka (2024), Stabilization of a twisted modulus on a mirror of rigid Calabi-Yau manifold. Journal of High Energy Physics 2024(10), 060. The twisted-field expansion used for one twisted direction.",
+      "url": "https://doi.org/10.1007/JHEP10(2024)060"
+    },
+    {
+      "citation": "Morros, Walcher and You (2026), Orientifolds of Gepner models without Kähler moduli. arXiv:2606.28511 (preprint). The corrected O3-plane charge 20 of the 2⁶ orientifold.",
+      "url": "https://arxiv.org/abs/2606.28511"
+    },
+    {
+      "citation": "Chen, van de Heisteeg and Vafa (2025), Symmetries and M-theory-like vacua in four dimensions. Journal of High Energy Physics 2025(07), 258. Tadpole values 12 and 20 (arXiv v3), the modular completion of the dilaton Kähler potential and tadpole-saturating de Sitter saddles.",
+      "url": "https://doi.org/10.1007/JHEP07(2025)258"
+    },
+    {
+      "citation": "Kimura (2009), AdS vacua, attractor mechanism and generalized geometries. Journal of High Energy Physics 2009(05), 093. Discriminants of the two superpotential pieces used to classify supersymmetric anti-de Sitter and Minkowski solutions.",
+      "url": "https://doi.org/10.1088/1126-6708/2009/05/093"
+    },
+    {
+      "citation": "Covi, Gómez-Reino, Gross, Louis, Palma and Scrucca (2008), de Sitter vacua in no-scale supergravities and Calabi-Yau string models. Journal of High Energy Physics 2008(06), 057. A different cubic, from Kähler intersection numbers, that diagnoses metastability in no-scale models.",
+      "url": "https://doi.org/10.1088/1126-6708/2008/06/057"
+    },
+    {
+      "citation": "Shukla (2021), Rigid nongeometric orientifolds and the swampland. Physical Review D 103, 086010. Further Bianchi identities imposed on the fluxes by specific orientifolds.",
+      "url": "https://doi.org/10.1103/PhysRevD.103.086010"
+    },
+    {
+      "citation": "Becker, Becker, Vafa and Walcher (2007), Moduli stabilization in non-geometric backgrounds. Nuclear Physics B 770, 1–46. The non-geometric Landau–Ginzburg orientifolds without Kähler moduli.",
+      "url": "https://doi.org/10.1016/j.nuclphysb.2007.01.034"
+    },
+    {
+      "citation": "Giddings, Kachru and Polchinski (2002), Hierarchies from fluxes in string compactifications. Physical Review D 66, 106006. Imaginary-self-dual flux carries the D3-brane sign of charge, used with Lemma 3.",
+      "url": "https://doi.org/10.1103/PhysRevD.66.106006"
+    },
+    {
+      "citation": "Hertzberg, Kachru, Taylor and Tegmark (2007), Inflationary constraints on type IIA string theory. Journal of High Energy Physics 2007(12), 095. The scaling arguments refined by the sum-of-squares identity.",
+      "url": "https://doi.org/10.1088/1126-6708/2007/12/095"
+    },
+    {
+      "citation": "Dibitetto, Guarino and Roest (2011), Charting the landscape of N = 4 flux compactifications. Journal of High Energy Physics 2011(03), 137. Moving a critical point to the origin and solving for fluxes.",
+      "url": "https://doi.org/10.1007/JHEP03(2011)137"
+    },
+    {
+      "citation": "Danielsson and Dibitetto (2013), On the distribution of stable de Sitter vacua. Journal of High Energy Physics 2013(03), 018. The same origin technique applied to searches for stable de Sitter points.",
+      "url": "https://doi.org/10.1007/JHEP03(2013)018"
+    },
+    {
+      "citation": "Blåbäck, Danielsson and Dibitetto (2013), Fully stable dS vacua from generalised fluxes. Journal of High Energy Physics 2013(08), 054. Tachyon-free de Sitter points in a non-isotropic type IIB model with non-geometric fluxes.",
+      "url": "https://doi.org/10.1007/JHEP08(2013)054"
+    },
+    {
+      "citation": "de Carlos, Guarino and Moreno (2010), Flux moduli stabilisation, supergravity algebras and no-go theorems. Journal of High Energy Physics 2010(01), 012. Flux algebras combined with no-go theorems in non-geometric models.",
+      "url": "https://doi.org/10.1007/JHEP01(2010)012"
+    },
+    {
+      "citation": "AbdusSalam, Gao, Leontaris and Shukla (2025), Systematic exploration of the non-geometric flux landscape. The European Physical Journal C 85, 244. The method of Prieto, Quirant and Shukla extended to a fourteen-flux model with its own undecided list.",
+      "url": "https://doi.org/10.1140/epjc/s10052-025-13980-x"
+    },
+    {
+      "citation": "Rajaguru, Sengupta and Wrase (2024), Fully stabilized Minkowski vacua in the 2⁶ Landau-Ginzburg model. Journal of High Energy Physics 2024(10), 095. Minkowski vacua and tadpole constraints in the same Landau–Ginzburg setting.",
+      "url": "https://doi.org/10.1007/JHEP10(2024)095"
+    },
+    {
+      "citation": "Evidence Press (2026), A gradient bound for all Bianchi-compatible fluxes in a rigid type IIA orientifold truncation. A release from the same batch that closes an undecided flux class of Shukla’s rigid orientifold, a related non-geometric flux model, by a slope bound rather than a discriminant.",
+      "url": "https://evidencepress.org/releases/rigid-orientifold-gradient-bound/",
+      "pageOnly": true,
+      "pageOnlyReason": "Related Evidence Press release linked by the page; not cited in the frozen manuscript."
+    },
+    {
+      "citation": "Evidence Press (2026), Instability of three-dimensional de Sitter candidates supported by flux and Casimir energy. Also asks whether a flux model has a stable de Sitter point, in a three-dimensional flux–Casimir setting.",
+      "url": "https://evidencepress.org/releases/flux-casimir-three-dimensional-instability/",
+      "pageOnly": true,
+      "pageOnlyReason": "Related Evidence Press release linked by the page; not cited in the frozen manuscript."
+    }
+  ],
+  "operatingModel": {
+    "version": "1.0",
+    "workId": "ep-work:flux-cubic-discriminant-de-sitter",
+    "attemptIds": [
+      "ep-attempt:flux-cubic-discriminant-de-sitter-publication"
+    ],
+    "aims": [
+      "science"
+    ],
+    "artifactRoles": [
+      "research-output",
+      "communication"
+    ],
+    "lineageId": null,
+    "accelerationPrimitives": [
+      "adversarial-controls",
+      "assurance-vector",
+      "agent-readable-research-object"
+    ],
+    "decisionObject": {
+      "type": "other",
+      "description": "Decide which flux cubics B admit a positive-energy critical point or minimum in the isotropic two-field flux model, whether integer fluxes give such minima at the reported Landau–Ginzburg tadpole values, and the status of the 29 flux patterns that Prieto, Quirant and Shukla left undecided.",
+      "scope": "The tree-level isotropic two-field model K = −3 log Im T − 4 log Im U, W = A(T) + U B(T) with real cubics, its integer bulk flux lattice and its eight-field permutation-symmetric extension; no embedding in the full flux lattice, no other moduli beyond one twisted direction, no control of corrections."
+    },
+    "bottleneckTargeted": [
+      "assurance",
+      "publication"
+    ],
+    "semanticBridge": {
+      "state": "explicit",
+      "description": "The abstract and introduction state why a positive-energy minimum matters, what was known and what is new, with a roadmap; Section 6 opens with a plain summary; the scope section separates the bulk potential from a string vacuum; AI_INDEX.md maps each claim to its proof or check.",
+      "remainingRisks": [
+        "The proofs have been checked by AI-assisted reading only.",
+        "The integer examples sit at moderate or strong coupling, where the dilaton Kähler correction is not small.",
+        "The 13-pattern saddle result does not cover models with more fields whose local flux combinations fall in the same pattern."
+      ]
+    },
+    "humanJudgmentGates": [
+      "Publication is authorised; scientific endorsement is not inferred.",
+      "External specialist review and independent reproduction remain open."
+    ],
+    "parentLinks": [
+      {
+        "relation": "extends-result",
+        "workId": null,
+        "legacyReleaseSlug": null,
+        "externalUrl": "https://doi.org/10.1007/JHEP05(2024)008",
+        "inheritedClaim": "The projected extremisation equations (A.4) of Prieto, Quirant and Shukla in eight axion–flux combinations, their exclusion of positive critical points for 227 of the 256 patterns of vanishing combinations (Table 5) and the 29 undecided patterns of Table 6.",
+        "inheritedAssuranceCeiling": "Peer-reviewed published results; the decision of the 29 patterns here, within the two-field model, remains an unrefereed candidate."
+      }
+    ],
+    "assuranceTarget": {
+      "dimensions": [
+        "specialistReview",
+        "independentRerun",
+        "formalVerification",
+        "priorityAssessment"
+      ],
+      "nextAction": "Have a specialist in flux compactifications check the model-to-literature correspondence (Prieto–Quirant–Shukla (A.4) and (5.4), the Bardzell et al. flux map and the tadpole values), the proofs of Theorem 1 and Proposition 6, and rerun the exact checkers.",
+      "claimCeiling": "Written proofs with exact rational and interval certificates; internal verification is not external assurance."
+    },
+    "impactClaims": [
+      {
+        "id": "flux-cubic-discriminant-de-sitter-no-impact",
+        "aim": "science",
+        "outcome": "An openly inspectable discriminant criterion, certified integer minima at the reported tadpole values and certificates deciding the 29 undecided patterns within the two-field model, with replayable checks.",
+        "setting": "AI-assisted research in mathematical physics",
+        "status": "NO_IMPACT_EVIDENCE",
+        "designClass": "none",
+        "comparator": "None registered.",
+        "estimand": "No research-speed or scientific-impact effect is estimated.",
+        "evidenceRefs": [],
+        "registeredDesignRef": null,
+        "independentAssessment": null
+      }
+    ]
+  }
+}
