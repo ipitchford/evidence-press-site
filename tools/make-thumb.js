@@ -81,6 +81,78 @@ const savedPalettes = require('./thumbnail-palettes');
 /* One spec per video. `hero` is raw HTML so each release can state its own
    result in its own notation. */
 const SPECS = {
+  'classical-feedback-gravity-phase-gate': {
+    palette: 'auto',
+    kicker: ['RESEARCH RELEASE · 3 DECEMBER 2026', 'MATHEMATICAL PHYSICS · QUANTUM GRAVITY TESTS'],
+    head: ['Random beats fixed', '<em>One classical bit per run</em>'],
+    headSize: 60,
+    sub: 'The best classical imitator of a noisy gravity-entanglement test sends one bit per run in a random direction; in the worked example a fixed direction stays at least 0.14142 away.',
+    tag: 'UNREFEREED CANDIDATE',
+    hero: require('./feedback-phase-gate-art').thumbnailHero()
+  },
+  'rigid-orientifold-gradient-bound': {
+    palette: 'auto',
+    kicker: ['RESEARCH RELEASE · 3 DECEMBER 2026', 'MATHEMATICAL PHYSICS · STRING COMPACTIFICATIONS'],
+    head: ['Every flux branch too steep', '<em>No positive stationary point</em>'],
+    headSize: 56,
+    sub: 'In one rigid type IIA orientifold potential, every allowed flux gives a slope measure of at least 27/13 wherever the potential is positive.',
+    tag: 'UNREFEREED CANDIDATE',
+    hero: require('./orientifold-gradient-art').thumbnailHero()
+  },
+  'n8-supergravity-four-graviton-cut-all-loop': {
+    palette: 'auto',
+    kicker: ['RESEARCH RELEASE · 3 DECEMBER 2026', 'MATHEMATICAL PHYSICS · SUPERGRAVITY'],
+    head: ['t⁻⁴ → t⁻⁵', '<em>At every loop, not just seven</em>'],
+    headSize: 62,
+    sub: 'Maximal supergravity cuts fall one power faster than any single integral, now proved at every loop order.',
+    tag: 'UNREFEREED CANDIDATE',
+    hero: require('./sugra-cut-art').thumbnailHero()
+  },
+  'nested-region-operator-valued-weights': {
+    palette: 'auto',
+    kicker: ['RESEARCH RELEASE · 3 DECEMBER 2026', 'MATHEMATICAL PHYSICS · QUANTUM FIELD THEORY'],
+    head: ['Touch at one point', '<em>and the weight is gone</em>'],
+    headSize: 60,
+    sub: 'A gap between nested regions allows an operator-valued weight; in conformal theories, tangent balls and lenses admit none.',
+    tag: 'UNREFEREED CANDIDATE',
+    hero: require('./nested-region-weights-art').thumbnailHero()
+  },
+  'observer-rule-closed-universes': {
+    palette: 'auto',
+    kicker: ['RESEARCH RELEASE · 3 DECEMBER 2026', 'MATHEMATICAL PHYSICS · CLOSED UNIVERSES'],
+    head: ['Same purity', '<em>Different errors</em>'],
+    headSize: 62,
+    sub: 'In a closed-universe model, two observers with equal purity can differ: one heavy record weight leaves a lasting error.',
+    tag: 'UNREFEREED CANDIDATE',
+    hero: require('./observer-overlap-art').thumbnailHero()
+  },
+  'flux-casimir-three-dimensional-instability': {
+    palette: 'auto',
+    kicker: ['RESEARCH RELEASE · 3 DECEMBER 2026', 'MATHEMATICAL PHYSICS · DE SITTER VACUA'],
+    head: ['Volume balanced', '<em>Shape unstable</em>'],
+    headSize: 60,
+    sub: 'Flux and Casimir candidates in three dimensions: a mixed size–shape change gives m²/H² ≤ −6.16 on the eight-torus, in a leading-order model with no control claimed.',
+    tag: 'UNREFEREED CANDIDATE',
+    hero: require('./flux-casimir-art').thumbnailHero()
+  },
+  'modular-airy-covariance-obstruction': {
+    palette: 'auto',
+    kicker: ['RESEARCH RELEASE · 3 DECEMBER 2026', 'MATHEMATICAL PHYSICS · ADS3 GRAVITY'],
+    head: ['Correlation 1.027', '<em>A covariance that fails</em>'],
+    headSize: 60,
+    sub: 'At inverse temperatures 3/8 and 3/2, a proposed covariance for a modular Airy amplitude gives negative variance.',
+    tag: 'UNREFEREED CANDIDATE',
+    hero: require('./modular-airy-art').thumbnailHero()
+  },
+  'ds3-static-patch-repeated-levels': {
+    palette: 'auto',
+    kicker: ['RESEARCH RELEASE · 3 DECEMBER 2026', 'MATHEMATICAL PHYSICS · DE SITTER GRAVITY'],
+    head: ['W &lt; −0.44', '<em>Repeated levels, negative weight</em>'],
+    headSize: 60,
+    sub: 'Summed by the rule the spectrum came from, the repeated levels of the dS3 static-patch spectrum give a continuous weight that goes negative.',
+    tag: 'UNREFEREED CANDIDATE',
+    hero: require('./ds3-levels-art').thumbnailHero()
+  },
   'causal-set-action-boundary-joints': {
     palette: 'auto',
     kicker: ['RESEARCH RELEASE · 2 DECEMBER 2026', 'MATHEMATICAL PHYSICS · CAUSAL SETS'],

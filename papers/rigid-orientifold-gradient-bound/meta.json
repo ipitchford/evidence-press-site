@@ -1,0 +1,205 @@
+{
+  "slug": "rigid-orientifold-gradient-bound",
+  "title": "A gradient bound for all Bianchi-compatible fluxes in a rigid type IIA orientifold truncation",
+  "subtitle": "A complete flux-constraint reduction excludes positive stationary points in a specified eight-field potential.",
+  "shortTitle": "A gradient bound closes one orientifold flux case",
+  "oneLine": "In Shukla's rigid type IIA orientifold of the six-torus divided by Z3 × Z3, with eight real fields, the flux consistency conditions force the NS flux polynomial to factor into three linear pieces, so a change of field coordinates makes it constant and an earlier gradient bound (the normalised squared slope of the potential is at least 27/13 wherever the potential is positive) applies on every branch, including the previously undecided generic class S8; the constant is attained with integer coefficients, and an added correction can create a positive stationary point only if its value or one of two flux-dependent slopes exceeds about 4.89% of the positive flux energy, a sharp threshold; the result concerns this one potential, not string theory generally",
+  "abstract": "A de Sitter vacuum with constant scalar fields needs a stationary point of the potential at positive energy. Shukla's tree-level scalar potential for the untwisted sector of a type IIA T⁶/(Z₃ × Z₃) orientifold, with eight real fields, has eight classes of solutions to its Neveu–Schwarz flux constraints, and earlier scaling tests left the generic class, S8, undecided. This candidate proves that the potential satisfies ε_V ≥ 27/13 wherever V > 0 on every branch. The Bianchi identities force the eight NS coefficients to form a tensor of rank at most one, including every case with zero entries; three independent fractional-linear changes of field coordinates carry this tensor to a constant while preserving the complete real potential and its kinetic metric; and the type IIA dilaton–volume inequality of Hertzberg, Kachru, Taylor and Tegmark then applies. So S8 admits no positive stationary point, not even a saddle. The constant 27/13 is attained for integer coefficients in the displayed flux basis, without further charge constraints. A positive stationary point created by an additive correction requires its value or one of two flux-dependent normalised directional derivatives to exceed c* = 3/(37 + 4√37) ≈ 4.89% of the sum of the positive flux energies; this test applies even when the leading vacuum energy nearly vanishes by cancellation, and the threshold is sharp for arbitrary smooth local corrections, also with integer coefficients and real (unquantised) field values. The source-term sign follows Shukla's Eq. (4.31) as printed; positive and negative source refer to that equation, not to physical O6/D6 charges. The result omits nine blow-up modes, open-string fields and global constraints such as tadpoles; the sharp construction is not a microscopic string correction or a stable vacuum; nothing excludes de Sitter vacua throughout string theory. Three Python scripts check the exact identities and examples and fail under python -O on any mismatch. AI-assisted, unrefereed candidate; no external peer review or independent external verification is claimed.",
+  "datePublished": "2026-12-03",
+  "version": "0.1.0-candidate",
+  "authors": [
+    "Anonymous"
+  ],
+  "status": "unrefereed-candidate",
+  "math": true,
+  "keywords": [
+    "de Sitter vacua",
+    "flux compactification",
+    "type IIA orientifolds",
+    "nongeometric fluxes",
+    "Bianchi identities",
+    "no-go theorems",
+    "swampland",
+    "mathematical physics"
+  ],
+  "repoUrl": "https://github.com/ipitchford/rigid-orientifold-gradient-bound",
+  "releaseUrl": "https://github.com/ipitchford/rigid-orientifold-gradient-bound/releases/tag/v0.1.0-candidate",
+  "pdfUrl": "https://github.com/ipitchford/rigid-orientifold-gradient-bound/releases/download/v0.1.0-candidate/rigid-orientifold-gradient-bound-0.1.0-candidate.pdf",
+  "doi": "10.5281/zenodo.24763574",
+  "conceptDoi": "10.5281/zenodo.24763573",
+  "zenodoUrl": "https://zenodo.org/records/24763574",
+  "citeText": "Anonymous (2026). A gradient bound for all Bianchi-compatible fluxes in a rigid type IIA orientifold truncation. Version 0.1.0-candidate. Evidence Press. https://doi.org/10.5281/zenodo.24763574",
+  "evidence": "A seven-page paper with a context-first abstract and introduction, written proofs, two worked examples, a scope section and an AI-use statement. Three Python programs check exact identities with SymPy 1.14.0: verify.py (the encoded Bianchi polynomials equal all flattening minors, the NS bracket equals the square norm plus six times the Bianchi remainder, covariance of the three norm factors and the alternating pairing, the slope constant 27/13, and the explicit S8 example mapped to B' = 1), verify_robustness.py (the exact gap polynomial 259c² − 74c + 3, its smaller root and the saturating energy fractions; the decimal 0.0489 is informational) and verify_extensions.py (the full eight-field gradient of the equality example, the integer threshold family with pairing 1, an explicit affine correction cancelling all eight derivatives, and nine rational-point covariance tests: eight monomial tensors and one fully nonzero tensor). None relies on assert; each exits non-zero on a failed check, also under python -O, and three negative controls make them fail. A clean release replay under CPython 3.12.11 reproduced every shipped output byte for byte; GitHub CI on Linux (CPython 3.12) reruns the three programs, the comparison and the negative controls.",
+  "statusDetail": "Unrefereed AI-assisted mathematical candidate with written proofs and exact computational checks of identities and examples. Codex (gpt-6-astra) led the work: its lead and source worker read the five cited papers in full, and the internal review was same-model Codex work (a combined five-role review panel, one revision round with two extensions, a targeted re-review and a clean replay). Claude then carried out a cross-model proof audit, recorded as AI-assisted adversarial review; it found no blocking issue, and its requested source-sign and wording clarifications were applied without changing any theorem. External specialist review, independent reproduction and formal verification have not been established.",
+  "pageStructureVersion": "2.0",
+  "pageStructureVariant": "canonical-theorem",
+  "pageStructureWaivers": [],
+  "recordMaturity": "current",
+  "grandfatheredAtSchemaVersion": null,
+  "metadataProvenance": "Prepared from the final manuscript (seven pages, with the release DOI), its scripts and recorded outputs, the claim-to-output binding, the cross-model audit record and the frozen release archive. The versioned GitHub and Zenodo research archives were checked against the frozen release assets on 2 December 2026.",
+  "keyResults": [
+    "Theorem 1 (proof): for every real choice of fluxes satisfying the Bianchi identities (3.12) and (4.34) of Shukla's rigid type IIA T⁶/(Z₃ × Z₃) orientifold truncation, and at every interior point with V₀ > 0, ε_V = ‖∇V₀‖²/(2V₀²) ≥ 27/13; in particular the generic class S8 admits no positive critical point, including a saddle, for arbitrary real Ramond–Ramond coefficients.",
+    "Lemma 1 (proof): a nonzero NS polynomial B satisfying the identities factors as B = λ(p₁ + s₁T₁)(p₂ + s₂T₂)(p₃ + s₃T₃) with real (pᵢ, sᵢ) ≠ (0, 0), including every solution with zero coefficients; simultaneous SL(2, R)³ changes of the fields and both flux tensors preserve the full real potential and metric and make B constant, and for integer tensors SL(2, Z)³ suffices.",
+    "Section 4 (proof): with B constant, XV₀ = 9V₀ + Σ p V_{F_p} ≥ 9V₀ for X = 3∂_D − Σ tᵢ∂_{tᵢ}, and ‖X‖² = 39/2, which gives the constant of Hertzberg, Kachru, Taylor and Tegmark on every branch.",
+    "Proposition 1 (proof with exact check): 27/13 is attained with B = 1, A = −T₁T₂T₃, zero axions and u = 2𝒱 (pairing −1, a positive source term in the convention of Eq. (2)).",
+    "Theorem 2 (proof with exact check): at any stationary point of V₀ + δV with strictly positive energy and P > 0, at least one of |δV|/P, |XδV|/(9P) and |YδV|/(3P) exceeds c* = 3/(37 + 4√37) ≈ 0.0489; the constant is optimal for differentiable corrections allowing all first jets.",
+    "Proposition 2 (proof with exact check): the limiting energy fractions are realised with integer A = T₁T₂T₃ + nT₁T₂, B = 1 and pairing 1, so the threshold is sharp with integer coefficients and real (unquantised) field values.",
+    "Scope: the specified tree-level eight-field potential only (nine blow-up modes, open-string fields and further effects omitted); the source sign is that of Shukla (4.31) as printed, not a physical O6/D6 charge assignment; no global tadpole constraints; the sharp construction is a local function, not a string correction or a stable vacuum; no exclusion of de Sitter vacua throughout string theory."
+  ],
+  "provenance": {
+    "aiGenerated": true,
+    "aiAssisted": true,
+    "generatedBy": [
+      "AI-assisted mathematical research led by Codex (gpt-6-astra)",
+      "AI-assisted internal review (a same-model Codex five-role review panel, revision and targeted re-review, and a cross-model proof audit by Claude recorded as AI-assisted adversarial review)",
+      "Claude Code: publication packaging and release"
+    ],
+    "humanRole": "Publication authority only; no human research contribution inferred.",
+    "reviewStatus": "Internal AI-assisted review, not external peer review."
+  },
+  "assurance": {
+    "availability": {
+      "state": "passed",
+      "note": "The versioned research package and paper are publicly archived on GitHub and Zenodo. Provider asset parity was checked against frozen local files by full download; availability does not establish correctness or peer review."
+    },
+    "internalReplay": {
+      "state": "passed",
+      "note": "All three programs were rerun from a fresh copy before release in optimised mode under CPython 3.12.11 with SymPy 1.14.0; every output matched the shipped files byte for byte. Three negative controls (metric length, gap constant, equality-example energy) make the scripts fail. GitHub CI on Linux (CPython 3.12) reruns the programs, the comparison and the negative controls."
+    },
+    "independentRerun": {
+      "state": "not-assessed",
+      "note": "No unaffiliated rerun has been established."
+    },
+    "independentReimplementation": {
+      "state": "not-assessed",
+      "note": "No unaffiliated reimplementation has been established; the cross-model audit's re-derivations are internal."
+    },
+    "formalVerification": {
+      "state": "not-assessed",
+      "note": "No proof-assistant formalisation of these results."
+    },
+    "specialistReview": {
+      "state": "not-assessed",
+      "note": "AI-assisted internal review and AI-assisted adversarial review are not external specialist review."
+    },
+    "editorialPeerReview": {
+      "state": "not-assessed",
+      "note": "No external editorial peer review."
+    },
+    "dataEnvironmentReproducibility": {
+      "state": "passed",
+      "note": "The programs need Python 3.12 with SymPy 1.14.0 (requirements.txt). Local replay used CPython 3.12.11 on macOS; CI ran on Linux with CPython 3.12. Not a locked container."
+    }
+  },
+  "relatedWorks": [
+    {
+      "citation": "Shukla (2021), Rigid nongeometric orientifolds and the swampland. Physical Review D 103, 086010. The rigid model, its potential (4.31), the Bianchi identities and the flux classes S1–S8.",
+      "url": "https://doi.org/10.1103/PhysRevD.103.086010"
+    },
+    {
+      "citation": "Hertzberg, Kachru, Taylor and Tegmark (2007), Inflationary constraints on type IIA string theory. Journal of High Energy Physics 2007(12), 095. The dilaton–volume bound ε_V ≥ 27/13.",
+      "url": "https://doi.org/10.1088/1126-6708/2007/12/095"
+    },
+    {
+      "citation": "Flauger, Paban, Robbins and Wrase (2009), Searching for slow-roll moduli inflation in massive type IIA supergravity with metric fluxes. Physical Review D 79, 086011. The same orientifold with a geometric flux.",
+      "url": "https://doi.org/10.1103/PhysRevD.79.086011"
+    },
+    {
+      "citation": "de Carlos, Guarino and Moreno (2010), Flux moduli stabilisation, supergravity algebras and no-go theorems. Journal of High Energy Physics 2010(01), 012. Fractional-linear field changes in isotropic Z₂ × Z₂ models.",
+      "url": "https://doi.org/10.1007/JHEP01(2010)012"
+    },
+    {
+      "citation": "Prieto, Quirant and Shukla (2024), On the limitations of non-geometric fluxes to realize dS vacua. Journal of High Energy Physics 2024(05), 008. Restrictions under an F-term ansatz.",
+      "url": "https://doi.org/10.1007/JHEP05(2024)008"
+    },
+    {
+      "citation": "Evidence Press (2026), Instability of three-dimensional de Sitter candidates supported by flux and Casimir energy. Also concerns de Sitter candidates, in a different three-dimensional setting and by different methods.",
+      "url": "https://evidencepress.org/releases/flux-casimir-three-dimensional-instability/",
+      "pageOnly": true,
+      "pageOnlyReason": "Related Evidence Press release linked by the page; not cited in the frozen manuscript."
+    },
+    {
+      "citation": "Evidence Press (2026), How should the repeated levels of the de Sitter static-patch spectrum be counted? Also concerns de Sitter space, through the spectrum of its static patch rather than a flux potential.",
+      "url": "https://evidencepress.org/releases/ds3-static-patch-repeated-levels/",
+      "pageOnly": true,
+      "pageOnlyReason": "Related Evidence Press release linked by the page; not cited in the frozen manuscript."
+    }
+  ],
+  "operatingModel": {
+    "version": "1.0",
+    "workId": "ep-work:rigid-orientifold-gradient-bound",
+    "attemptIds": [
+      "ep-attempt:rigid-orientifold-gradient-bound-publication"
+    ],
+    "aims": [
+      "science"
+    ],
+    "artifactRoles": [
+      "research-output",
+      "communication"
+    ],
+    "lineageId": null,
+    "accelerationPrimitives": [
+      "adversarial-controls",
+      "assurance-vector",
+      "agent-readable-research-object"
+    ],
+    "decisionObject": {
+      "type": "other",
+      "description": "Decide whether Shukla's rigid type IIA orientifold potential admits a positive stationary point on its undecided generic flux class S8, and how large a correction would have to be to create one.",
+      "scope": "The specified tree-level eight-field untwisted-sector potential with all real Bianchi-compatible flux coefficients; additive corrections controlled through their value and two flux-dependent directional derivatives; no blow-up modes, open-string fields, global tadpole constraints or microscopic corrections."
+    },
+    "bottleneckTargeted": [
+      "assurance",
+      "publication"
+    ],
+    "semanticBridge": {
+      "state": "explicit",
+      "description": "The abstract and introduction state why a positive stationary point matters, what was known and what is new, with a roadmap; the scope section separates the potential from a full compactification; AI_INDEX.md maps each claim to its proof or check.",
+      "remainingRisks": [
+        "The proofs have been checked by AI-assisted reading only.",
+        "The source-term sign follows Shukla (4.31) as printed; the holomorphic data of (4.32) give the opposite sign.",
+        "The correction threshold needs control of a correction's value and derivatives that no microscopic estimate yet supplies."
+      ]
+    },
+    "humanJudgmentGates": [
+      "Publication is authorised; scientific endorsement is not inferred.",
+      "External specialist review and independent reproduction remain open."
+    ],
+    "parentLinks": [
+      {
+        "relation": "extends-result",
+        "workId": null,
+        "legacyReleaseSlug": null,
+        "externalUrl": "https://doi.org/10.1103/PhysRevD.103.086010",
+        "inheritedClaim": "Shukla's rigid type IIA T⁶/(Z₃ × Z₃) orientifold potential (4.31), its Bianchi identities, the flux classes S1–S8 and the analytic exclusion of positive stationary points on S1–S7.",
+        "inheritedAssuranceCeiling": "Peer-reviewed published results; the closure of S8 here remains an unrefereed candidate."
+      }
+    ],
+    "assuranceTarget": {
+      "dimensions": [
+        "specialistReview",
+        "independentRerun",
+        "formalVerification",
+        "priorityAssessment"
+      ],
+      "nextAction": "Have a specialist in flux compactifications check the source-to-potential map, Lemma 1 and the proof of Theorem 2, settle the source-term sign convention against Shukla (4.31)–(4.32), and rerun the programs.",
+      "claimCeiling": "Written proofs with exact computational checks of identities and examples; internal verification is not external assurance."
+    },
+    "impactClaims": [
+      {
+        "id": "rigid-orientifold-gradient-bound-no-impact",
+        "aim": "science",
+        "outcome": "An openly inspectable all-branch gradient bound and sharp correction threshold for one rigid orientifold potential, with replayable checks.",
+        "setting": "AI-assisted research in mathematical physics",
+        "status": "NO_IMPACT_EVIDENCE",
+        "designClass": "none",
+        "comparator": "None registered.",
+        "estimand": "No research-speed or scientific-impact effect is estimated.",
+        "evidenceRefs": [],
+        "registeredDesignRef": null,
+        "independentAssessment": null
+      }
+    ]
+  }
+}

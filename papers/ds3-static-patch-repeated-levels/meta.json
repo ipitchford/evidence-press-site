@@ -1,0 +1,260 @@
+{
+  "slug": "ds3-static-patch-repeated-levels",
+  "title": "How should the repeated levels of the de Sitter static-patch spectrum be counted?",
+  "subtitle": "Contour weights, height regulators and reciprocal time in three-dimensional de Sitter gravity",
+  "shortTitle": "Counting the repeated levels of the dS3 static-patch spectrum",
+  "oneLine": "In the proposed static-patch spectrum of three-dimensional de Sitter gravity, infinitely many labels share each level of one sector; summed by the contour rule the spectrum came from, they give no separate levels but a continuous weight that is certified below −0.44 on the whole stretch from 0.29 to 0.68 and is the unique such weight at the physical coupling, so suitably placed smooth energy windows see net negative weight, while the natural height regulator gives −2 at every whole-number level, divergences or zeros elsewhere, no count on any interval and a natural boundary that blocks real time",
+  "abstract": "Chakravarty, Maloney, Namjou and Ross (CMNR, 2025) proposed that the torus wavefunction of pure three-dimensional de Sitter gravity is the time trace of a static-patch Hamiltonian, and read off a spectrum with integer degeneracies in which negative contributions are said to be invisible to any smooth observable. In one part of that spectrum infinitely many label pairs (n, m) share each level x = n/m, and CMNR left open how these repeated labels should be summed. This candidate answers the question for two natural rules. Evaluating the Eisenstein contour from which CMNR derived the spectrum gives no discrete levels in this sector, but a continuous signed weight W(x) dx, with W(x) = 12 − (2/x) Σ (φ(n)/n)[1 − cos(2πx/n)]; W is negative on a certified interval around x = 1/2 (W < −0.44 on [0.29, 0.68], computer-assisted by interval arithmetic; W(1/2) < −0.5302) and on intervals at arbitrarily large x, and two heat probes certify 0.10224 < C(2) − C(1) < 0.10273, an increase that no positive measure allows. At the physical coupling one half of this sector is an absolutely convergent superposition over positive real periods, with W as its unique weight in a natural class of measures; so suitably placed smooth nonnegative windows in real energy see net negative weight from that half together with the other spin-zero primary levels, and the other half adds the same sign if it keeps the contour density under continuation in the coupling. Regulating the labels by heights instead gives the coefficient −2 at every integer level, a pole at every non-integer level with squarefree denominator and zero at the rest, and after smearing a distribution that is not a signed measure on any interval; this prescription also has a natural boundary, by the Pólya–Carlson theorem, that separates its convergence region from real periods. Separately, reciprocal-time symmetry excludes an exact finite-dimensional realisation of the nonconstant amplitude, and for a probability measure on real energies the long-time mean violation of reciprocity equals 1 − Σ p_E². Two cusp coefficients printed by Maloney and Witten (2010) trace to a sign slip in their descendant shifts (24k + 11 where 24k − 13 is required); the correct values were already given by Godet (2024), and the conclusions of Maloney and Witten are unaffected. Scope: the sign results concern the spin-zero part of the numerator (the primary spectrum) before boundary gravitons are restored; the time-resolution estimate of about 20 times the entropy is heuristic; other summation rules are not excluded; nothing fixes the dimension of a Hilbert space or concerns four dimensions, and CMNR do not claim a finite-dimensional space. A Python script with exact rational and interval certificates fails under python -O on any mismatch. AI-assisted, unrefereed candidate; no external peer review, independent reproduction or formal verification is claimed.",
+  "datePublished": "2026-12-03",
+  "version": "0.1.0-candidate",
+  "authors": [
+    "Anonymous"
+  ],
+  "status": "unrefereed-candidate",
+  "math": true,
+  "keywords": [
+    "de Sitter space",
+    "three-dimensional gravity",
+    "static patch",
+    "Gibbons-Hawking entropy",
+    "Hartle-Hawking wavefunction",
+    "Eisenstein series",
+    "Möbius function",
+    "natural boundary",
+    "spectral form factor",
+    "mathematical physics"
+  ],
+  "repoUrl": "https://github.com/ipitchford/ds3-static-patch-repeated-levels",
+  "releaseUrl": "https://github.com/ipitchford/ds3-static-patch-repeated-levels/releases/tag/v0.1.0-candidate",
+  "pdfUrl": "https://github.com/ipitchford/ds3-static-patch-repeated-levels/releases/download/v0.1.0-candidate/ds3-static-patch-repeated-levels-0.1.0-candidate.pdf",
+  "doi": "10.5281/zenodo.24767291",
+  "conceptDoi": "10.5281/zenodo.24767290",
+  "zenodoUrl": "https://zenodo.org/records/24767291",
+  "citeText": "Anonymous (2026). How should the repeated levels of the de Sitter static-patch spectrum be counted? Contour weights, height regulators and reciprocal time in three-dimensional de Sitter gravity. Version 0.1.0-candidate. Evidence Press. https://doi.org/10.5281/zenodo.24767291",
+  "evidence": "A 15-page paper with a context-first introduction, written proofs, Figure 1 (the contour weight W with its certified negative interval), a section on scope and consequences, an appendix on sign changes at large ratios, a verification appendix and an AI-use statement. One Python program, verify.py (mpmath 1.3.0), separates certificates from diagnostics. Certified in exact rational or interval arithmetic: the five-term bound W(1/2) < −0.5302; W < −0.441 on [0.29, 0.68] (truncation at n ≤ 400, 390 subintervals, 30-digit interval arithmetic); enclosures of C(1) and C(2) and the increase 0.10224 < C(2) − C(1) < 0.10273; the two Maloney–Witten coefficient identities as exact polynomial identities in k; and the atom positions for α = 10, 100 and 1000. Floating-point diagnostics with stated tolerances cover the vertical contour against the series, the physical-coupling representation at α = 2 (labelled uncertified), the Fourier coefficients A(k), the fibre and Poisson formulas, a totient-sieve value of W(1/2) and the two-level discrepancy. No check relies on assert; each exits non-zero on failure, also under python -O, and two sabotaged copies fail. A clean release replay under CPython 3.12.11 reproduced the output and Figure 1 byte for byte; GitHub CI on Linux (CPython 3.12) reproduced the output byte for byte.",
+  "statusDetail": "Unrefereed AI-assisted mathematical-physics candidate with written proofs, one computer-assisted interval bound and exact computational checks. Internal AI-assisted review: a combined five-role Claude review panel, an AI-assisted adversarial review of the original by Codex (gpt-6-astra) and its audit of the new and rewritten proofs, a clean replay, one revision round with an extension, and a Claude re-review with proof audit; no open correctness issue. External specialist review, independent reproduction and formal verification have not been established.",
+  "pageStructureVersion": "2.0",
+  "pageStructureVariant": "canonical-theorem",
+  "pageStructureWaivers": [],
+  "recordMaturity": "current",
+  "grandfatheredAtSchemaVersion": null,
+  "metadataProvenance": "Prepared from the final manuscript (15 pages, with the release DOI), its script and recorded output, the claim-to-output binding and the frozen release archive. The versioned GitHub and Zenodo research archives were checked against the frozen release assets on 3 December 2026.",
+  "keyResults": [
+    "Theorem 3.1 (proof; uniform bound computer-assisted): the reflected Eisenstein contour of CMNR Eq. (4.5), with F(s) = ζ(s)/ζ(−s), pairs with smooth compactly supported tests and with Gaussians for Re t > 0 as the continuous weight W(x) dx, W(x) = 12 − (2/x) Σ (φ(n)/n)[1 − cos(2πx/n)]; W is bounded, W(1/2) < −0.5302 and W < −0.44 on [0.29, 0.68]; two heat probes certify 0.10224 < C(2) − C(1) < 0.10273, and CMNR's formal total of one is the Abel-smoothed total.",
+    "Theorem 4.1 and Corollary 4.2 (proof): at the physical coupling the Q̃ reflected term is an absolutely convergent superposition over every positive real period with W dx as its unique weight in a class of Gaussian-tempered signed measures; smooth nonnegative windows in real energy supported in suitable subintervals of [0.29, 0.68] (for α ≥ 10, x in (0.36, 0.48)) and at arbitrarily high energy see net negative weight from that half together with the other spin-zero primary levels; the Q half adds the same sign under the prescription that it keeps the contour density.",
+    "Equation (8) and Theorem 5.1 (proof): under the height rule a reduced level a/b gets −2 for b = 1, a pole of order ω(b) for squarefree b > 1 and zero otherwise; the continued grid, with Fourier coefficients A(k) = Π over primes p dividing k of (1 − p), is not a signed or complex measure on any open interval, also for smooth homogeneous heights and bounded cutoffs.",
+    "Theorem 6.1 (proof): the height-rule heat transform has the imaginary t-axis as a natural boundary (Pólya–Carlson, Fabry), the contour transform continues across it, and at the physical coupling nothing else in the spin-zero numerator cancels the boundary that separates the convergence wedge from real periods.",
+    "Theorems 7.1 and 7.2 (proof): reciprocal-time symmetry excludes an exact finite-dimensional trace for the nonconstant modular-invariant amplitude; for a probability measure on real energies the long-time mean of |K(y) − K(1/y)| equals 1 − Σ p_E² (1 − 1/D for a nondegenerate D-state spectrum), with an explicit finite-L error bound.",
+    "Remark 7.3 (exact check): the Maloney–Witten cusp coefficient for c = 24k is (π³ − 6π)(24k − 13)/(9ζ(3)), as in Godet (2024); the printed 24k + 11 and the printed y^−2 coefficient follow from a sign slip in the printed descendant shifts; the conclusions of Maloney and Witten are unaffected.",
+    "Scope: the spin-zero numerator (primary spectrum) before boundary gravitons are restored; the Q half is weighted only by continuation in the coupling; the resolution scale of about 20 S_GH (Remark 4.3) is heuristic; other summation rules are not excluded; nothing fixes the dimension of a Hilbert space or concerns four dimensions; CMNR do not claim a finite-dimensional space."
+  ],
+  "provenance": {
+    "aiGenerated": true,
+    "aiAssisted": true,
+    "generatedBy": [
+      "AI-assisted mathematical research",
+      "AI-assisted internal review (a Claude review panel, an AI-assisted adversarial review and proof audit by Codex gpt-6-astra, proof audit)",
+      "Claude Code: publication packaging and release"
+    ],
+    "humanRole": "Publication authority only; no human research contribution inferred.",
+    "reviewStatus": "Internal AI-assisted review, not external peer review."
+  },
+  "assurance": {
+    "availability": {
+      "state": "passed",
+      "note": "The versioned research package and paper are publicly archived on GitHub and Zenodo. Provider asset parity was checked against frozen local files by full download; availability does not establish correctness or peer review."
+    },
+    "internalReplay": {
+      "state": "passed",
+      "note": "verify.py was rerun from a fresh copy before release in optimised mode under CPython 3.12.11 with mpmath 1.3.0; the output and the regenerated Figure 1 matched the shipped files byte for byte. Two sabotaged copies (a tightened interval threshold, a swapped Maloney–Witten target) fail. GitHub CI on Linux (CPython 3.12) reproduced the output byte for byte and rejects the sabotaged copies."
+    },
+    "independentRerun": {
+      "state": "not-assessed",
+      "note": "No unaffiliated rerun has been established."
+    },
+    "independentReimplementation": {
+      "state": "not-assessed",
+      "note": "No unaffiliated reimplementation has been established."
+    },
+    "formalVerification": {
+      "state": "not-assessed",
+      "note": "No proof-assistant formalisation of these results."
+    },
+    "specialistReview": {
+      "state": "not-assessed",
+      "note": "AI-assisted internal review and AI-assisted adversarial review are not external specialist review."
+    },
+    "editorialPeerReview": {
+      "state": "not-assessed",
+      "note": "No external editorial peer review."
+    },
+    "dataEnvironmentReproducibility": {
+      "state": "passed",
+      "note": "verify.py needs Python 3.12 with mpmath 1.3.0; the figure script needs numpy 2.3.5, scipy 1.16.3 and matplotlib 3.10.8 (requirements.txt). Local replay used CPython 3.12.11 on macOS; CI ran on Linux with CPython 3.12. Not a locked container."
+    }
+  },
+  "relatedWorks": [
+    {
+      "citation": "Chakravarty, J., Maloney, A., Namjou, K., & Ross, S. F. (2025). The spectrum of pure dS3 gravity in the static patch. Journal of High Energy Physics, 2025(10), 21. The proposal tested here: the torus wavefunction as a static-patch trace, the spectrum read from it, the contour of their Eq. (4.5) and the open repeated-label sum.",
+      "url": "https://doi.org/10.1007/JHEP10(2025)021"
+    },
+    {
+      "citation": "Benjamin, N., Collier, S., & Maloney, A. (2020). Pure gravity and conical defects. Journal of High Energy Physics, 2020(9), 34. The continuous totient kernel, its heat series (their Eq. 5.2) and the threshold term; the nonpositive completed density g = W − 12 is a direct reading of their Eq. (A.7).",
+      "url": "https://doi.org/10.1007/JHEP09(2020)034"
+    },
+    {
+      "citation": "Keller, C. A., & Maloney, A. (2015). Poincaré series, 3D gravity and CFT spectroscopy. Journal of High Energy Physics, 2015(2), 80. Related inverse-Laplace expansions of Poincaré series in three-dimensional gravity.",
+      "url": "https://doi.org/10.1007/JHEP02(2015)080"
+    },
+    {
+      "citation": "Maloney, A., & Witten, E. (2010). Quantum gravity partition functions in three dimensions. Journal of High Energy Physics, 2010(2), 29. Cusp expansion of three-dimensional gravity partition functions; two printed coefficients of their Eq. (3.13) trace to a sign slip in the descendant shifts of their Eq. (3.7), with conclusions unaffected.",
+      "url": "https://doi.org/10.1007/JHEP02(2010)029"
+    },
+    {
+      "citation": "Castro, A., & Maloney, A. (2012). The wave function of quantum de Sitter. Journal of High Energy Physics, 2012(11), 96. The de Sitter analogue of the cusp-expansion test; repeats one of the printed Maloney–Witten coefficients (their Eq. 3.8).",
+      "url": "https://doi.org/10.1007/JHEP11(2012)096"
+    },
+    {
+      "citation": "Gibbons, G. W., & Hawking, S. W. (1977). Cosmological event horizons, thermodynamics, and particle creation. Physical Review D, 15(10), 2738–2751. The entropy of the de Sitter horizon.",
+      "url": "https://doi.org/10.1103/PhysRevD.15.2738"
+    },
+    {
+      "citation": "Goheer, N., Kleban, M., & Susskind, L. (2003). The trouble with de Sitter space. Journal of High Energy Physics, 2003(07), 056. An older obstruction to finite-dimensional de Sitter quantum mechanics, from continuous isometries.",
+      "url": "https://doi.org/10.1088/1126-6708/2003/07/056"
+    },
+    {
+      "citation": "de Boer, J., Liska, D., & Salehi Vaziri, K. (2026). Microstate counting from defects in de Sitter. Journal of High Energy Physics, 2026(7), 208. Defect-based microstate counting of the de Sitter area law; a different observable, not compared here.",
+      "url": "https://doi.org/10.1007/JHEP07(2026)208"
+    },
+    {
+      "citation": "Wiener, N. (1930). Generalized harmonic analysis. Acta Mathematica, 55, 117–258. The mean-square identity behind Theorem 7.2.",
+      "url": "https://doi.org/10.1007/BF02546511"
+    },
+    {
+      "citation": "Pólya, G. (1916). Über Potenzreihen mit ganzzahligen Koeffizienten. Mathematische Annalen, 77, 497–513. Pólya–Carlson theorem, used for the natural boundary of Theorem 6.1.",
+      "url": "https://doi.org/10.1007/BF01456965"
+    },
+    {
+      "citation": "Carlson, F. (1921). Über Potenzreihen mit ganzzahligen Koeffizienten. Mathematische Zeitschrift, 9, 1–13. Pólya–Carlson theorem, used for the natural boundary of Theorem 6.1.",
+      "url": "https://doi.org/10.1007/BF01378331"
+    },
+    {
+      "citation": "Fabry, E. (1896). Sur les points singuliers d'une fonction donnée par son développement en série et l'impossibilité du prolongement analytique dans des cas très généraux. Annales scientifiques de l'École normale supérieure, 13, 367–399. Fabry gap theorem, a second route to the natural boundary.",
+      "url": "https://doi.org/10.24033/asens.431"
+    },
+    {
+      "citation": "Tao, T. (2010). A remark on partial sums involving the Möbius function. Bulletin of the Australian Mathematical Society, 81(2), 343–349. Used for the vanishing of the sum of μ(d)/d in Appendix A.",
+      "url": "https://doi.org/10.1017/S0004972709000884"
+    },
+    {
+      "citation": "Godet, V. (2024). Quantum cosmology as automorphic dynamics. arXiv:2405.09833v2 (preprint). The Möbius q-expansion and cusp coefficients that CMNR follow; Eq. (3.70) already gives the correct values of the two Maloney–Witten coefficients.",
+      "url": "https://arxiv.org/abs/2405.09833",
+      "pageOnly": true,
+      "pageOnlyReason": "Cited in the manuscript bibliography as an arXiv preprint without a DOI; linked to its arXiv record."
+    },
+    {
+      "citation": "Godet, V. (2025). Möbius randomness in the Hartle–Hawking state. arXiv:2505.03068v2 (preprint). The residual automorphic constant (Eq. 3.27) and the coefficients A(k)/k in a norm calculation (Eq. 5.24).",
+      "url": "https://arxiv.org/abs/2505.03068",
+      "pageOnly": true,
+      "pageOnlyReason": "Cited in the manuscript bibliography as an arXiv preprint without a DOI; linked to its arXiv record."
+    },
+    {
+      "citation": "Banks, T. (2000). Cosmological breaking of supersymmetry? arXiv:hep-th/0007146 (preprint). The proposal that the de Sitter entropy fixes a finite Hilbert-space dimension, tested in Section 7.",
+      "url": "https://arxiv.org/abs/hep-th/0007146",
+      "pageOnly": true,
+      "pageOnlyReason": "Cited in the manuscript bibliography as an arXiv preprint without a DOI; linked to its arXiv record."
+    },
+    {
+      "citation": "Blommaert, A., Tietto, D., & Verlinde, H. (2026). An observer’s quantization of 3d de Sitter. arXiv:2606.26241 (preprint). A construction with an observer worldline; a different observable, not compared here.",
+      "url": "https://arxiv.org/abs/2606.26241",
+      "pageOnly": true,
+      "pageOnlyReason": "Cited in the manuscript bibliography as an arXiv preprint without a DOI; linked to its arXiv record."
+    },
+    {
+      "citation": "OEIS Foundation Inc. Sequence A023900, the arithmetic function A(k), the product over primes p dividing k of (1 − p). The On-Line Encyclopedia of Integer Sequences.",
+      "url": "https://oeis.org/A023900",
+      "pageOnly": true,
+      "pageOnlyReason": "Cited in the manuscript bibliography as a database entry without a DOI; linked to its web record."
+    },
+    {
+      "citation": "Evidence Press (2026), A gradient bound for all Bianchi-compatible fluxes in a rigid type IIA orientifold truncation. A release from the same batch on whether a string-theory flux potential has de Sitter stationary points, not on how static-patch states are counted.",
+      "url": "https://evidencepress.org/releases/rigid-orientifold-gradient-bound/",
+      "pageOnly": true,
+      "pageOnlyReason": "Related Evidence Press release linked by the page; not cited in the frozen manuscript."
+    },
+    {
+      "citation": "Evidence Press (2026), Instability of three-dimensional de Sitter candidates supported by flux and Casimir energy. A release from the same batch on whether three-dimensional de Sitter vacua exist in specified compactifications, not on the state counting of pure three-dimensional de Sitter gravity studied here.",
+      "url": "https://evidencepress.org/releases/flux-casimir-three-dimensional-instability/",
+      "pageOnly": true,
+      "pageOnlyReason": "Related Evidence Press release linked by the page; not cited in the frozen manuscript."
+    }
+  ],
+  "operatingModel": {
+    "version": "1.0",
+    "workId": "ep-work:ds3-static-patch-repeated-levels",
+    "attemptIds": [
+      "ep-attempt:ds3-static-patch-repeated-levels-publication"
+    ],
+    "aims": [
+      "science"
+    ],
+    "artifactRoles": [
+      "research-output",
+      "communication"
+    ],
+    "lineageId": null,
+    "accelerationPrimitives": [
+      "adversarial-controls",
+      "assurance-vector",
+      "agent-readable-research-object"
+    ],
+    "decisionObject": {
+      "type": "other",
+      "description": "Decide how the repeated labels of the proposed static-patch spectrum of three-dimensional de Sitter gravity sum under stated rules, and whether the resulting weight is a nonnegative count.",
+      "scope": "Pure three-dimensional de Sitter gravity, the spin-zero numerator of the torus wavefunction before boundary gravitons are restored, the contour and height summation rules; no statement about the dimension of a Hilbert space or about four dimensions."
+    },
+    "bottleneckTargeted": [
+      "assurance",
+      "publication"
+    ],
+    "semanticBridge": {
+      "state": "explicit",
+      "description": "The introduction states the problem, why it matters, what was known and what is new, with a roadmap; Figure 1 shows the contour weight and its certified negative interval; Section 8 collects the scope of each result; AI_INDEX.md maps each claim to its proof or check.",
+      "remainingRisks": [
+        "The proofs have been checked by AI-assisted reading only.",
+        "The uniform bound on [0.29, 0.68] is computer-assisted.",
+        "The Q half of the repeated-label sector is weighted only by continuation in the coupling, and the resolution scale is heuristic."
+      ]
+    },
+    "humanJudgmentGates": [
+      "Publication is authorised; scientific endorsement is not inferred.",
+      "External specialist review and independent reproduction remain open."
+    ],
+    "parentLinks": [],
+    "assuranceTarget": {
+      "dimensions": [
+        "specialistReview",
+        "independentRerun",
+        "formalVerification",
+        "priorityAssessment"
+      ],
+      "nextAction": "Have a specialist in three-dimensional quantum gravity and modular forms check Theorems 3.1, 4.1, 5.1 and 6.1 and Remark 7.3, and rerun verify.py.",
+      "claimCeiling": "Written proofs with one computer-assisted interval bound and exact computational checks; internal verification is not external assurance."
+    },
+    "impactClaims": [
+      {
+        "id": "ds3-static-patch-repeated-levels-no-impact",
+        "aim": "science",
+        "outcome": "An openly inspectable answer, under two stated summation rules, to how the repeated levels of the proposed dS3 static-patch spectrum are counted, with replayable checks.",
+        "setting": "AI-assisted research in mathematical physics",
+        "status": "NO_IMPACT_EVIDENCE",
+        "designClass": "none",
+        "comparator": "None registered.",
+        "estimand": "No research-speed or scientific-impact effect is estimated.",
+        "evidenceRefs": [],
+        "registeredDesignRef": null,
+        "independentAssessment": null
+      }
+    ]
+  }
+}

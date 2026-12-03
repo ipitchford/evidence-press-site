@@ -1,0 +1,179 @@
+{
+  "slug": "modular-airy-covariance-obstruction",
+  "title": "Covariance positivity fails for the real-temperature Airy seed of a modular RMT2 amplitude",
+  "subtitle": "An exact two-temperature obstruction, a sharp pair repair, and a conditional result for the modular lift",
+  "shortTitle": "A covariance test for modular Airy gravity",
+  "oneLine": "The real-temperature continuation of the tau-scaled Airy seed in the modular RMT2 construction of Boruch, Di Ubaldo, Haehl, Perlmutter and Rozali cannot be an exact covariance: at inverse temperatures 3/8 and 3/2 in edge units it gives a strictly negative variance at every finite entropy, the failure recurs at arbitrarily close inverse temperatures near 3/4, the smallest entrywise repair of the displayed pair is about 0.000571571188, and the full modular lift keeps the obstruction only conditionally, assuming the paper's reading of the source's regularised scalar genus-zero asymptotic (B26 equation 5.9) as an unproved premise and scalar entropy tending to infinity",
+  "abstract": "If the spectrum of a theory is drawn at random, its partition functions at different temperatures are jointly distributed random variables, and their connected two-point function is a covariance: every real linear combination must have nonnegative variance. This candidate tests the independent real-temperature continuation of the tau-scaled Gaussian unitary Airy amplitude used in the modular random-matrix (RMT2) construction of Boruch, Di Ubaldo, Haehl, Perlmutter and Rozali (arXiv:2611.33291v1). On the Airy edge scale the seed is exactly scale-free, so large entropy cannot remove a failure. At inverse temperatures 3/8 and 3/2 in edge units, with weights 3/5 and −1, the quadratic form satisfies −0.018385 < 4π wᵀMw < −0.018384, certified by exact rational Taylor bounds; the implied correlation is about 1.027. The failure is local: arbitrarily close inverse temperatures near 3/4 give negative determinants, since the mixed logarithmic derivative there lies in (−0.142293, −0.142292). The smallest entrywise correction that makes the displayed two-temperature matrix positive semidefinite is ε* ∈ (0.0005715711875, 0.0005715711883), attained; this repairs one matrix and constructs no ensemble. For the specified spinning Poincaré-series lift, all higher-genus nonidentity images have scalar projection O(L^−2), uniformly over nonnegative spinning entropy profiles, where L = exp(2S₀/3). Conditional on the paper's reading of the source's leading regularised scalar genus-zero asymptotic (B26 equation (5.9)) as an unproved premise, and as the scalar entropy tends to infinity, the full specified lift retains the obstruction, with an asymptotic repair floor ε*; the source obtains the spinning cancellation by zeta-regularising a divergent divisor sum and leaves the remainder unquantified, and the total error is only o(1). A finite-scale error budget, E(50) < 0.000709, isolates the genus-zero bound that a numerical onset would need; that bound is not proved. No exponential interpolation of the seed is the exact covariance of a nonnegative spectral measure supported on [0, ∞) with finite second moments. The result does not contradict the source's intended Lorentzian approximation, does not show that the large scalar-entropy regime occurs in a physical theory, and does not rule out gravity or other modular completions. A standard-library Python checker certifies the finite inequalities in exact rational arithmetic and fails under python -O on any mismatch. AI-assisted, unrefereed candidate; no external peer review, independent reproduction or formal verification is claimed.",
+  "datePublished": "2026-12-03",
+  "version": "0.1.0-candidate",
+  "authors": [
+    "Anonymous"
+  ],
+  "status": "unrefereed-candidate",
+  "math": true,
+  "keywords": [
+    "AdS3 gravity",
+    "modular invariance",
+    "random matrix theory",
+    "RMT2",
+    "Airy spectral edge",
+    "covariance positivity",
+    "spectral form factor",
+    "mathematical physics"
+  ],
+  "repoUrl": "https://github.com/ipitchford/modular-airy-covariance-obstruction",
+  "releaseUrl": "https://github.com/ipitchford/modular-airy-covariance-obstruction/releases/tag/v0.1.0-candidate",
+  "pdfUrl": "https://github.com/ipitchford/modular-airy-covariance-obstruction/releases/download/v0.1.0-candidate/modular-airy-covariance-obstruction-0.1.0-candidate.pdf",
+  "doi": "10.5281/zenodo.24767253",
+  "conceptDoi": "10.5281/zenodo.24767252",
+  "zenodoUrl": "https://zenodo.org/records/24767253",
+  "citeText": "Anonymous (2026). Covariance positivity fails for the real-temperature Airy seed of a modular RMT2 amplitude. Version 0.1.0-candidate. Evidence Press. https://doi.org/10.5281/zenodo.24767253",
+  "evidence": "A 12-page paper with a context-first introduction and reader's guide, written proofs, a table of the two-temperature matrix, a section on implications and limitations for the gravity interpretation, and an appendix on exact arithmetic. One Python program, verify_certificate.py (standard library only, exact rational interval arithmetic with π enclosed through Machin's identity), certifies the finite inequalities: the two-temperature witness, the repair floor and the sharp pair repair, the local curvature at inverse temperature 3/4, the alpha bounds and the finite-scale error-budget arithmetic; its floating-point diagnostics are illustrative only. It relies on explicit exceptions, not assert, so every check stays active under python -O, and four negative controls make it fail. A clean release replay under CPython 3.11.14 (normal and -O) and CPython 3.14.7 (-O) reproduced the recorded output byte for byte; GitHub CI on Linux (Python 3.11, 3.12 and 3.13) reruns the checker, the comparison and the negative controls. The infinite modular estimates and the source identification are written arguments that the checker does not verify.",
+  "statusDetail": "Unrefereed AI-assisted mathematical candidate with written proofs and exact finite checks. Internal AI-assisted review: Codex (gpt-6-astra) led a combined five-role review, with both cited works read in full, then the revision and a clean replay with negative controls; Claude carried out a cross-model proof audit, recorded as AI-assisted adversarial review, which found no blocking issue, and its wording corrections were applied. The full-lift result is conditional on the cited genus-zero premise. External specialist review, independent reproduction and formal verification have not been established.",
+  "pageStructureVersion": "2.0",
+  "pageStructureVariant": "canonical-theorem",
+  "pageStructureWaivers": [],
+  "recordMaturity": "current",
+  "grandfatheredAtSchemaVersion": null,
+  "metadataProvenance": "Prepared from the final manuscript (12 pages, with the release DOI), its checker and recorded output, the claim-to-output binding and the frozen release archive. The versioned GitHub and Zenodo research archives were checked against the frozen release assets on 3 December 2026.",
+  "keyResults": [
+    "Theorem 2 (proof with exact certificate): the rescaled seed K(u,v) = erf(√(uv(u+v)))/(4√π (u+v)^(3/2)), which equals the continuation K_S on the edge scale for every S, gives −0.018385 < 4π wᵀMw < −0.018384 at inverse temperatures u = 3/8, v = 3/2 with w = (3/5, −1); no probability law over real random functions has K_S as its exact covariance for any finite S.",
+    "Corollary 3 and Theorem 4 (proof): any positive semidefinite repair of the displayed matrix needs an entry change above 0.0005714; the exact least entrywise correction is ε* = (B² − AD)/(A + D + 2B) ∈ (0.0005715711875, 0.0005715711883), attained by ε*(1, −1; −1, 1); this repairs one matrix, not a whole ensemble.",
+    "Theorem 5 (proof with exact certificate): the mixed logarithmic derivative H_K(3/4) lies in (−0.142293, −0.142292), so arbitrarily close inverse temperatures near 3/4 fail; the family exp(α(u+v)³)K fails for every α ≤ 79/5000, and positivity would require α > 0.0158102 (necessary only).",
+    "Lemmas 6–7 and Theorem 8 (proof, conditional): for the specified spinning Poincaré-series lift, all higher-genus nonidentity images have scalar projection O(L^−2) uniformly over nonnegative spinning entropy profiles; conditional on the paper's reading of B26 (5.9) as an unproved premise and on scalar entropy S₀ → ∞, the scalar covariance is K(u,v) + o(1), so the full specified lift is eventually not a covariance; Corollary 9 gives the asymptotic repair floor ε*.",
+    "Section 4.4 and Theorem 11 (proof): an explicit higher-genus envelope E(L) with E(50) < 0.000709 shows that a genus-zero bound r₀(L) ≤ 0.00029 at some L ≥ 50 would suffice for a finite-scale onset, a bound that is not proved; no exponential interpolation exp(α(u+v)³)K is the exact covariance of a nonnegative spectral measure on a strict hard edge with finite second moments.",
+    "Scope: one specified real-temperature continuation and its specified lift; the total full-lift error is o(1), not a proved O(L^−2); no finite-entropy onset; no physical theory is shown to reach large scalar entropy; the full Airy model is a random-matrix covariance and is not contradicted; the source's Lorentzian approximation, other modular completions, the GOE analogue and the full JT spectral curve are not addressed."
+  ],
+  "provenance": {
+    "aiGenerated": true,
+    "aiAssisted": true,
+    "generatedBy": [
+      "AI-assisted mathematical research",
+      "AI-assisted internal review (a combined five-role review led by Codex gpt-6-astra, revision and replay; a cross-model proof audit by Claude, recorded as AI-assisted adversarial review)",
+      "Claude Code: publication packaging and release"
+    ],
+    "humanRole": "Publication authority only; no human research contribution inferred.",
+    "reviewStatus": "Internal AI-assisted review, not external peer review."
+  },
+  "assurance": {
+    "availability": {
+      "state": "passed",
+      "note": "The versioned research package and paper are publicly archived on GitHub and Zenodo. Provider asset parity was checked against frozen local files by full download; availability does not establish correctness or peer review."
+    },
+    "internalReplay": {
+      "state": "passed",
+      "note": "verify_certificate.py was rerun from a fresh copy before release under CPython 3.11.14 (normal and -O) and CPython 3.14.7 (-O); every output matched certificate-output.json byte for byte. Four negative controls (witness weight, sharp-repair bound, alpha, L) make the checker fail. GitHub CI on Linux (Python 3.11, 3.12 and 3.13) reruns the checker, the comparison and the negative controls."
+    },
+    "independentRerun": {
+      "state": "not-assessed",
+      "note": "No unaffiliated rerun has been established."
+    },
+    "independentReimplementation": {
+      "state": "not-assessed",
+      "note": "No unaffiliated reimplementation has been established; the auditor's independent recomputation of the finite claims is internal."
+    },
+    "formalVerification": {
+      "state": "not-assessed",
+      "note": "No proof-assistant formalisation of these results."
+    },
+    "specialistReview": {
+      "state": "not-assessed",
+      "note": "AI-assisted internal review and AI-assisted adversarial review are not external specialist review."
+    },
+    "editorialPeerReview": {
+      "state": "not-assessed",
+      "note": "No external editorial peer review."
+    },
+    "dataEnvironmentReproducibility": {
+      "state": "passed",
+      "note": "The checker needs only Python 3.11 or later and its standard library; there are no pinned packages. Local replay used CPython 3.11.14 and 3.14.7 on macOS; CI ran on Linux with Python 3.11, 3.12 and 3.13. Not a locked container."
+    }
+  },
+  "relatedWorks": [
+    {
+      "citation": "Boruch, Di Ubaldo, Haehl, Perlmutter and Rozali (2025), Modular-invariant random matrix theory and AdS3 wormholes. Physical Review Letters 135, 121602. The modular RMT2 construction tested here.",
+      "url": "https://doi.org/10.1103/4hhn-c6mp"
+    },
+    {
+      "citation": "Boruch, Di Ubaldo, Haehl, Perlmutter and Rozali (2026), RMT$_2$: Random spectral correlations for CFT$_2$ and AdS$_3$ gravity. arXiv:2611.33291v1 (preprint). The equation authority for the tau-scaled Airy seed, its independent real-temperature continuation, the spinning modular lift and the genus-zero asymptotic (5.9) taken as a premise.",
+      "url": "https://arxiv.org/abs/2611.33291",
+      "pageOnly": true,
+      "pageOnlyReason": "Cited in the manuscript bibliography as an arXiv preprint without a DOI; linked to its arXiv record."
+    },
+    {
+      "citation": "Evidence Press (2026), What integer replicas determine at the Airy edge of JT gravity. A separate question, moment determinacy at the Airy edge of JT gravity; related reading, not an earlier version of this work.",
+      "url": "https://evidencepress.org/releases/airy-edge-replica-moments/",
+      "pageOnly": true,
+      "pageOnlyReason": "Related Evidence Press release linked by the page; not cited in the frozen manuscript."
+    }
+  ],
+  "operatingModel": {
+    "version": "1.0",
+    "workId": "ep-work:modular-airy-covariance-obstruction",
+    "attemptIds": [
+      "ep-attempt:modular-airy-covariance-obstruction-publication"
+    ],
+    "aims": [
+      "science"
+    ],
+    "artifactRoles": [
+      "research-output",
+      "communication"
+    ],
+    "lineageId": null,
+    "accelerationPrimitives": [
+      "adversarial-controls",
+      "assurance-vector",
+      "agent-readable-research-object"
+    ],
+    "decisionObject": {
+      "type": "other",
+      "description": "Decide whether the specified real-temperature continuation of the tau-scaled Airy seed in the modular RMT2 construction, and its specified modular lift, can be an exact covariance of random partition functions.",
+      "scope": "One specified continuation (B26 (4.3)–(4.4)) and its specified spinning Poincaré-series lift; the seed result holds at every finite entropy, the full-lift result is conditional on the paper's reading of B26 (5.9) and on scalar entropy tending to infinity; no statement about other completions, physical theories or the intended Lorentzian approximation."
+    },
+    "bottleneckTargeted": [
+      "assurance",
+      "publication"
+    ],
+    "semanticBridge": {
+      "state": "explicit",
+      "description": "The introduction states the probability principle before the physics, separates it from the physical interpretation and gives a reader's guide; Table 1 shows the two-temperature matrix; AI_INDEX.md maps each claim to its proof, check and boundary.",
+      "remainingRisks": [
+        "The proofs have been checked by AI-assisted reading only.",
+        "The full-lift result rests on an unproved reading of the source's regularised genus-zero asymptotic.",
+        "No finite-entropy onset or physical large-scalar-entropy family is established."
+      ]
+    },
+    "humanJudgmentGates": [
+      "Publication is authorised; scientific endorsement is not inferred.",
+      "External specialist review and independent reproduction remain open."
+    ],
+    "parentLinks": [],
+    "assuranceTarget": {
+      "dimensions": [
+        "specialistReview",
+        "independentRerun",
+        "formalVerification",
+        "priorityAssessment"
+      ],
+      "nextAction": "Have a specialist in AdS3 gravity and random-matrix theory check the source normalisation, Lemmas 6–7 and Theorem 8, and the reading of B26 (5.9), and rerun the checker.",
+      "claimCeiling": "Written proofs with exact finite checks; the full-lift result is conditional on an unproved genus-zero premise; internal verification is not external assurance."
+    },
+    "impactClaims": [
+      {
+        "id": "modular-airy-covariance-obstruction-no-impact",
+        "aim": "science",
+        "outcome": "An openly inspectable covariance obstruction for a specified modular RMT2 continuation, with a sharp pair repair and replayable exact checks.",
+        "setting": "AI-assisted research in mathematical physics",
+        "status": "NO_IMPACT_EVIDENCE",
+        "designClass": "none",
+        "comparator": "None registered.",
+        "estimand": "No research-speed or scientific-impact effect is estimated.",
+        "evidenceRefs": [],
+        "registeredDesignRef": null,
+        "independentAssessment": null
+      }
+    ]
+  }
+}
