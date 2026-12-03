@@ -45,7 +45,7 @@ $$c_1=\frac{26-32\log2}{3},\qquad r=\frac p2,$$
 
 $$C(p)=r^2\left[\frac{12}{(1-r)^5}+\frac{16}{1-r}\right],$$
 
-$$\kappa=\frac{24\pi^2-331+142\log2-48\log^22}{9},$$
+$$\kappa=\frac{24\pi^2-331+142\log2-48\log^22}{9}$$
 
 $$C_\triangle=\frac{3\pi^{3/2}(369-256\sqrt2)}{80\sqrt2},$$
 
@@ -165,19 +165,19 @@ single sample reliable, and how far finite simulations sit from the asymptotic l
 1. Download the archive from Zenodo or GitHub and read `README.md`, then `manuscript.pdf`.
 2. From the root of the package, with Python 3.12 and a C++17 compiler, run:
 
-   ```
-   PYTHONOPTIMIZE=1 uv run \
-     --no-project --python 3.12 \
-     --with numpy==2.3.5 \
-     --with scipy==1.17.0 \
-     --with mpmath==1.3.0 \
-     --with matplotlib==3.10.8 \
-     python3 -I code/replay.py OUTDIR
-   ```
+```
+PYTHONOPTIMIZE=1 uv run \
+  --no-project --python 3.12 \
+  --with numpy==2.3.5 \
+  --with scipy==1.17.0 \
+  --with mpmath==1.3.0 \
+  --with matplotlib==3.10.8 \
+  python3 -I code/replay.py OUTDIR
+```
 
-3. This regenerates every file in `checks/` (about four minutes, mostly `first_constant.txt`). Every check script exits
-   nonzero on failure, also under `python -O`.
-4. Compare with `python3 tools/compare_checks.py checks OUTDIR`; the script states the comparison policy.
+This regenerates every file in `checks/` (about four minutes, mostly `first_constant.txt`). Every check script exits
+nonzero on failure, also under `python -O`. Then compare with `python3 tools/compare_checks.py checks OUTDIR`; the
+script states the comparison policy.
 
 These checks test the formulas at finite sizes. The asymptotic statements rest on the written proofs.
 
