@@ -1,0 +1,261 @@
+{
+  "slug": "discovery-matrices-product-mixtures",
+  "title": "Product mixtures in discovery matrices for e-values",
+  "subtitle": "When the fast monotone search fails, which mixtures are safe, and a certified approximation with linear work per row",
+  "shortTitle": "When does mixing product orders break the fast discovery-matrix search?",
+  "oneLine": "Mixing product orders one and three breaks the fast exact search for Vovk and Wang's e-value discovery matrix (six e-values give 418/21 where the exact entry is 55/7), any skipped order lets every monotone search overstate by a power of K, three consecutive orders are safe exactly when (p+1)² w_{p+1}² ≥ p(p+2) w_p w_{p+2}, and a certified algorithm brackets every entry of a row within 1+ε with linear work per row",
+  "abstract": "A study that tests many hypotheses can report, for its top-ranked findings, how many are real discoveries, with a guarantee that holds for every cut-off at once: Vovk and Wang's discovery matrix, built from e-values. Each entry is the weakest evidence over every set of hypotheses that might be the true nulls, combined by a merging function chosen in advance. A fixed mixture of product averages of several orders hedges between rewarding one very large e-value and rewarding several moderate ones. The fast SMAWK search computes a row exactly with linear work when the candidate arrays are monotone; an earlier Evidence Press release proved this for every single order and for two adjacent orders and left orders that differ by two open. This candidate settles that case. For the mixture (5U₁ + 2U₃)/7, six e-values (23, 21, 1, 1, 0, 0) make the fast search report 418/21 where the exact entry is 55/7, and a family makes the overstatement unbounded. If a mixture skips any order, every search that moves its candidate column monotonically can overstate an entry by a factor growing like a power of the number of hypotheses (K^(1/4) for orders one and three). For three consecutive orders p, p+1, p+2 the fast searches are exact exactly when (p+1)² w_{p+1}² ≥ p(p+2) w_p w_{p+2}; for orders one to three equal weights pass. For every mixture a certified algorithm brackets each entry within a factor 1+ε with linear work per row, and its lower bound keeps the statistical guarantee. An overstated entry is not harmless: in an explicit sequential model the fast search's value has expectation 1775/1764 > 1. Limits: four or more contiguous orders are not fully classified (a conjecture with exploratory evidence); the gap theorem covers monotone column choices only; costs count arithmetic operations. AI-assisted, unrefereed candidate; no external peer review, independent reproduction or formal verification is claimed.",
+  "datePublished": "2026-12-03",
+  "version": "0.1.0-candidate",
+  "authors": [
+    "Anonymous"
+  ],
+  "status": "unrefereed-candidate",
+  "math": true,
+  "keywords": [
+    "e-values",
+    "discovery matrix",
+    "multiple testing",
+    "closed testing",
+    "elementary symmetric means",
+    "total monotonicity",
+    "SMAWK",
+    "approximation algorithms",
+    "log-concavity",
+    "statistics"
+  ],
+  "repoUrl": "https://github.com/ipitchford/discovery-matrices-product-mixtures",
+  "releaseUrl": "https://github.com/ipitchford/discovery-matrices-product-mixtures/releases/tag/v0.1.0-candidate",
+  "pdfUrl": "https://github.com/ipitchford/discovery-matrices-product-mixtures/releases/download/v0.1.0-candidate/discovery-matrices-product-mixtures-0.1.0-candidate.pdf",
+  "doi": "10.5281/zenodo.24789614",
+  "conceptDoi": "10.5281/zenodo.24789613",
+  "zenodoUrl": "https://zenodo.org/records/24789614",
+  "citeText": "Anonymous (2026). Product mixtures in discovery matrices for e-values. Version 0.1.0-candidate. Evidence Press. https://doi.org/10.5281/zenodo.24789614",
+  "evidence": "An 18-page paper with a context-first introduction, a boxed practical rule, a notation table, written proofs, a figure of the safe weights, a worked Bernoulli example and an AI-use statement (\"Data, code and authorship\"). Seven exact standard-library Python programs, with recorded transcripts, check both search failures against enumeration of every eligible subset, the large-input family, 28,164 tail-length and 48,156 total-size column comparisons for three-order mixtures, the certified algorithm against an all-subsets oracle on 1,512 rows (4,536 entries) and a full grid on 48 larger rows, the 16-atom sequential model and the Bernoulli example. One program is written from the definitions alone with its own SMAWK. code/replay.py compares all seven transcripts exactly; the release replay (CPython 3.14.7 under -B -O) reproduced them, and the replay rejected a changed transcript and a changed upstream module. GitHub CI on Linux (CPython 3.12) reruns the replay and both negative controls. A timing program and an exploratory search for the conjecture ship with their recorded outputs and are not part of the replay.",
+  "statusDetail": "Unrefereed AI-assisted mathematical candidate with written proofs and exact computational checks. Internal review was AI-assisted: Claude carried out a five-role review panel, a re-review after one revision round and the release replay; Codex carried out an adversarial review of the original and an audit of the new and rewritten proofs. These are AI-assisted checks, not human peer review; external specialist review, independent reproduction and formal verification have not been established.",
+  "pageStructureVersion": "2.0",
+  "pageStructureVariant": "canonical-theorem",
+  "pageStructureWaivers": [],
+  "recordMaturity": "current",
+  "grandfatheredAtSchemaVersion": null,
+  "metadataProvenance": "Prepared from the final manuscript (18 pages, with the release DOI), its programs and recorded transcripts, the claim-to-output binding and the frozen release archive. The versioned GitHub and Zenodo research archives were checked against the frozen release assets by full download on 3 December 2026.",
+  "keyResults": [
+    "Section 3 (exact): for F = (5U₁ + 2U₃)/7 and the e-values (23, 21, 1, 1, 0, 0) at r = 2, the fast total-size search reports 418/21 where the exact entry is 55/7 (16 eligible subsets, unique minimiser {1, 2, 5, 6}); a ten-value example breaks the tail-length search, and a family makes the ratio (6t² + 56t + 50)/(75t) unbounded.",
+    "Theorem 4.1 (proof): if a mixture skips an order between two positive orders p < h, every monotone choice of candidate columns, SMAWK included, can overstate an entry by a factor at least c₀K^{p(h−p−1)/(h+p)} (K^{1/4} for orders one and three, K^{2/5} for one and four); it is not a bound for unrestricted algorithms.",
+    "Theorem 5.1 (proof): for every mixture of orders up to d, lower and upper bounds within a factor 1+ε for every entry of a row with O(d³K/ε) arithmetic operations and O(dK) space per row; the lower bound keeps the e-value guarantee.",
+    "Theorem 6.5 (proof): for three consecutive orders p, p+1, p+2 both fast searches are exact on every input if and only if (p+1)² w_{p+1}² ≥ p(p+2) w_p w_{p+2}; for orders one to three, 4w₂² ≥ 3w₁w₃, and adding U₂ to (5U₁ + 2U₃)/7 needs weight at least √30/(14+√30) ≈ 0.281.",
+    "Theorems 6.1 and 6.4, Corollaries 6.2 and 6.3 (proof): sufficient conditions for wider contiguous mixtures, an exact test for neighbouring columns (k·w_k log-concave with contiguous support) and a bracket for every contiguous mixture; Conjecture 6.8 (full contiguous classification) is supported only by an exploratory search.",
+    "Section 7 and Proposition 7.1 (proof): in an explicit sequential model the fast search's reported value has expectation 1775/1764 > 1; within a natural class of reports, only reports that never exceed the exact matrix keep the expectation guarantee in every sequential model.",
+    "Scope: weights fixed in advance summing to at most one, independent or sequential e-values; costs count arithmetic operations; timings are one machine and one setting; the statistical example shows that a failure is possible, not how often it occurs."
+  ],
+  "provenance": {
+    "aiGenerated": true,
+    "aiAssisted": true,
+    "generatedBy": [
+      "AI-assisted mathematical research and computation (manuscript section \"Data, code and authorship\")",
+      "AI-assisted internal review led by Claude (a five-role review panel, a re-review and the release replay), with a Codex adversarial review and proof audit",
+      "Claude Code: publication packaging and release"
+    ],
+    "humanRole": "Publication authority only; no human research contribution inferred.",
+    "reviewStatus": "Internal AI-assisted review, not external peer review."
+  },
+  "assurance": {
+    "availability": {
+      "state": "passed",
+      "note": "The versioned research package and paper are publicly archived on GitHub and Zenodo. Provider asset parity was checked against frozen local files by full download; availability does not establish correctness or peer review."
+    },
+    "internalReplay": {
+      "state": "passed",
+      "note": "All seven exact transcripts were reproduced from a fresh copy before release under python3 -B -O with CPython 3.14.7, and the replay rejected a changed transcript and a changed upstream module. GitHub CI on Linux (CPython 3.12) reruns the replay and both negative controls."
+    },
+    "independentRerun": {
+      "state": "not-assessed",
+      "note": "No unaffiliated rerun has been established."
+    },
+    "independentReimplementation": {
+      "state": "not-assessed",
+      "note": "No unaffiliated reimplementation has been established; the shipped from-definitions check program was written within the same AI-assisted project."
+    },
+    "formalVerification": {
+      "state": "not-assessed",
+      "note": "No proof-assistant formalisation of these results."
+    },
+    "specialistReview": {
+      "state": "not-assessed",
+      "note": "AI-assisted internal review and AI-assisted adversarial review are not external specialist review."
+    },
+    "editorialPeerReview": {
+      "state": "not-assessed",
+      "note": "No external editorial peer review."
+    },
+    "dataEnvironmentReproducibility": {
+      "state": "passed",
+      "note": "The programs need only the Python standard library (3.10 or later) and use exact rational arithmetic, except the exploratory search. Local replay used CPython 3.14.7 on macOS; CI ran on Linux with CPython 3.12. Transcripts compare exactly. Not a locked container."
+    }
+  },
+  "relatedWorks": [
+    {
+      "citation": "Vovk and Wang (2024), True and false discoveries with independent and sequential e-values. Canadian Journal of Statistics 52(4), e11833. The discovery matrix for independent and sequential e-values, the product-average mergers and the reduction to cores and tails.",
+      "url": "https://doi.org/10.1002/cjs.11833"
+    },
+    {
+      "citation": "Vovk and Wang (2023), Confidence and discoveries with e-values. Statistical Science 38(2), 329–354.",
+      "url": "https://doi.org/10.1214/22-STS874"
+    },
+    {
+      "citation": "Vovk and Wang (2021), E-values: Calibration, combination and applications. Annals of Statistics 49(3), 1736–1754.",
+      "url": "https://doi.org/10.1214/20-AOS2020"
+    },
+    {
+      "citation": "Anonymous (2026), Linear-time discovery-matrix rows for every fixed product order. Evidence Press, version 0.1.0-candidate. Single orders, adjacent pairs and the open gap-two case settled here.",
+      "url": "https://doi.org/10.5281/zenodo.24727669"
+    },
+    {
+      "citation": "Aggarwal, Klawe, Moran, Shor and Wilber (1987), Geometric applications of a matrix-searching algorithm. Algorithmica 2, 195–208. The SMAWK search.",
+      "url": "https://doi.org/10.1007/BF01840359"
+    },
+    {
+      "citation": "Klawe and Kleitman (1990), An almost linear time algorithm for generalized matrix searching. SIAM Journal on Discrete Mathematics 3(1), 81–97.",
+      "url": "https://doi.org/10.1137/0403009"
+    },
+    {
+      "citation": "Burkard, Klinz and Rudolf (1996), Perspectives of Monge properties in optimization. Discrete Applied Mathematics 70(2), 95–161.",
+      "url": "https://doi.org/10.1016/0166-218X(95)00103-X"
+    },
+    {
+      "citation": "Goeman and Solari (2011), Multiple testing for exploratory research. Statistical Science 26(4), 584–597.",
+      "url": "https://doi.org/10.1214/11-STS356"
+    },
+    {
+      "citation": "Goeman, Meijer, Krebs and Solari (2019), Simultaneous control of all false discovery proportions in large-scale multiple hypothesis testing. Biometrika 106(4), 841–856.",
+      "url": "https://doi.org/10.1093/biomet/asz041"
+    },
+    {
+      "citation": "Goeman, Hemerik and Solari (2021), Only closed testing procedures are admissible for controlling false discovery proportions. Annals of Statistics 49(2), 1218–1238.",
+      "url": "https://doi.org/10.1214/20-AOS1999"
+    },
+    {
+      "citation": "Wang and Ramdas (2022), False discovery rate control with e-values. Journal of the Royal Statistical Society Series B: Statistical Methodology 84(3), 822–852.",
+      "url": "https://doi.org/10.1111/rssb.12489"
+    },
+    {
+      "citation": "Xu, Fischer and Ramdas (2025), Bringing closure to FDR control: Beating the e-Benjamini-Hochberg procedure. arXiv:2504.11759.",
+      "url": "https://arxiv.org/abs/2504.11759"
+    },
+    {
+      "citation": "Hartog and Lei (2025), Family-wise error rate control with e-values. arXiv:2501.09015.",
+      "url": "https://arxiv.org/abs/2501.09015"
+    },
+    {
+      "citation": "Dubey and Huo (2026), Pooling sequential evidence across hypotheses: Rate-optimal multiple testing at a fixed horizon. arXiv:2609.27465.",
+      "url": "https://arxiv.org/abs/2609.27465"
+    },
+    {
+      "citation": "Ramdas and Manole (2026), Randomized and exchangeable improvements of Markov's, Chebyshev's and Chernoff's inequalities. Statistical Science 41(1), 121–142. The randomised test in Section 7.",
+      "url": "https://doi.org/10.1214/24-STS952"
+    },
+    {
+      "citation": "Liggett (1997), Ultra logconcave sequences and negative dependence. Journal of Combinatorial Theory, Series A 79(2), 315–325.",
+      "url": "https://doi.org/10.1006/jcta.1997.2790"
+    },
+    {
+      "citation": "Pemantle (2000), Towards a theory of negative dependence. Journal of Mathematical Physics 41(3), 1371–1390.",
+      "url": "https://doi.org/10.1063/1.533200"
+    },
+    {
+      "citation": "Efron (1965), Increasing properties of Pólya frequency functions. Annals of Mathematical Statistics 36(1), 272–279.",
+      "url": "https://doi.org/10.1214/aoms/1177700288"
+    },
+    {
+      "citation": "Ibarra and Kim (1975), Fast approximation algorithms for the knapsack and sum of subset problems. Journal of the ACM 22(4), 463–468.",
+      "url": "https://doi.org/10.1145/321906.321909"
+    },
+    {
+      "citation": "Halman, Klabjan, Li, Orlin and Simchi-Levi (2014), Fully polynomial time approximation schemes for stochastic dynamic programs. SIAM Journal on Discrete Mathematics 28(4), 1725–1796.",
+      "url": "https://doi.org/10.1137/130925153"
+    },
+    {
+      "citation": "Anonymous (2026), Linear-time rows for quadratic e-value discovery matrices. Evidence Press. The earlier pairwise-product release in the same series.",
+      "url": "https://doi.org/10.5281/zenodo.24264048",
+      "pageOnly": true,
+      "pageOnlyReason": "Evidence Press series cross-link on the page; the manuscript does not cite this release."
+    }
+  ],
+  "operatingModel": {
+    "version": "1.0",
+    "workId": "ep-work:discovery-matrices-product-mixtures",
+    "attemptIds": [
+      "ep-attempt:discovery-matrices-product-mixtures-publication"
+    ],
+    "aims": [
+      "science"
+    ],
+    "artifactRoles": [
+      "research-output",
+      "communication"
+    ],
+    "lineageId": null,
+    "accelerationPrimitives": [
+      "adversarial-controls",
+      "assurance-vector",
+      "agent-readable-research-object"
+    ],
+    "decisionObject": {
+      "type": "other",
+      "description": "Decide which fixed mixtures of product-average e-merging functions can use the fast exact discovery-matrix search, and how to compute certified entries for the others.",
+      "scope": "Fixed nonnegative mixtures of elementary symmetric means in Vovk and Wang's discovery matrices; independent or sequential e-values; arithmetic-operation costs."
+    },
+    "bottleneckTargeted": [
+      "assurance",
+      "publication"
+    ],
+    "semanticBridge": {
+      "state": "explicit",
+      "description": "The introduction explains e-values, the discovery matrix and why the merger matters before the results; a boxed practical rule says which mixtures are safe; AI_INDEX.md maps each claim to its proof or program.",
+      "remainingRisks": [
+        "The proofs have been checked by AI-assisted reading only.",
+        "Mixtures of four or more consecutive orders are not fully classified.",
+        "The gap theorem does not bound unrestricted algorithms."
+      ]
+    },
+    "humanJudgmentGates": [
+      "Publication is authorised; scientific endorsement is not inferred.",
+      "External specialist review and independent reproduction remain open."
+    ],
+    "parentLinks": [
+      {
+        "relation": "extends-result",
+        "workId": null,
+        "legacyReleaseSlug": null,
+        "externalUrl": "https://doi.org/10.5281/zenodo.24727669",
+        "inheritedClaim": "The parent proved exact linear-work rows for every single product order and for two adjacent orders, showed a failure for orders one and four, and left mixtures whose orders differ by two open.",
+        "inheritedAssuranceCeiling": "The parent is an anonymous unrefereed candidate with producer-side replay; it is not independent verification of this successor."
+      }
+    ],
+    "assuranceTarget": {
+      "dimensions": [
+        "specialistReview",
+        "independentRerun",
+        "formalVerification",
+        "priorityAssessment"
+      ],
+      "nextAction": "Have a specialist in e-values or matrix searching check Theorems 4.1, 5.1 and 6.5 and rerun the replay.",
+      "claimCeiling": "Written proofs with exact computational checks; internal verification is not external assurance."
+    },
+    "impactClaims": [
+      {
+        "id": "discovery-matrices-product-mixtures-no-impact",
+        "aim": "science",
+        "outcome": "An openly inspectable rule for which product mixtures can use the fast exact discovery-matrix search, with a certified algorithm and replayable checks.",
+        "setting": "AI-assisted research in statistical computation",
+        "status": "NO_IMPACT_EVIDENCE",
+        "designClass": "none",
+        "comparator": "None registered.",
+        "estimand": "No research-speed or scientific-impact effect is estimated.",
+        "evidenceRefs": [],
+        "registeredDesignRef": null,
+        "independentAssessment": null
+      }
+    ]
+  }
+}
