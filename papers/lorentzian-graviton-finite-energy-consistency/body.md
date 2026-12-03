@@ -127,9 +127,9 @@ $Q$ increases along the positive Euclidean axis and, for this flow, eventually e
 exactly once there, at $x=L$. Factoring out that zero leaves a Stieltjes function, and its reciprocal representation
 gives
 
-$$\frac{1}{F_{\rm disp}(z)}=G_+(z)-\frac{C_L}{z-L},\qquad C_L>0:$$
+$$\frac{1}{F_{\rm disp}(z)}=G_+(z)-\frac{C_L}{z-L},$$
 
-a positive propagator with the same timelike cut, minus a spacelike pole with negative residue. Given the massless pole
+with $C_L>0$: a positive propagator with the same timelike cut, minus a spacelike pole with negative residue. Given the massless pole
 and the full timelike spectrum, $G_+$ is the unique unsubtracted positive reconstruction. At zero cutoff, ALR's printed
 Eq. (31), using the inverse reconstructed by their Eq. (30), specifies the timelike cut of $1/F_{\rm disp}$; adding the
 stated massless pole and integrating that spectrum gives $G_+$. Their Sec. VI.C.1 reports the $1/x$ ultraviolet

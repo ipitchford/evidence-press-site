@@ -88,7 +88,9 @@ points (Corollary 2).
 
 **Why it is enough.** The exact witness
 
-$$A=341T-377T^3,\quad B=556+172T^2$$
+$$A=341T-377T^3,$$
+
+$$B=556+172T^2$$
 
 has $\Delta(B) = -4 \cdot 556 \cdot 172^3 < 0$, all four first derivatives zero at $(i, i)$, $V = 36\,688$ there, and a
 positive-definite Hessian, checked exactly. Any $B$ with $\Delta(B) < 0$ is carried by the symmetries to a nonzero real
