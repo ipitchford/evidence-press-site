@@ -2684,6 +2684,9 @@ palette['flux-cubic-discriminant-de-sitter'] = fluxCubicArt.colors;
 const causalActionVarianceArt = require('./causal-action-variance-art');
 art['causal-set-action-fluctuations'] = causalActionVarianceArt.draw;
 palette['causal-set-action-fluctuations'] = causalActionVarianceArt.colors;
+const winRatioRangeArt = require('./win-ratio-range-art');
+art['win-ratio-four-curve-bounds'] = winRatioRangeArt.draw;
+palette['win-ratio-four-curve-bounds'] = winRatioRangeArt.colors;
 const publicationBiasWitnessArt = require('./publication-bias-witness-art');
 art['two-precision-publication-bias'] = publicationBiasWitnessArt.draw;
 palette['two-precision-publication-bias'] = publicationBiasWitnessArt.colors;
@@ -2791,6 +2794,7 @@ for (const [slug, fn] of Object.entries(art)) {
   if (slug === 'lorentzian-graviton-finite-energy-consistency') svg = withDescription(svg, lorentzianSumRuleArt.description);
   if (slug === 'flux-cubic-discriminant-de-sitter') svg = withDescription(svg, fluxCubicArt.description);
   if (slug === 'causal-set-action-fluctuations') svg = withDescription(svg, causalActionVarianceArt.description);
+  if (slug === 'win-ratio-four-curve-bounds') svg = withDescription(svg, winRatioRangeArt.description);
   if (slug === 'two-precision-publication-bias') svg = withDescription(svg, publicationBiasWitnessArt.description);
   if (slug === 'regge-triangle-areas-unique-metric') svg = withDescription(svg, reggeAreasArt.description);
   if (slug === 'causal-set-growth-percolation-density') svg = withDescription(svg, csgDiamondArt.description);

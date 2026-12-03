@@ -81,6 +81,15 @@ const savedPalettes = require('./thumbnail-palettes');
 /* One spec per video. `hero` is raw HTML so each release can state its own
    result in its own notation. */
 const SPECS = {
+  'win-ratio-four-curve-bounds': {
+    palette: 'auto',
+    kicker: ['RESEARCH RELEASE · 3 DECEMBER 2026', 'BIOSTATISTICS · CLINICAL TRIALS'],
+    head: ['Four survival curves', '<em>one range of win ratios</em>'],
+    headSize: 58,
+    sub: 'Overall and event-free survival for two trial arms fix a sharp range of death-first win ratios: colon cancer 1.470–1.478 at 7 years; HF-ACTION straddles one at 3 and 4 years.',
+    tag: 'UNREFEREED CANDIDATE',
+    hero: require('./win-ratio-range-art').thumbnailHero()
+  },
   'two-precision-publication-bias': {
     palette: 'auto',
     kicker: ['RESEARCH RELEASE · 3 DECEMBER 2026', 'STATISTICS · META-ANALYSIS AND PUBLICATION BIAS'],
