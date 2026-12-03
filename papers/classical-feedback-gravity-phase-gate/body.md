@@ -179,14 +179,7 @@ terms of three local measurement settings.
 
 1. Download the archive from Zenodo or the GitHub release and check `MANIFEST.sha256`.
 2. From `code/`, with uv, define
-
-   ```
-   W() { uv run --python 3.12 \
-     --with numpy==2.3.5 --with scipy==1.17.0 \
-     --with matplotlib==3.10.8 --with mpmath==1.3.0 \
-     python3 -I -B -O "$@"; }
-   ```
-
+   `W() { uv run --python 3.12 --with numpy==2.3.5 --with scipy==1.17.0 --with matplotlib==3.10.8 --with mpmath==1.3.0 python3 -I -B -O "$@"; }`
    and run `W check_quantum.py`, `W check_marginals.py`, `W check_communication.py`, `W check_numbers.py`,
    `W referee_sdp.py` and `W figure.py`. Each of the four check scripts ends with PASS; `referee_sdp.py` prints the
    eight-row comparison table and `figure.py` redraws Figure 1. Every checking script exits non-zero on a failed
