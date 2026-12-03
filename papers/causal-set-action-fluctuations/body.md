@@ -43,15 +43,17 @@ $S(X) = 2|X| - 4\sum_{x\prec y} w(k_{xy})$ (twice the normalisation of Benincasa
 
 $$c_1=\frac{26-32\log2}{3},\qquad r=\frac p2,$$
 
-$$C(p)=r^2\left[\frac{12}{(1-r)^5}+\frac{16}{1-r}\right].$$
+$$C(p)=r^2\left[\frac{12}{(1-r)^5}+\frac{16}{1-r}\right],$$
+
+$$\kappa=\frac{24\pi^2-331+142\log2-48\log^22}{9},$$
+
+$$C_\triangle=\frac{3\pi^{3/2}(369-256\sqrt2)}{80\sqrt2},$$
+
+so that $\kappa = -2.0849266\ldots$ and $C_\triangle = 1.0278581364\ldots$
 
 - **Theorem 1 (flat diamond).** Uniformly in $0 < p \le 1$, $\operatorname{Var}S_{\rho,K} \sim [c_1p + T\,C(p)]\log T$;
   $C(1) = 104$ and $C(p) = 7p^2 + O(p^3)$. The first Poisson projection satisfies
-  $H_1(T) = c_1(\log T + \gamma) + \kappa + O((1+\log T)/T)$ with
-
-$$\kappa=\frac{24\pi^2-331+142\log2-48\log^22}{9}$$
-
-  $= -2.0849266\ldots$ The standardised action converges to $N(0,1)$.
+  $H_1(T) = c_1(\log T + \gamma) + \kappa + O((1+\log T)/T)$. The standardised action converges to $N(0,1)$.
 - **Corollary 2 (recovery threshold).** $S_{\rho,K} \to 2$ in mean square, or in probability, exactly when
   $p^2T\log T \to 0$, that is $T^3\log T = o(n^2)$. At $T = b(n^2/\log n)^{1/3}$ the action converges in law to
   $N(2, 14b^3/3)$.
@@ -60,11 +62,7 @@ $$\kappa=\frac{24\pi^2-331+142\log2-48\log^22}{9}$$
   $\operatorname{Var}S_{\rho,K} = pH_1(T) + p^2T\log T\,[C(p)/p^2 + o(1)]$ uniformly in $p$, with $H_1 = O(\sqrt T)$,
   and the Gaussian limit holds for every retention sequence.
 - **Theorem 4 (boundary coefficients).** On a curved null diamond $H_1(T) = c_1\log T + O(1)$. With spacelike faces
-  of total proper length $\ell_{\rm sp} > 0$, $H_1(T) \sim (C_\triangle/\sqrt2)\,\ell_{\rm sp}\sqrt K$, where
-
-$$C_\triangle=\frac{3\pi^{3/2}(369-256\sqrt2)}{80\sqrt2}$$
-
-  $= 1.0278581364\ldots$
+  of total proper length $\ell_{\rm sp} > 0$, $H_1(T) \sim (C_\triangle/\sqrt2)\,\ell_{\rm sp}\sqrt K$.
 - **Corollary 5 (rate).** The Wasserstein distance to $N(0,1)$ is at most a constant times
   $\log T/\sqrt{pT} + (\log T)^{3/2}/(p\sqrt T)$, uniformly in $p$.
 
@@ -151,9 +149,9 @@ and accounts for correlations between events (Remark 6).
 
 | Audience | Potential use | Required caution |
 |---|---|---|
-| Causal-set simulators | Choose density and smearing so one sample estimates the action | Two dimensions; Poisson sampling; no timelike boundaries |
-| Researchers on causal-set actions | Exact variance coefficients and a Gaussian limit to compare with data | Finite-size values approach the limits slowly |
-| Probabilists in stochastic geometry | A worked Poisson-chaos analysis of interval counts, with thinning | Fixed geometry; fixed-count variance open |
+| Simulators | Choose density and smearing so one sample estimates the action | Two dimensions; Poisson sampling; no timelike boundaries |
+| Causal-set theorists | Exact variance coefficients and a Gaussian limit to compare with data | Finite-size values approach the limits slowly |
+| Probabilists | A worked Poisson-chaos analysis of interval counts, with thinning | Fixed geometry; fixed-count variance open |
 
 ## Why the problem matters
 
@@ -167,13 +165,15 @@ single sample reliable, and how far finite simulations sit from the asymptotic l
 1. Download the archive from Zenodo or GitHub and read `README.md`, then `manuscript.pdf`.
 2. From the root of the package, with Python 3.12 and a C++17 compiler, run:
 
-```
-PYTHONOPTIMIZE=1 uv run --no-project \
-  --python 3.12 --with numpy==2.3.5 \
-  --with scipy==1.17.0 --with mpmath==1.3.0 \
-  --with matplotlib==3.10.8 \
-  python3 -I code/replay.py OUTDIR
-```
+   ```
+   PYTHONOPTIMIZE=1 uv run \
+     --no-project --python 3.12 \
+     --with numpy==2.3.5 \
+     --with scipy==1.17.0 \
+     --with mpmath==1.3.0 \
+     --with matplotlib==3.10.8 \
+     python3 -I code/replay.py OUTDIR
+   ```
 
 3. This regenerates every file in `checks/` (about four minutes, mostly `first_constant.txt`). Every check script exits
    nonzero on failure, also under `python -O`.
