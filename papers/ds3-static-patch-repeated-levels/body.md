@@ -67,7 +67,11 @@ with $t = y/Q^2$ (and its $\tilde Q$ analogue); the level depends only on $x = n
   $F(s) = \zeta(s)/\zeta(-s)$, pairs with every smooth compactly supported test, and with Gaussians for
   $\operatorname{Re} t > 0$, as $\int f(x)\,W(x)\,dx$, where
 
-  $$W(x) = 12 - \frac{2}{x}\sum_{n\ge1}\frac{\varphi(n)}{n}\Big[1 - \cos\frac{2\pi x}{n}\Big].$$
+  $$W(x) = 12 - \frac{2}{x}\,\Sigma(x),$$
+
+  with
+
+  $$\Sigma(x) = \sum_{n\ge1}\frac{\varphi(n)}{n}\Big[1 - \cos\frac{2\pi x}{n}\Big].$$
 
   $W$ is bounded, $W(1/2) < -0.5302$, and $W < -0.44$ on $[0.29, 0.68]$ (computer-assisted, interval arithmetic). Two
   heat probes certify $0.10224 < C(2) - C(1) < 0.10273$; for a positive measure $C(t)$ would decrease. CMNR's formal
