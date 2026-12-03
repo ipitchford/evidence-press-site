@@ -81,6 +81,15 @@ const savedPalettes = require('./thumbnail-palettes');
 /* One spec per video. `hero` is raw HTML so each release can state its own
    result in its own notation. */
 const SPECS = {
+  'discovery-matrices-product-mixtures': {
+    palette: 'auto',
+    kicker: ['RESEARCH RELEASE · 3 DECEMBER 2026', 'STATISTICS · E-VALUES AND MULTIPLE TESTING'],
+    head: ['Fast search: 418/21', '<em>exact: 55/7</em>'],
+    headSize: 58,
+    sub: 'Mixing product orders one and three breaks the fast discovery-matrix search; a sharp rule says which three-order mixtures are safe, and a certified algorithm covers every mixture.',
+    tag: 'UNREFEREED CANDIDATE',
+    hero: require('./discovery-mixtures-art').thumbnailHero()
+  },
   'win-ratio-four-curve-bounds': {
     palette: 'auto',
     kicker: ['RESEARCH RELEASE · 3 DECEMBER 2026', 'BIOSTATISTICS · CLINICAL TRIALS'],
