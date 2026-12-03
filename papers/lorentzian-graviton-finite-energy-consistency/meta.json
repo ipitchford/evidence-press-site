@@ -1,0 +1,208 @@
+{
+  "slug": "lorentzian-graviton-finite-energy-consistency",
+  "title": "A finite-energy consistency test for the Lorentzian graviton propagator",
+  "subtitle": "An inverse spectral sum rule applied to a graviton flow at zero cutoff",
+  "shortTitle": "A positivity budget that one printed graviton flow overspends",
+  "oneLine": "A positive graviton propagator allows its inverse only a fixed budget of absorption, set by the weight of its massless pole and its total spectral weight (a consequence of a classical representation theorem); in the printed gauge-fixed, on-shell transverse-traceless flow of Assant, Litim and Reichert (scheme (iii)) at zero cutoff, the band from one to three unreduced Planck masses alone uses between 1.558342274 and 1.558648699 times the pole's allowance (exact rational certificate), a sharp formula gives the least change that would restore the budget for fixed finite total weight, and with the specified subtractions the integrated inverse has a spacelike zero near 1.25 Planck masses whose pole the timelike reconstruction omits; a statement about one printed truncation, not about the existence or unitarity of a gravitational ultraviolet fixed point",
+  "abstract": "A propagator's imaginary part at timelike energies is the spectrum of states to which a field couples, and a positive graviton spectrum is often offered as evidence that a Lorentzian quantum-gravity calculation is compatible with unitarity. Such a calculation can produce the spectrum in two steps: it integrates a flow for the inverse propagator F and then reconstructs a propagator from the timelike discontinuity of 1/F. The reconstruction must give back 1/F. This candidate tests that requirement in the gauge-fixed, on-shell transverse-traceless truncation of Assant, Litim and Reichert (scheme (iii)). A positive spectral measure with massless residue R and total weight M bounds the weighted inverse absorptive integral by 1/R − 1/M, where absorption means minus the imaginary part of the inverse propagator on the lower timelike cut. Integrating the displayed graviton and ghost flows to zero cutoff exhausts the reported unit-weight bound at 1.1264 Planck masses. An exact-arithmetic enclosure shows that the band from one to three Planck masses alone contributes between 1.558342274 and 1.558648699 times the maximum allowed by the massless pole, so preserving that residue requires a reduction of more than 35.8% on the band. A sharp least-change formula is given for fixed finite total weight. With the specified mass-shell subtractions the integrated inverse has one zero at positive Euclidean squared momentum, at √x = 1.2496 Planck masses; removing the corresponding pole preserves the positive timelike cut while changing the inverse, and the finite infrared coefficient of the Weyl-curvature form factor shifts from −0.00638 to +0.00371, matching the reported value in the stated reconstruction convention. The obstruction applies to the specified truncation; it leaves open the existence and unitarity of a gravitational ultraviolet fixed point, and the spacelike pole implies neither a physical graviton mass nor an instability of the exact theory. All comparisons with Pawlowski, Reichert and Wessely refer to their preprint arXiv:2507.22169v1. Roots and form-factor digits are numerical diagnostics. AI-assisted, unrefereed candidate; no external peer review or independent external verification is claimed.",
+  "datePublished": "2026-12-03",
+  "version": "0.1.0-candidate",
+  "authors": [
+    "Anonymous"
+  ],
+  "status": "unrefereed-candidate",
+  "math": true,
+  "keywords": [
+    "Lorentzian quantum gravity",
+    "graviton spectral function",
+    "Källén–Lehmann representation",
+    "Stieltjes functions",
+    "complete Bernstein functions",
+    "spectral sum rules",
+    "functional renormalisation group",
+    "asymptotic safety",
+    "mathematical physics"
+  ],
+  "repoUrl": "https://github.com/ipitchford/lorentzian-graviton-finite-energy-consistency",
+  "releaseUrl": "https://github.com/ipitchford/lorentzian-graviton-finite-energy-consistency/releases/tag/v0.1.0-candidate",
+  "pdfUrl": "https://github.com/ipitchford/lorentzian-graviton-finite-energy-consistency/releases/download/v0.1.0-candidate/lorentzian-graviton-finite-energy-consistency-0.1.0-candidate.pdf",
+  "doi": "10.5281/zenodo.24767903",
+  "conceptDoi": "10.5281/zenodo.24767902",
+  "zenodoUrl": "https://zenodo.org/records/24767903",
+  "citeText": "Anonymous (2026). A finite-energy consistency test for the Lorentzian graviton propagator. Version 0.1.0-candidate. Evidence Press. https://doi.org/10.5281/zenodo.24767903",
+  "evidence": "A 10-page paper with a context-first abstract and introduction, written proofs of two propositions, the evaluation of the printed flow, one figure, four appendices, a limitations paragraph and an AI-use statement. Seven Python checks with a runner: certify_band.py (an exact rational enclosure of the band cost from one to three Planck masses, 8192 cells, integer arithmetic with Machin bounds on π and a series logarithm with remainder; standard library only), check_alr.py (the source kernel branch, the two-diagram integral, the cumulative crossings, the spacelike pole and its residue), check_consequences.py (the analytic band bounds, the Weyl coefficients and the scalar control channel), check_cut_mass.py (direct timelike quadrature without the pole residue as input), check_kernel.py (the two printed PRW v1 normalisations), check_model.py (the closed-form example) and reviewer_check.py (a second evaluation of the key numbers by adaptive quadrature over a different parametrisation). The checks use explicit failures rather than assert and run in ordinary and optimised (-O) Python; a deliberately false certificate capacity must fail in both modes. Apart from the certificate, the digits are floating-point diagnostics with tolerances declared in ENVIRONMENT.md. A clean release replay under CPython 3.13.5 recorded all 16 expected outcomes and reproduced every retained output byte for byte; GitHub CI on Linux (CPython 3.13) repeats the run, compares the certificate byte for byte and checks the diagnostics within the declared tolerances.",
+  "statusDetail": "Unrefereed AI-assisted mathematical-physics candidate with written proofs, one exact rational certificate and numerical diagnostics. Codex (gpt-6-astra) led the internal review (a five-role review panel run in one context, a source reading, one revision round with two extensions and a delta audit), the revision and the replay. Claude then carried out a cross-model proof audit of the frozen revision, recorded as AI-assisted adversarial review; it raised no problem with the main results, and its one blocking finding, on the appendix comparing two normalisations printed in the PRW preprint, led to that appendix being rewritten. Codex carried out an audit-actions pass and reran the checks; the edited text has not had a fresh cross-model audit. All PRW statements refer to preprint arXiv:2507.22169v1; the published journal version was not compared in full text. External specialist review, independent reproduction and formal verification have not been established.",
+  "pageStructureVersion": "2.0",
+  "pageStructureVariant": "canonical-theorem",
+  "pageStructureWaivers": [],
+  "recordMaturity": "current",
+  "grandfatheredAtSchemaVersion": null,
+  "metadataProvenance": "Prepared from the final manuscript (10 pages, with the release DOI), its checks and retained outputs, the exact certificate record, the claim-to-evidence binding, the cross-model audit record and the frozen release archive. The versioned GitHub and Zenodo research archives were checked against the frozen release assets on 3 December 2026.",
+  "keyResults": [
+    "Proposition 1 (proof): for a positive unsubtracted Källén–Lehmann propagator G with massless residue R > 0 and total weight M (possibly infinite), the inverse absorption b(s) = −Im F(−s − i0) of F = 1/G satisfies (1/π)∫₀^S b(s) s⁻² ds ≤ 1/R − 1/M ≤ 1/R for every finite S; it follows from the classical reciprocal Stieltjes / complete Bernstein representation.",
+    "Proposition 2 (proof): for fixed finite 0 < R ≤ M, a band [s₁, s₂] with s₁ > 0 and a nonnegative target of finite weighted cost C₀, the least weighted L¹ change of the inverse absorption on the band is max{C₀ − (1/R − 1/M), 0}, attained within the class of positive two-point functions; this does not construct a gravity flow, and no attainment is claimed for infinite M.",
+    "Finite-band test (exact certificate, conditional on its stated derivation): for the printed zero-cutoff flow of ALR scheme (iii) (g* = 380π/1017, Z = 1.6, kernel 5 + 56w − 64w², zero initial absorption), the dimensionless cost of the band from one to three unreduced Planck masses lies between 1.558342274 and 1.558648699, against a pole capacity of 1; preserving the pole needs a reduction of more than 35.8%, preserving unit total weight more than 75.9%.",
+    "Crossings (numerical): the cumulative cost reaches the unit-weight bound at 1.1264 Planck masses and the pole-only bound at 1.9837 Planck masses; with the same on-shell kernels, any nonnegative running coupling that is not almost everywhere zero makes the budget diverge logarithmically (proof).",
+    "Omitted pole (proof under the printed hypotheses; position numerical): with ALR's subtractions Γ(0) = 0 and Γ′(0) = Z the integrated inverse has exactly one positive Euclidean zero, at √x = 1.2496 Planck masses, with residue −1.5837/Z; 1/F_disp equals a positive propagator G₊ with the same timelike cut minus that spacelike pole, and normalising G₊ to unit weight gives Z = 1.5837, which rounds to ALR's 1.6.",
+    "Weyl coefficient (numerical): the finite infrared coefficient of the Weyl-curvature form factor is −0.00638 for the integrated inverse and +0.00371 for the positive reconstruction, which matches ALR's reported value, with the unreduced Planck mass as reference scale; the finite part is scheme dependent.",
+    "PRW normalisation note (exact identities): of two regulator-line normalisations printed in preprint arXiv:2507.22169v1, only the doubled graviton term reproduces the infrared continuum magnitude 61/30 stated there, and its kernel (5 + 56r − 64r²)/3 is at least 5/3, so it has no continuum sign change; nothing is inferred about the converged iteration or the authors' implementation.",
+    "Scope: the printed gauge-fixed on-shell transverse-traceless truncation with its stated normalisation and subtractions; changed vertices or additional cut contributions can evade it; it leaves open the existence and unitarity of a gravitational ultraviolet fixed point, and the spacelike pole implies neither a physical graviton mass nor a vacuum instability of the exact theory."
+  ],
+  "provenance": {
+    "aiGenerated": true,
+    "aiAssisted": true,
+    "generatedBy": [
+      "AI-assisted mathematical-physics research and revision led by Codex (gpt-6-astra)",
+      "AI-assisted internal review (a Codex five-role review panel, revision, delta audit and replay; a cross-model proof audit by Claude recorded as AI-assisted adversarial review; a Codex audit-actions pass)",
+      "Claude Code: publication packaging and release"
+    ],
+    "humanRole": "Publication authority only; no human research contribution inferred.",
+    "reviewStatus": "Internal AI-assisted review, not external peer review."
+  },
+  "assurance": {
+    "availability": {
+      "state": "passed",
+      "note": "The versioned research package and paper are publicly archived on GitHub and Zenodo. Provider asset parity was checked against frozen local files by full download; availability does not establish correctness or peer review."
+    },
+    "internalReplay": {
+      "state": "passed",
+      "note": "All seven checks were rerun from a fresh copy before release in ordinary and optimised mode under CPython 3.13.5 with the pinned packages: 16 of 16 expected outcomes, including a deliberately false certificate capacity that fails in both modes; every retained output matched byte for byte and the figure regenerated byte for byte. GitHub CI on Linux (CPython 3.13) repeats the run, compares the exact certificate byte for byte and checks the floating-point diagnostics within declared tolerances."
+    },
+    "independentRerun": {
+      "state": "not-assessed",
+      "note": "No unaffiliated rerun has been established."
+    },
+    "independentReimplementation": {
+      "state": "not-assessed",
+      "note": "No unaffiliated reimplementation has been established; the reviewer check script and the cross-model audit's re-derivations are internal."
+    },
+    "formalVerification": {
+      "state": "not-assessed",
+      "note": "No proof-assistant formalisation; the certificate is exact integer and rational arithmetic conditional on its written derivation, not formal verification."
+    },
+    "specialistReview": {
+      "state": "not-assessed",
+      "note": "AI-assisted internal review and AI-assisted adversarial review are not external specialist review."
+    },
+    "editorialPeerReview": {
+      "state": "not-assessed",
+      "note": "No external editorial peer review."
+    },
+    "dataEnvironmentReproducibility": {
+      "state": "passed",
+      "note": "The checks need Python 3.13 with NumPy 2.4.4, SciPy 1.17.1, SymPy 1.14.0, mpmath 1.3.0 and matplotlib 3.10.8 (requirements.txt); the certificate needs only the standard library. Local replay used CPython 3.13.5 on macOS; CI ran on Linux with CPython 3.13. Not a locked container."
+    }
+  },
+  "relatedWorks": [
+    {
+      "citation": "Fehre, Litim, Pawlowski and Reichert (2023), Lorentzian quantum gravity and the graviton spectral function. Physical Review Letters 130, 081501. An earlier Lorentzian computation of a graviton spectral function.",
+      "url": "https://doi.org/10.1103/PhysRevLett.130.081501"
+    },
+    {
+      "citation": "Pawlowski, Reichert and Wessely (2025), Self-consistent graviton spectral function in Lorentzian quantum gravity. arXiv:2507.22169v1 (preprint, 29 July 2025). The version whose equations are compared in Appendices A and B.",
+      "url": "https://arxiv.org/abs/2507.22169v1"
+    },
+    {
+      "citation": "Pawlowski, Reichert and Wessely (2026), Self-consistent graviton spectral function in Lorentzian quantum gravity. Physics Letters B 880, 140844. The published version, not compared in full text.",
+      "url": "https://doi.org/10.1016/j.physletb.2026.140844"
+    },
+    {
+      "citation": "Assant, Litim and Reichert (2026), Spectral functions of Lorentzian quantum gravity. arXiv:2606.19321v1 (preprint). The flow equations of scheme (iii) tested here.",
+      "url": "https://doi.org/10.48550/arXiv.2606.19321"
+    },
+    {
+      "citation": "Knorr (2026), The pole truth: An analytical graviton propagator from Asymptotic Safety. arXiv:2606.18343 (preprint). A different analytical approximation giving a spin-two propagator with no extra poles.",
+      "url": "https://arxiv.org/abs/2606.18343"
+    },
+    {
+      "citation": "Bettinelli and van der Bij (2012), Heavy top renormalon contribution to fermion propagators. Physical Review D 86, 045018. An electroweak precedent for removing a tachyonic pole from a resummed propagator.",
+      "url": "https://doi.org/10.1103/PhysRevD.86.045018"
+    },
+    {
+      "citation": "Berg (2008), Stieltjes-Pick-Bernstein-Schoenberg and their connection to complete monotonicity. In Mateu and Porcu (eds), Positive Definite Functions: From Schoenberg to Space-Time Challenges, pp. 15–45; author manuscript dated 26 January 2007. The reciprocal Stieltjes and complete Bernstein representation used in both propositions.",
+      "url": "https://web.math.ku.dk/~berg/manus/castellon.pdf"
+    },
+    {
+      "citation": "Bernland, Luger and Gustafsson (2011), Sum rules and constraints on passive systems. Journal of Physics A: Mathematical and Theoretical 44, 145205. Classical weighted sum rules for Herglotz functions; the June 2010 report version was read.",
+      "url": "https://doi.org/10.1088/1751-8113/44/14/145205"
+    }
+  ],
+  "operatingModel": {
+    "version": "1.0",
+    "workId": "ep-work:lorentzian-graviton-finite-energy-consistency",
+    "attemptIds": [
+      "ep-attempt:lorentzian-graviton-finite-energy-consistency-publication"
+    ],
+    "aims": [
+      "science"
+    ],
+    "artifactRoles": [
+      "research-output",
+      "communication"
+    ],
+    "lineageId": null,
+    "accelerationPrimitives": [
+      "adversarial-controls",
+      "assurance-vector",
+      "agent-readable-research-object"
+    ],
+    "decisionObject": {
+      "type": "obstruction",
+      "description": "Decide whether the printed zero-cutoff on-shell transverse-traceless graviton flow of ALR scheme (iii) is compatible with the positive Källén–Lehmann propagator it is used to reconstruct, how large a change would restore compatibility, and which singularity the timelike reconstruction omits.",
+      "scope": "The printed gauge-fixed truncation with Z = 1.6, its on-shell kernels, zero initial absorption and two mass-shell subtractions; the band from one to three unreduced Planck masses; no gauge-invariant observable, no new gravity flow and no statement about the exact theory."
+    },
+    "bottleneckTargeted": [
+      "assurance",
+      "publication"
+    ],
+    "semanticBridge": {
+      "state": "explicit",
+      "description": "The abstract and introduction state what a positive spectrum is, why two routes to the propagator must agree and what is tested; the final section separates the truncation from claims about quantum gravity; AI_INDEX.md maps each claim to its proof, certificate or numerical check.",
+      "remainingRisks": [
+        "The proofs have been checked by AI-assisted reading only; the edited text after the cross-model audit has not had a fresh cross-model audit.",
+        "The identification of the printed source equations rests on reading them; the source authors' software was not replayed and no matched arrays were compared.",
+        "PRW comparisons use preprint arXiv:2507.22169v1; the published journal version was not compared in full text.",
+        "The pole position and the Weyl coefficient are numerical, not rigorous enclosures."
+      ]
+    },
+    "humanJudgmentGates": [
+      "Publication is authorised; scientific endorsement is not inferred.",
+      "External specialist review and independent reproduction remain open."
+    ],
+    "parentLinks": [
+      {
+        "relation": "depends-on-claim",
+        "workId": null,
+        "legacyReleaseSlug": null,
+        "externalUrl": "https://doi.org/10.48550/arXiv.2606.19321",
+        "inheritedClaim": "Assant, Litim and Reichert's printed flow equations for scheme (iii) (arXiv:2606.19321v1): the on-shell graviton and ghost cut kernels, the running coupling, the normalisation Z = 1.6, the twice-subtracted relation (30) and the reconstruction (31), used as the input to the test.",
+        "inheritedAssuranceCeiling": "Unrefereed arXiv preprint; the test here remains an unrefereed candidate."
+      }
+    ],
+    "assuranceTarget": {
+      "dimensions": [
+        "specialistReview",
+        "independentRerun",
+        "formalVerification",
+        "priorityAssessment"
+      ],
+      "nextAction": "Have a specialist in Lorentzian renormalisation-group flows check the transcription of the ALR kernels and normalisation, Propositions 1 and 2 and the pole decomposition, rerun the certificate and the checks, and compare with the source calculation's own inverse and spectral data.",
+      "claimCeiling": "Written proofs, one exact rational certificate and numerical diagnostics; internal verification is not external assurance."
+    },
+    "impactClaims": [
+      {
+        "id": "lorentzian-graviton-finite-energy-consistency-no-impact",
+        "aim": "science",
+        "outcome": "An openly inspectable positivity budget test, finite-band certificate and pole decomposition for one printed Lorentzian graviton flow, with replayable checks.",
+        "setting": "AI-assisted research in mathematical physics",
+        "status": "NO_IMPACT_EVIDENCE",
+        "designClass": "none",
+        "comparator": "None registered.",
+        "estimand": "No research-speed or scientific-impact effect is estimated.",
+        "evidenceRefs": [],
+        "registeredDesignRef": null,
+        "independentAssessment": null
+      }
+    ]
+  }
+}
