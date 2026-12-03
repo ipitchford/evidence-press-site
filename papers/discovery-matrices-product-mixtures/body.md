@@ -65,7 +65,8 @@ exact when the array is totally monotone. A selector is monotone if its chosen c
 - **Theorem 4.1 (gap lower bound).** For an internal gap $p<h$ and infinitely many $K$, every monotone column choice
   has an entry overstated by at least $c_0K^{p(h-p-1)/(h+p)}$. It bounds monotone selectors only, not every algorithm.
 - **Theorem 5.1 (certificate).** For all $j<r$ at once,
-  $$\underline D(r,j)\le D(r,j)\le\overline D(r,j)\le(1+\varepsilon)\,\underline D(r,j),$$
+  $$\underline D(r,j)\le D(r,j)\le\overline D(r,j),$$
+  $$\overline D(r,j)\le(1+\varepsilon)\,\underline D(r,j),$$
   with $O(d^3K/\varepsilon)$ operations and $O(dK)$ space per row; each upper bound is the score of an eligible set.
 - **Theorems 6.1 and 6.4.** Sufficient conditions for all column pairs ($w_k/\binom{d+1}{k}$ log-concave: both arrays;
   $k!\,w_k$ log-concave: tail-length array), and an exact test for neighbouring columns: $v_k=kw_k$ log-concave with
