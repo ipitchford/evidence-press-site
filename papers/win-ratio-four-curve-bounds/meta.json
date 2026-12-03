@@ -1,0 +1,235 @@
+{
+  "slug": "win-ratio-four-curve-bounds",
+  "title": "What two survival curves per trial arm determine about a win ratio",
+  "subtitle": "Sharp death-first bounds from overall and event-free survival, with a sampling layer and a note on WinKM",
+  "shortTitle": "What do four survival curves say about a win ratio?",
+  "oneLine": "Overall- and event-free-survival curves for two trial arms determine an exact interval of death-first win ratios, attained at every horizon by the same two extreme linkages of events and deaths; on Mao's case studies the range lies above one at all colon horizons and the first two HF-ACTION horizons and straddles one at three and four years, a nominal bootstrap keeps only the colon directions, and WinKM's running maximum across horizons can reverse a ratio although it changes no published direction",
+  "abstract": "A win ratio compares a randomly chosen treated patient with a randomly chosen control patient, first on survival to a horizon and then, if both survive, on time to a first nonfatal event such as relapse or hospitalisation. Reviewers and meta-analysts often have only the published overall-survival and event-free-survival curves. Those four curves fix the survival comparison but not how often patients with an early event went on to survive. Over every linkage of event and death times that reproduces the four curves, this candidate gives the exact range of death-first win ratios, with ties, together with sharp bounds on win and loss probabilities and net benefit; the same two extreme linkages attain both ends at every horizon. The result combines Arnold, Molchanov and Ziegel's extremal laws for ordered pairs with Mao's ordering of the survivor comparison. Four patients per arm already give the range [7/3, 4]. A sharp version uses linked counts. On curves rebuilt from public records, the range lies above one at all four horizons of Mao's colon cancer example and at one and two years of the HF-ACTION subgroup, and straddles one at three and four years. Mao's elementary bounds are much wider; under his nonnegative-association assumption the HF-ACTION direction is above one at every horizon, so there the direction comes from the assumption. A nominal patient bootstrap keeps the colon direction at each horizon separately and none of the HF-ACTION directions. WinKM takes a running maximum of win and loss totals across horizons, which leaves them unchanged only when both are nondecreasing; an example turns a ratio of 3 into 0.75, while on the published examples the effect is small and no direction changes. AI-assisted, unrefereed candidate; no external peer review or independent external verification is claimed.",
+  "datePublished": "2026-12-03",
+  "version": "0.1.0-candidate",
+  "authors": [
+    "Anonymous"
+  ],
+  "status": "unrefereed-candidate",
+  "math": true,
+  "keywords": [
+    "win ratio",
+    "hierarchical composite endpoints",
+    "generalized pairwise comparisons",
+    "survival analysis",
+    "partial identification",
+    "ordered marginals",
+    "Kaplan–Meier reconstruction",
+    "clinical trials",
+    "biostatistics",
+    "statistics"
+  ],
+  "repoUrl": "https://github.com/ipitchford/win-ratio-four-curve-bounds",
+  "releaseUrl": "https://github.com/ipitchford/win-ratio-four-curve-bounds/releases/tag/v0.1.0-candidate",
+  "pdfUrl": "https://github.com/ipitchford/win-ratio-four-curve-bounds/releases/download/v0.1.0-candidate/win-ratio-four-curve-bounds-0.1.0-candidate.pdf",
+  "doi": "10.5281/zenodo.24788083",
+  "conceptDoi": "10.5281/zenodo.24788082",
+  "zenodoUrl": "https://zenodo.org/records/24788083",
+  "citeText": "Anonymous (2026). What two survival curves per trial arm determine about a win ratio. Version 0.1.0-candidate. Evidence Press. https://doi.org/10.5281/zenodo.24788083",
+  "evidence": "A 12-page paper with a context-first abstract and introduction, a four-patient worked example, written proofs, two tables, a figure, appendices on curve errors and on reproducing the published benchmarks, and an AI-use statement (\"Data, code and authorship\"). A standard-library calculator (code/winbounds.py) computes exact ranges for any step curves. Exact-arithmetic checks compute the 24 analysis rows twice independently, test Theorem 1 on 10,000 random arm-pair cases and 32,400 matched worlds and Proposition 2 on 11,272 landmark groups, attain the worked example [7/3, 4], build explicit joint laws for ESCORT-1st, reproduce the comparison with Mao's bounds exactly and rerun the 4,000-resample bootstrap. R audits call the pinned WinKM functions, reproduce the published estimates and the reversal example (3 against 0.75), and test the IPCW benchmark on twelve grid and convention variants. A clean release replay (CPython 3.14.7 under -I -O, R 4.5.3) passed every check; the R certificates were reproduced numerically, and four checks given an altered certificate failed. GitHub CI on Linux (CPython 3.12) reruns every Python check and the negative controls.",
+  "statusDetail": "Unrefereed AI-assisted methodological candidate with written proofs, exact checks and trial reanalyses. Internal review was AI-assisted: Claude carried out a five-role review panel, a re-review after one revision round and the release replay; Codex carried out an adversarial review of the original and an audit of the new and rewritten proofs. These are AI-assisted checks, not human peer review; external specialist review, independent reproduction and formal verification have not been established.",
+  "pageStructureVersion": "2.0",
+  "pageStructureVariant": "canonical-theorem",
+  "pageStructureWaivers": [],
+  "recordMaturity": "current",
+  "grandfatheredAtSchemaVersion": null,
+  "metadataProvenance": "Prepared from the final manuscript (12 pages, with the release DOI), its code, data and certificates, the claim-to-output binding and the frozen release archive. The versioned GitHub and Zenodo research archives were checked against the frozen release assets by full download on 3 December 2026.",
+  "keyResults": [
+    "Theorem 1 (proof; combines Arnold–Molchanov–Ziegel Theorem 6 with Mao 2025 Section 2.2): over all within-arm linkages of event and death times that reproduce the four curves, the survivor curves (l₀, u₁) attain the smallest win and largest loss probability together and (u₀, l₁) the reverse, at every horizon; the win-ratio range is sharp when its smallest loss probability is positive, and every interior value is attained.",
+    "Worked example (exact): four patients per arm give the range [7/3, 4].",
+    "Proposition 2 (proof): linked landmark counts give a sharp interval with an exact compatibility test; one linked one-year count narrows the colon range [1.576, 1.721] to [1.603, 1.692].",
+    "Trial ranges (plug-in, curves rebuilt from rmt records): colon 1.576–1.721, 1.355–1.543, 1.491–1.552 and 1.470–1.478 at 1, 2, 4 and 7 years; HF-ACTION 1.173–1.399, 1.066–1.747, 0.922–1.906 and 0.874–2.010 at 1–4 years.",
+    "Comparison with Mao's bounds: his elementary bounds are much wider (colon 2 years 0.828–2.525); under nonnegative association the HF-ACTION range lies above one at every horizon (4 years 1.031–1.594), so there the direction comes from the assumption.",
+    "Sampling (nominal): bootstrap colon lower limits 1.143, 1.056, 1.175 and 1.174 at each horizon separately; no HF-ACTION direction retained; band propagation (Proposition 3) gives colon 1 year [0.41, 7.01].",
+    "WinKM (pinned commit 18b474c): the running maximum across horizons leaves win and loss totals unchanged only when both are nondecreasing; an example returns 0.75 for a ratio of 3; on the published examples the largest change is 1.2664 to 1.2835 and no direction changes. The change has not been offered upstream.",
+    "Scope: two-tier death-first rule, independent draws across arms, plug-in ranges, nominal bootstrap; the HF-ACTION four-year IPCW value 1.26 and the sharp set given WinKM's extra counts remain open."
+  ],
+  "provenance": {
+    "aiGenerated": true,
+    "aiAssisted": true,
+    "generatedBy": [
+      "AI-assisted statistical research and computation (manuscript section \"Data, code and authorship\")",
+      "AI-assisted internal review led by Claude (a five-role review panel, a re-review and the release replay), with a Codex adversarial review and proof audit",
+      "Claude Code: publication packaging and release"
+    ],
+    "humanRole": "Publication authority only; no human research contribution inferred.",
+    "reviewStatus": "Internal AI-assisted review, not external peer review."
+  },
+  "assurance": {
+    "availability": {
+      "state": "passed",
+      "note": "The versioned research package and paper are publicly archived on GitHub and Zenodo. Provider asset parity was checked against frozen local files by full download; availability does not establish correctness or peer review."
+    },
+    "internalReplay": {
+      "state": "passed",
+      "note": "Every check was rerun from a fresh copy before release: Python checks under python -I -O with CPython 3.14.7 and the R audits with R 4.5.3. All Python checks passed against their certificates, the R certificates were reproduced numerically, and four checks given an altered certificate failed. GitHub CI on Linux (CPython 3.12) reruns every Python check and the negative controls."
+    },
+    "independentRerun": {
+      "state": "not-assessed",
+      "note": "No unaffiliated rerun has been established."
+    },
+    "independentReimplementation": {
+      "state": "not-assessed",
+      "note": "No unaffiliated reimplementation has been established."
+    },
+    "formalVerification": {
+      "state": "not-assessed",
+      "note": "No proof-assistant formalisation of these results."
+    },
+    "specialistReview": {
+      "state": "not-assessed",
+      "note": "AI-assisted internal review and AI-assisted adversarial review are not external specialist review."
+    },
+    "editorialPeerReview": {
+      "state": "not-assessed",
+      "note": "No external editorial peer review."
+    },
+    "dataEnvironmentReproducibility": {
+      "state": "passed",
+      "note": "The calculator and Python checks need only the Python standard library (3.10 or later); the R audits need R with dplyr, tidyr, purrr, tibble and survival. WinKM inputs are downloaded from a pinned commit and checked by git blob identifier. Local replay used CPython 3.14.7 and R 4.5.3 on macOS; CI ran on Linux with CPython 3.12. Exact results compare exactly; the bootstrap within 1e-6. Not a locked container."
+    }
+  },
+  "relatedWorks": [
+    {
+      "citation": "Arnold, Molchanov and Ziegel (2020), Bivariate distributions with ordered marginals. Journal of Multivariate Analysis 177, 104585. Theorem 6 gives the extremal joint laws used in Theorem 1.",
+      "url": "https://doi.org/10.1016/j.jmva.2019.104585"
+    },
+    {
+      "citation": "Mao (2025), Approximating win-loss probabilities based on the overall and event-free survival functions. Statistics & Probability Letters 226, 110478. The curve-based approximation, its bounds, the ordering of the survivor comparison and both case studies.",
+      "url": "https://doi.org/10.1016/j.spl.2025.110478"
+    },
+    {
+      "citation": "Mao (2024), Defining estimand for the win ratio: Separate the true effect from censoring. Clinical Trials 21, 584–594. The estimand and its dependence on follow-up.",
+      "url": "https://doi.org/10.1177/17407745241259356"
+    },
+    {
+      "citation": "Mao (2026), Predicting win-loss probabilities for composite time-to-event outcomes under the proportional win-fractions regression model. Statistics in Medicine 45, e70569. A condition under which win and loss totals grow with follow-up.",
+      "url": "https://doi.org/10.1002/sim.70569"
+    },
+    {
+      "citation": "Mao (2025), WinKM: Calculating win–loss statistics using summary data. Source code, revision 18b474c. The software discussed in Section 7.",
+      "url": "https://github.com/lmaowisc/winkm/tree/18b474ceba470be2b9048bd17b9d5e5b8b675c15"
+    },
+    {
+      "citation": "Mao (2021), rmt: Restricted mean time in favor of treatment. R package version 1.0. Source of the colon and HF-ACTION patient records.",
+      "url": "https://CRAN.R-project.org/package=rmt"
+    },
+    {
+      "citation": "Pocock, Ariti, Collier and Wang (2012), The win ratio: a new approach to the analysis of composite endpoints in clinical trials based on clinical priorities. European Heart Journal 33, 176–182.",
+      "url": "https://doi.org/10.1093/eurheartj/ehr352"
+    },
+    {
+      "citation": "Finkelstein and Schoenfeld (1999), Combining mortality and longitudinal measures in clinical trials. Statistics in Medicine 18(11), 1341–1354. Prioritised pairwise comparisons.",
+      "url": "https://doi.org/10.1002/(SICI)1097-0258(19990615)18:11<1341::AID-SIM129>3.0.CO;2-7"
+    },
+    {
+      "citation": "Buyse (2010), Generalized pairwise comparisons of prioritized outcomes in the two-sample problem. Statistics in Medicine 29(30), 3245–3257. Net benefit.",
+      "url": "https://doi.org/10.1002/sim.3923"
+    },
+    {
+      "citation": "Li, Zhu, Zhao, Danzeng, Wang, Jiang, Chen, Lin, Hu and Wang (2026), The win ratio in contemporary clinical trials: Growing adoption and interpretation challenges—a meta-epidemiological study. Journal of Clinical Epidemiology 196, 112315.",
+      "url": "https://doi.org/10.1016/j.jclinepi.2026.112315"
+    },
+    {
+      "citation": "Nutz and Wang (2022), The directional optimal transport. Annals of Applied Probability 32, 1400–1420. A transport view of the extremal laws.",
+      "url": "https://doi.org/10.1214/21-AAP1712"
+    },
+    {
+      "citation": "Guyot, Ades, Ouwens and Welton (2012), Enhanced secondary analysis of survival data: reconstructing the data from published Kaplan-Meier survival curves. BMC Medical Research Methodology 12, 9.",
+      "url": "https://doi.org/10.1186/1471-2288-12-9"
+    },
+    {
+      "citation": "Imbens and Manski (2004), Confidence intervals for partially identified parameters. Econometrica 72(6), 1845–1857.",
+      "url": "https://doi.org/10.1111/j.1468-0262.2004.00555.x"
+    },
+    {
+      "citation": "Fang and Santos (2018), Inference on directionally differentiable functions. The Review of Economic Studies. Why the bootstrap limits are labelled nominal.",
+      "url": "https://doi.org/10.1093/restud/rdy049"
+    },
+    {
+      "citation": "Moertel, Fleming, Macdonald, Haller, Laurie, Goodman and colleagues (1990), Levamisole and fluorouracil for adjuvant therapy of resected colon carcinoma. New England Journal of Medicine 322, 352–358. The colon cancer trial.",
+      "url": "https://doi.org/10.1056/nejm199002083220602"
+    },
+    {
+      "citation": "O'Connor, Whellan, Lee, Keteyian, Cooper, Ellis and colleagues (2009), Efficacy and safety of exercise training in patients with chronic heart failure. JAMA 301(14), 1439. The HF-ACTION trial.",
+      "url": "https://doi.org/10.1001/jama.2009.454"
+    },
+    {
+      "citation": "Luo and colleagues (2021), Effect of camrelizumab vs placebo added to chemotherapy on survival and progression-free survival in patients with advanced or metastatic esophageal squamous cell carcinoma. JAMA 326, 916–925. The ESCORT-1st trial.",
+      "url": "https://doi.org/10.1001/jama.2021.12836"
+    }
+  ],
+  "operatingModel": {
+    "version": "1.0",
+    "workId": "ep-work:win-ratio-four-curve-bounds",
+    "attemptIds": [
+      "ep-attempt:win-ratio-four-curve-bounds-publication"
+    ],
+    "aims": [
+      "science"
+    ],
+    "artifactRoles": [
+      "research-output",
+      "communication"
+    ],
+    "lineageId": null,
+    "accelerationPrimitives": [
+      "adversarial-controls",
+      "assurance-vector",
+      "agent-readable-research-object"
+    ],
+    "decisionObject": {
+      "type": "other",
+      "description": "Determine the range of death-first win ratios compatible with published overall- and event-free-survival curves, and whether a reported direction depends on how nonfatal events are linked to later deaths.",
+      "scope": "Two-tier death-first rule with independent draws across arms; plug-in ranges from estimated curves; nominal sampling limits; Mao's two case studies and ESCORT-1st."
+    },
+    "bottleneckTargeted": [
+      "assurance",
+      "publication"
+    ],
+    "semanticBridge": {
+      "state": "explicit",
+      "description": "The abstract and introduction state the win ratio, why curves are often all a reviewer has, what is new and the roadmap; a four-patient worked example precedes the theorem; AI_INDEX.md maps each claim to its proof, check or certificate.",
+      "remainingRisks": [
+        "The proofs have been checked by AI-assisted reading only.",
+        "Bootstrap coverage for the identified range is not established.",
+        "The published HF-ACTION four-year IPCW value remains unexplained."
+      ]
+    },
+    "humanJudgmentGates": [
+      "Publication is authorised; scientific endorsement is not inferred.",
+      "External specialist review and independent reproduction remain open."
+    ],
+    "parentLinks": [],
+    "assuranceTarget": {
+      "dimensions": [
+        "specialistReview",
+        "independentRerun",
+        "formalVerification",
+        "priorityAssessment"
+      ],
+      "nextAction": "Have a trial statistician check the proofs of Theorem 1 and Propositions 2 and 3 and rerun the calculator and checks.",
+      "claimCeiling": "Written proofs with exact checks and plug-in trial reanalyses; internal verification is not external assurance."
+    },
+    "impactClaims": [
+      {
+        "id": "win-ratio-four-curve-bounds-no-impact",
+        "aim": "science",
+        "outcome": "An openly inspectable calculator and sharp range for death-first win ratios compatible with published survival curves, with trial reanalyses, a sampling layer and replayable checks.",
+        "setting": "AI-assisted research in biostatistical methodology",
+        "status": "NO_IMPACT_EVIDENCE",
+        "designClass": "none",
+        "comparator": "None registered.",
+        "estimand": "No research-speed or scientific-impact effect is estimated.",
+        "evidenceRefs": [],
+        "registeredDesignRef": null,
+        "independentAssessment": null
+      }
+    ]
+  }
+}
