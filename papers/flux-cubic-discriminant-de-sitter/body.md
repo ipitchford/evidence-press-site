@@ -203,14 +203,7 @@ for D3-branes in the bulk tadpole equation of this model).
 
 1. Download the archive from Zenodo or GitHub and read `README.md`, then `manuscript.pdf`.
 2. From the root of the package (the scripts import each other, so do not use `python -I`), run:
-
-```
-uv run --no-project --python 3.12 \
-  --with sympy==1.14.0 --with mpmath==1.3.0 \
-  --with numpy==2.3.5 \
-  python3 -B -O code/run_all.py
-```
-
+   `uv run --no-project --python 3.12 --with sympy==1.14.0 --with mpmath==1.3.0 --with numpy==2.3.5 python3 -B -O code/run_all.py`
 3. This runs every exact checker under `python -O`, compares each output with `results/` byte for byte, runs both
    tamper controls of the saddle certificates and prints "ALL CHECKS PASSED" (about 20 seconds).
 4. The floating-point survey, an illustration that no proof uses, runs the same way with `code/survey.py` (about 7
