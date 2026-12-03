@@ -81,6 +81,15 @@ const savedPalettes = require('./thumbnail-palettes');
 /* One spec per video. `hero` is raw HTML so each release can state its own
    result in its own notation. */
 const SPECS = {
+  'two-precision-publication-bias': {
+    palette: 'auto',
+    kicker: ['RESEARCH RELEASE · 3 DECEMBER 2026', 'STATISTICS · META-ANALYSIS AND PUBLICATION BIAS'],
+    head: ['Same published results', '<em>opposite mean effects</em>'],
+    headSize: 58,
+    sub: 'With study standard errors 1 and 2, effect laws with means −0.691, 0 and 0.691 can produce identical published results. A sharp threshold says when two precisions are enough.',
+    tag: 'UNREFEREED CANDIDATE',
+    hero: require('./publication-bias-witness-art').thumbnailHero()
+  },
   'causal-set-action-fluctuations': {
     palette: 'auto',
     kicker: ['RESEARCH RELEASE · 3 DECEMBER 2026', 'MATHEMATICAL PHYSICS · CAUSAL SET THEORY'],

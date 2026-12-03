@@ -1,0 +1,254 @@
+{
+  "slug": "two-precision-publication-bias",
+  "title": "What two study precisions can reveal about publication bias",
+  "subtitle": "A sharp heterogeneity threshold, tail conditions and an exact test",
+  "shortTitle": "When do two study sizes reveal publication bias?",
+  "oneLine": "Two study standard errors s < t identify the distribution of true effects under publication bias whenever every candidate law has E exp(Θ²/(2st)) finite, and the coefficient is sharp; known tail ratios of publication probabilities, three standard errors, step selection or suitable discrete designs also suffice, and two precision bands have equal published z-distributions exactly when every effect is zero; applied fits use step selection and no published estimate changes",
+  "abstract": "Published studies are a selected sample: significant results are more likely to appear. Andrews and Kasy (2019) proved that published estimates identify both the distribution of true effects and the publication rule when study standard errors vary over an interval, by comparing precise and imprecise studies at the same z-statistic. That comparison is often explained with just two standard errors. This candidate keeps their model (known Gaussian sampling error, effects independent of precision, one unknown publication rule depending on the signed z-statistic) and maps assumptions to the number of precision levels needed. Two standard errors s < t identify the effect distribution whenever every candidate law has E exp(Θ²/(2st)) finite; for sub-Gaussian effects this means a variance proxy below st. The coefficient 1/(2st) is sharp: beyond it, one registry of published results, unpublished counts and design frequencies is compatible with means of both signs, under smooth rules increasing in the signed z-statistic; with standard errors 1 and 2, effect laws with means −0.691, 0 and 0.691 give identical published results. A known ratio of tail publication probabilities, as under symmetric selection nondecreasing in |z|, identifies with arbitrary tails; two-sided monotone selection does not. With Gaussian effects two standard errors leave an exact duality, three certify a Gaussian law, step selection identifies from one standard error, and discrete designs such as standard errors proportional to n^(−1/2) identify arbitrary laws. Two precision bands have equal published z-distributions exactly when every effect is zero, which gives an exact permutation test with a power bound. Applied fits use step selection and are unaffected; no published estimate changes. AI-assisted, unrefereed candidate; no external peer review or independent external verification is claimed.",
+  "datePublished": "2026-12-03",
+  "version": "0.1.0-candidate",
+  "authors": [
+    "Anonymous"
+  ],
+  "status": "unrefereed-candidate",
+  "math": true,
+  "keywords": [
+    "publication bias",
+    "selection models",
+    "meta-analysis",
+    "identification",
+    "standard errors",
+    "empirical Bayes",
+    "permutation test",
+    "Kolmogorov–Smirnov test",
+    "econometrics",
+    "statistics"
+  ],
+  "repoUrl": "https://github.com/ipitchford/two-precision-publication-bias",
+  "releaseUrl": "https://github.com/ipitchford/two-precision-publication-bias/releases/tag/v0.1.0-candidate",
+  "pdfUrl": "https://github.com/ipitchford/two-precision-publication-bias/releases/download/v0.1.0-candidate/two-precision-publication-bias-0.1.0-candidate.pdf",
+  "doi": "10.5281/zenodo.24786476",
+  "conceptDoi": "10.5281/zenodo.24786475",
+  "zenodoUrl": "https://zenodo.org/records/24786476",
+  "citeText": "Anonymous (2026). What two study precisions can reveal about publication bias. Version 0.1.0-candidate. Evidence Press. https://doi.org/10.5281/zenodo.24786476",
+  "evidence": "A 20-page paper with a context-first abstract and introduction, a table mapping assumptions to designs, written proofs, a section on what an analyst can conclude and an AI-use statement (\"Data, code and authorship\"). SymPy 1.14.0 scripts certify the closed-form identities, the exact instance at standard errors 1 and 2 (means ±0.691), the Gaussian duality, the toolkit pair (mean 3, variance 1 against mean −6, variance 4) and the added results; an exact rational script checks the three-design composition gaps in 1176 cases; an exhaustive check confirms the permutation test on 344 labelled assignments, ties included; a double-precision quadrature cross-checks 30 convolution identities (maximum discrepancy 1.39 × 10⁻¹⁷). band_test.py runs the exact permutation Kolmogorov–Smirnov test on a CSV of published studies. Every check exits nonzero on failure, also under python -O. A clean release replay under CPython 3.12.11 reproduced all five outputs byte for byte and the figure apart from its creation date; three altered checks and an altered comparison failed. GitHub CI on Linux (CPython 3.12) reruns the checks, the comparison and the negative controls.",
+  "statusDetail": "Unrefereed AI-assisted methodological candidate with written proofs and exact checks of identities and worked examples. Internal review was AI-assisted: Claude carried out a five-role review panel, a re-review after one revision round and the release replay; Codex (gpt-6-astra) carried out an adversarial review of the original and an audit of the new and rewritten proofs. These are AI-assisted checks, not human peer review; external specialist review, independent reproduction and formal verification have not been established.",
+  "pageStructureVersion": "2.0",
+  "pageStructureVariant": "canonical-theorem",
+  "pageStructureWaivers": [],
+  "recordMaturity": "current",
+  "grandfatheredAtSchemaVersion": null,
+  "metadataProvenance": "Prepared from the final manuscript (20 pages, with the release DOI), its scripts and recorded outputs, the claim-to-output binding and the frozen release archive. The versioned GitHub and Zenodo research archives were checked against the frozen release assets by full download on 3 December 2026.",
+  "keyResults": [
+    "Theorem 2 and Corollary 3 (proof): two exact standard errors s < t identify the effect law and the publication rule up to scale whenever every candidate law has E exp(Θ²/(2st)) < ∞; for sub-Gaussian effects a variance proxy below st identifies and every proxy above st fails.",
+    "Theorem 5 (proof): for every smaller coefficient one registry (published results, unpublished counts, design frequencies) is compatible with a continuum of means of both signs under smooth rules strictly increasing in signed z; at s = 1, t = 2, v = 4 the means fill [−0.691, 0.691] (Figure 1).",
+    "Propositions 6 and 7 (proof): a known ratio of the limiting tail publication probabilities, for example symmetric selection nondecreasing in |z|, identifies effect laws with arbitrary tails; asymmetric selection increasing in |z| on each side does not.",
+    "Theorem 8 (proof): with Gaussian effects two designs identify only up to (m, v) ↔ (−st m/v, s²t²/v), and a third resolves it; one derivative in precision has the duality (m, v) ↔ (−m/v, 1/v).",
+    "Proposition 9 and Theorems 10 and 14 (proof): step selection with finitely many cut-offs identifies from one standard error; discrete designs accumulating at a finite point or with Σ a_j⁻² = ∞ (e.g. σ = c/√n) identify arbitrary laws; three designs certify a Gaussian law against every alternative.",
+    "Propositions 11–13 (proof): two precision bands have equal published z-laws if and only if every effect is zero; the permutation Kolmogorov–Smirnov test is exact, KS distance 0.2 gives power 0.8 at level 0.05 with 732 published studies per band, and no test has uniform power over all selection rules.",
+    "Scope: the Andrews–Kasy model (known standard errors, Gaussian sampling error, effects independent of precision, one rule for all designs); applied fits use step selection and no published estimate changes; prevalence of few-SE meta-analyses and empirical re-analysis are not addressed."
+  ],
+  "provenance": {
+    "aiGenerated": true,
+    "aiAssisted": true,
+    "generatedBy": [
+      "AI-assisted mathematical and statistical research (manuscript section \"Data, code and authorship\")",
+      "AI-assisted internal review led by Claude (a five-role review panel, a re-review and the release replay), with a Codex (gpt-6-astra) adversarial review and proof audit",
+      "Claude Code: publication packaging and release"
+    ],
+    "humanRole": "Publication authority only; no human research contribution inferred.",
+    "reviewStatus": "Internal AI-assisted review, not external peer review."
+  },
+  "assurance": {
+    "availability": {
+      "state": "passed",
+      "note": "The versioned research package and paper are publicly archived on GitHub and Zenodo. Provider asset parity was checked against frozen local files by full download; availability does not establish correctness or peer review."
+    },
+    "internalReplay": {
+      "state": "passed",
+      "note": "Every check was rerun from a fresh copy before release under python -I -O with CPython 3.12.11, SymPy 1.14.0 and mpmath 1.3.0 (NumPy 2.3.5, SciPy 1.17.0 and matplotlib 3.10.8 for the figure). All five outputs matched the shipped files byte for byte and the figure matched apart from its creation date. Three altered checks fail, and the comparison rejects an altered output. GitHub CI on Linux (CPython 3.12) reruns the checks, the comparison and the negative controls."
+    },
+    "independentRerun": {
+      "state": "not-assessed",
+      "note": "No unaffiliated rerun has been established."
+    },
+    "independentReimplementation": {
+      "state": "not-assessed",
+      "note": "No unaffiliated reimplementation has been established."
+    },
+    "formalVerification": {
+      "state": "not-assessed",
+      "note": "No proof-assistant formalisation of these results."
+    },
+    "specialistReview": {
+      "state": "not-assessed",
+      "note": "AI-assisted internal review and AI-assisted adversarial review are not external specialist review."
+    },
+    "editorialPeerReview": {
+      "state": "not-assessed",
+      "note": "No external editorial peer review."
+    },
+    "dataEnvironmentReproducibility": {
+      "state": "passed",
+      "note": "The checks need Python 3.12 with SymPy 1.14.0 and mpmath 1.3.0, and NumPy 2.3.5, SciPy 1.17.0 and matplotlib 3.10.8 for the figure (requirements.txt). Local replay used CPython 3.12.11 on macOS; CI ran on Linux with CPython 3.12. Outputs are compared byte for byte, except a double-precision discrepancy value that must stay below 10⁻¹². Not a locked container."
+    }
+  },
+  "relatedWorks": [
+    {
+      "citation": "Andrews and Kasy (2019), Identification of and correction for publication bias. American Economic Review 109(8), 2766–2794. The model, the interval theorem (Proposition 3), step-function identification and the supplement remark on Gaussian effects.",
+      "url": "https://doi.org/10.1257/aer.20180310"
+    },
+    {
+      "citation": "Ganong, Garg and Kasy (2026), Literature review and evidence aggregation: A toolkit for applied micro. NBER Working Paper 35403. The two-standard-error illustration (Section 5.1.2) and the band plots of Appendix F.",
+      "url": "https://doi.org/10.3386/w35403"
+    },
+    {
+      "citation": "Chabé-Ferret, Meta-analysis and publication bias. In Statistical tools for causal inference (online book). Noted that the uniqueness step in the Gaussian argument was missing.",
+      "url": "https://chabefer.github.io/STCI/meta.html"
+    },
+    {
+      "citation": "Card and Krueger (1995), Time-series minimum-wage studies: A meta-analysis. American Economic Review 85(2), 238–243. An early test relating study size to significance.",
+      "url": "https://eml.berkeley.edu/~card/papers/time%20minwage.pdf"
+    },
+    {
+      "citation": "Egger, Davey Smith, Schneider and Minder (1997), Bias in meta-analysis detected by a simple, graphical test. BMJ 315(7109), 629–634. The regression test for funnel-plot asymmetry.",
+      "url": "https://doi.org/10.1136/bmj.315.7109.629"
+    },
+    {
+      "citation": "Stanley (2005), Beyond publication bias. Journal of Economic Surveys 19(3), 309–345. Meta-significance testing.",
+      "url": "https://doi.org/10.1111/j.0950-0804.2005.00250.x"
+    },
+    {
+      "citation": "Stanley (2008), Meta-regression methods for detecting and estimating empirical effects in the presence of publication selection. Oxford Bulletin of Economics and Statistics 70(1), 103–127. The precision-effect test (PET).",
+      "url": "https://doi.org/10.1111/j.1468-0084.2007.00487.x"
+    },
+    {
+      "citation": "Iyengar and Greenhouse (1988), Selection models and the file drawer problem. Statistical Science 3(1), 109–117. Parametric selection models.",
+      "url": "https://doi.org/10.1214/ss/1177013012"
+    },
+    {
+      "citation": "Hedges (1992), Modeling publication selection effects in meta-analysis. Statistical Science 7(2), 246–255. Step-function selection models.",
+      "url": "https://doi.org/10.1214/ss/1177011364"
+    },
+    {
+      "citation": "Vevea and Hedges (1995), A general linear model for estimating effect size in the presence of publication bias. Psychometrika 60(3), 419–435. Weight-function selection models.",
+      "url": "https://doi.org/10.1007/BF02294384"
+    },
+    {
+      "citation": "Rufibach (2011), Selection models with monotone weight functions in meta analysis. Biometrical Journal 53(4), 689–704. Monotone selection.",
+      "url": "https://doi.org/10.1002/bimj.201000240"
+    },
+    {
+      "citation": "Chen (2026), Empirical Bayes when estimation precision predicts parameters. Econometrica 94(2), 305–340. Relaxes the independence of precision and effects that these results assume.",
+      "url": "https://doi.org/10.3982/ECTA22935"
+    },
+    {
+      "citation": "Chen, Guan, van Zwet and Ignatiadis (2025), Empirical Bayes learning from selectively reported confidence intervals. arXiv:2512.13622. Empirical Bayes under selective reporting.",
+      "url": "https://arxiv.org/abs/2512.13622"
+    },
+    {
+      "citation": "d'Haultfoeuille (2010), A new instrumental method for dealing with endogenous selection. Journal of Econometrics 154(1), 1–15. Identification through completeness with an instrument.",
+      "url": "https://doi.org/10.1016/j.jeconom.2009.06.005"
+    },
+    {
+      "citation": "Miao and Tchetgen Tchetgen (2016), On varieties of doubly robust estimators under missingness not at random with a shadow variable. Biometrika 103(2), 475–482. Notes that a binary shadow variable does not identify the full data law.",
+      "url": "https://doi.org/10.1093/biomet/asw016"
+    },
+    {
+      "citation": "Miao, Ding and Geng (2016), Identifiability of normal and normal mixture models with nonignorable missing data. Journal of the American Statistical Association 111(516), 1673–1683. Identification for normal outcomes.",
+      "url": "https://doi.org/10.1080/01621459.2015.1105808"
+    },
+    {
+      "citation": "Miao, Liu, Li, Tchetgen Tchetgen and Geng (2024), Identification and semiparametric efficiency theory of nonignorable missing data with a shadow variable. ACM/IMS Journal of Data Science 1(2), Article 5. Shadow-variable identification.",
+      "url": "https://doi.org/10.1145/3592389"
+    },
+    {
+      "citation": "Jamison (1974), Reciprocal processes. Zeitschrift für Wahrscheinlichkeitstheorie und Verwandte Gebiete 30, 65–86. Product scalings used in the proofs.",
+      "url": "https://doi.org/10.1007/BF00532864"
+    },
+    {
+      "citation": "Azzalini (1985), A class of distributions which includes the normal ones. Scandinavian Journal of Statistics 12(2), 171–178. The skew-normal family behind the construction.",
+      "url": "https://www.jstor.org/stable/4615982"
+    },
+    {
+      "citation": "Deny (1960), Sur l'équation de convolution μ = μ ⋆ σ. Séminaire Brelot–Choquet–Deny 4, Exposé 5. A convolution theorem used for discrete designs.",
+      "url": "https://www.numdam.org/item/SBCD_1959-1960__4__A5_0/"
+    },
+    {
+      "citation": "Lin and Dou (2021), An identity for two integral transforms applied to the uniqueness of a distribution via its Laplace–Stieltjes transform. Statistics 55(2), 367–385. A uniqueness identity used in the proofs.",
+      "url": "https://doi.org/10.1080/02331888.2021.1893728"
+    },
+    {
+      "citation": "Massart (1990), The tight constant in the Dvoretzky–Kiefer–Wolfowitz inequality. Annals of Probability 18(3), 1269–1283. The constant in the power bound for the band test.",
+      "url": "https://doi.org/10.1214/aop/1176990746"
+    }
+  ],
+  "operatingModel": {
+    "version": "1.0",
+    "workId": "ep-work:two-precision-publication-bias",
+    "attemptIds": [
+      "ep-attempt:two-precision-publication-bias-publication"
+    ],
+    "aims": [
+      "science"
+    ],
+    "artifactRoles": [
+      "research-output",
+      "communication"
+    ],
+    "lineageId": null,
+    "accelerationPrimitives": [
+      "adversarial-controls",
+      "assurance-vector",
+      "agent-readable-research-object"
+    ],
+    "decisionObject": {
+      "type": "other",
+      "description": "Determine what a few study precision levels identify about the distribution of true effects under publication bias, which assumptions on heterogeneity or selection make two levels enough, and how to test whether any true effect is non-zero.",
+      "scope": "The Andrews–Kasy model: known standard errors, Gaussian sampling error, effects independent of precision and one publication rule for all designs; no empirical re-analysis and no power comparison with regression tests."
+    },
+    "bottleneckTargeted": [
+      "assurance",
+      "publication"
+    ],
+    "semanticBridge": {
+      "state": "explicit",
+      "description": "The abstract and introduction state the problem, why few precision levels matter, what is new and what does not change, with a roadmap and Table 1; Section 10 states what an analyst can conclude; AI_INDEX.md maps each claim to its proof or check.",
+      "remainingRisks": [
+        "The proofs have been checked by AI-assisted reading only.",
+        "How often meta-analyses have only a few precision levels is not measured.",
+        "The results assume effects independent of precision."
+      ]
+    },
+    "humanJudgmentGates": [
+      "Publication is authorised; scientific endorsement is not inferred.",
+      "External specialist review and independent reproduction remain open."
+    ],
+    "parentLinks": [],
+    "assuranceTarget": {
+      "dimensions": [
+        "specialistReview",
+        "independentRerun",
+        "formalVerification",
+        "priorityAssessment"
+      ],
+      "nextAction": "Have a specialist in meta-analysis or econometric identification check the proofs of Theorems 2, 5 and 14 and Proposition 7, and rerun the checks.",
+      "claimCeiling": "Written proofs with exact checks of identities and worked examples; internal verification is not external assurance."
+    },
+    "impactClaims": [
+      {
+        "id": "two-precision-publication-bias-no-impact",
+        "aim": "science",
+        "outcome": "An openly inspectable map from assumptions to the number of precision levels that identify the effect distribution under publication bias, with a sharp threshold, an exact test and replayable checks.",
+        "setting": "AI-assisted research in statistical methodology",
+        "status": "NO_IMPACT_EVIDENCE",
+        "designClass": "none",
+        "comparator": "None registered.",
+        "estimand": "No research-speed or scientific-impact effect is estimated.",
+        "evidenceRefs": [],
+        "registeredDesignRef": null,
+        "independentAssessment": null
+      }
+    ]
+  }
+}
