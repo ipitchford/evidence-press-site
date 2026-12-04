@@ -92,7 +92,7 @@ would give .331, .0036, .0099 and .065.
 $x$ on the other columns, and $\lVert z\rVert$ is at most the spread of $x$ itself. So a small standardised slope
 certifies a small gain, whatever the test statistic says. For morbidity,
 
-$$d_{\rm morb}\le(9.45\times .125/9.85)^2=0.0143817\ldots$$
+$$d_{\rm morb}\le\Bigl(\frac{9.45\times .125}{9.85}\Bigr)^2=0.0143817\ldots$$
 
 The bound needs unweighted standard deviations; in the public frames the unweighted morbidity SDs are .116–.122 and the
 list-weighted ones .116–.117, all rounding to the published .12, and the public means .530–.532 match the published .53.
@@ -108,13 +108,20 @@ morbidity shares with age, deprivation and geography.
 An additive split of $R^2$ needs a rule for the shared part. A standard choice, due to Lindeman, Merenda and Gold and
 implemented by Grömping, gives each group its average gain over all orders of entry,
 
-$$\phi_j=\sum_{S\subseteq[m]\setminus\{j\}}\frac{|S|!\,(m-|S|-1)!}{m!}\,\{r(S\cup\{j\})-r(S)\}.$$
+$$\phi_j=\sum_{S\subseteq[m]\setminus\{j\}}w_S\,\{r(S\cup\{j\})-r(S)\},$$
+
+$$w_S=\frac{|S|!\,(m-|S|-1)!}{m!},$$
+
+where $r(S)$ is the $R^2$ of the model with the groups in $S$.
 
 The 1.88% bound concerns $d_{\rm morb}/r$; it does not bound $\phi_{\rm morb}/r$. In the public refit morbidity's
 average-over-orders share is .295 (broad frame, first of five) and .271 (screened frame, second), while its last-entered
 gain is the smallest of the five groups.
 
-| Group | Gain entered last, broad (points) | Share, broad | Gain entered last, screened (points) | Share, screened |
+In the table, "last" is the gain in points when the group is entered last and "share" is the average-over-orders share
+of the explained variation (QOF list denominator).
+
+| Group | Last, broad | Share, broad | Last, screened | Share, screened |
 |---|---|---|---|---|
 | Age 65 and over | 10.82 | .285 | 11.73 | .278 |
 | Recorded morbidity | 0.65 | .295 | 0.30 | .271 |
