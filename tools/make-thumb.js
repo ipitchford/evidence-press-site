@@ -81,6 +81,15 @@ const savedPalettes = require('./thumbnail-palettes');
 /* One spec per video. `hero` is raw HTML so each release can state its own
    result in its own notation. */
 const SPECS = {
+  'equal-shares-virtual-budget-complexity': {
+    palette: 'auto',
+    kicker: ['RESEARCH RELEASE · 4 DECEMBER 2026', 'COMPUTATIONAL SOCIAL CHOICE · PARTICIPATORY BUDGETING'],
+    head: ['Equal Shares:', '<em>how much can it spend?</em>'],
+    headSize: 58,
+    sub: 'Same ballot, more virtual money: PLN 22,900 or PLN 252,900. Choosing the best virtual budget is NP-hard to approximate in general (cost utilities, binary costs); the Mileszki replay is counterfactual.',
+    tag: 'UNREFEREED CANDIDATE',
+    hero: require('./equal-shares-budget-art').thumbnailHero()
+  },
   'gp-funding-index-morbidity-robust-tests': {
     palette: 'auto',
     kicker: ['RESEARCH RELEASE · 4 DECEMBER 2026', 'HEALTH ECONOMICS · GP FUNDING FORMULA'],

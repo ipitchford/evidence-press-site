@@ -2687,6 +2687,9 @@ palette['causal-set-action-fluctuations'] = causalActionVarianceArt.colors;
 const discoveryMixturesArt = require('./discovery-mixtures-art');
 art['discovery-matrices-product-mixtures'] = discoveryMixturesArt.draw;
 palette['discovery-matrices-product-mixtures'] = discoveryMixturesArt.colors;
+const equalSharesBudgetArt = require('./equal-shares-budget-art');
+art['equal-shares-virtual-budget-complexity'] = equalSharesBudgetArt.draw;
+palette['equal-shares-virtual-budget-complexity'] = equalSharesBudgetArt.colors;
 const gpFundingMorbidityArt = require('./gp-funding-morbidity-art');
 art['gp-funding-index-morbidity-robust-tests'] = gpFundingMorbidityArt.draw;
 palette['gp-funding-index-morbidity-robust-tests'] = gpFundingMorbidityArt.colors;
@@ -2801,6 +2804,7 @@ for (const [slug, fn] of Object.entries(art)) {
   if (slug === 'flux-cubic-discriminant-de-sitter') svg = withDescription(svg, fluxCubicArt.description);
   if (slug === 'causal-set-action-fluctuations') svg = withDescription(svg, causalActionVarianceArt.description);
   if (slug === 'discovery-matrices-product-mixtures') svg = withDescription(svg, discoveryMixturesArt.description);
+  if (slug === 'equal-shares-virtual-budget-complexity') svg = withDescription(svg, equalSharesBudgetArt.description);
   if (slug === 'gp-funding-index-morbidity-robust-tests') svg = withDescription(svg, gpFundingMorbidityArt.description);
   if (slug === 'win-ratio-four-curve-bounds') svg = withDescription(svg, winRatioRangeArt.description);
   if (slug === 'two-precision-publication-bias') svg = withDescription(svg, publicationBiasWitnessArt.description);
