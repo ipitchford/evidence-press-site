@@ -1,0 +1,237 @@
+{
+  "slug": "equal-shares-virtual-budget-complexity",
+  "title": "How much can equal shares spend?",
+  "subtitle": "The complexity of choosing a virtual budget in the Method of Equal Shares and Exact Equal Shares",
+  "shortTitle": "How hard is it to top up Equal Shares?",
+  "oneLine": "Choosing the virtual budget that makes the Method of Equal Shares spend the most is NP-hard even to approximate (cost utilities, binary costs), yet exact for MES along any purchase sequence; on the 2022 Łódź–Mileszki ballot, replayed counterfactually, Add-One spends PLN 22,900 where the best virtual budget spends PLN 252,900",
+  "abstract": "In participatory budgeting residents vote on local projects. The Method of Equal Shares (MES), used in Świecie, Wieliczka, Aarau, Winterthur and Assen, gives each voter an equal share of the budget to spend on projects they support. It is proportional but often leaves money unspent, so organisers rerun it with a larger virtual budget and keep the best outcome that still fits the real budget; because spending is not monotone in the virtual budget, this is a global search. Kraiczy, Robinson and Elkind (2025) asked how hard it is to find the best virtual budget, for MES and for Exact Equal Shares (EES). With cost utilities and binary-encoded costs, no polynomial-time algorithm guarantees any fixed fraction of the best feasible spending for either rule unless P = NP, and spending the budget exactly is NP-complete even with seven-voter components; short certificates exist. For MES, all virtual budgets producing a prescribed purchase sequence are computable in polynomial time, so the deployed Add-One completion can be evaluated exactly and the optimum found in time exponential only in projects per connected part; EES is pseudo-polynomial with few supporters per project and polynomial for few ballot types; isolated optima occur only at price ties. On the 2022 Łódź–Mileszki ballot (counterfactual, approval utilities) Add-One spends PLN 22,900 of 422,000 while the best virtual budget spends PLN 252,900 with about 48% extra virtual money; across 613 Pabulib approval elections with at most ten projects, global optimisation beats Add-One in 11 of 609 under approval utilities and 82 of 605 under cost utilities. Limits: hardness needs cost utilities, binary costs and an instance-supplied tie order; approval-utility and unary-cost hardness for MES are open; ballot results are counterfactual and measure spending, not welfare. AI-assisted, unrefereed candidate; no external peer review or independent reproduction is claimed.",
+  "datePublished": "2026-12-04",
+  "version": "0.1.0-candidate",
+  "authors": [
+    "Anonymous"
+  ],
+  "status": "unrefereed-candidate",
+  "math": true,
+  "keywords": [
+    "participatory budgeting",
+    "Method of Equal Shares",
+    "Exact Equal Shares",
+    "computational social choice",
+    "virtual budget",
+    "computational complexity",
+    "inapproximability",
+    "NP-completeness",
+    "parametric algorithms",
+    "Pabulib"
+  ],
+  "repoUrl": "https://github.com/ipitchford/equal-shares-virtual-budget-complexity",
+  "releaseUrl": "https://github.com/ipitchford/equal-shares-virtual-budget-complexity/releases/tag/v0.1.0-candidate",
+  "pdfUrl": "https://github.com/ipitchford/equal-shares-virtual-budget-complexity/releases/download/v0.1.0-candidate/equal-shares-virtual-budget-complexity-0.1.0-candidate.pdf",
+  "doi": "10.5281/zenodo.24836860",
+  "conceptDoi": "10.5281/zenodo.24836859",
+  "zenodoUrl": "https://zenodo.org/records/24836860",
+  "citeText": "Anonymous (2026). How much can equal shares spend? The complexity of choosing a virtual budget in the Method of Equal Shares and Exact Equal Shares. Version 0.1.0-candidate. Evidence Press. https://doi.org/10.5281/zenodo.24836860",
+  "evidence": "A 21-page paper with a context-first introduction, written proofs, three tables, two figures and an AI-use statement (\"Data, code and authorship\"), a supplement with the full proof of the few-ballot-types theorem for EES, and the selection note of one of the two merged investigations. An exact rational implementation of both rules, written from the definitions, replays small instances of every construction, the isolated-optimum examples over all real credits with both tie orders, the tie and grid statements on random elections and the Mileszki ballot; a second, independent implementation checks the global MES sweep and the inverse trace; five reduction scripts are compared byte for byte with stored certificates; the library study results are re-summarised against the stated counts. The release replay (CPython 3.14.7, -I -B -O, standard library only, pinned ballot downloaded and SHA-256 checked) passed all 18 checks, and two negative controls were rejected. GitHub CI on Linux reruns the full suite and a negative control.",
+  "statusDetail": "Unrefereed AI-assisted research in computational social choice, with written proofs and replayed computational checks. Internal review was AI-assisted: two parallel Claude review panels, a re-review after one revision round and the release replay; Codex audited the new and rewritten proofs. These are AI-assisted checks, not human peer review; external specialist review and independent reproduction have not been established.",
+  "pageStructureVersion": "2.0",
+  "pageStructureVariant": "canonical-theorem",
+  "pageStructureWaivers": [],
+  "recordMaturity": "current",
+  "grandfatheredAtSchemaVersion": null,
+  "metadataProvenance": "Prepared from the final manuscript (21 pages, with the release DOI), its supplement, programs and certificates, the claim-to-output binding and the frozen release archive. The versioned GitHub and Zenodo research archives were checked against the frozen release assets on 4 December 2026.",
+  "keyResults": [
+    "Theorem 3.1 (proof): for every fixed rational 0 < α < 1 and either rule, a polynomial-time algorithm that always returns a feasible spending of at least α·OPT would give P = NP; integer costs, cost utilities, an instance-supplied tie order and at most (1/α)^O(1) supporters per project.",
+    "Theorem 4.1 and Lemma 5.1 (proof): exact exhaustion is NP-complete for MES and for EES with cost utilities, with components of at most seven voters and at most three (MES) or four (EES) supporters per project, also for integer credits; a successful credit of polynomial bit length exists and is checkable in polynomial time.",
+    "Theorem 6.1, Corollary 6.3, Proposition 6.4 (proof): for MES with rational additive utilities the credits realising a prescribed purchase sequence are computable in polynomial time; the next sequence change is polynomial-time computable; the optimum costs O(d!·poly(ℓ)) with d the largest number of projects in a component, with arithmetic depending on ballot types, not voters.",
+    "Theorems 6.5 and 6.6 (proof): EES with integer costs and at most R supporters per project is constant between points of the grid 1/lcm(1,…,R), hence pseudo-polynomial for bounded R; with approval utilities and T ballot types there are at most (m+2)^T cells.",
+    "Propositions 7.1 and 7.2 (proof): isolated MES optima occur only at price ties decided by the tie order; EES cells are half-open; a universal grid for full spending must have exponentially fine spacing.",
+    "Theorem 8.1 and Proposition 8.2 (proof): no polynomial-time α-approximation for any fixed α above 19/20 with two supporters per project; exact exhaustion NP-complete with two voters and voter-specific utilities.",
+    "Section 9 (exact, counterfactual): on the 2022 Mileszki ballot under approval utilities Add-One overspends first at k = 191 and returns PLN 22,900 (5.43%); the optimum PLN 252,900 (59.93%) is first reached at k = 331 and needs about 48% extra virtual money; under cost utilities Add-One reaches 252,900 at k = 164 through a window of about PLN 925, which a 1% step misses.",
+    "Section 10 (exact, counterfactual): 613 Pabulib approval elections with at most ten projects; Add-One below the optimum in 11 of 609 under approval utilities (median 19% of the budget, maximum 54.5%) and 82 of 605 under cost utilities (median 21%, maximum 91%); summed shortfall 0.17% and 5.1% of total budgets."
+  ],
+  "provenance": {
+    "aiGenerated": true,
+    "aiAssisted": true,
+    "generatedBy": [
+      "AI-assisted research, computation and drafting (manuscript section \"Data, code and authorship\"), merged from two independent investigations of the same question (provenance/MERGE-NOTE.md)",
+      "AI-assisted internal review led by Claude (two parallel review panels, a re-review and the release replay), with a Codex audit of the new and rewritten proofs",
+      "Claude Code: publication packaging and release"
+    ],
+    "humanRole": "Publication authority only; no human research contribution inferred.",
+    "reviewStatus": "Internal AI-assisted review, not external peer review."
+  },
+  "assurance": {
+    "availability": {
+      "state": "passed",
+      "note": "The versioned research package and paper are publicly archived on GitHub and Zenodo. Provider asset parity was checked against frozen local files; availability does not establish correctness or peer review."
+    },
+    "internalReplay": {
+      "state": "passed",
+      "note": "Every check was replayed from a fresh copy before release (CPython 3.14.7, -I -B -O, standard library only, the pinned Mileszki ballot downloaded and checked by SHA-256): 18 of 18 passed, and two negative controls (a changed certificate with a changed study count; a ballot file with a wrong digest) were rejected. GitHub CI on Linux reruns the full suite and a negative control. The library study itself (hours) was re-summarised, not recomputed."
+    },
+    "independentRerun": {
+      "state": "not-assessed",
+      "note": "No unaffiliated rerun has been established."
+    },
+    "independentReimplementation": {
+      "state": "not-assessed",
+      "note": "No unaffiliated reimplementation has been established; the two shipped implementations were written within the same AI-assisted project."
+    },
+    "formalVerification": {
+      "state": "not-assessed",
+      "note": "No proof-assistant formalisation of these results."
+    },
+    "specialistReview": {
+      "state": "not-assessed",
+      "note": "AI-assisted internal review and AI-assisted audits are not external specialist review."
+    },
+    "editorialPeerReview": {
+      "state": "not-assessed",
+      "note": "No external editorial peer review."
+    },
+    "dataEnvironmentReproducibility": {
+      "state": "passed",
+      "note": "Python 3.10 or later with the standard library only; the pinned Pabulib ballot is downloaded from its published address and checked by SHA-256, and no ballot file is redistributed. Local replay used CPython 3.14.7 on macOS; CI runs on Linux with CPython 3.12. Not a locked container."
+    }
+  },
+  "relatedWorks": [
+    {
+      "citation": "S. Kraiczy, I. Robinson and E. Elkind (2025). Streamlining Equal Shares. arXiv:2502.11797v1 (introduction, Theorem 5.8, Figure 1 and Open Problems).",
+      "url": "https://arxiv.org/abs/2502.11797"
+    },
+    {
+      "citation": "D. Peters, G. Pierczyński and P. Skowron (2021). Proportional participatory budgeting with additive utilities. Advances in Neural Information Processing Systems 34, 12726–12737.",
+      "url": "https://proceedings.neurips.cc/paper/2021/hash/69f8ea31de0c00502b2ae571fbab1f95-Abstract.html"
+    },
+    {
+      "citation": "D. Peters and P. Skowron (2020). Proportionality and the limits of welfarism. Proceedings of the 21st ACM Conference on Economics and Computation (EC 2020), 793–794.",
+      "url": "https://doi.org/10.1145/3391403.3399465"
+    },
+    {
+      "citation": "D. Peters, G. Pierczyński, N. Shah and P. Skowron (2021). Market-based explanations of collective decisions. Proceedings of the AAAI Conference on Artificial Intelligence 35(6), 5656–5663.",
+      "url": "https://doi.org/10.1609/aaai.v35i6.16710"
+    },
+    {
+      "citation": "S. Kraiczy and E. Elkind (2023). An adaptive and verifiably proportional method for participatory budgeting. Web and Internet Economics (WINE 2023), LNCS, 438–455.",
+      "url": "https://doi.org/10.1007/978-3-031-48974-7_25"
+    },
+    {
+      "citation": "P. Faliszewski, J. Flis, D. Peters, G. Pierczyński, P. Skowron, D. Stolicki, S. Szufa and N. Talmon (2023). Participatory budgeting: data, tools and analysis. Proceedings of IJCAI 2023, 2667–2674.",
+      "url": "https://doi.org/10.24963/ijcai.2023/297"
+    },
+    {
+      "citation": "G. Papasotiropoulos, S. Z. Pishbin, O. Skibski, P. Skowron and T. Wąs (2025). Method of Equal Shares with Bounded Overspending. Proceedings of the 26th ACM Conference on Economics and Computation (EC 2025), 841–868.",
+      "url": "https://doi.org/10.1145/3736252.3742637"
+    },
+    {
+      "citation": "N. Talmon and P. Faliszewski (2019). A framework for approval-based budgeting methods. Proceedings of the AAAI Conference on Artificial Intelligence 33(01), 2181–2188.",
+      "url": "https://doi.org/10.1609/aaai.v33i01.33012181"
+    },
+    {
+      "citation": "N. Boehmer, P. Faliszewski, Ł. Janeczko and A. Kaczmarczyk (2023). Robustness of participatory budgeting outcomes: complexity and experiments. Algorithmic Game Theory (SAGT 2023), LNCS, 161–178.",
+      "url": "https://doi.org/10.1007/978-3-031-43254-5_10"
+    },
+    {
+      "citation": "P. Faliszewski, Ł. Janeczko, D. Knop, J. Pokorný, Š. Schierreich, M. Słuszniak and K. Sornat (2026). Participatory budgeting project strength via candidate control. arXiv:2601.16511.",
+      "url": "https://arxiv.org/abs/2601.16511"
+    },
+    {
+      "citation": "D. Stolicki, S. Szufa and N. Talmon (2020). Pabulib: a participatory budgeting library. arXiv:2012.06539.",
+      "url": "https://arxiv.org/abs/2012.06539"
+    },
+    {
+      "citation": "J. Håstad (2001). Some optimal inapproximability results. Journal of the ACM 48(4), 798–859.",
+      "url": "https://doi.org/10.1145/502090.502098"
+    },
+    {
+      "citation": "R. M. Karp (1972). Reducibility among combinatorial problems. In Complexity of Computer Computations, 85–103. Plenum.",
+      "url": "https://doi.org/10.1007/978-1-4684-2001-2_9"
+    },
+    {
+      "citation": "N. Megiddo (1979). Combinatorial optimization with rational objective functions. Mathematics of Operations Research 4(4), 414–424.",
+      "url": "https://doi.org/10.1287/moor.4.4.414"
+    },
+    {
+      "citation": "P. J. Carstensen (1983). Complexity of some parametric integer and network programming problems. Mathematical Programming 26(1), 64–75.",
+      "url": "https://doi.org/10.1007/BF02591893"
+    },
+    {
+      "citation": "D. Hanson (1972). On the product of the primes. Canadian Mathematical Bulletin 15(1), 33–37.",
+      "url": "https://doi.org/10.4153/CMB-1972-007-7"
+    },
+    {
+      "citation": "D. Peters and P. Skowron. Method of Equal Shares: completion, computation and online calculator (accessed 4 December 2026).",
+      "url": "https://equalshares.net/implementation/completion/"
+    },
+    {
+      "citation": "Pabutools: a Python library for participatory budgeting (accessed 4 December 2026).",
+      "url": "https://github.com/COMSOC-Community/pabutools"
+    }
+  ],
+  "operatingModel": {
+    "version": "1.0",
+    "workId": "ep-work:equal-shares-virtual-budget-complexity",
+    "attemptIds": [
+      "ep-attempt:equal-shares-virtual-budget-complexity-publication"
+    ],
+    "aims": [
+      "science"
+    ],
+    "artifactRoles": [
+      "research-output",
+      "communication"
+    ],
+    "lineageId": null,
+    "accelerationPrimitives": [
+      "adversarial-controls",
+      "assurance-vector",
+      "agent-readable-research-object"
+    ],
+    "decisionObject": {
+      "type": "other",
+      "description": "Decide how hard it is to choose the virtual budget that makes the Method of Equal Shares, or Exact Equal Shares, spend the most of a participatory budget, and how much a global search adds over Add-One on real ballots.",
+      "scope": "Worst-case complexity with cost utilities and binary-encoded costs; exact algorithms for MES purchase sequences and for EES with bounded support or few ballot types; counterfactual exact replays of Pabulib approval elections with at most ten projects."
+    },
+    "bottleneckTargeted": [
+      "assurance",
+      "publication"
+    ],
+    "semanticBridge": {
+      "state": "explicit",
+      "description": "The introduction explains participatory budgeting, Equal Shares and budget-increase completion before the results; a scope paragraph separates worst-case hardness from real ballots; AI_INDEX.md maps each claim to its proof or check.",
+      "remainingRisks": [
+        "Hardness needs cost utilities, binary costs and an instance-supplied tie order.",
+        "Ballot results are counterfactual and measure spending, not welfare.",
+        "The proofs have been checked by AI-assisted reading only."
+      ]
+    },
+    "humanJudgmentGates": [
+      "Publication is authorised; scientific endorsement is not inferred.",
+      "External specialist review and independent reproduction remain open."
+    ],
+    "parentLinks": [],
+    "assuranceTarget": {
+      "dimensions": [
+        "specialistReview",
+        "independentRerun"
+      ],
+      "nextAction": "Have a computational social choice specialist check the reductions and the inverse-trace algorithm, and rerun verify.py and the library study from a Pabulib checkout.",
+      "claimCeiling": "Written proofs and replayed exact checks; internal verification is not external assurance."
+    },
+    "impactClaims": [
+      {
+        "id": "equal-shares-virtual-budget-complexity-no-impact",
+        "aim": "science",
+        "outcome": "An openly inspectable answer to a published open question on choosing virtual budgets in Equal Shares, with replayable exact checks.",
+        "setting": "AI-assisted research in computational social choice",
+        "status": "NO_IMPACT_EVIDENCE",
+        "designClass": "none",
+        "comparator": "None registered.",
+        "estimand": "No research-speed or policy-impact effect is estimated.",
+        "evidenceRefs": [],
+        "registeredDesignRef": null,
+        "independentAssessment": null
+      }
+    ]
+  }
+}
