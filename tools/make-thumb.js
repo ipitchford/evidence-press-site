@@ -81,6 +81,15 @@ const savedPalettes = require('./thumbnail-palettes');
 /* One spec per video. `hero` is raw HTML so each release can state its own
    result in its own notation. */
 const SPECS = {
+  'scientific-inference-limits-evidence-measurement': {
+    palette: 'auto',
+    kicker: ['RESEARCH RELEASE · 4 DECEMBER 2026', 'MATHEMATICAL STATISTICS · SEQUENTIAL INFERENCE'],
+    head: ['How fast can data', '<em>settle a question?</em>'],
+    headSize: 58,
+    sub: 'Twelve papers, idealised models. Reporting the sparsest Gaussian causal graphs on p variables costs p(p−1)/2 expected changes of answer in the worst case, approached but never attained.',
+    tag: 'UNREFEREED COLLECTION',
+    hero: require('./inference-evidence-art').thumbnailHero()
+  },
   'equal-shares-virtual-budget-complexity': {
     palette: 'auto',
     kicker: ['RESEARCH RELEASE · 4 DECEMBER 2026', 'COMPUTATIONAL SOCIAL CHOICE · PARTICIPATORY BUDGETING'],
