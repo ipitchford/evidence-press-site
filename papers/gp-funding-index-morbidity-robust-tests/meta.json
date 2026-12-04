@@ -1,0 +1,205 @@
+{
+  "slug": "gp-funding-index-morbidity-robust-tests",
+  "title": "Robust tests and explained variation",
+  "subtitle": "How much does recorded morbidity explain in the English GP funding index?",
+  "shortTitle": "How much does morbidity explain in GP funding?",
+  "oneLine": "The six percentages that rank recorded morbidity last in a 2026 BMJ Open analysis of the English GP funding index are a rescaled transform of cluster-robust test statistics; from the published slope and SDs morbidity adds at most 1.44 points of R² when entered last, yet alone it explains 43–46% of the variation in public 2016/17 data, and a public refit ranks it last under the drop-one rule but first or second (27–30%) when gains are averaged over all orders of entry",
+  "abstract": "NHS England pays English GP practices partly through the Carr–Hill formula, which turns each registered list into a \"weighted\" list; the ratio of the two, the practice index, sets core funding per registered patient, and in June 2025 the government commissioned an NIHR review of the formula. A 2026 BMJ Open study regressed the index for 4,440 practices on six groups of characteristics (R² = .769) and ranked them by six percentages, with recorded morbidity last at 11%. Its supplement obtains the percentages by converting cluster-robust test statistics with t²/(t²+df₂) and normalising; the published intervals are compatible with df₂ = 13. This release sets out what the published numbers imply about explained variation. Five of the six converted values exceed the model R², so they are not ordinary partial R² values. The published slope and standard deviations limit morbidity's gain in R² when added after the other five groups to at most 1.44 percentage points, if those standard deviations are unweighted like the regression; on that reading the study's statement is supported. In linked public 2016/17 records morbidity alone explains 43–46% of the variation across whole frames and more than 11.56% in every 4,440-practice subset. A public-data refit with five of the six groups (no Market Forces Factor) gives morbidity the smallest gain when each group is entered last (0.30–0.65 points) but the first or second largest share (27–30% of the explained variation) when gains are averaged over all orders of entry, so its ranking depends on the attribution rule. A general theorem gives the exact range of partial R² compatible with a robust t statistic, its standardised slope and the model R². Limits: no estimate of fair funding, need or workload and no causal claim; the study cohort is not published and public frames are not the cohort; nothing about the study's patient-level analysis or redistribution simulation. AI-assisted, unrefereed candidate; no external peer review or independent reproduction is claimed.",
+  "datePublished": "2026-12-04",
+  "version": "0.1.0-candidate",
+  "authors": [
+    "Anonymous"
+  ],
+  "status": "unrefereed-candidate",
+  "math": true,
+  "keywords": [
+    "GP funding",
+    "Carr–Hill formula",
+    "primary care",
+    "relative importance",
+    "explained variation",
+    "partial R²",
+    "cluster-robust inference",
+    "Shapley decomposition",
+    "NHS England",
+    "statistics"
+  ],
+  "repoUrl": "https://github.com/ipitchford/gp-funding-index-morbidity-robust-tests",
+  "releaseUrl": "https://github.com/ipitchford/gp-funding-index-morbidity-robust-tests/releases/tag/v0.1.0-candidate",
+  "pdfUrl": "https://github.com/ipitchford/gp-funding-index-morbidity-robust-tests/releases/download/v0.1.0-candidate/gp-funding-index-morbidity-robust-tests-0.1.0-candidate.pdf",
+  "doi": "10.5281/zenodo.24833184",
+  "conceptDoi": "10.5281/zenodo.24833183",
+  "zenodoUrl": "https://zenodo.org/records/24833184",
+  "citeText": "Anonymous (2026). Robust tests and explained variation: How much does recorded morbidity explain in the English GP funding index? Version 0.1.0-candidate. Evidence Press. https://doi.org/10.5281/zenodo.24833184",
+  "evidence": "A 12-page paper with a context-first introduction, a boxed summary, written proofs, four tables and an AI-use statement (\"Data, code and authorship\"), plus a one-page selection note. Programs check the table audit and the coefficient bounds in exact rational arithmetic, check the audit and the theorems numerically on random designs, certify bounds for every 4,440-practice subset of two linked public 2016/17 frames, bound the gain after three groups, refit the model with five of the six groups on public data, and compute exact grouped refits from a cross-product matrix; seven certificates record their outputs, and a compact derived extract of the public data is included. The release replay (CPython 3.12.11 with NumPy, SciPy and pandas, one thread) reproduced every stored output byte for byte (the refit within its stated relative tolerance of 5e-4), rebuilt the extract byte for byte from the original public files, and rejected three changed inputs. GitHub CI on Linux reruns the offline checks and two negative controls.",
+  "statusDetail": "Unrefereed AI-assisted statistical reanalysis of published summaries and public NHS data, with written proofs and replayed computational checks. Internal review was AI-assisted: Claude carried out a five-role review panel, a re-review after one revision round and the release replay; Codex carried out two audits. These are AI-assisted checks, not human peer review; external specialist review and independent reproduction have not been established.",
+  "pageStructureVersion": "2.0",
+  "pageStructureVariant": "canonical-theorem",
+  "pageStructureWaivers": [],
+  "recordMaturity": "current",
+  "grandfatheredAtSchemaVersion": null,
+  "metadataProvenance": "Prepared from the final manuscript (12 pages, with the release DOI), its programs and certificates, the claim-to-output binding and the frozen release archive. The versioned GitHub and Zenodo research archives were checked against the frozen release assets by full download on 4 December 2026.",
+  "keyResults": [
+    "Section 2 (exact): the six published values .995, .557, .774, .961, .988 and 1.000 sum to 5.275 and normalise to the printed percentages; the transform t²/(t²+13) of the robust t recovered from each published interval fits all four single-parameter entries within rounding, and five values exceed the model R² of .769.",
+    "Section 2, bound (2): from the published slope 9.4 and SDs .12 and 9.9 at their adverse rounding, morbidity's gain when added after the other five groups is at most .0143817 (1.44 points; partial R² at most .0588; at most 1.88% of the model R²), if the SDs are unweighted; read as a partial R², .557 would need a gain of about .2904.",
+    "Section 3 (certificates): in two linked public 2016/17 frames (5,064 and 4,936 practices) morbidity alone explains 42.8–45.9% of the variation, and more than 11.56%, 16.00% or 22.09% in every 4,440-practice subset; the last-entered gain is at most 1.204 or 1.032 points for subsets reproducing the published slope and outcome SD.",
+    "Section 4: after age, deprivation and health authority only, the published summaries and public frames bound morbidity's gain by 37.92–41.33 points, too wide to rank anything.",
+    "Section 4, Table 4 (public refit, five groups, no Market Forces Factor): R² 74.7–74.9%; morbidity's last-entered gain 0.30–0.65 points (smallest of five) and partial R² .012–.025, but its average-over-orders share 27–30% (first or second).",
+    "Proposition 1 and Theorem 2 (proof): the partial-R² odds compatible with a robust t are ct²h, with h in an eigenvalue interval for a fixed design and h in [0, H] over all designs, H = (n−2)/(2n) for singleton groups and 1/2 once two groups have at least two members.",
+    "Theorem 4 (proof): jointly with the model R² r and the standardised slope b, the attainable last-entered gains are exactly 0 < d ≤ min{r, b², (1−r)ct²H}; an exact four-cluster example keeps the design, slope, robust SE and R² fixed while the partial R² is 1/(2+k²).",
+    "Scope: ordinary least squares and the one-way cluster sandwich for a single coefficient; no estimate of fair funding, need or workload; no causal claim; the study cohort is not published."
+  ],
+  "provenance": {
+    "aiGenerated": true,
+    "aiAssisted": true,
+    "generatedBy": [
+      "AI-assisted statistical research and computation (manuscript section \"Data, code and authorship\")",
+      "AI-assisted internal review led by Claude (a five-role review panel, a re-review and the release replay), with two Codex audits",
+      "Claude Code: publication packaging and release"
+    ],
+    "humanRole": "Publication authority only; no human research contribution inferred.",
+    "reviewStatus": "Internal AI-assisted review, not external peer review."
+  },
+  "assurance": {
+    "availability": {
+      "state": "passed",
+      "note": "The versioned research package and paper are publicly archived on GitHub and Zenodo. Provider asset parity was checked against frozen local files by full download; availability does not establish correctness or peer review."
+    },
+    "internalReplay": {
+      "state": "passed",
+      "note": "Every check was replayed from a fresh copy before release (CPython 3.12.11, NumPy 2.5.5, SciPy 1.18.1, pandas 3.1.2, one thread, original public files fetched and checked by SHA-256); stored outputs were reproduced byte for byte, the refit within a relative tolerance of 5e-4, and three negative controls were rejected. GitHub CI on Linux reruns the offline checks and two negative controls."
+    },
+    "independentRerun": {
+      "state": "not-assessed",
+      "note": "No unaffiliated rerun has been established."
+    },
+    "independentReimplementation": {
+      "state": "not-assessed",
+      "note": "No unaffiliated reimplementation has been established; the shipped independent checks were written within the same AI-assisted project."
+    },
+    "formalVerification": {
+      "state": "not-assessed",
+      "note": "No proof-assistant formalisation of these results."
+    },
+    "specialistReview": {
+      "state": "not-assessed",
+      "note": "AI-assisted internal review and AI-assisted audits are not external specialist review."
+    },
+    "editorialPeerReview": {
+      "state": "not-assessed",
+      "note": "No external editorial peer review."
+    },
+    "dataEnvironmentReproducibility": {
+      "state": "passed",
+      "note": "Five checkers need only the Python standard library; the refit needs NumPy and the theorem checks SciPy. Original public inputs are fetched from their published addresses and checked by SHA-256; a compact derived extract is included. Local replay used CPython 3.12.11 on macOS; CI ran on Linux with CPython 3.12. Not a locked container."
+    }
+  },
+  "relatedWorks": [
+    {
+      "citation": "L. de Dumast, P. Moore, K. I. E. Snell and T. Marshall (2026). Implications of incorporating morbidity into primary care workload models for NHS funding allocations: a retrospective observational study in England. BMJ Open 16(6), e114094.",
+      "url": "https://doi.org/10.1136/bmjopen-2025-114094"
+    },
+    {
+      "citation": "A. Buja, L. Brown, R. Berk, E. George, E. Pitkin, M. Traskin, K. Zhang and L. Zhao (2019). Models as approximations I: Consequences illustrated with linear regression. Statistical Science 34(4), 523–544.",
+      "url": "https://doi.org/10.1214/18-STS693"
+    },
+    {
+      "citation": "B. Gillen (2025). A moment-based representation for heteroskedasticity robust standard errors. Journal of Econometric Methods 14(2), 49–57.",
+      "url": "https://doi.org/10.1515/jem-2024-0023"
+    },
+    {
+      "citation": "S. Lonati and J. N. Wulff (2026). Why you should not use the ITCV with robust standard errors (and what to do instead). Academy of Management Proceedings.",
+      "url": "https://doi.org/10.5465/AMPROC.2026.247bp"
+    },
+    {
+      "citation": "S. Vandekar, R. Tao and J. Blume (2020). A robust effect size index. Psychometrika 85, 232–246.",
+      "url": "https://doi.org/10.1007/s11336-020-09698-2"
+    },
+    {
+      "citation": "T. D. Stanley, H. Doucouliagos and T. Havranek (2024). Meta-analyses of partial correlations are biased: Detection and solutions. Research Synthesis Methods 15(2), 313–325.",
+      "url": "https://doi.org/10.1002/jrsm.1704"
+    },
+    {
+      "citation": "A. C. Cameron and D. L. Miller (2015). A practitioner's guide to cluster-robust inference. Journal of Human Resources 50(2), 317–372.",
+      "url": "https://doi.org/10.3368/jhr.50.2.317"
+    },
+    {
+      "citation": "C. Cinelli and C. Hazlett (2020). Making sense of sensitivity: extending omitted variable bias. Journal of the Royal Statistical Society: Series B 82(1), 39–67.",
+      "url": "https://doi.org/10.1111/rssb.12348"
+    },
+    {
+      "citation": "U. Grömping (2006). Relative importance for linear regression in R: The package relaimpo. Journal of Statistical Software 17(1), 1–27.",
+      "url": "https://doi.org/10.18637/jss.v017.i01"
+    },
+    {
+      "citation": "O. Kushel and M. Tyaglov (2016). Circulants and critical points of polynomials. Journal of Mathematical Analysis and Applications 439(2), 634–650.",
+      "url": "https://doi.org/10.1016/j.jmaa.2016.03.005"
+    }
+  ],
+  "operatingModel": {
+    "version": "1.0",
+    "workId": "ep-work:gp-funding-index-morbidity-robust-tests",
+    "attemptIds": [
+      "ep-attempt:gp-funding-index-morbidity-robust-tests-publication"
+    ],
+    "aims": [
+      "science"
+    ],
+    "artifactRoles": [
+      "research-output",
+      "communication"
+    ],
+    "lineageId": null,
+    "accelerationPrimitives": [
+      "adversarial-controls",
+      "assurance-vector",
+      "agent-readable-research-object"
+    ],
+    "decisionObject": {
+      "type": "other",
+      "description": "Decide what the published relative-importance table for the English GP practice index implies about how much variation recorded morbidity explains, under which attribution rule.",
+      "scope": "Published summaries of a 2026 BMJ Open regression of the GP practice index and linked public 2016/17 NHS practice data; ordinary least squares with one-way cluster-robust tests."
+    },
+    "bottleneckTargeted": [
+      "assurance",
+      "publication"
+    ],
+    "semanticBridge": {
+      "state": "explicit",
+      "description": "The introduction explains the funding formula, the practice index and the published ranking before the results; a boxed summary separates what the published numbers support from what they do not; AI_INDEX.md maps each claim to its proof or certificate.",
+      "remainingRisks": [
+        "The study cohort is not published, so public-frame results apply to it only under the stated membership conditions.",
+        "The public refit omits the Market Forces Factor.",
+        "The proofs have been checked by AI-assisted reading only."
+      ]
+    },
+    "humanJudgmentGates": [
+      "Publication is authorised; scientific endorsement is not inferred.",
+      "External specialist review and independent reproduction remain open."
+    ],
+    "parentLinks": [],
+    "assuranceTarget": {
+      "dimensions": [
+        "specialistReview",
+        "independentRerun"
+      ],
+      "nextAction": "Have a health-economics statistician rerun the public-data checks and check the theorems; the study investigators could compute the cohort shares with the archived refit tool.",
+      "claimCeiling": "Written proofs and replayed public-data checks; internal verification is not external assurance."
+    },
+    "impactClaims": [
+      {
+        "id": "gp-funding-index-morbidity-robust-tests-no-impact",
+        "aim": "science",
+        "outcome": "An openly inspectable account of what a published relative-importance table implies about explained variation, with replayable public-data checks.",
+        "setting": "AI-assisted statistical reanalysis of published health-funding research",
+        "status": "NO_IMPACT_EVIDENCE",
+        "designClass": "none",
+        "comparator": "None registered.",
+        "estimand": "No research-speed or policy-impact effect is estimated.",
+        "evidenceRefs": [],
+        "registeredDesignRef": null,
+        "independentAssessment": null
+      }
+    ]
+  }
+}

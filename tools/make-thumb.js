@@ -81,6 +81,15 @@ const savedPalettes = require('./thumbnail-palettes');
 /* One spec per video. `hero` is raw HTML so each release can state its own
    result in its own notation. */
 const SPECS = {
+  'gp-funding-index-morbidity-robust-tests': {
+    palette: 'auto',
+    kicker: ['RESEARCH RELEASE · 4 DECEMBER 2026', 'HEALTH ECONOMICS · GP FUNDING FORMULA'],
+    head: ['Morbidity in GP funding:', '<em>last or first?</em>'],
+    headSize: 58,
+    sub: 'Added after five other groups, recorded morbidity adds at most 1.44 points of R²; on its own it explains 43–46% of the variation in public 2016/17 data. Its rank depends on the attribution rule.',
+    tag: 'UNREFEREED CANDIDATE',
+    hero: require('./gp-funding-morbidity-art').thumbnailHero()
+  },
   'discovery-matrices-product-mixtures': {
     palette: 'auto',
     kicker: ['RESEARCH RELEASE · 3 DECEMBER 2026', 'STATISTICS · E-VALUES AND MULTIPLE TESTING'],
