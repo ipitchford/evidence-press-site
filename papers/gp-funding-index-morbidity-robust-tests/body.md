@@ -92,7 +92,7 @@ would give .331, .0036, .0099 and .065.
 $x$ on the other columns, and $\lVert z\rVert$ is at most the spread of $x$ itself. So a small standardised slope
 certifies a small gain, whatever the test statistic says. For morbidity,
 
-$$d_{\rm morb}\le\Bigl(\frac{9.45\times .125}{9.85}\Bigr)^2=0.0143817\ldots$$
+$$d_{\rm morb}\le\Bigl(\frac{9.45\times .125}{9.85}\Bigr)^2<0.01439.$$
 
 The bound needs unweighted standard deviations; in the public frames the unweighted morbidity SDs are .116–.122 and the
 list-weighted ones .116–.117, all rounding to the published .12, and the public means .530–.532 match the published .53.
@@ -118,16 +118,16 @@ The 1.88% bound concerns $d_{\rm morb}/r$; it does not bound $\phi_{\rm morb}/r$
 average-over-orders share is .295 (broad frame, first of five) and .271 (screened frame, second), while its last-entered
 gain is the smallest of the five groups.
 
-In the table, "last" is the gain in points when the group is entered last and "share" is the average-over-orders share
-of the explained variation (QOF list denominator).
+Gains entered last are in points and shares are average-over-orders shares of the explained variation (QOF list
+denominator); each cell gives the broad frame, then the screened frame.
 
-| Group | Last, broad | Share, broad | Last, screened | Share, screened |
-|---|---|---|---|---|
-| Age 65 and over | 10.82 | .285 | 11.73 | .278 |
-| Recorded morbidity | 0.65 | .295 | 0.30 | .271 |
-| Deprivation quintile | 18.27 | .215 | 19.40 | .226 |
-| Rurality | 3.28 | .072 | 3.62 | .079 |
-| Health authority | 4.25 | .133 | 4.49 | .145 |
+| Group | Gain entered last | Share |
+|---|---|---|
+| Age 65+ | 10.82 / 11.73 | .285 / .278 |
+| Morbidity | 0.65 / 0.30 | .295 / .271 |
+| Deprivation | 18.27 / 19.40 | .215 / .226 |
+| Rurality | 3.28 / 3.62 | .072 / .079 |
+| Health authority | 4.25 / 4.49 | .133 / .145 |
 
 **The geography test.** Standard errors are clustered by the same 14 health authorities that supply the 13 regional
 contrasts. The cluster covariance then has rank at most eight, so an ordinary nonsingular Wald test of all 13 contrasts
