@@ -2699,6 +2699,9 @@ palette['win-ratio-four-curve-bounds'] = winRatioRangeArt.colors;
 const publicationBiasWitnessArt = require('./publication-bias-witness-art');
 art['two-precision-publication-bias'] = publicationBiasWitnessArt.draw;
 palette['two-precision-publication-bias'] = publicationBiasWitnessArt.colors;
+const inferenceEvidenceArt = require('./inference-evidence-art');
+art['scientific-inference-limits-evidence-measurement'] = inferenceEvidenceArt.draw;
+palette['scientific-inference-limits-evidence-measurement'] = inferenceEvidenceArt.colors;
 const reggeAreasArt = require('./regge-areas-art');
 art['regge-triangle-areas-unique-metric'] = reggeAreasArt.draw;
 palette['regge-triangle-areas-unique-metric'] = reggeAreasArt.colors;
@@ -2808,6 +2811,7 @@ for (const [slug, fn] of Object.entries(art)) {
   if (slug === 'gp-funding-index-morbidity-robust-tests') svg = withDescription(svg, gpFundingMorbidityArt.description);
   if (slug === 'win-ratio-four-curve-bounds') svg = withDescription(svg, winRatioRangeArt.description);
   if (slug === 'two-precision-publication-bias') svg = withDescription(svg, publicationBiasWitnessArt.description);
+  if (slug === 'scientific-inference-limits-evidence-measurement') svg = withDescription(svg, inferenceEvidenceArt.description);
   if (slug === 'regge-triangle-areas-unique-metric') svg = withDescription(svg, reggeAreasArt.description);
   if (slug === 'causal-set-growth-percolation-density') svg = withDescription(svg, csgDiamondArt.description);
   if (slug === 'airy-edge-replica-moments') svg = withDescription(svg, airyReplicasArt.description);
