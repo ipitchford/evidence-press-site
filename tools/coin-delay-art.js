@@ -9,7 +9,7 @@ function coin(x,y,h){
  const c=h==='H'?gold:mint;
  let marks='';
  for(let i=0;i<32;i++)marks+=`<path d="M0 -33v3" transform="rotate(${i*11.25})" stroke="${c}" stroke-width="1.5"/>`;
- return `<g transform="translate(${x} ${y})"><circle cy="5" r="37" fill="#091820"/><circle r="36" fill="#152832" stroke="${c}" stroke-width="3"/>${marks}<circle r="26" fill="${c}" fill-opacity=".13" stroke="${c}"/>${txt(0,11,h,33,c,'middle')}</g>`;
+ return `<g transform="translate(${x} ${y})"><circle cy="5" r="37" fill="#091820"/><circle r="36" fill="#152832" stroke="${c}" stroke-width="3"/>${marks}<circle r="26" fill="${c}" fill-opacity=".13" stroke="${c}"/></g>${txt(x,y+11,h,33,c,'middle')}`;
 }
 function tree(){
  return '<g fill="none" stroke-width="3"><path stroke="'+gold+'" d="M69 185 C155 185 160 83 236 83 H524 M236 277 C324 277 334 197 412 197 H524"/><path stroke="'+mint+'" d="M69 185 C155 185 160 277 236 277 C320 277 332 317 412 317 H524"/></g><circle cx="69" cy="185" r="8" fill="'+ivory+'"/>'+coin(236,83,'H')+coin(236,277,'T')+coin(412,197,'H')+coin(412,317,'T')+txt(555,96,'1',40,gold)+txt(555,210,'25/16',40,gold)+txt(555,330,'25/34',40,mint);
