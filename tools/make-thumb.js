@@ -144,6 +144,12 @@ const SPECS = {
     tag: 'UNREFEREED CANDIDATE',
     hero: require('./causal-action-variance-art').thumbnailHero()
   },
+  'no-bounded-overhead-e-process': {
+    palette: 'auto', kicker: ['RESEARCH RELEASE · 6 DECEMBER 2026', 'STATISTICS · SEQUENTIAL TESTING'],
+    head: ['One score for', '<em>every threshold?</em>'], headSize: 58,
+    sub: 'With infinitely many coin groups, the extra observations needed by each fixed evidence process grow without bound on average.',
+    tag: 'UNREFEREED CANDIDATE', hero: require('./coin-delay-art').thumbnailHero()
+  },
   'lorentzian-graviton-finite-energy-consistency': {
     palette: 'auto',
     kicker: ['RESEARCH RELEASE · 3 DECEMBER 2026', 'MATHEMATICAL PHYSICS · LORENTZIAN QUANTUM GRAVITY'],
