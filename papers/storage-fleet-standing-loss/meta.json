@@ -1,0 +1,219 @@
+{
+  "slug": "storage-fleet-standing-loss",
+  "title": "Storage fleets and standing loss: when a few virtual batteries can replace many",
+  "subtitle": "Without leakage three model batteries can stand in exactly for a whole fleet; with any leakage, the number needed grows with the planning horizon",
+  "shortTitle": "How many virtual batteries does a fleet need?",
+  "oneLine": "Without standing loss, three same-kind virtual batteries replace any empty fleet of short-duration batteries exactly at every horizon; with any standing loss the number needed grows with the planning horizon, and a time-scaled lossless model keeps a known share γᵀ⁻¹ of the flexibility",
+  "abstract": "Grids now contain very large numbers of batteries, and market and planning models replace a fleet by a few \"virtual batteries\". This release asks when that replacement can be exact, meaning the small model can follow precisely the same aggregate charging and discharging schedules as the real fleet. Without standing loss, every initially empty fleet whose stores have equal charge and discharge limits and at most three intervals of duration is exactly equivalent to three stores, over every horizon and for every fleet size. With any standing loss this horizon-free bound fails: for every N there is an empty N-store fleet that no fleet of fewer than N stores with the same retention reproduces exactly, even with arbitrary power limits, capacities and initial charge. The distinguishing horizon grows linearly with N, so the worst-case number of stores grows with the planning horizon; at retention 0.999 per interval the first nontrivial example needs 5,487 intervals. At a fixed horizon the number needed by initially empty fleets with equal charge and discharge limits does not depend on fleet size; exact computation shows that T stores suffice at retentions 1/3 and 1/2 for the horizons computed, and the general statement is a conjecture. A time-scaled lossless model is always feasible and keeps at least the fraction γᵀ⁻¹ of an empty leaky fleet's flexibility; a rational port-ratio compiler gives certified inner and outer models, and optimal schedules for 277 Californian batteries are bracketed by exact rational certificates. Idealised model; the data example uses no standing loss and declared assumptions, and no operational outcome is shown. AI-assisted, unrefereed candidate; no external peer review or independent reproduction is claimed.",
+  "datePublished": "2026-12-08",
+  "version": "0.1.0-candidate",
+  "authors": [
+    "Anonymous"
+  ],
+  "status": "unrefereed-candidate",
+  "math": true,
+  "keywords": [
+    "energy storage",
+    "aggregate flexibility",
+    "virtual battery",
+    "standing loss",
+    "exact aggregation",
+    "Minkowski sum",
+    "battery fleets",
+    "planning models",
+    "exact certificates",
+    "EIA-860"
+  ],
+  "repoUrl": "https://github.com/ipitchford/storage-fleet-standing-loss",
+  "releaseUrl": "https://github.com/ipitchford/storage-fleet-standing-loss/releases/tag/v0.1.0-candidate",
+  "pdfUrl": "https://github.com/ipitchford/storage-fleet-standing-loss/releases/download/v0.1.0-candidate/storage-fleet-standing-loss-0.1.0-candidate.pdf",
+  "doi": "10.5281/zenodo.24981445",
+  "conceptDoi": "10.5281/zenodo.24981444",
+  "zenodoUrl": "https://zenodo.org/records/24981445",
+  "citeText": "Anonymous (2026). Storage fleets and standing loss: when a few virtual batteries can replace many. Version 0.1.0-candidate. Evidence Press. https://doi.org/10.5281/zenodo.24981445",
+  "evidence": "A 15-page paper with a plain-language introduction, written proofs, a notation table, four tables, one figure and an AI-use statement (\"Data, code and authorship\"). Independent exact computations check the lower-bound witness (nine retentions, N = 2, 3, 4, and an exhaustive search over 6,054 replacement pairs), the three-store construction on 40 random lossless fleets and the planning maps; the witness horizons are recomputed in integer arithmetic and the fixed-horizon bounds by enumerating every basis in rational arithmetic; store counts come from 981 EIA-860 battery records; two certificates are verified in exact rational arithmetic against hashed inputs. The release replay (CPython 3.12.11, -B -O, numpy 2.3.5, matplotlib 3.10.7, one thread) passed all 9 steps with outputs identical to the recorded ones apart from solver run times and the redrawn figure, and two negative controls were rejected. GitHub CI on Linux reruns every check except the T = 7 enumeration and the figure, compares outputs exactly and runs a negative control.",
+  "statusDetail": "Unrefereed AI-assisted research on storage-fleet aggregation, with written proofs, exact computations and exact certificates. Internal checking was AI-assisted: two five-role review panels of an earlier write-up, a verification review of the revision and two independent AI proof audits, with every objection dispositioned in REVIEW.md. These are AI-assisted checks, not human peer review; external specialist review and independent reproduction have not been established.",
+  "pageStructureVersion": "2.0",
+  "pageStructureVariant": "canonical-theorem",
+  "pageStructureWaivers": [],
+  "recordMaturity": "current",
+  "grandfatheredAtSchemaVersion": null,
+  "metadataProvenance": "Prepared from the final manuscript (15 pages, with the release DOI), its programs and recorded outputs, the claim-to-output binding and the frozen release archive. The versioned GitHub and Zenodo research archives were checked against the frozen release assets on 8 December 2026.",
+  "keyResults": [
+    "Theorem 1 (proof): with no standing loss, every initially empty fleet of symmetric-port stores with normalised duration at most 3 is exactly equivalent to at most three stores, for every horizon and every fleet size.",
+    "Theorem 3 (proof): with any standing loss 0 < γ < 1, for every N an initially empty N-store fleet needs at least N same-retention stores for exact equivalence, whatever their port limits, capacities and initial stocks.",
+    "Corollary 4 and Table 2 (proof; integer arithmetic): the distinguishing horizon grows linearly in N, so the worst-case count grows with the horizon; at retention 0.999 the first nontrivial witness needs 5,487 intervals.",
+    "Theorem 6 and Table 3 (proof; exact enumeration): at a fixed horizon the count for initially empty symmetric-port fleets of bounded duration does not depend on fleet size; T stores suffice at retentions 1/3 and 1/2 for every horizon computed (T ≤ 6, and T = 7 for 1/2). Conjecture 7, that this holds for all T when γ ≤ 1/2, is not proved.",
+    "Theorems 8 and 10 (proof): a time-scaled lossless model is always feasible and keeps at least the fraction γᵀ⁻¹ of an empty fleet's flexibility (0.97725 over 24 intervals and 0.84613 over 168 at retention 0.999), and that fraction of served energy from any initial stock under common charging directions.",
+    "Proposition 11 and Section 8 (proof; exact certificates): a rational port-ratio compiler gives certified inner and outer models; efficiency 0.9001 instead of 0.9 moves the exact type bound from 405 to 364,540,500; for 277 Californian batteries the optimal objective lies in [67.427971819160, 67.427972233287] (efficiency 0.9001, tolerance 1.001) and [67.003696431465, 67.003702604222] (lossless)."
+  ],
+  "provenance": {
+    "aiGenerated": true,
+    "aiAssisted": true,
+    "generatedBy": [
+      "AI-assisted research, proofs, computation and drafting (manuscript section \"Data, code and authorship\")",
+      "AI-assisted internal checking: two five-role review panels of an earlier write-up, a verification review and two independent AI proof audits, dispositioned in REVIEW.md",
+      "Claude Code: publication packaging, release replay and release"
+    ],
+    "humanRole": "Publication authority only; no human research contribution inferred.",
+    "reviewStatus": "Internal AI-assisted review, not external peer review."
+  },
+  "assurance": {
+    "availability": {
+      "state": "passed",
+      "note": "The versioned research package and paper are publicly archived on GitHub and Zenodo. Provider asset parity was checked against frozen local files; availability does not establish correctness or peer review."
+    },
+    "internalReplay": {
+      "state": "passed",
+      "note": "Every computation was replayed from a fresh copy before release (CPython 3.12.11, -B -O with optimised child processes, numpy 2.3.5, matplotlib 3.10.7, one thread): 9 of 9 steps passed with outputs identical to the recorded ones apart from solver run times and the redrawn figure, and two negative controls (a certificate with a falsified bound; a shifted witness formula) were rejected. GitHub CI on Linux reruns every check except the T = 7 enumeration and the figure and compares outputs exactly."
+    },
+    "independentRerun": {
+      "state": "not-assessed",
+      "note": "No unaffiliated rerun has been established."
+    },
+    "independentReimplementation": {
+      "state": "not-assessed",
+      "note": "No unaffiliated reimplementation has been established."
+    },
+    "formalVerification": {
+      "state": "not-assessed",
+      "note": "No proof-assistant formalisation of these results."
+    },
+    "specialistReview": {
+      "state": "not-assessed",
+      "note": "AI-assisted internal review and AI-assisted audits are not external specialist review."
+    },
+    "editorialPeerReview": {
+      "state": "not-assessed",
+      "note": "No external editorial peer review."
+    },
+    "dataEnvironmentReproducibility": {
+      "state": "passed",
+      "note": "Python 3.10 or later; the core checks use only the standard library with rational or integer arithmetic; numpy for the store counts and Matplotlib for the figure. EIA extracts are included. Local replay used CPython 3.12.11 on macOS; CI runs on Linux with CPython 3.12. Not a locked container."
+    }
+  },
+  "relatedWorks": [
+    {
+      "citation": "F. Al Taha, T. Vincent and E. Bitar. A multi-battery model for the aggregate flexibility of heterogeneous electric vehicles. In 2023 American Control Conference (ACC), pp. 1243–1250, 2023.",
+      "url": "https://doi.org/10.23919/ACC55779.2023.10156328"
+    },
+    {
+      "citation": "D. Angeli, Z. Dong and G. Strbac. Exact aggregate models for optimal management of heterogeneous fleets of storage devices. IEEE Transactions on Control of Network Systems 11(3):1430–1439, 2024.",
+      "url": "https://doi.org/10.1109/TCNS.2023.3338243"
+    },
+    {
+      "citation": "M. P. Evans, S. H. Tindemans and D. Angeli. Minimizing unserved energy using heterogeneous storage units. IEEE Transactions on Power Systems 34(5):3647–3656, 2019.",
+      "url": "https://doi.org/10.1109/TPWRS.2019.2910388"
+    },
+    {
+      "citation": "M. P. Evans, S. H. Tindemans and D. Angeli. Flexibility framework with recovery guarantees for aggregated energy storage devices. IEEE Transactions on Smart Grid 13(5):3519–3531, 2022.",
+      "url": "https://doi.org/10.1109/TSG.2022.3173900"
+    },
+    {
+      "citation": "H. Hao, B. M. Sanandaji, K. Poolla and T. L. Vincent. Aggregate flexibility of thermostatically controlled loads. IEEE Transactions on Power Systems 30(1):189–198, 2015.",
+      "url": "https://doi.org/10.1109/TPWRS.2014.2328865"
+    },
+    {
+      "citation": "K. Mukhi, G. Loho and A. Abate. Exact characterization of aggregate flexibility via generalized polymatroids. IEEE Transactions on Smart Grid 17(3):2131–2142, 2026.",
+      "url": "https://doi.org/10.1109/TSG.2026.3659513"
+    },
+    {
+      "citation": "K. Murota and A. Shioura. Relationship of M-/L-convex functions with discrete convex functions by Miller and Favati–Tardella. Discrete Applied Mathematics 115(1–3):151–176, 2001.",
+      "url": "https://doi.org/10.1016/S0166-218X(01)00222-0"
+    },
+    {
+      "citation": "M. S. Nazir, I. A. Hiskens, A. Bernstein and E. Dall'Anese. Inner approximation of Minkowski sums: a union-based approach and applications to aggregated energy resources. In 2018 IEEE Conference on Decision and Control (CDC), pp. 5708–5715, 2018.",
+      "url": "https://doi.org/10.1109/CDC.2018.8618731"
+    },
+    {
+      "citation": "E. Öztürk, K. Rheinberger, T. Faulwasser, K. Worthmann and M. Preißinger. Aggregation of demand-side flexibilities: a comparative study of approximation algorithms. Energies 15(7):2501, 2022.",
+      "url": "https://doi.org/10.3390/en15072501"
+    },
+    {
+      "citation": "L. Zhao, W. Zhang, H. Hao and K. Kalsi. A geometric approach to aggregate flexibility modeling of thermostatically controlled loads. IEEE Transactions on Power Systems 32(6):4721–4731, 2017.",
+      "url": "https://doi.org/10.1109/TPWRS.2017.2674699"
+    },
+    {
+      "citation": "K. Mukhi, G. Loho and A. Abate. Exact characterization of aggregate flexibility via generalized polymatroids. arXiv:2503.23458, version 2, 2025.",
+      "url": "https://arxiv.org/abs/2503.23458v2"
+    },
+    {
+      "citation": "K. Mukhi and A. Abate. Aggregate flexibility of thermostatically controlled loads using generalized polymatroids. arXiv:2504.00484, 2025.",
+      "url": "https://arxiv.org/abs/2504.00484"
+    },
+    {
+      "citation": "M. Elsaadany and M. R. Almassalkhi. Making aggregations reliable: realizability guarantees for battery fleets with heterogeneous power and energy limits. arXiv:2606.01562, 2026.",
+      "url": "https://arxiv.org/abs/2606.01562"
+    },
+    {
+      "citation": "S. P. Nandanoori, I. Chakraborty, T. Ramachandran and S. Kundu. Identification and validation of virtual battery model for heterogeneous devices. arXiv:1903.01370, 2019.",
+      "url": "https://arxiv.org/abs/1903.01370"
+    }
+  ],
+  "operatingModel": {
+    "version": "1.0",
+    "workId": "ep-work:storage-fleet-standing-loss",
+    "attemptIds": [
+      "ep-attempt:storage-fleet-standing-loss-publication"
+    ],
+    "aims": [
+      "science"
+    ],
+    "artifactRoles": [
+      "research-output",
+      "communication"
+    ],
+    "lineageId": null,
+    "accelerationPrimitives": [
+      "adversarial-controls",
+      "assurance-vector",
+      "agent-readable-research-object"
+    ],
+    "decisionObject": {
+      "type": "other",
+      "description": "Decide when a fleet of batteries can be replaced exactly by a few same-kind virtual batteries in planning and market models, and what a simple lossless planning model loses when the batteries leak.",
+      "scope": "Idealised single-bus store model with common retention; exact store counts with and without standing loss, fixed-horizon bounds for small horizons, a time-scaled planning model and a certified compiler, with a lossless data illustration."
+    },
+    "bottleneckTargeted": [
+      "assurance",
+      "publication"
+    ],
+    "semanticBridge": {
+      "state": "explicit",
+      "description": "The introduction explains why fleets are aggregated and what exactness means before the results; a \"What is not claimed\" paragraph separates worst-case horizon effects from typical fleets; AI_INDEX.md maps each claim to its proof or check.",
+      "remainingRisks": [
+        "The lower bound is a worst case that needs long horizons.",
+        "The fixed-horizon count is computed only for small horizons; the general pattern is a conjecture.",
+        "The proofs have been checked by AI-assisted reading only."
+      ]
+    },
+    "humanJudgmentGates": [
+      "Publication is authorised; scientific endorsement is not inferred.",
+      "External specialist review and independent reproduction remain open."
+    ],
+    "parentLinks": [],
+    "assuranceTarget": {
+      "dimensions": [
+        "specialistReview",
+        "independentRerun"
+      ],
+      "nextAction": "Have a specialist in aggregate flexibility or discrete convex analysis check the lower-bound and fixed-horizon proofs, and rerun run_all.py --full.",
+      "claimCeiling": "Written proofs and replayed exact checks; internal verification is not external assurance."
+    },
+    "impactClaims": [
+      {
+        "id": "storage-fleet-standing-loss-no-impact",
+        "aim": "science",
+        "outcome": "An openly inspectable answer to when a few virtual batteries replace a fleet exactly, with replayable exact checks and certificates.",
+        "setting": "AI-assisted research in energy-storage modelling",
+        "status": "NO_IMPACT_EVIDENCE",
+        "designClass": "none",
+        "comparator": "None registered.",
+        "estimand": "No research-speed or planning-impact effect is estimated.",
+        "evidenceRefs": [],
+        "registeredDesignRef": null,
+        "independentAssessment": null
+      }
+    ]
+  }
+}

@@ -150,6 +150,12 @@ const SPECS = {
     sub: 'With infinitely many coin groups, the extra observations needed by each fixed evidence process grow without bound on average.',
     tag: 'UNREFEREED CANDIDATE', hero: require('./coin-delay-art').thumbnailHero()
   },
+  'storage-fleet-standing-loss': {
+    palette: 'auto', kicker: ['RESEARCH RELEASE · 8 DECEMBER 2026', 'ENERGY STORAGE · AGGREGATE FLEXIBILITY'],
+    head: ['How many virtual batteries', '<em>does a fleet need?</em>'], headSize: 50,
+    sub: 'Without standing loss three model batteries replace a whole empty fleet exactly. With any leakage the number needed grows with the planning horizon.',
+    tag: 'UNREFEREED CANDIDATE', hero: require('./fleet-standing-loss-art').thumbnailHero()
+  },
   'two-store-hindsight-capacity': {
     palette: 'auto', kicker: ['RESEARCH RELEASE · 8 DECEMBER 2026', 'ENERGY STORAGE · ONLINE CONTROL'],
     head: ['How much bigger must', '<em>a battery be?</em>'], headSize: 54,
