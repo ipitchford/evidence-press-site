@@ -1,0 +1,195 @@
+{
+  "slug": "two-store-hindsight-capacity",
+  "title": "Exact capacity needed to replace hindsight",
+  "subtitle": "How much extra energy a real-time operator of two storage units needs to match a perfectly informed one",
+  "shortTitle": "How much bigger must a battery be when you cannot see the future?",
+  "oneLine": "For two lossless energy stores, a real-time operator matches perfectly informed scheduling exactly when the shorter store gains min{a, (pb − qa)/(p + q)}, so doubling it always suffices; with any conversion loss the requirement rises above that doubling",
+  "abstract": "Electricity systems with much wind and solar power need storage of several durations, and studies that size storage fleets usually schedule them as if the future were known. A real operator does not know it. For two stores, a shorter one with energy a and power p and a longer one with energy b and power q, this release finds how much energy must be added for a real-time operator never to leave more demand unserved than the original stores would under a perfectly informed schedule, on every residual-demand trace. In an idealised lossless model with a common charge-to-discharge power ratio and free transfers, the exact answer is min{a, H}, added to the shorter store, where H = (pb − qa)/(p + q) is what a proportional (\"virtual battery\") design needs; so doubling the shorter store always suffices. A controller with no forecast achieves it; below it no controller succeeds, even with a perfect forecast of any fixed length. With one common conversion efficiency below 100% and H > a, the requirement rises above a for every efficiency below one, so the lossless value is a discontinuous limit; a 2-hour and a 10-hour store of equal power need 2 extra units without losses but between about 3.89 and 4 at 90% efficiency. Limits: the measure is worst-case regret against hindsight, not reliability; the threshold is forced only by long runs of adverse episodes; the exact lossy value and most cases with three or more stores are open. AI-assisted, unrefereed candidate; no external peer review or independent reproduction is claimed.",
+  "datePublished": "2026-12-08",
+  "version": "0.1.0-candidate",
+  "authors": [
+    "Anonymous"
+  ],
+  "status": "unrefereed-candidate",
+  "math": true,
+  "keywords": [
+    "energy storage",
+    "online control",
+    "resource augmentation",
+    "unserved energy",
+    "heterogeneous storage",
+    "price of causality",
+    "competitive analysis",
+    "hindsight",
+    "storage dimensioning",
+    "linear programming certificates"
+  ],
+  "repoUrl": "https://github.com/ipitchford/two-store-hindsight-capacity",
+  "releaseUrl": "https://github.com/ipitchford/two-store-hindsight-capacity/releases/tag/v0.1.0-candidate",
+  "pdfUrl": "https://github.com/ipitchford/two-store-hindsight-capacity/releases/download/v0.1.0-candidate/two-store-hindsight-capacity-0.1.0-candidate.pdf",
+  "doi": "10.5281/zenodo.24978709",
+  "conceptDoi": "10.5281/zenodo.24978708",
+  "zenodoUrl": "https://zenodo.org/records/24978709",
+  "citeText": "Anonymous (2026). Exact capacity needed to replace hindsight: how much extra energy a real-time operator of two storage units needs to match a perfectly informed one. Version 0.1.0-candidate. Evidence Press. https://doi.org/10.5281/zenodo.24978709",
+  "evidence": "An 18-page paper with a context-first introduction, written proofs, notation, assumptions and examples tables, one figure and an AI-use statement (\"Data, code and authorship\"). Exact rational computations, with every linear-programme value certified by an exactly checked primal-dual pair, run the controllers against certified hindsight programmes on 400 random fleets (2,392 comparisons), confirm failure just below the threshold for the necessity family in seven parameter sets with forecasts of length 0 to 3, and give exact lower bounds for the lossy family in 25 runs. The release replay (CPython 3.12.11, -B -O, numpy 2.3.5, scipy 1.17.0, one thread) passed all 9 checks with outputs byte-identical to the recorded ones, and two negative controls were rejected. GitHub CI on Linux reruns the fast checks, compares their outputs exactly and runs a negative control.",
+  "statusDetail": "Unrefereed AI-assisted research on energy-storage control, with written proofs and replayed exact computations. Internal checking was AI-assisted: a five-role review of the earlier technical write-up and two independent AI proof audits, the second on this manuscript, with every objection dispositioned in REVIEW.md. These are AI-assisted checks, not human peer review; external specialist review and independent reproduction have not been established.",
+  "pageStructureVersion": "2.0",
+  "pageStructureVariant": "canonical-theorem",
+  "pageStructureWaivers": [],
+  "recordMaturity": "current",
+  "grandfatheredAtSchemaVersion": null,
+  "metadataProvenance": "Prepared from the final manuscript (18 pages, with the release DOI), its programs and recorded outputs, the claim-to-output binding and the frozen release archive. The versioned GitHub and Zenodo research archives were checked against the frozen release assets on 8 December 2026.",
+  "keyResults": [
+    "Theorem 1 (proof): for every fixed preview length, some controller of the fleet with capacities (a + ε, b) dominates hindsight if and only if ε ≥ min{a, H}, H = (pb − qa)/(p + q); a deterministic zero-preview controller suffices at the threshold, and extra long-store capacity does not lower it.",
+    "Lemmas 2 and 4, Propositions 5 and 6 (proof): the best hindsight states are described by four numbers and a potential; a fleet with capacities (2a, b) stays within reach of all of them, giving a continuous-time zero-preview controller; when H ≤ a a greedy proportional controller suffices.",
+    "Proposition 7 and Corollary 8 (proof): below the threshold a finite family of traces with zero hindsight unserved energy defeats every controller with the given preview, including randomised ones; M adverse episodes force M/(M + 1) of the threshold.",
+    "Theorem 9 and Corollary 11 (proof): with one common efficiency η, H is exact for every η when H ≤ a; an exact criterion holds for any number of stores when τ ≤ 2t₀.",
+    "Theorem 12 (proof): for η < 1 and H > a, min{2a, a + η(p + q)(H − a)/(p + ηq)} ≤ ε*(η) ≤ H, so the requirement exceeds a for every η < 1 and the lossless threshold is a discontinuous limit (zero preview).",
+    "Table 3 (exact): a 2-hour and a 10-hour store of equal power need 2 without losses (proportional design 4) and between 74/19 ≈ 3.89 and 4 at η = 0.9; stores (2, 24) with powers (1, 2) need 2 without losses and at least 4 with η = 0.9 or 0.5."
+  ],
+  "provenance": {
+    "aiGenerated": true,
+    "aiAssisted": true,
+    "generatedBy": [
+      "AI-assisted research, proofs, computation and drafting (manuscript section \"Data, code and authorship\")",
+      "AI-assisted internal checking: a five-role review of the earlier write-up and two independent AI proof audits, dispositioned in REVIEW.md",
+      "Claude Code: publication packaging, release replay and release"
+    ],
+    "humanRole": "Publication authority only; no human research contribution inferred.",
+    "reviewStatus": "Internal AI-assisted review, not external peer review."
+  },
+  "assurance": {
+    "availability": {
+      "state": "passed",
+      "note": "The versioned research package and paper are publicly archived on GitHub and Zenodo. Provider asset parity was checked against frozen local files; availability does not establish correctness or peer review."
+    },
+    "internalReplay": {
+      "state": "passed",
+      "note": "Every computation was replayed from a fresh copy before release (CPython 3.12.11, -B -O, numpy 2.3.5, scipy 1.17.0, one thread): 9 of 9 checks passed with outputs byte-identical to the recorded ones, and two negative controls (a corrupted threshold formula; an overstated lossy bound) were rejected. GitHub CI on Linux reruns the fast checks and compares their outputs exactly; the slow necessity check runs in the local replay."
+    },
+    "independentRerun": {
+      "state": "not-assessed",
+      "note": "No unaffiliated rerun has been established."
+    },
+    "independentReimplementation": {
+      "state": "not-assessed",
+      "note": "No unaffiliated reimplementation has been established."
+    },
+    "formalVerification": {
+      "state": "not-assessed",
+      "note": "No proof-assistant formalisation of these results."
+    },
+    "specialistReview": {
+      "state": "not-assessed",
+      "note": "AI-assisted internal review and AI-assisted audits are not external specialist review."
+    },
+    "editorialPeerReview": {
+      "state": "not-assessed",
+      "note": "No external editorial peer review."
+    },
+    "dataEnvironmentReproducibility": {
+      "state": "passed",
+      "note": "Python 3.10 or later with numpy and scipy (HiGHS); no data. Every linear-programme value is certified in exact rational arithmetic, so results do not depend on solver tolerances. Local replay used CPython 3.12.11 on macOS; CI runs on Linux with CPython 3.12. Not a locked container."
+    }
+  },
+  "relatedWorks": [
+    {
+      "citation": "M. Bienkowski and A. Mądry (2008). Geometric aspects of online packet buffering: an optimal randomized algorithm for two buffers. LATIN 2008: Theoretical Informatics, LNCS, 252–263.",
+      "url": "https://doi.org/10.1007/978-3-540-78773-0_22"
+    },
+    {
+      "citation": "M. Evans (2019). Characterising and maximising aggregate flexibility of heterogeneous energy storage units. PhD thesis, Imperial College London.",
+      "url": "https://doi.org/10.25560/84804"
+    },
+    {
+      "citation": "M. P. Evans, S. H. Tindemans and D. Angeli (2019). Minimizing unserved energy using heterogeneous storage units. IEEE Transactions on Power Systems 34(5), 3647–3656.",
+      "url": "https://doi.org/10.1109/TPWRS.2019.2910388"
+    },
+    {
+      "citation": "M. H. Goldwasser (2010). A survey of buffer management policies for packet switches. ACM SIGACT News 41(1), 100–128.",
+      "url": "https://doi.org/10.1145/1753171.1753195"
+    },
+    {
+      "citation": "J.-H. Kim (2004). Optimal buffer management via resource augmentation. Algorithms and Computation (ISAAC 2004), LNCS, 618–628. Cited as reported by Goldwasser (2010, §5).",
+      "url": "https://doi.org/10.1007/978-3-540-30551-4_54"
+    },
+    {
+      "citation": "S. Li, A. Shetty, K. Poolla and P. Varaiya (2021). Optimal resource procurement and the price of causality. IEEE Transactions on Automatic Control 66(8), 3489–3501.",
+      "url": "https://doi.org/10.1109/TAC.2020.3019374"
+    },
+    {
+      "citation": "S. Zachary (2025). Scheduling and dimensioning of heterogeneous energy stores, with applications to future GB storage needs. Energy Systems.",
+      "url": "https://doi.org/10.1007/s12667-025-00734-7"
+    },
+    {
+      "citation": "S. Zachary, S. H. Tindemans, M. P. Evans, J. R. Cruise and D. Angeli (2021). Scheduling of energy storage. Philosophical Transactions of the Royal Society A 379(2202), 20190435.",
+      "url": "https://doi.org/10.1098/rsta.2019.0435"
+    }
+  ],
+  "operatingModel": {
+    "version": "1.0",
+    "workId": "ep-work:two-store-hindsight-capacity",
+    "attemptIds": [
+      "ep-attempt:two-store-hindsight-capacity-publication"
+    ],
+    "aims": [
+      "science"
+    ],
+    "artifactRoles": [
+      "research-output",
+      "communication"
+    ],
+    "lineageId": null,
+    "accelerationPrimitives": [
+      "adversarial-controls",
+      "assurance-vector",
+      "agent-readable-research-object"
+    ],
+    "decisionObject": {
+      "type": "other",
+      "description": "Decide how much energy capacity a real-time operator of two storage units needs, beyond the original stores, to never leave more demand unserved than perfectly informed scheduling would.",
+      "scope": "Idealised two-store model with a common power ratio and free transfers; exact lossless threshold, a lower bound with one common efficiency, and an exact criterion for any number of stores in a limited regime."
+    },
+    "bottleneckTargeted": [
+      "assurance",
+      "publication"
+    ],
+    "semanticBridge": {
+      "state": "explicit",
+      "description": "The introduction explains storage sizing under hindsight and the fork that costs capacity before the results; a \"What is not claimed\" paragraph and an assumptions table separate regret from reliability; AI_INDEX.md maps each claim to its proof or check.",
+      "remainingRisks": [
+        "The measure is worst-case regret against hindsight, not a reliability standard.",
+        "The threshold is forced only by long runs of adverse episodes.",
+        "The proofs have been checked by AI-assisted reading only."
+      ]
+    },
+    "humanJudgmentGates": [
+      "Publication is authorised; scientific endorsement is not inferred.",
+      "External specialist review and independent reproduction remain open."
+    ],
+    "parentLinks": [],
+    "assuranceTarget": {
+      "dimensions": [
+        "specialistReview",
+        "independentRerun"
+      ],
+      "nextAction": "Have a specialist in storage control or online algorithms check the frontier, emulator and lossy necessity proofs, and rerun run_all.py.",
+      "claimCeiling": "Written proofs and replayed exact checks; internal verification is not external assurance."
+    },
+    "impactClaims": [
+      {
+        "id": "two-store-hindsight-capacity-no-impact",
+        "aim": "science",
+        "outcome": "An openly inspectable exact answer to how much capacity real-time operation of two stores costs against hindsight, with replayable exact checks.",
+        "setting": "AI-assisted research in energy-storage control",
+        "status": "NO_IMPACT_EVIDENCE",
+        "designClass": "none",
+        "comparator": "None registered.",
+        "estimand": "No research-speed or planning-impact effect is estimated.",
+        "evidenceRefs": [],
+        "registeredDesignRef": null,
+        "independentAssessment": null
+      }
+    ]
+  }
+}
