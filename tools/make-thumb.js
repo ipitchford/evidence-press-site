@@ -150,6 +150,12 @@ const SPECS = {
     sub: 'With infinitely many coin groups, the extra observations needed by each fixed evidence process grow without bound on average.',
     tag: 'UNREFEREED CANDIDATE', hero: require('./coin-delay-art').thumbnailHero()
   },
+  'two-store-hindsight-capacity': {
+    palette: 'auto', kicker: ['RESEARCH RELEASE · 8 DECEMBER 2026', 'ENERGY STORAGE · ONLINE CONTROL'],
+    head: ['How much bigger must', '<em>a battery be?</em>'], headSize: 54,
+    sub: 'Doubling the shorter of two lossless stores always lets a real-time operator match perfect hindsight. Conversion losses raise the requirement.',
+    tag: 'UNREFEREED CANDIDATE', hero: require('./two-store-hindsight-art').thumbnailHero()
+  },
   'epidemic-peak-allocation-certificates': {
     palette: 'auto', kicker: ['RESEARCH RELEASE · 8 DECEMBER 2026', 'MATHEMATICAL EPIDEMIOLOGY · VACCINE ALLOCATION'],
     head: ['How far from the best', '<em>vaccine plan for peaks?</em>'], headSize: 54,
