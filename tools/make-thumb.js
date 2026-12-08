@@ -150,6 +150,12 @@ const SPECS = {
     sub: 'With infinitely many coin groups, the extra observations needed by each fixed evidence process grow without bound on average.',
     tag: 'UNREFEREED CANDIDATE', hero: require('./coin-delay-art').thumbnailHero()
   },
+  'causal-set-quadratic-post-window': {
+    palette: 'auto', kicker: ['RESEARCH RELEASE · 8 DECEMBER 2026','MATHEMATICAL PHYSICS · CAUSAL SETS'],
+    head: ['How long does','<em>percolation track growth?</em>'], headSize: 54,
+    sub: 'After a post, a chain exposes where the square-root window approximation can break down.',
+    tag: 'UNREFEREED CANDIDATE', hero: require('./causal-window-art').thumbnailHero()
+  },
   'lorentzian-graviton-finite-energy-consistency': {
     palette: 'auto',
     kicker: ['RESEARCH RELEASE · 3 DECEMBER 2026', 'MATHEMATICAL PHYSICS · LORENTZIAN QUANTUM GRAVITY'],

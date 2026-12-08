@@ -2678,6 +2678,9 @@ palette['ds3-static-patch-repeated-levels'] = ds3LevelsArt.colors;
 const coinDelayArt = require('./coin-delay-art');
 art['no-bounded-overhead-e-process'] = coinDelayArt.draw;
 palette['no-bounded-overhead-e-process'] = coinDelayArt.colors;
+const causalWindowArt = require('./causal-window-art');
+art['causal-set-quadratic-post-window'] = causalWindowArt.draw;
+palette['causal-set-quadratic-post-window'] = causalWindowArt.colors;
 const lorentzianSumRuleArt = require('./lorentzian-sum-rule-art');
 art['lorentzian-graviton-finite-energy-consistency'] = lorentzianSumRuleArt.draw;
 palette['lorentzian-graviton-finite-energy-consistency'] = lorentzianSumRuleArt.colors;
@@ -2807,6 +2810,7 @@ for (const [slug, fn] of Object.entries(art)) {
   if (slug === 'modular-airy-covariance-obstruction') svg = withDescription(svg, modularAiryArt.description);
   if (slug === 'ds3-static-patch-repeated-levels') svg = withDescription(svg, ds3LevelsArt.description);
   if (slug === 'no-bounded-overhead-e-process') svg = withDescription(svg, coinDelayArt.description);
+  if (slug === 'causal-set-quadratic-post-window') svg = withDescription(svg, causalWindowArt.description);
   if (slug === 'lorentzian-graviton-finite-energy-consistency') svg = withDescription(svg, lorentzianSumRuleArt.description);
   if (slug === 'flux-cubic-discriminant-de-sitter') svg = withDescription(svg, fluxCubicArt.description);
   if (slug === 'causal-set-action-fluctuations') svg = withDescription(svg, causalActionVarianceArt.description);
