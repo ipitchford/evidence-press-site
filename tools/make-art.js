@@ -2687,6 +2687,9 @@ palette['epidemic-peak-allocation-certificates'] = epidemicPeakBracketArt.colors
 const twoStoreHindsightArt = require('./two-store-hindsight-art');
 art['two-store-hindsight-capacity'] = twoStoreHindsightArt.draw;
 palette['two-store-hindsight-capacity'] = twoStoreHindsightArt.colors;
+const fleetStandingLossArt = require('./fleet-standing-loss-art');
+art['storage-fleet-standing-loss'] = fleetStandingLossArt.draw;
+palette['storage-fleet-standing-loss'] = fleetStandingLossArt.colors;
 const lorentzianSumRuleArt = require('./lorentzian-sum-rule-art');
 art['lorentzian-graviton-finite-energy-consistency'] = lorentzianSumRuleArt.draw;
 palette['lorentzian-graviton-finite-energy-consistency'] = lorentzianSumRuleArt.colors;
@@ -2819,6 +2822,7 @@ for (const [slug, fn] of Object.entries(art)) {
   if (slug === 'causal-set-quadratic-post-window') svg = withDescription(svg, causalWindowArt.description);
   if (slug === 'epidemic-peak-allocation-certificates') svg = withDescription(svg, epidemicPeakBracketArt.description);
   if (slug === 'two-store-hindsight-capacity') svg = withDescription(svg, twoStoreHindsightArt.description);
+  if (slug === 'storage-fleet-standing-loss') svg = withDescription(svg, fleetStandingLossArt.description);
   if (slug === 'lorentzian-graviton-finite-energy-consistency') svg = withDescription(svg, lorentzianSumRuleArt.description);
   if (slug === 'flux-cubic-discriminant-de-sitter') svg = withDescription(svg, fluxCubicArt.description);
   if (slug === 'causal-set-action-fluctuations') svg = withDescription(svg, causalActionVarianceArt.description);
