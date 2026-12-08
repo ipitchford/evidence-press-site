@@ -150,6 +150,12 @@ const SPECS = {
     sub: 'With infinitely many coin groups, the extra observations needed by each fixed evidence process grow without bound on average.',
     tag: 'UNREFEREED CANDIDATE', hero: require('./coin-delay-art').thumbnailHero()
   },
+  'epidemic-peak-allocation-certificates': {
+    palette: 'auto', kicker: ['RESEARCH RELEASE · 8 DECEMBER 2026', 'MATHEMATICAL EPIDEMIOLOGY · VACCINE ALLOCATION'],
+    head: ['How far from the best', '<em>vaccine plan for peaks?</em>'], headSize: 54,
+    sub: 'In a published New Hampshire model, one allocation is proved within 11.15% of the best sum of county peaks over every feasible allocation. Model results only.',
+    tag: 'UNREFEREED CANDIDATE', hero: require('./epidemic-peak-bracket-art').thumbnailHero()
+  },
   'causal-set-quadratic-post-window': {
     palette: 'auto', kicker: ['RESEARCH RELEASE · 8 DECEMBER 2026','MATHEMATICAL PHYSICS · CAUSAL SETS'],
     head: ['How long does','<em>percolation track growth?</em>'], headSize: 54,

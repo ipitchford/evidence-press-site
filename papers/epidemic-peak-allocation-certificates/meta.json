@@ -1,0 +1,267 @@
+{
+  "slug": "epidemic-peak-allocation-certificates",
+  "title": "Certifying vaccine allocations against epidemic peaks",
+  "subtitle": "A global guarantee for a New Hampshire model and three limits of peak surrogates",
+  "shortTitle": "How far from the best vaccine plan for epidemic peaks?",
+  "oneLine": "In a published ten-county New Hampshire model, one vaccine allocation is proved to lie within 11.15% of the best sum of county infectious peaks over all 138,918,007,598,178,895 feasible allocations, and the published greedy allocation within 11.07%; three results show where peak surrogates fail",
+  "abstract": "When vaccine is scarce, planners split doses between regions, and one aim is to keep epidemic peaks low because the number of people ill at the same time decides whether services cope. Allocation algorithms rarely say how far a proposal is from the best possible one. For deterministic SEIR network models with arbitrary nonnegative time-varying contacts, each positively seeded region's all-time infectious peak lies between its isolated peak and that peak plus an explicit imported-infection term. With a finite-latency lower bound on the isolated peak and an exact-budget dynamic programme, this gives a lower bound on the optimal sum of regional peaks over every feasible allocation. In the published ten-county New Hampshire model of Keithley et al. (2025), an allocation of 333 bundles of 382 doses is proved to lie within 11.151488016715% of the optimum over all 138,918,007,598,178,895 feasible bundle allocations, and within 21.894791034652% over real-valued allocations; the allocation of the published unit-greedy algorithm is proved to lie within 11.068704%. The published simulator's stopping rule ends one recorded 40%-budget run before its peak; the certified 10% instance is not affected. Three further results mark limits of peak surrogates: in identical regions the unique minimiser of both the reproduction number and a quadratic energy can have a simultaneous peak almost n times larger than another allocation, and the strict gap persists in expectation for large stochastic epidemics; with a common log-concave infection-age kernel, extra vaccination at time zero can raise the peak (by more than 3.29% in a certified example); so matching reproduction numbers and early growth does not fix the sign of the peak response. Limits: one deterministic model, one budget, the sum of separately timed county peaks; the simultaneous peak is not certified; no clinical or policy recommendation. AI-assisted, unrefereed candidate; no external peer review or independent reproduction is claimed.",
+  "datePublished": "2026-12-08",
+  "version": "0.1.0-candidate",
+  "authors": [
+    "Anonymous"
+  ],
+  "status": "unrefereed-candidate",
+  "math": true,
+  "keywords": [
+    "vaccine allocation",
+    "epidemic peak",
+    "SEIR model",
+    "metapopulation model",
+    "optimality certificate",
+    "validated numerics",
+    "interval arithmetic",
+    "dynamic programming",
+    "stochastic epidemic",
+    "renewal equation"
+  ],
+  "repoUrl": "https://github.com/ipitchford/epidemic-peak-allocation-certificates",
+  "releaseUrl": "https://github.com/ipitchford/epidemic-peak-allocation-certificates/releases/tag/v0.1.0-candidate",
+  "pdfUrl": "https://github.com/ipitchford/epidemic-peak-allocation-certificates/releases/download/v0.1.0-candidate/epidemic-peak-allocation-certificates-0.1.0-candidate.pdf",
+  "doi": "10.5281/zenodo.24978650",
+  "conceptDoi": "10.5281/zenodo.24978649",
+  "zenodoUrl": "https://zenodo.org/records/24978650",
+  "citeText": "Anonymous (2026). Certifying vaccine allocations against epidemic peaks: A global guarantee for a New Hampshire model and three limits of peak surrogates. Version 0.1.0-candidate. Evidence Press. https://doi.org/10.5281/zenodo.24978650",
+  "evidence": "A 35-page paper with a plain-language overview, written proofs, tables and an AI-use statement. Validated Taylor enclosures of the New Hampshire trajectories of two allocations (600 days, 1,200 steps each, integer endpoints) with all-time tails, scalar cost brackets, the exact budget recurrence and domain count, two-population witnesses, a renewal counterexample and a regenerated mass-barrier counterexample are replayed in exact arithmetic by one runner, run_all.py, which also recomputes every quoted ratio and runs separately written floating-point and 60-digit cross-checks, including a re-implementation of the published simulator's stopping rule. The release replay (Python 3.11 with NumPy, SciPy and mpmath, one thread per step) passed every step in 164 seconds, and two negative controls were rejected. A separate script rebuilds every New Hampshire input from the authors' public archive. GitHub CI on Linux reruns the full suite and a negative control.",
+  "statusDetail": "Unrefereed AI-assisted research in mathematical epidemiology, with written proofs and certificate-backed computations in specified models. Internal review was AI-assisted: a simulated five-role review panel and two adversarial proof audits by a second AI system, with separately written cross-checks and clean replays. These are AI-assisted checks, not human peer review; external specialist review and independent reproduction have not been established. Model results only; no clinical or policy recommendation.",
+  "pageStructureVersion": "2.0",
+  "pageStructureVariant": "canonical-theorem",
+  "pageStructureWaivers": [],
+  "recordMaturity": "current",
+  "grandfatheredAtSchemaVersion": null,
+  "metadataProvenance": "Prepared from the final paper (35 pages, with the release DOI), its programs and certificates, the claim-to-output binding and the frozen release archive. The versioned GitHub and Zenodo research archives were checked against the frozen release assets on 8 December 2026.",
+  "keyResults": [
+    "Theorem 4.1 (proof): in deterministic SEIR network models with arbitrary nonnegative, locally integrable time-varying imported contacts, each positively seeded region's all-time infectious peak lies between its isolated peak p_i and p_i + s_i(1 - e^(-h_i)); Theorem 4.4: an isolated peak is 1-Lipschitz in its susceptible count.",
+    "Theorem 5.1 and Theorems 6.1-6.2 (proof): a finite-latency lower bound on the scalar SEIR infectious peak and an exact-budget dynamic programme give a lower bound on the optimal sum of regional peaks over every integer bundle allocation, and over real-valued allocations with whole-bundle caps.",
+    "Corollary 7.1 (certificate): in the published New Hampshire model with 333 bundles of 382 doses, the optimum is at least 39,007.956014781; the allocation (11,12,20,8,21,109,33,78,30,11) is within 11.151488016715% of it over 138,918,007,598,178,895 feasible allocations and within 21.894791034652% over real-valued allocations; the unit-greedy allocation (13,16,20,9,22,100,37,73,31,12) is within 11.068704%.",
+    "Section 8 (floating-point, tight tolerances): the published simulator's terminal event ends one recorded 40%-budget run at day 302.61 with all ten counties growing; recorded peak sum 16.259 against 222.555317 over the full window; the next greedy choice changes (Merrimack against Hillsborough). The 10% instance is not affected.",
+    "Theorems 9.1 and 10.2 (proof and certificates): in identical regions the unique minimiser of both the reproduction number and an exact quadratic energy can have a simultaneous peak almost n times larger; certified two-population witnesses show excesses above 12.2644% and 30.1350%, and the strict gap persists in expectation for large density-dependent stochastic epidemics at a fixed seed fraction.",
+    "Theorem 11.2 and Corollary 11.4 (proof and certificate): with a common log-concave infection-age kernel, extra time-zero vaccination raised the all-time infectious peak by more than 3.29% in a certified example, while a conventional SEIR model with the same reproduction numbers, final sizes and baseline growth predicts the opposite sign."
+  ],
+  "provenance": {
+    "aiGenerated": true,
+    "aiAssisted": true,
+    "generatedBy": [
+      "AI-assisted research, computation and drafting (paper section \"Use of AI tools\")",
+      "AI-assisted internal review: a simulated five-role review panel and two adversarial proof audits by a second AI system",
+      "Claude Code: publication packaging and release"
+    ],
+    "humanRole": "Publication authority only; no human research contribution inferred.",
+    "reviewStatus": "Internal AI-assisted review, not external peer review."
+  },
+  "assurance": {
+    "availability": {
+      "state": "passed",
+      "note": "The versioned research package and paper are publicly archived on GitHub and Zenodo. Provider asset parity was checked against frozen local files; availability does not establish correctness or peer review."
+    },
+    "internalReplay": {
+      "state": "passed",
+      "note": "run_all.py was replayed from a fresh copy before release (Python 3.11.14 with NumPy 2.4.6, SciPy 1.17.1 and mpmath 1.4.1, one thread per step): every exact replay matched the recorded output, every quoted ratio was recomputed and every cross-check agreed within 1e-6; a changed certificate endpoint and a changed recorded ratio were rejected. GitHub CI on Linux reruns the full suite and a negative control. The Monte Carlo illustration was not rerun."
+    },
+    "independentRerun": {
+      "state": "not-assessed",
+      "note": "No unaffiliated rerun has been established."
+    },
+    "independentReimplementation": {
+      "state": "not-assessed",
+      "note": "No unaffiliated reimplementation has been established; the separately written cross-checks were produced within the same AI-assisted project."
+    },
+    "formalVerification": {
+      "state": "not-assessed",
+      "note": "No proof-assistant formalisation; certificates are replayed in exact integer arithmetic."
+    },
+    "specialistReview": {
+      "state": "not-assessed",
+      "note": "AI-assisted internal review and AI-assisted audits are not external specialist review."
+    },
+    "editorialPeerReview": {
+      "state": "not-assessed",
+      "note": "No external editorial peer review."
+    },
+    "dataEnvironmentReproducibility": {
+      "state": "passed",
+      "note": "Python 3.10 or later with NumPy, SciPy and mpmath; about three minutes and 1.4 GB. The New Hampshire inputs are shipped (CC BY 4.0, from Keithley et al., Zenodo 10.5281/zenodo.13882892) and can be rebuilt from that archive with fetch_keithley_inputs.py. Local replay on macOS; CI on Linux with CPython 3.12. Not a locked container."
+    }
+  },
+  "relatedWorks": [
+    {
+      "citation": "Keithley, J., Choudhuri, A., Adhikari, B., & Pemmaraju, S. V. (2025). Analyzing greedy vaccine allocation algorithms for metapopulation disease models. PLOS Computational Biology, 21(7), Article e1012539.",
+      "url": "https://doi.org/10.1371/journal.pcbi.1012539"
+    },
+    {
+      "citation": "Keithley, J., Choudhuri, A., Adhikari, B., & Pemmaraju, S. (2024). Code for \"Analyzing greedy vaccine allocation algorithms for metapopulation disease models\" [Computer software]. Zenodo.",
+      "url": "https://doi.org/10.5281/zenodo.13882892"
+    },
+    {
+      "citation": "Alutto, M., Cianfanelli, L., Como, G., & Fagnani, F. (2025). On the dynamic behavior of the network SIR epidemic model. IEEE Transactions on Control of Network Systems, 12(1), 177–189.",
+      "url": "https://doi.org/10.1109/TCNS.2024.3448136"
+    },
+    {
+      "citation": "Andersson, H., & Britton, T. (2000). Stochastic epidemic models and their statistical analysis (Lecture Notes in Statistics, Vol. 151). Springer.",
+      "url": "https://doi.org/10.1007/978-1-4612-1158-7"
+    },
+    {
+      "citation": "Barbour, A. D., Hamza, K., Kaspi, H., & Klebaner, F. C. (2015). Escape from the boundary in Markov population processes. Advances in Applied Probability, 47(4), 1190–1211.",
+      "url": "https://doi.org/10.1239/aap/1449859806"
+    },
+    {
+      "citation": "Bootsma, M. C. J., Chan, K. M. D., Diekmann, O., & Inaba, H. (2024). The effect of host population heterogeneity on epidemic outbreaks. Mathematics in Applied Sciences and Engineering, 5(1), 1–35.",
+      "url": "https://doi.org/10.5206/mase/16718"
+    },
+    {
+      "citation": "Champredon, D., Dushoff, J., & Earn, D. J. D. (2018). Equivalence of the Erlang-distributed SEIR epidemic model and the renewal equation. SIAM Journal on Applied Mathematics, 78(6), 3258–3278.",
+      "url": "https://doi.org/10.1137/18M1186411"
+    },
+    {
+      "citation": "Cheng, T., & Zou, X. (2025). On final and peak sizes of an epidemic with latency and effect of behaviour change. Journal of Mathematical Biology, 91(2), Article 19.",
+      "url": "https://doi.org/10.1007/s00285-025-02249-2"
+    },
+    {
+      "citation": "Diekmann, O., & Inaba, H. (2023). A systematic procedure for incorporating separable static heterogeneity into compartmental epidemic models. Journal of Mathematical Biology, 86(2), Article 29.",
+      "url": "https://doi.org/10.1007/s00285-023-01865-0"
+    },
+    {
+      "citation": "Duijzer, L. E., van Jaarsveld, W. L., Wallinga, J., & Dekker, R. (2018). Dose-optimal vaccine allocation over multiple populations. Production and Operations Management, 27(1), 143–159.",
+      "url": "https://doi.org/10.1111/poms.12788"
+    },
+    {
+      "citation": "Ethier, S. N., & Kurtz, T. G. (1986). Markov processes: Characterization and convergence. Wiley.",
+      "url": "https://doi.org/10.1002/9780470316658"
+    },
+    {
+      "citation": "Feng, Z. (2007). Final and peak epidemic sizes for SEIR models with quarantine and isolation. Mathematical Biosciences and Engineering, 4(4), 675–686.",
+      "url": "https://doi.org/10.3934/mbe.2007.4.675"
+    },
+    {
+      "citation": "Heng, K., & Althaus, C. L. (2020). The approximately universal shapes of epidemic curves in the Susceptible-Exposed-Infectious-Recovered (SEIR) model. Scientific Reports, 10(1), Article 19365.",
+      "url": "https://doi.org/10.1038/s41598-020-76563-8"
+    },
+    {
+      "citation": "Jacquillat, A., Li, M. L., Ramé, M., & Wang, K. (2025). Branch-and-price for prescriptive contagion analytics. Operations Research, 73(3), 1558–1580.",
+      "url": "https://doi.org/10.1287/opre.2023.0308"
+    },
+    {
+      "citation": "Keeling, M. J., & Shattock, A. (2012). Optimal but unequitable prophylactic distribution of vaccine. Epidemics, 4(2), 78–85.",
+      "url": "https://doi.org/10.1016/j.epidem.2012.03.001"
+    },
+    {
+      "citation": "Kurtz, T. G. (1970). Solutions of ordinary differential equations as limits of pure jump Markov processes. Journal of Applied Probability, 7(1), 49–58.",
+      "url": "https://doi.org/10.2307/3212147"
+    },
+    {
+      "citation": "Lloyd, A. L., & Jansen, V. A. A. (2004). Spatiotemporal dynamics of epidemics: Synchrony in metapopulation models. Mathematical Biosciences, 188(1–2), 1–16.",
+      "url": "https://doi.org/10.1016/j.mbs.2003.09.003"
+    },
+    {
+      "citation": "Moussaoui, A., Mesk, M., & Ruan, S. (2026). Estimating the epidemic peak in an infection-age-structured SIR model. Physica D: Nonlinear Phenomena, 489, Article 135147.",
+      "url": "https://doi.org/10.1016/j.physd.2026.135147"
+    },
+    {
+      "citation": "Murali, V., Nande, A., & Hill, A. L. (2026). GenErlangFit: A tool for estimating empirical waiting-time distributions to inform compartmental epidemic models. BMC Global and Public Health, 4(1), Article 116.",
+      "url": "https://doi.org/10.1186/s44263-026-00344-0"
+    },
+    {
+      "citation": "Nguyen, C., & Carlson, J. M. (2016). Optimizing real-time vaccine allocation in a stochastic SIR model. PLOS ONE, 11(4), Article e0152950.",
+      "url": "https://doi.org/10.1371/journal.pone.0152950"
+    },
+    {
+      "citation": "Penn, M. J., & Donnelly, C. A. (2023). Optimality of maximal-effort vaccination. Bulletin of Mathematical Biology, 85(8), Article 73.",
+      "url": "https://doi.org/10.1007/s11538-023-01179-8"
+    },
+    {
+      "citation": "Rohani, P., Earn, D. J. D., & Grenfell, B. T. (1999). Opposite patterns of synchrony in sympatric disease metapopulations. Science, 286(5441), 968–971.",
+      "url": "https://doi.org/10.1126/science.286.5441.968"
+    },
+    {
+      "citation": "Teo, M., Bean, N., & Ross, J. V. (2021). Optimised prophylactic vaccination in metapopulations. Epidemics, 34, Article 100420.",
+      "url": "https://doi.org/10.1016/j.epidem.2020.100420"
+    },
+    {
+      "citation": "Tverskoi, D., Gothard, A., & Rempala, G. A. (2026). Approximating peak prevalence in multistage SIR epidemics. Bulletin of Mathematical Biology, 88(11), Article 215.",
+      "url": "https://doi.org/10.1007/s11538-026-01785-2"
+    },
+    {
+      "citation": "Wallinga, J., & Lipsitch, M. (2007). How generation intervals shape the relationship between growth rates and reproductive numbers. Proceedings of the Royal Society B, 274(1609), 599–604.",
+      "url": "https://doi.org/10.1098/rspb.2006.3754"
+    },
+    {
+      "citation": "Wearing, H. J., Rohani, P., & Keeling, M. J. (2005). Appropriate models for the management of infectious diseases. PLoS Medicine, 2(7), e174.",
+      "url": "https://doi.org/10.1371/journal.pmed.0020174"
+    }
+  ],
+  "operatingModel": {
+    "version": "1.0",
+    "workId": "ep-work:epidemic-peak-allocation-certificates",
+    "attemptIds": [
+      "ep-attempt:epidemic-peak-allocation-certificates-publication"
+    ],
+    "aims": [
+      "science"
+    ],
+    "artifactRoles": [
+      "research-output",
+      "communication"
+    ],
+    "lineageId": null,
+    "accelerationPrimitives": [
+      "adversarial-controls",
+      "assurance-vector",
+      "agent-readable-research-object"
+    ],
+    "decisionObject": {
+      "type": "other",
+      "description": "Decide how close a proposed vaccine allocation is to the best for the sum of regional epidemic peaks in a published metapopulation model, and whether common peak surrogates can be trusted.",
+      "scope": "Deterministic SEIR network models; one published ten-county New Hampshire model at one budget for the certificate; identical-region, stochastic and renewal models for the limits of surrogates."
+    },
+    "bottleneckTargeted": [
+      "assurance",
+      "publication"
+    ],
+    "semanticBridge": {
+      "state": "explicit",
+      "description": "A plain-language overview explains peaks, allocations and the two peak objectives before the theorems; a scope paragraph separates model statements from clinical advice; AI_INDEX.md maps each claim to its proof or certificate.",
+      "remainingRisks": [
+        "One deterministic model, one budget and the sum of separately timed county peaks.",
+        "The simultaneous peak is not certified.",
+        "The proofs have been checked by AI-assisted reading only."
+      ]
+    },
+    "humanJudgmentGates": [
+      "Publication is authorised; scientific endorsement is not inferred.",
+      "External specialist review and independent reproduction remain open."
+    ],
+    "parentLinks": [],
+    "assuranceTarget": {
+      "dimensions": [
+        "specialistReview",
+        "independentRerun"
+      ],
+      "nextAction": "Have a mathematical epidemiologist check Theorems 4.1, 5.1 and 11.2, and rerun run_all.py and fetch_keithley_inputs.py from the archive.",
+      "claimCeiling": "Written proofs and replayed exact certificates; internal verification is not external assurance."
+    },
+    "impactClaims": [
+      {
+        "id": "epidemic-peak-allocation-certificates-no-impact",
+        "aim": "science",
+        "outcome": "An openly inspectable optimality certificate for a published vaccine-allocation model, with replayable exact checks and three limits of peak surrogates.",
+        "setting": "AI-assisted research in mathematical epidemiology",
+        "status": "NO_IMPACT_EVIDENCE",
+        "designClass": "none",
+        "comparator": "None registered.",
+        "estimand": "No research-speed, health or policy effect is estimated.",
+        "evidenceRefs": [],
+        "registeredDesignRef": null,
+        "independentAssessment": null
+      }
+    ]
+  }
+}
