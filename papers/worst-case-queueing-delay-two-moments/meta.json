@@ -1,0 +1,291 @@
+{
+  "slug": "worst-case-queueing-delay-two-moments",
+  "title": "Worst-case queueing delay from two moments: exact counterexamples, transition laws and a certified bracket",
+  "subtitle": "Knowing only the average and spread of arrival gaps, how long can a queue's mean wait be? A 1992 conjecture fails, two transitions are resolved to second order, and a certificate brackets the answer at a benchmark point",
+  "shortTitle": "How bad can a queue get if you only know two numbers?",
+  "oneLine": "The 1992 conjecture that a two-value arrival pattern gives the worst mean wait in a constant-service queue is false; three-value patterns can do strictly worse, two load windows are resolved to second order for nearly regular arrivals, and an exact certificate brackets the worst case at a benchmark point well below the classical bound",
+  "abstract": "When only the mean and variance of the gaps between arrivals are known, the safe planning number for a single-server queue with constant service is the largest stationary mean wait over every arrival law with those two moments. A 1992 conjecture of Daley, Kreinin and Trengove held that a two-point arrival law with an atom at zero attains it. This release gives a five-step exact disproof in rational arithmetic, shows that for every arrival variance some load makes the zero-atom law not even locally optimal among two-point laws, and shows that with random service the conjectured value is exceeded for every positive service variance. At mean 1, variance 1 and load 1/2 an explicit three-point law exceeds every two-point law by a certified margin, also with service variance 10^-8, and an atom-splitting argument explains the mechanism. As the arrival variance v tends to zero, the first two coefficients of the worst case at fixed load are identified, and the windows near loads 1/2 and 2/3 are resolved to second order, with three-point laws ahead of every two-point law by up to v²/8 and 27v²/256; at load 2/3 the proved remainder is O(v^{5/2}), and O(v³) is numerical evidence only. A rational drift certificate places the worst case at mean 1, variance 1 and load 1/2 between 0.59737… and 0.63557…, a width of 0.0381952…, against the classical bound 3/4; the bracket is a certificate, not a solution. The improvements over two-point values are small, below about 1.2% in the examples computed. AI-assisted, unrefereed candidate; no external peer review or independent reproduction is claimed.",
+  "datePublished": "2026-12-09",
+  "version": "0.1.0-candidate",
+  "authors": [
+    "Anonymous"
+  ],
+  "status": "unrefereed-candidate",
+  "math": true,
+  "keywords": [
+    "queueing theory",
+    "GI/D/1 queue",
+    "GI/G/1 queue",
+    "mean waiting time",
+    "moment bounds",
+    "extremal distributions",
+    "two-point distributions",
+    "counterexample",
+    "drift certificate",
+    "exact rational arithmetic"
+  ],
+  "repoUrl": "https://github.com/ipitchford/worst-case-queueing-delay-two-moments",
+  "releaseUrl": "https://github.com/ipitchford/worst-case-queueing-delay-two-moments/releases/tag/v0.1.0-candidate",
+  "pdfUrl": "https://github.com/ipitchford/worst-case-queueing-delay-two-moments/releases/download/v0.1.0-candidate/worst-case-queueing-delay-two-moments-0.1.0-candidate.pdf",
+  "doi": "10.5281/zenodo.25017923",
+  "conceptDoi": "10.5281/zenodo.25017922",
+  "zenodoUrl": "https://zenodo.org/records/25017923",
+  "citeText": "Anonymous (2026). Worst-case queueing delay from two moments: exact counterexamples, transition laws and a certified bracket. Version 0.1.0-candidate. Evidence Press. https://doi.org/10.5281/zenodo.25017923",
+  "evidence": "A 37-page paper with a plain-language introduction, written proofs, a notation table, three tables, two figures, a reproducibility appendix, a short note on one software version and an AI-use statement. Every deciding number is computed in exact rational arithmetic: the five-step disproof, the 30-interval two-point partition and the three-point witness, the load-1/2 recovery laws, the load-2/3 branch-and-bound and 24 certified finite comparisons, and the 3,663 interval tests of the bracket certificate; a separately written script repeats the deciding checks. The release replay (CPython 3.12.11, -B -O, matplotlib 3.10.7, one thread) passed all six check steps and the figure step with outputs identical to the recorded ones apart from run times and the redrawn figures, and two corrupted certificates were rejected. GitHub CI on Linux reruns every check, compares the outputs with the recorded ones and runs a negative control. The optional software check was not rerun at release.",
+  "statusDetail": "Unrefereed AI-assisted research on worst-case queueing delay under two-moment information, with written proofs and exact certificates. Internal checking was AI-assisted: a five-role review of the source reports, a verification review of the revision and three AI proof audits by a second system, with every objection dispositioned in REVIEW.md. These are AI-assisted checks, not human peer review; external specialist review and independent reproduction have not been established.",
+  "pageStructureVersion": "2.0",
+  "pageStructureVariant": "canonical-theorem",
+  "pageStructureWaivers": [],
+  "recordMaturity": "current",
+  "grandfatheredAtSchemaVersion": null,
+  "metadataProvenance": "Prepared from the final manuscript (37 pages, with the release DOI), its programs and recorded outputs, the claim-to-output binding and the frozen release archive. The versioned GitHub and Zenodo research archives were checked against the frozen release assets on 9 December 2026.",
+  "keyResults": [
+    "Theorems 3.1, 3.3 and 3.5 (proof; exact rational computation): Conjecture II of Daley, Kreinin and Trengove fails; a five-step lower bound 8844125/268435456 exceeds the conjectured value 4065/123392; for every arrival variance some load makes the zero-atom law not locally optimal among two-point laws; with random service the conjectured value is exceeded for every positive service variance.",
+    "Theorems 4.1, 4.3 and 4.4 (proof; exact certificate): at mean 1, variance 1 and load 1/2 the two-point maximum is 0.59574394197655933, below 2383/4000, while an explicit three-point law has a 30-step lower bound above 11931/20000; the separation persists for every service law with variance 10^-8, with margin 7/17600.",
+    "Theorems 4.5 and 4.7 (proof): splitting an atom strictly improves any law whose random walk can return exactly to zero; the zero-atom law fails on an open dense set of parameters.",
+    "Theorem 6.1 (proof): near load 1/2 + κv the worst case is v/2 + Φ(κ)v² + O(v³), attained by three-point laws; the excess over every two-point law is v²/8 at κ = 1/2.",
+    "Theorems 7.1 and 7.2, Corollary 7.3 (proof; exact branch-and-bound): near load 2/3 + κv the second-order coefficient is explicit, three-point laws win for κ in (1/2, 5/6), and the excess peaks at 27v²/256 at κ = 2/3; the proved remainder is O(v^{5/2}), and O(v³) is numerical evidence only.",
+    "Theorem 8.1 (exact certificate): 0.59737385978015148… ≤ D*(1/2, 1) ≤ 0.63556906521874509…, a width of 0.0381952…, against Daley's bound 3/4; the worst case at this point is bracketed, not solved."
+  ],
+  "provenance": {
+    "aiGenerated": true,
+    "aiAssisted": true,
+    "generatedBy": [
+      "AI-assisted research, proofs, computation and drafting (manuscript section \"Data, code and authorship statement\")",
+      "AI-assisted internal checking: a five-role review of the source reports, a verification review and three AI proof audits by a second system, dispositioned in REVIEW.md",
+      "Claude Code: publication packaging, release replay and release"
+    ],
+    "humanRole": "Publication authority only; no human research contribution inferred.",
+    "reviewStatus": "Internal AI-assisted review, not external peer review."
+  },
+  "assurance": {
+    "availability": {
+      "state": "passed",
+      "note": "The versioned research package and paper are publicly archived on GitHub and Zenodo. Provider asset parity was checked against frozen local files; availability does not establish correctness or peer review."
+    },
+    "internalReplay": {
+      "state": "passed",
+      "note": "Every check was replayed from a fresh copy before release (CPython 3.12.11, -B -O with optimised child processes, matplotlib 3.10.7, one thread): six check steps and the figure step passed with outputs identical to the recorded ones apart from run times and the redrawn figures, and two negative controls (a lowered dual multiplier and a broken witness law in the bracket certificate) were rejected. GitHub CI on Linux reruns every check and compares the outputs. The optional software check was not rerun."
+    },
+    "independentRerun": {
+      "state": "not-assessed",
+      "note": "No unaffiliated rerun has been established."
+    },
+    "independentReimplementation": {
+      "state": "not-assessed",
+      "note": "No unaffiliated reimplementation has been established."
+    },
+    "formalVerification": {
+      "state": "not-assessed",
+      "note": "No proof-assistant formalisation of these results."
+    },
+    "specialistReview": {
+      "state": "not-assessed",
+      "note": "AI-assisted internal review and AI-assisted audits are not external specialist review."
+    },
+    "editorialPeerReview": {
+      "state": "not-assessed",
+      "note": "No external editorial peer review."
+    },
+    "dataEnvironmentReproducibility": {
+      "state": "passed",
+      "note": "Python 3.10 or later; every check uses only the standard library with rational arithmetic; Matplotlib only for the figures. No external data. Local replay used CPython 3.12.11 on macOS; CI runs on Linux with CPython 3.12. Not a locked container."
+    }
+  },
+  "relatedWorks": [
+    {
+      "citation": "J. F. C. Kingman (1962). On Queues in Heavy Traffic. Journal of the Royal Statistical Society Series B: Statistical Methodology 24(2):383–392.",
+      "url": "https://doi.org/10.1111/j.2517-6161.1962.tb00465.x"
+    },
+    {
+      "citation": "J. F. C. Kingman (1970). Inequalities in the Theory of Queues. Journal of the Royal Statistical Society Series B: Statistical Methodology 32(1):102–110.",
+      "url": "https://doi.org/10.1111/j.2517-6161.1970.tb00819.x"
+    },
+    {
+      "citation": "D. V. Lindley (1952). The theory of queues with a single server. Mathematical Proceedings of the Cambridge Philosophical Society 48(2):277–289.",
+      "url": "https://doi.org/10.1017/s0305004100027638"
+    },
+    {
+      "citation": "Frank Spitzer (1956). A combinatorial lemma and its application to probability theory. Transactions of the American Mathematical Society 82(2):323–339.",
+      "url": "https://doi.org/10.1090/s0002-9947-1956-0079851-x"
+    },
+    {
+      "citation": "K. T. Marshall (1968). Some Inequalities in Queuing. Operations Research 16(3):651–668.",
+      "url": "https://doi.org/10.1287/opre.16.3.651"
+    },
+    {
+      "citation": "D. J. Daley (1977). Inequalities for moments of tails of random variables, with a queueing application. Zeitschrift für Wahrscheinlichkeitstheorie und Verwandte Gebiete 41(2):139–143.",
+      "url": "https://doi.org/10.1007/bf00538417"
+    },
+    {
+      "citation": "A. E. Eckberg (1977). Sharp Bounds on Laplace-Stieltjes Transforms, with Applications to Various Queueing Problems. Mathematics of Operations Research 2(2):135–142.",
+      "url": "https://doi.org/10.1287/moor.2.2.135"
+    },
+    {
+      "citation": "W. Whitt (1984). On Approximations for Queues, I: Extremal Distributions. AT&T Bell Laboratories Technical Journal 63(1):115–138.",
+      "url": "https://doi.org/10.1002/j.1538-7305.1984.tb00005.x"
+    },
+    {
+      "citation": "Teunis J. Ott (1987). Simple Inequalities for the D/G/1 Queue. Operations Research 35(4):589–597.",
+      "url": "https://doi.org/10.1287/opre.35.4.589"
+    },
+    {
+      "citation": "Ronald W. Wolff and Chia-Li Wang (2003). Idle period approximations and bounds for the GI/G/1 queue. Advances in Applied Probability 35(3):773–792.",
+      "url": "https://doi.org/10.1239/aap/1059486828"
+    },
+    {
+      "citation": "Varun Gupta and Takayuki Osogami (2011). On Markov–Krein characterization of the mean waiting time in M/G/K and other queueing systems. Queueing Systems 68(3-4):339–352.",
+      "url": "https://doi.org/10.1007/s11134-011-9248-8"
+    },
+    {
+      "citation": "Varun Gupta, Mor Harchol-Balter, J. G. Dai and Bert Zwart (2010). On the inapproximability of M/G/K: why two moments of job size distribution are not enough. Queueing Systems 64(1):5–48.",
+      "url": "https://doi.org/10.1007/s11134-009-9133-x"
+    },
+    {
+      "citation": "Karl Sigman and Ward Whitt (2011). Heavy-traffic limits for nearly deterministic queues: stationary distributions. Queueing Systems 69(2):145–173.",
+      "url": "https://doi.org/10.1007/s11134-011-9253-y"
+    },
+    {
+      "citation": "Karl Sigman and Ward Whitt (2011). Heavy-Traffic Limits for Nearly Deterministic Queues. Journal of Applied Probability 48(3):657–678.",
+      "url": "https://doi.org/10.1239/jap/1316796905"
+    },
+    {
+      "citation": "A.J.E.M. Janssen and J.S.H. van Leeuwaarden (2018). Spitzer’s identity for discrete random walks. Operations Research Letters 46(2):168–172.",
+      "url": "https://doi.org/10.1016/j.orl.2017.12.003"
+    },
+    {
+      "citation": "Yan Chen and Ward Whitt (2020). Algorithms for the upper bound mean waiting time in the GI/GI/1 queue. Queueing Systems 94(3-4):327–356.",
+      "url": "https://doi.org/10.1007/s11134-020-09649-9"
+    },
+    {
+      "citation": "Yan Chen and Ward Whitt (2020). Extremal models for the GI∕GI∕K waiting-time tail-probability decay rate. Operations Research Letters 48(6):770–776.",
+      "url": "https://doi.org/10.1016/j.orl.2020.09.004"
+    },
+    {
+      "citation": "Yan Chen and Ward Whitt (2022). Set-valued performance approximations for the GI/GI/K queue given partial information. Probability in the Engineering and Informational Sciences 36(2):378–400.",
+      "url": "https://doi.org/10.1017/s0269964820000509"
+    },
+    {
+      "citation": "Yan Chen and Ward Whitt (2021). Extremal GI/GI/1 queues given two moments: exploiting Tchebycheff systems. Queueing Systems 97(1-2):101–124.",
+      "url": "https://doi.org/10.1007/s11134-020-09675-7"
+    },
+    {
+      "citation": "Yan Chen and Ward Whitt (2022). Correction to: Extremal GI/GI/1 queues given two moments: exploiting Tchebycheff systems. Queueing Systems 102(3-4):553–556.",
+      "url": "https://doi.org/10.1007/s11134-022-09797-0"
+    },
+    {
+      "citation": "Yan Chen and Ward Whitt (2022). Applying optimization theory to study extremal GI/GI/1 transient mean waiting times. Queueing Systems 101(3-4):197–220.",
+      "url": "https://doi.org/10.1007/s11134-021-09725-8"
+    },
+    {
+      "citation": "Wouter van Eekelen and Johan S. H. van Leeuwaarden (2022). Distributionally robust views on extremal queues. Queueing Systems 100(3-4):485–487.",
+      "url": "https://doi.org/10.1007/s11134-022-09810-6"
+    },
+    {
+      "citation": "Wouter van Eekelen, Dick den Hertog and Johan S.H. van Leeuwaarden (2022). MAD Dispersion Measure Makes Extremal Queue Analysis Simple. INFORMS Journal on Computing 34(3):1681–1692.",
+      "url": "https://doi.org/10.1287/ijoc.2021.1130"
+    },
+    {
+      "citation": "Dimitris Bertsimas and Karthik Natarajan (2007). A semidefinite optimization approach to the steady-state analysis of queueing systems. Queueing Systems 56(1):27–39.",
+      "url": "https://doi.org/10.1007/s11134-007-9028-7"
+    },
+    {
+      "citation": "Peter W. Glynn and Assaf Zeevi (2008). Bounding Stationary Expectations of Markov Processes. In Markov Processes and Related Topics: A Festschrift for Thomas G. Kurtz, Institute of Mathematical Statistics, pp. 195–214.",
+      "url": "https://doi.org/10.1214/074921708000000381"
+    },
+    {
+      "citation": "Chaithanya Bandi, Dimitris Bertsimas and Nataly Youssef (2015). Robust Queueing Theory. Operations Research 63(3):676–700.",
+      "url": "https://doi.org/10.1287/opre.2015.1367"
+    },
+    {
+      "citation": "Peter J. Huber (1964). Robust Estimation of a Location Parameter. The Annals of Mathematical Statistics 35(1):73–101.",
+      "url": "https://doi.org/10.1214/aoms/1177703732"
+    },
+    {
+      "citation": "J.J. Moreau (1965). Proximité et dualité dans un espace hilbertien. Bulletin de la Société mathématique de France 93:273–299.",
+      "url": "https://doi.org/10.24033/bsmf.1625"
+    },
+    {
+      "citation": "Ivan Selesnick (2017). Sparse Regularization via Convex Analysis. IEEE Transactions on Signal Processing 65(17):4481–4494.",
+      "url": "https://doi.org/10.1109/tsp.2017.2711501"
+    },
+    {
+      "citation": "D. J. Daley, A. Ya. Kreinin and C. D. Trengove (1992). Inequalities concerning the waiting-time in single-server queues: a survey. In Queueing and Related Models, Clarendon Press, pp. 177–223.",
+      "url": "https://www.columbia.edu/~ww2040/8100F16/Daley_Kreinin_Trengove_1992.pdf"
+    },
+    {
+      "citation": "Yan Chen and Ward Whitt (2021). Extremal GI/GI/1 Queues Given Two Moments: Three-Point and Two-Point Distributions. Working paper, Industrial Engineering and Operations Research, Columbia University.",
+      "url": "https://www.columbia.edu/~ww2040/Extremal_ThreeTwo_041221.pdf"
+    },
+    {
+      "citation": "QORE Lab, Imperial College London (2026). LINE Solver: Simulation and algorithms for queueing theory. Version 3.0.10.0. Software (BSD-3-Clause).",
+      "url": "https://pypi.org/project/line-solver/3.0.10.0/"
+    }
+  ],
+  "operatingModel": {
+    "version": "1.0",
+    "workId": "ep-work:worst-case-queueing-delay-two-moments",
+    "attemptIds": [
+      "ep-attempt:worst-case-queueing-delay-two-moments-publication"
+    ],
+    "aims": [
+      "science"
+    ],
+    "artifactRoles": [
+      "research-output",
+      "communication"
+    ],
+    "lineageId": null,
+    "accelerationPrimitives": [
+      "adversarial-controls",
+      "assurance-vector",
+      "agent-readable-research-object"
+    ],
+    "decisionObject": {
+      "type": "other",
+      "description": "Decide whether a worst-case mean wait computed from a two-point arrival law can be quoted as a distribution-free upper bound when only two arrival moments are known, and how far the classical safe bound can be tightened.",
+      "scope": "Single-server first-come-first-served queue with constant service (and small service variance where stated); exact counterexamples, small-variance coefficients and transition windows near loads 1/2 and 2/3, and a certified bracket at one benchmark point."
+    },
+    "bottleneckTargeted": [
+      "assurance",
+      "publication"
+    ],
+    "semanticBridge": {
+      "state": "explicit",
+      "description": "The introduction explains the planning question, the classical bounds and the 1992 conjecture before the results; a \"What is not claimed\" paragraph states that the gains are small and the fixed-variance supremum is open; AI_INDEX.md maps each claim to its proof or check.",
+      "remainingRisks": [
+        "The exact worst case at fixed positive variance is open; the bracket is not a solution.",
+        "At load 2/3 only the O(v^{5/2}) remainder is proved.",
+        "The proofs have been checked by AI-assisted reading only."
+      ]
+    },
+    "humanJudgmentGates": [
+      "Publication is authorised; scientific endorsement is not inferred.",
+      "External specialist review and independent reproduction remain open."
+    ],
+    "parentLinks": [],
+    "assuranceTarget": {
+      "dimensions": [
+        "specialistReview",
+        "independentRerun"
+      ],
+      "nextAction": "Have a specialist in extremal queueing check the transition-window proofs and the atom-splitting theorem, and rerun run_all.py.",
+      "claimCeiling": "Written proofs and replayed exact certificates; internal verification is not external assurance."
+    },
+    "impactClaims": [
+      {
+        "id": "worst-case-queueing-delay-two-moments-no-impact",
+        "aim": "science",
+        "outcome": "An openly inspectable answer to whether two-point arrival laws give the worst mean wait under two-moment information, with replayable exact certificates.",
+        "setting": "AI-assisted research in queueing theory",
+        "status": "NO_IMPACT_EVIDENCE",
+        "designClass": "none",
+        "comparator": "None registered.",
+        "estimand": "No research-speed or planning-impact effect is estimated.",
+        "evidenceRefs": [],
+        "registeredDesignRef": null,
+        "independentAssessment": null
+      }
+    ]
+  }
+}
