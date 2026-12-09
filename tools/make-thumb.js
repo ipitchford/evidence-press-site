@@ -150,6 +150,12 @@ const SPECS = {
     sub: 'With infinitely many coin groups, the extra observations needed by each fixed evidence process grow without bound on average.',
     tag: 'UNREFEREED CANDIDATE', hero: require('./coin-delay-art').thumbnailHero()
   },
+  'worst-case-queueing-delay-two-moments': {
+    palette: 'auto', kicker: ['RESEARCH RELEASE · 9 DECEMBER 2026', 'QUEUEING · WORST-CASE MEAN WAIT'],
+    head: ['How long can a queue wait', '<em>if you know two numbers?</em>'], headSize: 50,
+    sub: 'A 1992 conjecture fails: three-value arrival gaps can beat every two-value pattern. The worst case at a benchmark point is bracketed, not solved.',
+    tag: 'UNREFEREED CANDIDATE', hero: require('./queue-two-moments-art').thumbnailHero()
+  },
   'storage-fleet-standing-loss': {
     palette: 'auto', kicker: ['RESEARCH RELEASE · 8 DECEMBER 2026', 'ENERGY STORAGE · AGGREGATE FLEXIBILITY'],
     head: ['How many virtual batteries', '<em>does a fleet need?</em>'], headSize: 50,
