@@ -150,6 +150,12 @@ const SPECS = {
     sub: 'With infinitely many coin groups, the extra observations needed by each fixed evidence process grow without bound on average.',
     tag: 'UNREFEREED CANDIDATE', hero: require('./coin-delay-art').thumbnailHero()
   },
+  'counts-certify-spare-capacity': {
+    palette: 'auto', kicker: ['RESEARCH RELEASE · 10 DECEMBER 2026', 'QUEUEING · COST OF OBSERVATION'],
+    head: ['How many head-counts', '<em>before you promise room?</em>'], headSize: 50,
+    sub: 'A few well-timed records can be enough only if some tolerated risk is left after allowing for visits that cheap checks miss.',
+    tag: 'UNREFEREED CANDIDATE', hero: require('./spare-capacity-counts-art').thumbnailHero()
+  },
   'worst-case-queueing-delay-two-moments': {
     palette: 'auto', kicker: ['RESEARCH RELEASE · 9 DECEMBER 2026', 'QUEUEING · WORST-CASE MEAN WAIT'],
     head: ['How long can a queue wait', '<em>if you know two numbers?</em>'], headSize: 50,

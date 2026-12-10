@@ -1,0 +1,254 @@
+{
+  "slug": "counts-certify-spare-capacity",
+  "title": "How many counts certify spare capacity when lengths of stay are unknown?",
+  "subtitle": "An exact dividing line between a fixed number of observations and one that must grow with the arrival rate, and how long one has to watch",
+  "shortTitle": "How many head-counts before you can promise spare room?",
+  "oneLine": "If you can count who is present but not see how long anyone stays, a fixed number of well-timed records can support a promise of spare room only when part of the tolerated risk is left after allowing for visits that cheap checks miss; otherwise the number of records must grow with the arrival rate",
+  "abstract": "An observer can count how many visitors are in a system but cannot see how long each one stays. How many counts are needed before the observer can promise that occupancy will rise by at most a small number k during the next horizon H? The paper studies a stationary population with Poisson arrivals, an arrival rate known within a factor of two and an unknown distribution of stays. Every count and every arrival seen has a price, and the observer may decline to promise. There is an exact dividing line. Part of the tolerated risk must be set aside for visits of intermediate length, and part for short visits that probes cannot tell from those of a quiet system. If something is left, and there is enough time to wait, the cost stays bounded however high the arrival rate. If nothing is left, the cost for a fixed observation time must grow with the arrival rate, even on some quiet systems with no intermediate visits. Near the line, with unused risk ε, a low-cost rule must watch for a time of order H/ε, and its least cost is then of order 1/ε² until dense counting is cheaper. Matching orders are proved only for observation times from a multiple of H to H/δ, where 1/δ = (LH/k!)^(1/k) and L is the lower limit of the arrival rate, and not within a constant factor of H/ε. The limit on intermediate visits is an outside assumption and is never tested. The theorems give orders, not a recipe. All examples are synthetic, no operating benefit is shown, and nothing here should be used for hospital beds or staffing. AI-assisted, unrefereed candidate; no external peer review or independent reproduction is claimed.",
+  "datePublished": "2026-12-10",
+  "version": "0.1.0-candidate",
+  "authors": [
+    "Anonymous"
+  ],
+  "status": "unrefereed-candidate",
+  "math": true,
+  "keywords": [
+    "infinite-server queue",
+    "M/G/infinity",
+    "occupancy",
+    "spare capacity",
+    "adaptive observation",
+    "costly observation",
+    "sequential design",
+    "lower bounds",
+    "risk certificate",
+    "interval arithmetic"
+  ],
+  "repoUrl": "https://github.com/ipitchford/counts-certify-spare-capacity",
+  "releaseUrl": "https://github.com/ipitchford/counts-certify-spare-capacity/releases/tag/v0.1.0-candidate",
+  "pdfUrl": "https://github.com/ipitchford/counts-certify-spare-capacity/releases/download/v0.1.0-candidate/counts-certify-spare-capacity-0.1.0-candidate.pdf",
+  "doi": "10.5281/zenodo.25051607",
+  "conceptDoi": "10.5281/zenodo.25051606",
+  "zenodoUrl": "https://zenodo.org/records/25051607",
+  "citeText": "Anonymous (2026). How many counts certify spare capacity when lengths of stay are unknown? Version 0.1.0-candidate. Evidence Press. https://doi.org/10.5281/zenodo.25051607",
+  "evidence": "A 26-page paper with a plain introduction, a notation table, an informal derivation of the dividing line, written proofs, two figures and five tables. The theorems rest on the proofs. The worked example and the sensitivity table are certified by interval arithmetic, and the pairs of systems behind the lower-bound table are built in exact rational arithmetic. The release replay (CPython 3.12.11, -B -O, one thread) passed every step against the recorded outputs, and three altered inputs were rejected. GitHub CI on Linux runs the same checks and controls.",
+  "statusDetail": "Unrefereed AI-assisted research on the cost of certifying spare capacity from counts. Internal checking was AI-assisted: a five-role review of an earlier draft, proof audits by two AI systems and a verification review, with every objection answered in REVIEW.md. This is not human peer review; external specialist review and independent reproduction have not been established.",
+  "pageStructureVersion": "2.0",
+  "pageStructureVariant": "canonical-theorem",
+  "pageStructureWaivers": [],
+  "recordMaturity": "current",
+  "grandfatheredAtSchemaVersion": null,
+  "metadataProvenance": "Prepared from the final manuscript (26 pages, with the release DOI), its programs and recorded outputs, the claim-to-output binding and the frozen release archive. The versioned GitHub and Zenodo research archives were checked against the frozen release assets on 10 December 2026.",
+  "keyResults": [
+    "Theorem 1 (proof): with risk budget θ = −log(1−α), allowance ω for intermediate visits and largest hidden short-visit occupancy f(r), cost stays bounded for long enough fixed observation times if ω + 2f(r)^k < θ; otherwise it is at least of order (LH/k!)^(1/k) for every fixed time, even on some quiet systems with no intermediate visits.",
+    "Corollaries 1 and 2 (proof): a rule valid for all stay distributions, or with counting times fixed in advance, always has growing cost.",
+    "Theorem 2 (proof): with unused risk ε and enough time, the least cost is of order 1/ε² until dense counting is cheaper; upper and lower orders match for observation times from a multiple of H to H/δ, except within a constant factor of H/ε.",
+    "Theorem 3 (proof): explicit observation times that are necessary and others that are sufficient for bounded cost, both of order H/ε for small ε.",
+    "Synthetic example (interval arithmetic): at most 418 counts and 90 arrivals, an unsafe certificate with probability at most 0.0495 and a quiet system certified with probability at least 0.917, with a planning deadline of 260 horizons."
+  ],
+  "provenance": {
+    "aiGenerated": true,
+    "aiAssisted": true,
+    "generatedBy": [
+      "AI-assisted research, proofs, computation and drafting (manuscript section \"Use of AI\")",
+      "AI-assisted internal checking, dispositioned in REVIEW.md",
+      "Claude Code: publication packaging, release replay and release"
+    ],
+    "humanRole": "Publication authority only; no human research contribution inferred.",
+    "reviewStatus": "Internal AI-assisted review, not external peer review."
+  },
+  "assurance": {
+    "availability": {
+      "state": "passed",
+      "note": "The versioned research package and paper are publicly archived on GitHub and Zenodo. Provider asset parity was checked against frozen local files; availability does not establish correctness or peer review."
+    },
+    "internalReplay": {
+      "state": "passed",
+      "note": "Every check was replayed from a fresh copy before release (CPython 3.12.11, -B -O, one thread) and agreed with the recorded outputs: certified values exactly, simulated frequencies within 0.02. Three negative controls were rejected. The figures were not redrawn. GitHub CI on Linux runs the same checks."
+    },
+    "independentRerun": {
+      "state": "not-assessed",
+      "note": "No unaffiliated rerun has been established."
+    },
+    "independentReimplementation": {
+      "state": "not-assessed",
+      "note": "No unaffiliated reimplementation has been established."
+    },
+    "formalVerification": {
+      "state": "not-assessed",
+      "note": "No proof-assistant formalisation of these results."
+    },
+    "specialistReview": {
+      "state": "not-assessed",
+      "note": "AI-assisted internal review and AI-assisted audits are not external specialist review."
+    },
+    "editorialPeerReview": {
+      "state": "not-assessed",
+      "note": "No external editorial peer review."
+    },
+    "dataEnvironmentReproducibility": {
+      "state": "passed",
+      "note": "Python 3.12 with pinned mpmath, NumPy and Matplotlib versions. No external data. Local replay on macOS; CI on Linux. Not a locked container."
+    }
+  },
+  "relatedWorks": [
+    {
+      "citation": "David Aldous (1989). Probability Approximations via the Poisson Clumping Heuristic. Applied Mathematical Sciences, Springer New York.",
+      "url": "https://doi.org/10.1007/978-1-4757-6283-9"
+    },
+    {
+      "citation": "Azam Asanjarani, Yoni Nazarathy and Peter Taylor (2021). A survey of parameter and state estimation in queues. Queueing Systems 97(1-2):39–80.",
+      "url": "https://doi.org/10.1007/s11134-021-09688-w"
+    },
+    {
+      "citation": "Stef Baas, Sander Dijkstra, Aleida Braaksma, Plom van Rooij, Fieke J. Snijders, Lars Tiemessen and Richard J. Boucherie (2021). Real-time forecasting of COVID-19 bed occupancy in wards and Intensive Care Units. Health Care Management Science 24(2):402–419.",
+      "url": "https://doi.org/10.1007/s10729-021-09553-5"
+    },
+    {
+      "citation": "F. Baccelli, B. Kauffmann and D. Veitch (2009). Inverse problems in queueing theory and Internet probing. Queueing Systems 63(1-4):59–107.",
+      "url": "https://doi.org/10.1007/s11134-009-9150-9"
+    },
+    {
+      "citation": "Taposh Banerjee and Venugopal V. Veeravalli (2012). Data-Efficient Quickest Change Detection with On–Off Observation Control. Sequential Analysis 31(1):40–77.",
+      "url": "https://doi.org/10.1080/07474946.2012.651981"
+    },
+    {
+      "citation": "Mark Brown (1970). An M/G/∞ estimation problem. The Annals of Mathematical Statistics 41(2):651–654.",
+      "url": "https://doi.org/10.1214/aoms/1177697107"
+    },
+    {
+      "citation": "T. Tony Cai and Mark G. Low (2004). An adaptation theory for nonparametric confidence intervals. The Annals of Statistics 32(5):1805–1840.",
+      "url": "https://doi.org/10.1214/009053604000000049"
+    },
+    {
+      "citation": "Rui M. Castro (2014). Adaptive sensing performance lower bounds for sparse signal detection and support estimation. Bernoulli 20(4):2217–2246.",
+      "url": "https://doi.org/10.3150/13-bej555"
+    },
+    {
+      "citation": "Robert C. Dalang and Albert N. Shiryaev (2015). A quickest detection problem with an observation cost. The Annals of Applied Probability 25(3):1475–1512.",
+      "url": "https://doi.org/10.1214/14-aap1028"
+    },
+    {
+      "citation": "Laurent Decreusefond, Matthias Schulte and Christoph Thäle (2016). Functional Poisson approximation in Kantorovich–Rubinstein distance with applications to U-statistics and stochastic geometry. The Annals of Probability 44(3):2147–2197.",
+      "url": "https://doi.org/10.1214/15-aop1020"
+    },
+    {
+      "citation": "N.G. Duffield and W. Whitt (1997). Control and recovery from rare congestion events in a large multi-server system. Queueing Systems 26(1-2):69–104.",
+      "url": "https://doi.org/10.1023/a:1019168821588"
+    },
+    {
+      "citation": "Hannah Dyrssen and Erik Ekström (2018). Sequential testing of a Wiener process with costly observations. Sequential Analysis 37(1):47–58.",
+      "url": "https://doi.org/10.1080/07474946.2018.1427973"
+    },
+    {
+      "citation": "Dmitry Gavinsky, Shachar Lovett, Michael Saks and Srikanth Srinivasan (2015). A tail bound for read-k families of functions. Random Structures & Algorithms 47(1):99–108.",
+      "url": "https://doi.org/10.1002/rsa.20532"
+    },
+    {
+      "citation": "Joseph Glaz (1981). Clustering of events in a stochastic process. Journal of Applied Probability 18(1):268–275.",
+      "url": "https://doi.org/10.2307/3213188"
+    },
+    {
+      "citation": "Joseph Glaz, Joseph Naus and Sylvan Wallenstein (2001). Scan Statistics. Springer Series in Statistics, Springer New York.",
+      "url": "https://doi.org/10.1007/978-1-4757-3460-7"
+    },
+    {
+      "citation": "Alexander Goldenshluger (2016). Nonparametric estimation of the service time distribution in the M/G/∞ queue. Advances in Applied Probability 48(4):1117–1138.",
+      "url": "https://doi.org/10.1017/apr.2016.67"
+    },
+    {
+      "citation": "Alexander Goldenshluger and David T. Koops (2019). Nonparametric Estimation of Service Time Characteristics in Infinite-Server Queues with Nonstationary Poisson Input. Stochastic Systems 9(3):183–207.",
+      "url": "https://doi.org/10.1287/stsy.2018.0026"
+    },
+    {
+      "citation": "M. Grossglauser and D.N.C. Tse (1999). A framework for robust measurement-based admission control. IEEE/ACM Transactions on Networking 7(3):293–309.",
+      "url": "https://doi.org/10.1109/90.779194"
+    },
+    {
+      "citation": "Marc Hoffmann and Richard Nickl (2011). On adaptive inference and confidence bands. The Annals of Statistics 39(5):2383–2409.",
+      "url": "https://doi.org/10.1214/11-aos903"
+    },
+    {
+      "citation": "Günter Last and Mathew Penrose (2017). Lectures on the Poisson Process. Cambridge University Press.",
+      "url": "https://doi.org/10.1017/9781316104477"
+    },
+    {
+      "citation": "Ben M. Parker, Steven Gilmour, John Schormans and Hugo Maruri-Aguilar (2015). Optimal design of measurements on queueing systems. Queueing Systems 79(3-4):365–390.",
+      "url": "https://doi.org/10.1007/s11134-014-9421-y"
+    },
+    {
+      "citation": "James Pickands III (listed by Crossref as Picklands) and Robert A. Stine (1997). Estimation for an M/G/∞ queue with incomplete information. Biometrika 84(2):295–308.",
+      "url": "https://doi.org/10.1093/biomet/84.2.295"
+    },
+    {
+      "citation": "Nikki Sonenberg, Victoria Volodina, Peter G. Challenor and Jim Q. Smith (2024). Using infinite server queues with partial information for occupancy prediction. Journal of the Operational Research Society 75(2):262–277.",
+      "url": "https://doi.org/10.1080/01605682.2023.2189002"
+    }
+  ],
+  "operatingModel": {
+    "version": "1.0",
+    "workId": "ep-work:counts-certify-spare-capacity",
+    "attemptIds": [
+      "ep-attempt:counts-certify-spare-capacity-publication"
+    ],
+    "aims": [
+      "science"
+    ],
+    "artifactRoles": [
+      "research-output",
+      "communication"
+    ],
+    "lineageId": null,
+    "accelerationPrimitives": [
+      "adversarial-controls",
+      "assurance-vector",
+      "agent-readable-research-object"
+    ],
+    "decisionObject": {
+      "type": "other",
+      "description": "Decide whether a few well-timed counts can in principle support a promise of spare capacity, or whether any valid rule needs a record that grows with the arrival rate.",
+      "scope": "Stationary infinite-server population with Poisson arrivals, exact counts, immediate arrival reports, unknown stays and an outside, untested limit on visits of intermediate length; orders of cost, with certified synthetic examples."
+    },
+    "bottleneckTargeted": [
+      "assurance",
+      "publication"
+    ],
+    "semanticBridge": {
+      "state": "explicit",
+      "description": "The introduction explains the situation and the answer in words before the model; Section 3.2 derives the dividing line informally; Table 5 says what happens if each assumption fails; AI_INDEX.md maps each claim to its proof or check.",
+      "remainingRisks": [
+        "The limit on intermediate visits is an assumption that the procedure never tests.",
+        "The theorems give orders, not constants.",
+        "The proofs have been checked by AI-assisted reading only."
+      ]
+    },
+    "humanJudgmentGates": [
+      "Publication is authorised; scientific endorsement is not inferred.",
+      "External specialist review and independent reproduction remain open."
+    ],
+    "parentLinks": [],
+    "assuranceTarget": {
+      "dimensions": [
+        "specialistReview",
+        "independentRerun"
+      ],
+      "nextAction": "Have a specialist in applied probability check the lower bounds in Section 6, and rerun run_all.py.",
+      "claimCeiling": "Written proofs and replayed certified examples; internal verification is not external assurance."
+    },
+    "impactClaims": [
+      {
+        "id": "counts-certify-spare-capacity-no-impact",
+        "aim": "science",
+        "outcome": "An openly inspectable account of when few counts can certify spare capacity, with replayable certified examples.",
+        "setting": "AI-assisted research in applied probability",
+        "status": "NO_IMPACT_EVIDENCE",
+        "designClass": "none",
+        "comparator": "None registered.",
+        "estimand": "No research-speed or operating effect is estimated.",
+        "evidenceRefs": [],
+        "registeredDesignRef": null,
+        "independentAssessment": null
+      }
+    ]
+  }
+}
