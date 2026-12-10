@@ -22,7 +22,25 @@ How many people would do better on treatment than on control? The arms do not sa
 
 **Status.** AI-assisted research, internally checked, not peer reviewed and not formalised in a proof assistant. No priority claim is made.
 
-## The stroke trial in numbers
+## Summary for specialists
+
+Let $A$ and $B$ be a person's outcomes under the two treatments, with laws $\mu$ and $\nu$ fixed and the coupling free. Write $\Delta = B - A$, $F$ for right-continuous distribution functions and $Q$ for quantile functions.
+
+- **Attainment of the classical bound (Theorem 3.1).** Put $t = \sup_x \{F_B(x) - F_A(x-)\}$ and $m = 1 - t$. For arbitrary laws $\inf_\pi P(B \le A) = t$ (Makarov; Frank, Nelsen and Schweizer). It is attained if and only if the diffuse $A$-mass $c$ of the contact set $\{x : F_B(x) - F_A(x) = t\}$ is zero, equivalently $Q_A(u) < Q_B(t+u)$ for almost every $u$ in $(0, m)$.
+- **A published criterion (Corollary 4.1, Example 4.2).** The canonical coupling misses by exactly $c$. A smooth fat-Cantor example with $t = e^{-4}$ and $c = 1/4$ shows that the "only if" direction of Zhang–Richardson Theorem 21 fails; the conclusions of their Theorems 17 and 19 remain true.
+- **Size of gains at a fixed share (Theorems 5.2, 5.3, 5.5).** For feasible $p$ and $d > 0$, the largest $P(\Delta > d)$ subject to $P(A < B) = p$ is $p - K$, where $K$ is a supremum over finite lists of windows of length at most $d$. It is attained if and only if an explicit set $H$, built from two envelope functions, has no diffuse trimmed $A$-mass. Appendix B locates the unavoidable boundary masses otherwise.
+- **Ordered scales (Section 6).** A linear-time recursion gives $K$ with an optimal joint table and exact certificates; one-level minima add up to $K$ (Proposition 6.1). On a scale ending in death, the least share with opposite vital status is sharp (Proposition 6.3).
+- **Several thresholds (Proposition 6.2, Appendix D).** With $A$ uniform on $\{0, 0, 1\}$ and $B$ uniform on $\{1, 2, 3\}$, the conditions $P(\Delta > 0) = 1$ and $P(\Delta > 1) = 2/3$ hold together and force $P(\Delta > 2) = 0$, although each condition alone allows $1/3$. Appendix D decides attainability through a common split; an explicit formula for three or more thresholds is open.
+
+For the stroke counts the survival floor at share $p$ improving is
+
+$$O_{\min}(p) = \frac{2}{1924} + 2\Big[p - \frac{980}{1924}\Big]_+ .$$
+
+## Technical account
+
+The paper's results are general theorems about two distributions with a free pairing; the two trials below show what they say about reported best cases.
+
+### The stroke trial in numbers
 
 MISTIE II compared minimally invasive surgery with medical care after bleeding in the brain, and graded outcomes at 180 days on the modified Rankin Scale (mRS, from 0, no symptoms, to 6, death; lower is better). Huang and colleagues reported that between 10% and 73% of patients could have had a better mRS score with surgery. The paper reconstructs the analysed distributions from Table 3 of the trial report and the authors' public workbook (37 medical and 52 surgical patients; only one single deletion from the published medical counts reproduces all 16 workbook endpoints). Shares below are of the whole population. Fractions over 1,924 use the product $37 \times 52 = 1{,}924$ as an exact probability scale; it is not a number of patients.
 
@@ -42,7 +60,7 @@ The survival rule is simple: every percentage point of improvement claimed above
 
 **How precise is this?** Not very. With 37 and 52 patients, none of these plug-in figures carries a confidence guarantee, and no valid confidence bound near 44.39% is available from these data. The paper examines two valid procedures. A bound that uses the surgical arm alone (at least 14 deaths and at least 7 outcomes of mRS 5 among 54 randomised, with the 2 missing outcomes counted adversarially) gives an exact one-sided lower 95% limit of 6.25%. A distribution-free region for both arms, from twelve Bonferroni-adjusted Clopper–Pearson intervals, contains a pair of distributions for which the minimum is 0, so its lower bound is 0. Sharper valid procedures may exist.
 
-## The lung cancer trial in numbers
+### The lung cancer trial in numbers
 
 CheckMate 057 compared nivolumab with docetaxel in advanced lung cancer, with 292 and 290 patients randomised. The European Medicines Agency's assessment report (Tables 17 and 19) gives deaths before month 3: 59 of 292 on nivolumab and 44 of 290 on docetaxel, then 38 and 49 between months 3 and 6. Treating these landmark counts as the two arm distributions, and allowing every death time consistent with the few losses to follow-up:
 
@@ -50,20 +68,6 @@ CheckMate 057 compared nivolumab with docetaxel in advanced lung cancer, with 29
 - without the 94% condition the ceiling is 233/292 = 79.79%.
 
 The counts allow every gain to exceed any one shorter duration chosen in advance. Whether a short gain is worth having is a patient's judgement.
-
-## Summary for specialists
-
-Let $A$ and $B$ be a person's outcomes under the two treatments, with laws $\mu$ and $\nu$ fixed and the coupling free. Write $\Delta = B - A$, $F$ for right-continuous distribution functions and $Q$ for quantile functions.
-
-- **Attainment of the classical bound (Theorem 3.1).** Put $t = \sup_x \{F_B(x) - F_A(x-)\}$ and $m = 1 - t$. For arbitrary laws $\inf_\pi P(B \le A) = t$ (Makarov; Frank, Nelsen and Schweizer). It is attained if and only if the diffuse $A$-mass $c$ of the contact set $\{x : F_B(x) - F_A(x) = t\}$ is zero, equivalently $Q_A(u) < Q_B(t+u)$ for almost every $u$ in $(0, m)$.
-- **A published criterion (Corollary 4.1, Example 4.2).** The canonical coupling misses by exactly $c$. A smooth fat-Cantor example with $t = e^{-4}$ and $c = 1/4$ shows that the "only if" direction of Zhang–Richardson Theorem 21 fails; the conclusions of their Theorems 17 and 19 remain true.
-- **Size of gains at a fixed share (Theorems 5.2, 5.3, 5.5).** For feasible $p$ and $d > 0$, the largest $P(\Delta > d)$ subject to $P(A < B) = p$ is $p - K$, where $K$ is a supremum over finite lists of windows of length at most $d$. It is attained if and only if an explicit set $H$, built from two envelope functions, has no diffuse trimmed $A$-mass. Appendix B locates the unavoidable boundary masses otherwise.
-- **Ordered scales (Section 6).** A linear-time recursion gives $K$ with an optimal joint table and exact certificates; one-level minima add up to $K$ (Proposition 6.1). On a scale ending in death, the least share with opposite vital status is sharp (Proposition 6.3).
-- **Several thresholds (Proposition 6.2, Appendix D).** With $A$ uniform on $\{0, 0, 1\}$ and $B$ uniform on $\{1, 2, 3\}$, the conditions $P(\Delta > 0) = 1$ and $P(\Delta > 1) = 2/3$ hold together and force $P(\Delta > 2) = 0$, although each condition alone allows $1/3$. Appendix D decides attainability through a common split; an explicit formula for three or more thresholds is open.
-
-For the stroke counts the survival floor at share $p$ improving is
-
-$$O_{\min}(p) = \frac{2}{1924} + 2\Big[p - \frac{980}{1924}\Big]_+ .$$
 
 ## Evidence, assurance and limitations
 
