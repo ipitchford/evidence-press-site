@@ -2693,6 +2693,9 @@ palette['storage-fleet-standing-loss'] = fleetStandingLossArt.colors;
 const queueTwoMomentsArt = require('./queue-two-moments-art');
 art['worst-case-queueing-delay-two-moments'] = queueTwoMomentsArt.draw;
 palette['worst-case-queueing-delay-two-moments'] = queueTwoMomentsArt.colors;
+const actuatorLagArt = require('./actuator-lag-art');
+art['price-of-actuator-lag-collision-avoidance'] = actuatorLagArt.draw;
+palette['price-of-actuator-lag-collision-avoidance'] = actuatorLagArt.colors;
 const spareCapacityCountsArt = require('./spare-capacity-counts-art');
 art['counts-certify-spare-capacity'] = spareCapacityCountsArt.draw;
 palette['counts-certify-spare-capacity'] = spareCapacityCountsArt.colors;
@@ -2830,6 +2833,7 @@ for (const [slug, fn] of Object.entries(art)) {
   if (slug === 'two-store-hindsight-capacity') svg = withDescription(svg, twoStoreHindsightArt.description);
   if (slug === 'storage-fleet-standing-loss') svg = withDescription(svg, fleetStandingLossArt.description);
   if (slug === 'worst-case-queueing-delay-two-moments') svg = withDescription(svg, queueTwoMomentsArt.description);
+  if (slug === 'price-of-actuator-lag-collision-avoidance') svg = withDescription(svg, actuatorLagArt.description);
   if (slug === 'counts-certify-spare-capacity') svg = withDescription(svg, spareCapacityCountsArt.description);
   if (slug === 'lorentzian-graviton-finite-energy-consistency') svg = withDescription(svg, lorentzianSumRuleArt.description);
   if (slug === 'flux-cubic-discriminant-de-sitter') svg = withDescription(svg, fluxCubicArt.description);
