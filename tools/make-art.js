@@ -2696,6 +2696,9 @@ palette['worst-case-queueing-delay-two-moments'] = queueTwoMomentsArt.colors;
 const letterCountsArt = require('./letter-counts-art');
 art['when-letter-counts-decide-the-spectrum'] = letterCountsArt.draw;
 palette['when-letter-counts-decide-the-spectrum'] = letterCountsArt.colors;
+const twoSubstitutionsArt = require('./two-substitutions-art');
+art['two-substitutions-refute-s-adic-pisot-conjectures'] = twoSubstitutionsArt.draw;
+palette['two-substitutions-refute-s-adic-pisot-conjectures'] = twoSubstitutionsArt.colors;
 const actuatorLagArt = require('./actuator-lag-art');
 art['price-of-actuator-lag-collision-avoidance'] = actuatorLagArt.draw;
 palette['price-of-actuator-lag-collision-avoidance'] = actuatorLagArt.colors;
@@ -2837,6 +2840,7 @@ for (const [slug, fn] of Object.entries(art)) {
   if (slug === 'storage-fleet-standing-loss') svg = withDescription(svg, fleetStandingLossArt.description);
   if (slug === 'worst-case-queueing-delay-two-moments') svg = withDescription(svg, queueTwoMomentsArt.description);
   if (slug === 'when-letter-counts-decide-the-spectrum') svg = withDescription(svg, letterCountsArt.description);
+  if (slug === 'two-substitutions-refute-s-adic-pisot-conjectures') svg = withDescription(svg, twoSubstitutionsArt.description);
   if (slug === 'price-of-actuator-lag-collision-avoidance') svg = withDescription(svg, actuatorLagArt.description);
   if (slug === 'counts-certify-spare-capacity') svg = withDescription(svg, spareCapacityCountsArt.description);
   if (slug === 'lorentzian-graviton-finite-energy-consistency') svg = withDescription(svg, lorentzianSumRuleArt.description);

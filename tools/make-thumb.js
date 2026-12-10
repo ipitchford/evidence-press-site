@@ -162,6 +162,12 @@ const SPECS = {
     sub: 'Letter counts are enough for typical sequences of replacement rules, but not for all. Two published versions of a conjecture fail.',
     tag: 'UNREFEREED CANDIDATE', hero: require('./letter-counts-art').thumbnailHero()
   },
+  'two-substitutions-refute-s-adic-pisot-conjectures': {
+    palette: 'auto', kicker: ['RESEARCH RELEASE · 10 DECEMBER 2026', 'SYMBOLIC DYNAMICS · PISOT CONJECTURES'],
+    head: ['Two fixed rules', '<em>break two tiling</em>', '<em>conjectures</em>'], headSize: 50,
+    sub: 'Two substitutions on three letters meet every stated condition, yet one piece of their fractal is far too large to tile.',
+    tag: 'UNREFEREED CANDIDATE', hero: require('./two-substitutions-art').thumbnailHero()
+  },
   'price-of-actuator-lag-collision-avoidance': {
     palette: 'auto', kicker: ['RESEARCH RELEASE · 10 DECEMBER 2026', 'ROBOT SAFETY · ACTUATOR LAG'],
     head: ['Why more force is a poor', '<em>cure for a slow actuator</em>'], headSize: 50,
