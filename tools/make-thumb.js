@@ -156,6 +156,12 @@ const SPECS = {
     sub: 'A few well-timed records can be enough only if some tolerated risk is left after allowing for visits that cheap checks miss.',
     tag: 'UNREFEREED CANDIDATE', hero: require('./spare-capacity-counts-art').thumbnailHero()
   },
+  'when-letter-counts-decide-the-spectrum': {
+    palette: 'auto', kicker: ['RESEARCH RELEASE · 10 DECEMBER 2026', 'SYMBOLIC DYNAMICS · PISOT CONJECTURES'],
+    head: ['When does counting', 'letters <em>reveal a</em>', '<em>hidden rotation?</em>'], headSize: 50,
+    sub: 'Letter counts are enough for typical sequences of replacement rules, but not for all. Two published versions of a conjecture fail.',
+    tag: 'UNREFEREED CANDIDATE', hero: require('./letter-counts-art').thumbnailHero()
+  },
   'price-of-actuator-lag-collision-avoidance': {
     palette: 'auto', kicker: ['RESEARCH RELEASE · 10 DECEMBER 2026', 'ROBOT SAFETY · ACTUATOR LAG'],
     head: ['Why more force is a poor', '<em>cure for a slow actuator</em>'], headSize: 50,
