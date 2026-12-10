@@ -174,6 +174,12 @@ const SPECS = {
     sub: 'Two substitutions on three letters meet every stated condition, yet one piece of their fractal is far too large to tile.',
     tag: 'UNREFEREED CANDIDATE', hero: require('./two-substitutions-art').thumbnailHero()
   },
+  'waiting-for-a-compatible-kidney': {
+    palette: 'auto', kicker: ['RESEARCH RELEASE · 10 DECEMBER 2026', 'KIDNEY EXCHANGE · MEAN WAIT VS DEADLINE'],
+    head: ['Shorter average wait,', '<em>more patients still waiting?</em>'], headSize: 50,
+    sub: 'In a model of kidney exchange, chains can beat unpaired exchange on the mean wait yet leave more hard-to-match patients waiting at a later deadline.',
+    tag: 'UNREFEREED CANDIDATE', hero: require('./kidney-exchange-art').thumbnailHero()
+  },
   'price-of-actuator-lag-collision-avoidance': {
     palette: 'auto', kicker: ['RESEARCH RELEASE · 10 DECEMBER 2026', 'ROBOT SAFETY · ACTUATOR LAG'],
     head: ['Why more force is a poor', '<em>cure for a slow actuator</em>'], headSize: 50,
