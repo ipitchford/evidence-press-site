@@ -156,6 +156,12 @@ const SPECS = {
     sub: 'A few well-timed records can be enough only if some tolerated risk is left after allowing for visits that cheap checks miss.',
     tag: 'UNREFEREED CANDIDATE', hero: require('./spare-capacity-counts-art').thumbnailHero()
   },
+  'price-of-actuator-lag-collision-avoidance': {
+    palette: 'auto', kicker: ['RESEARCH RELEASE · 10 DECEMBER 2026', 'ROBOT SAFETY · ACTUATOR LAG'],
+    head: ['Why more force is a poor', '<em>cure for a slow actuator</em>'], headSize: 50,
+    sub: 'In one model of a robot approaching a wall, each delay stage changes how fast the force limit must grow. Braking earlier is far cheaper.',
+    tag: 'UNREFEREED CANDIDATE', hero: require('./actuator-lag-art').thumbnailHero()
+  },
   'worst-case-queueing-delay-two-moments': {
     palette: 'auto', kicker: ['RESEARCH RELEASE · 9 DECEMBER 2026', 'QUEUEING · WORST-CASE MEAN WAIT'],
     head: ['How long can a queue wait', '<em>if you know two numbers?</em>'], headSize: 50,
