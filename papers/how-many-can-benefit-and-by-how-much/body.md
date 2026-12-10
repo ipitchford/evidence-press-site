@@ -26,15 +26,15 @@ How many people would do better on treatment than on control? The arms do not sa
 
 MISTIE II compared minimally invasive surgery with medical care after bleeding in the brain, and graded outcomes at 180 days on the modified Rankin Scale (mRS, from 0, no symptoms, to 6, death; lower is better). Huang and colleagues reported that between 10% and 73% of patients could have had a better mRS score with surgery. The paper reconstructs the analysed distributions from Table 3 of the trial report and the authors' public workbook (37 medical and 52 surgical patients; only one single deletion from the published medical counts reproduces all 16 workbook endpoints). Shares below are of the whole population. Fractions over 1,924 use the product $37 \times 52 = 1{,}924$ as an exact probability scale; it is not a number of patients.
 
-| Statement (reconstructed pooled distributions) | Share | Exact value |
-|---|---|---|
-| Largest share improving (the published endpoint) | 73.08% | 38/52 = 1,406/1,924 |
-| Death rate, surgery | 26.92% | 14/52 = 518/1,924 |
-| Death rate, medical care | 27.03% | 10/37 = 520/1,924 |
-| Improving beyond which survival must diverge | 50.94% | 980/1,924 |
-| Opposite survival outcomes, at least, at 73.08% | 44.39% | 854/1,924 |
-| Improving by one mRS level only, at least, at 73.08% | 41.27% | 794/1,924 |
-| Improving by two or more mRS levels, at most, at 73.08% | 31.81% | 612/1,924 |
+On the reconstructed pooled distributions:
+
+- Largest share improving (the published endpoint): **73.08%** (38/52 = 1,406/1,924).
+- Death rate, surgery: **26.92%** (14/52 = 518/1,924).
+- Death rate, medical care: **27.03%** (10/37 = 520/1,924).
+- Improving beyond which survival must diverge: **50.94%** (980/1,924).
+- Opposite survival outcomes, at least, at 73.08%: **44.39%** (854/1,924).
+- Improving by one mRS level only, at least, at 73.08%: **41.27%** (794/1,924).
+- Improving by two or more mRS levels, at most, at 73.08%: **31.81%** (612/1,924).
 
 The survival rule is simple: every percentage point of improvement claimed above 50.94% requires two more percentage points of the population to be alive under one treatment and dead under the other. At 70% improving the minimum is 38.23%. At the endpoint at least 426/1,924 would die only on surgery and at least 428/1,924 only on medical care.
 
