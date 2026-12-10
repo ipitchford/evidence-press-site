@@ -3227,6 +3227,14 @@
         "worst-case-queueing-delay-two-moments"
       ],
       "sharedBoundary": "Written proofs for the single-server first-come-first-served queue with constant service (small service variance where stated), checked by exact rational computation; the fixed-variance worst case is bracketed at one benchmark point, not solved; at load 2/3 only the O(v^(5/2)) remainder is proved; this supplies no external assurance, acceleration or impact evidence."
+    },
+    {
+      "id": "counts-certify-spare-capacity",
+      "name": "Cost of certifying occupancy from counts in an infinite-server population: spaced counts combined with arrival-triggered probes, two-sided overload-risk estimates, lower bounds by comparing a quiet and an unsafe system with nearly equal records, and interval-arithmetic certification of finite examples",
+      "members": [
+        "counts-certify-spare-capacity"
+      ],
+      "sharedBoundary": "Written proofs for stationary Poisson arrivals, exact counts and an outside limit on intermediate visits that is never tested; orders of cost, not constants; synthetic examples only; this supplies no external assurance, acceleration or impact evidence."
     }
   ],
   "lineages": [
@@ -5511,6 +5519,11 @@
       "adversarial-controls",
       "assurance-vector",
       "agent-readable-research-object"
+    ],
+    "counts-certify-spare-capacity": [
+      "adversarial-controls",
+      "assurance-vector",
+      "agent-readable-research-object"
     ]
   },
   "updatePolicy": {
@@ -6911,6 +6924,10 @@
     {
       "date": "2026-12-09",
       "summary": "Registered the worst-case queueing-delay two-moment release as a singleton method cluster."
+    },
+    {
+      "date": "2026-12-10",
+      "summary": "Registered the spare-capacity counting release as a singleton method cluster."
     }
   ]
 }
