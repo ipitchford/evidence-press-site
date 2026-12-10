@@ -1,0 +1,267 @@
+{
+  "slug": "how-many-can-benefit-and-by-how-much",
+  "title": "How many can benefit, and by how much? Sharp joint bounds from two trial arms",
+  "subtitle": "When the classical bound on the share who benefit is reached, how large the gains can be at a fixed share, and what a 73% best case requires in a stroke trial",
+  "shortTitle": "What does a best-case 'up to 73% benefit' really require?",
+  "oneLine": "A trial cannot say which treated outcome goes with which control outcome, so the share who benefit is only bounded; any population that reaches a reported best case must also meet exact conditions on the size of gains and on survival, which in a reconstructed stroke trial means at least 44% of everyone alive under one treatment and dead under the other",
+  "abstract": "A randomised trial reports how outcomes are spread in each arm, but not which treated outcome belongs with which control outcome for the same person, so the share of people who would do better on treatment is only bounded. This release asks what else must be true in any population that reaches such a bound. For arbitrary distributions, the classical bound on the share who benefit is reached exactly when one distribution has no continuous mass on an explicit contact set; a smooth counterexample shows that one direction of a published criterion (Zhang and Richardson, Theorem 21) fails. At a fixed share who benefit, an exact formula gives the largest share who can gain more than a chosen amount, with a test of whether any population reaches it; on ordered scales this is a linear-time calculation with exact certificates, and a three-point example shows that several thresholds cannot be handled pair by pair. On reconstructed MISTIE II stroke distributions (37 and 52 patients), every point of improvement claimed above 50.94% requires two more points of the population with opposite survival outcomes; at the published 73.08% endpoint at least 44.39% (854/1,924), although the death rates differ by about 0.1 points. Pairing within severity strata gives at most 64.17% and at least 27.20% (22.75% to 27.20%). The valid confidence procedures examined give 6.25% and 0, so the plug-in values carry no confidence guarantee. In CheckMate 057, if 94% lived longer on nivolumab, at most 68.44% lived more than three months longer. All clinical figures concern hypothetical pairings of published arm-level distributions, not observed effects on any patient. AI-assisted, internally checked, unrefereed candidate; not formalised.",
+  "datePublished": "2026-12-10",
+  "version": "0.1.0-candidate",
+  "authors": [
+    "Anonymous"
+  ],
+  "status": "unrefereed-candidate",
+  "math": true,
+  "keywords": [
+    "fraction who benefit",
+    "partial identification",
+    "Makarov bounds",
+    "couplings with fixed marginals",
+    "distribution of treatment effects",
+    "ordinal outcomes",
+    "modified Rankin Scale",
+    "randomised trials",
+    "optimal transport",
+    "exact certificates"
+  ],
+  "repoUrl": "https://github.com/ipitchford/how-many-can-benefit-and-by-how-much",
+  "releaseUrl": "https://github.com/ipitchford/how-many-can-benefit-and-by-how-much/releases/tag/v0.1.0-candidate",
+  "pdfUrl": "https://github.com/ipitchford/how-many-can-benefit-and-by-how-much/releases/download/v0.1.0-candidate/how-many-can-benefit-and-by-how-much-0.1.0-candidate.pdf",
+  "doi": "10.5281/zenodo.25068951",
+  "conceptDoi": "10.5281/zenodo.25068950",
+  "zenodoUrl": "https://zenodo.org/records/25068951",
+  "citeText": "Anonymous (2026). How many can benefit, and by how much? Sharp joint bounds from two trial arms. Version 0.1.0-candidate. Evidence Press. https://doi.org/10.5281/zenodo.25068951",
+  "evidence": "A 29-page paper with a plain-language opening example, written proofs, a notation table, a guide for trial readers and an AI-use statement, with an offline calculator for ordered outcomes. The programs check the theorems on finite cases in exact rational arithmetic and recompute every clinical number with exact certificates; they do not prove the general theorems. The release replay (CPython 3.12.11, one thread) passed with output identical to the recorded output, and two deliberately altered copies were refused. GitHub CI repeats the run and both controls on Linux.",
+  "statusDetail": "Unrefereed AI-assisted research on sharp bounds for the share who benefit from treatment and the size of their gains, with written proofs. Internal checking was AI-assisted: two structured multi-role reviews of the earlier reports, a verification review and two rounds of proof audits by a second AI system, with every objection dispositioned in REVIEW.md. These are AI-assisted checks, not human peer review. The proofs have not been formalised; external specialist review and independent reproduction have not been established. The clinical figures describe hypothetical pairings, not patients.",
+  "pageStructureVersion": "2.0",
+  "pageStructureVariant": "canonical-theorem",
+  "pageStructureWaivers": [],
+  "recordMaturity": "current",
+  "grandfatheredAtSchemaVersion": null,
+  "metadataProvenance": "Prepared from the final manuscript (29 pages, with the release DOI), its programs and recorded outputs, the claim-to-output binding and the frozen release archive. The versioned GitHub and Zenodo research archives were checked against the frozen release assets on 10 December 2026.",
+  "keyResults": [
+    "Theorem 3.1 (proof): for arbitrary laws the classical lower bound t on P(B <= A) is attained if and only if the diffuse mass of A on the contact set is zero, equivalently Q_A(u) < Q_B(t+u) for almost every u in (0, 1 - t).",
+    "Corollary 4.1 and Example 4.2 (proof): a smooth fat-Cantor example (t = e^-4, contact mass 1/4) shows that the \"only if\" direction of Zhang and Richardson, Theorem 21, fails; the conclusions of their Theorems 17 and 19 remain true.",
+    "Theorems 5.2, 5.3 and 5.5 (proof): at a fixed share p who benefit, the largest share gaining more than d is p - K, with K a supremum over lists of short windows, for arbitrary laws; an explicit test decides attainment.",
+    "Section 6 (proof): on ordered scales, a linear-time recursion with exact certificates; Proposition 6.2 shows that three thresholds are not determined by pairs of thresholds; Proposition 6.3 gives the sharp death overlap.",
+    "Section 7 (exact computation on reconstructed MISTIE II distributions, hypothetical pairings): at the 73.08% endpoint at least 44.39% (854/1,924) have opposite survival outcomes, and above 50.94% each further point improving adds two points; within severity strata at most 64.17% improve, with at least 27.20% (22.75% to 27.20%); valid confidence procedures give 6.25% and 0.",
+    "Section 8 (exact computation on CheckMate 057 landmark counts): if 94% lived longer on nivolumab, at most 68.44% of everyone lived more than three months longer."
+  ],
+  "provenance": {
+    "aiGenerated": true,
+    "aiAssisted": true,
+    "generatedBy": [
+      "AI-assisted research, proofs, computation and drafting (manuscript Appendix F, \"AI use\")",
+      "AI-assisted internal checking: two structured multi-role reviews of the earlier reports, a verification review and two rounds of proof audits by a second AI system, dispositioned in REVIEW.md",
+      "AI-assisted publication packaging, release replay and release"
+    ],
+    "humanRole": "Publication authority only; no human research contribution inferred.",
+    "reviewStatus": "Internal AI-assisted review, not external peer review."
+  },
+  "assurance": {
+    "availability": {
+      "state": "passed",
+      "note": "The versioned research package and paper are publicly archived on GitHub and Zenodo. Provider asset parity was checked against frozen local files; availability does not establish correctness or peer review."
+    },
+    "internalReplay": {
+      "state": "passed",
+      "note": "The full check suite was replayed from a fresh copy before release (CPython 3.12.11, one thread) and its output equalled the recorded output; two altered copies were refused. The programs check finite cases and clinical numbers exactly and do not prove the general theorems. GitHub CI repeats them on Linux."
+    },
+    "independentRerun": {
+      "state": "not-assessed",
+      "note": "No unaffiliated rerun has been established."
+    },
+    "independentReimplementation": {
+      "state": "not-assessed",
+      "note": "No unaffiliated reimplementation has been established."
+    },
+    "formalVerification": {
+      "state": "not-assessed",
+      "note": "No proof-assistant formalisation of these results."
+    },
+    "specialistReview": {
+      "state": "not-assessed",
+      "note": "AI-assisted internal review and AI-assisted audits are not external specialist review."
+    },
+    "editorialPeerReview": {
+      "state": "not-assessed",
+      "note": "No external editorial peer review."
+    },
+    "dataEnvironmentReproducibility": {
+      "state": "passed",
+      "note": "Python 3.10 or later with NumPy 2.3.5, SciPy 1.17.0 and Matplotlib 3.10.8, and Node.js 18 or later for the calculator test. Clinical inputs are transcribed counts; the authors' workbook is cited, not redistributed. Local replay used CPython 3.12.11 on macOS; CI runs on Linux with CPython 3.12. Not a locked container."
+    }
+  },
+  "relatedWorks": [
+    {
+      "citation": "H. Borghaei, L. Paz-Ares, L. Horn, D. R. Spigel, M. Steins, N. E. Ready, et al. Nivolumab versus docetaxel in advanced nonsquamous non–small-cell lung cancer. New England Journal of Medicine 373(17):1627–1639, 2015.",
+      "url": "https://doi.org/10.1056/NEJMoa1507643"
+    },
+    {
+      "citation": "N. Chaisinanunkul, O. Adeoye, R. J. Lewis, J. C. Grotta, J. Broderick, T. G. Jovin, et al. Adopting a patient-centered approach to primary outcome analysis of acute stroke trials using a utility-weighted modified Rankin Scale. Stroke 46(8):2238–2243, 2015.",
+      "url": "https://doi.org/10.1161/STROKEAHA.114.008547"
+    },
+    {
+      "citation": "P. Chaudhary and K. Khandelwal. Sums of two dependent uniform random variables: a characterization by joint tail bounds. arXiv:2610.24197, 2026.",
+      "url": "https://arxiv.org/abs/2610.24197"
+    },
+    {
+      "citation": "C. J. Clopper and E. S. Pearson. The use of confidence or fiducial limits illustrated in the case of the binomial. Biometrika 26(4):404–413, 1934.",
+      "url": "https://doi.org/10.1093/biomet/26.4.404"
+    },
+    {
+      "citation": "B. Côté and R. Wang. Probability of worthwhile effect of monotone-response treatments. arXiv:2607.14414v1, 2026.",
+      "url": "https://arxiv.org/abs/2607.14414v1"
+    },
+    {
+      "citation": "European Medicines Agency. Opdivo: assessment report (variation), EMA/246304/2016, 2016. Tables 17 and 19.",
+      "url": "https://www.ema.europa.eu/en/documents/variation-report/opdivo-h-c-003985-ii-0002-epar-scientific-discussion-variation_en.pdf"
+    },
+    {
+      "citation": "S. Firpo and G. Ridder. Partial identification of the treatment effect distribution and its functionals. Journal of Econometrics 213(1):210–234, 2019.",
+      "url": "https://doi.org/10.1016/j.jeconom.2019.04.012"
+    },
+    {
+      "citation": "M. J. Frank, R. B. Nelsen and B. Schweizer. Best-possible bounds for the distribution of a sum — a problem of Kolmogorov. Probability Theory and Related Fields 74(2):199–211, 1987.",
+      "url": "https://doi.org/10.1007/BF00569989"
+    },
+    {
+      "citation": "D. F. Hanley, R. E. Thompson, J. Muschelli, M. Rosenblum, N. McBee, K. Lane, et al. Safety and efficacy of minimally invasive surgery plus alteplase in intracerebral haemorrhage evacuation (MISTIE): a randomised, controlled, open-label, phase 2 trial. The Lancet Neurology 15(12):1228–1237, 2016.",
+      "url": "https://doi.org/10.1016/S1474-4422(16)30234-4"
+    },
+    {
+      "citation": "W. Hoeffding. Probability inequalities for sums of bounded random variables. Journal of the American Statistical Association 58(301):13–30, 1963.",
+      "url": "https://doi.org/10.1080/01621459.1963.10500830"
+    },
+    {
+      "citation": "E. J. Huang, E. X. Fang, D. F. Hanley and M. Rosenblum. Inequality in treatment benefits: can we determine if a new treatment benefits the many or the few? Biostatistics 18(2):308–324, 2017.",
+      "url": "https://doi.org/10.1093/biostatistics/kxw049"
+    },
+    {
+      "citation": "E. J. Huang, E. X. Fang, D. F. Hanley and M. Rosenblum. Constructing a confidence interval for the fraction who benefit from treatment, using randomized trial data. Biometrics 75(4):1228–1239, 2019.",
+      "url": "https://doi.org/10.1111/biom.13101"
+    },
+    {
+      "citation": "F. Irie, K. Matsumoto, R. Matsuo, Y. Wakisaka, T. Ago, T. Kitazono, et al. Utility-weighted modified Rankin scale scores in patients with ischemic stroke: a multicenter observational study. Quality of Life Research 35(2):26, 2026.",
+      "url": "https://doi.org/10.1007/s11136-025-04114-7"
+    },
+    {
+      "citation": "A. Q. Jaffe and D. Raban. Coupling theory, optimal transport, and Strassen's theorem for eventual domination. arXiv:2509.21616v3, 2026.",
+      "url": "https://arxiv.org/abs/2509.21616"
+    },
+    {
+      "citation": "J. H. Kim. Identifying the distribution of treatment effects under support restrictions. arXiv:1410.5885v1, 2014. Corollary 1 and Appendix A.",
+      "url": "https://arxiv.org/abs/1410.5885"
+    },
+    {
+      "citation": "P. L. Logunov. On estimates of the probability of domination with fixed marginal distributions. Journal of Soviet Mathematics 59(4):952–954, 1992.",
+      "url": "https://doi.org/10.1007/BF01099124"
+    },
+    {
+      "citation": "J. Lu, P. Ding and T. Dasgupta. Treatment effects on ordinal outcomes: causal estimands and sharp bounds. Journal of Educational and Behavioral Statistics 43(5):540–567, 2018.",
+      "url": "https://doi.org/10.3102/1076998618776435"
+    },
+    {
+      "citation": "G. D. Makarov. Estimates for the distribution function of a sum of two random variables when the marginal distributions are fixed. Theory of Probability and Its Applications 26(4):803–806, 1982.",
+      "url": "https://doi.org/10.1137/1126086"
+    },
+    {
+      "citation": "T. Mroz, J. Fernández Sánchez, S. Fuchs and W. Trutschnig. On distributions with fixed marginals maximizing the joint or the prior default probability, estimation, and related results. Journal of Statistical Planning and Inference 223:33–52, 2023.",
+      "url": "https://doi.org/10.1016/j.jspi.2022.07.005"
+    },
+    {
+      "citation": "J. Mullahy. Individual results may vary: inequality-probability bounds for some health-outcome treatment effects. Journal of Health Economics 61:151–162, 2018.",
+      "url": "https://doi.org/10.1016/j.jhealeco.2018.06.011"
+    },
+    {
+      "citation": "J. L. Saver, J. Gornbein, J. Grotta, D. Liebeskind, H. Lutsep, L. Schwamm, et al. Number needed to treat to benefit and to harm for intravenous tissue plasminogen activator therapy in the 3- to 4.5-hour window: joint outcome table analysis of the ECASS 3 trial. Stroke 40(7):2433–2437, 2009.",
+      "url": "https://doi.org/10.1161/STROKEAHA.108.543561"
+    },
+    {
+      "citation": "G. Silvestri, R. Pritchard and H. G. Welch. Preferences for chemotherapy in patients with advanced non-small cell lung cancer: descriptive study based on scripted interviews. BMJ 317(7161):771–775, 1998.",
+      "url": "https://doi.org/10.1136/bmj.317.7161.771"
+    },
+    {
+      "citation": "X. Wang, T. J. Moullaali, Q. Li, E. Berge, T. G. Robinson, R. Lindley, et al. Utility-weighted modified Rankin Scale scores for the assessment of stroke outcome: pooled analysis of 20 000+ patients. Stroke 51(8):2411–2417, 2020.",
+      "url": "https://doi.org/10.1161/STROKEAHA.119.028523"
+    },
+    {
+      "citation": "E. J. Huang. fraction-who-benefit, analysis repository, file MISTIEanalysis/BoundPlotsForPaper.xlsx at commit 91ae5f4.",
+      "url": "https://github.com/emhuang1/fraction-who-benefit/blob/91ae5f413568c7a75110d4ead4f397d38566a7ea/MISTIEanalysis/BoundPlotsForPaper.xlsx"
+    },
+    {
+      "citation": "Z. Zhang and T. S. Richardson. Bounds on the distribution of a sum of two random variables: revisiting a problem of Kolmogorov with application to individual treatment effects. arXiv:2405.08806v2, 2025.",
+      "url": "https://arxiv.org/abs/2405.08806v2"
+    },
+    {
+      "citation": "Z. Zhang. Bounds and Prediction Intervals for Individual Treatment Effects. PhD dissertation, University of Washington, 2025.",
+      "url": "http://hdl.handle.net/1773/53782"
+    }
+  ],
+  "operatingModel": {
+    "version": "1.0",
+    "workId": "ep-work:how-many-can-benefit-and-by-how-much",
+    "attemptIds": [
+      "ep-attempt:how-many-can-benefit-and-by-how-much-publication"
+    ],
+    "aims": [
+      "science"
+    ],
+    "artifactRoles": [
+      "research-output",
+      "communication"
+    ],
+    "lineageId": null,
+    "accelerationPrimitives": [
+      "adversarial-controls",
+      "assurance-vector",
+      "agent-readable-research-object"
+    ],
+    "decisionObject": {
+      "type": "other",
+      "description": "Decide what a reported best-case share of patients who benefit also requires, for the size of gains and for survival, before it is quoted.",
+      "scope": "Two fixed marginal distributions with a free coupling; clinical examples are hypothetical pairings of reconstructed published distributions; no individual effects are estimated and no clinical recommendation follows."
+    },
+    "bottleneckTargeted": [
+      "assurance",
+      "publication"
+    ],
+    "semanticBridge": {
+      "state": "explicit",
+      "description": "The paper opens with a three-outcome example before any notation; Section 9 is a guide for trial readers with a worked sentence; AI_INDEX.md maps each claim to its proof or check.",
+      "remainingRisks": [
+        "The proofs have been checked by AI-assisted reading only.",
+        "The stroke inputs are reconstructed from aggregates and a public workbook.",
+        "No valid confidence bound near the plug-in values is available from these data."
+      ]
+    },
+    "humanJudgmentGates": [
+      "Publication is authorised; scientific endorsement is not inferred.",
+      "External specialist review and independent reproduction remain open."
+    ],
+    "parentLinks": [],
+    "assuranceTarget": {
+      "dimensions": [
+        "specialistReview",
+        "independentRerun"
+      ],
+      "nextAction": "Have a specialist in partial identification check the proofs of Theorems 3.1, 5.2 and 5.3, and rerun code/run_all.py.",
+      "claimCeiling": "Written proofs and exact finite checks; internal verification is not external assurance."
+    },
+    "impactClaims": [
+      {
+        "id": "how-many-can-benefit-and-by-how-much-no-impact",
+        "aim": "science",
+        "outcome": "An openly inspectable account of what a reported best-case share who benefit requires, with exact formulas, certificates and an offline calculator.",
+        "setting": "AI-assisted research in statistics for randomised trials",
+        "status": "NO_IMPACT_EVIDENCE",
+        "designClass": "none",
+        "comparator": "None registered.",
+        "estimand": "No research-speed or clinical-impact effect is estimated.",
+        "evidenceRefs": [],
+        "registeredDesignRef": null,
+        "independentAssessment": null
+      }
+    ]
+  }
+}

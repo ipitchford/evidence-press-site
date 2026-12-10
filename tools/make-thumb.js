@@ -156,6 +156,12 @@ const SPECS = {
     sub: 'A few well-timed records can be enough only if some tolerated risk is left after allowing for visits that cheap checks miss.',
     tag: 'UNREFEREED CANDIDATE', hero: require('./spare-capacity-counts-art').thumbnailHero()
   },
+  'how-many-can-benefit-and-by-how-much': {
+    palette: 'auto', kicker: ['RESEARCH RELEASE · 10 DECEMBER 2026', 'TRIAL STATISTICS · WHO BENEFITS'],
+    head: ['What does a best-case', '<em>“up to 73% benefit”</em>', '<em>really require?</em>'], headSize: 50,
+    sub: 'Any population that reaches a reported best case must meet exact conditions on the size of gains and on survival. The pairings are hypothetical.',
+    tag: 'UNREFEREED CANDIDATE', hero: require('./benefit-art').thumbnailHero()
+  },
   'when-letter-counts-decide-the-spectrum': {
     palette: 'auto', kicker: ['RESEARCH RELEASE · 10 DECEMBER 2026', 'SYMBOLIC DYNAMICS · PISOT CONJECTURES'],
     head: ['When does counting', 'letters <em>reveal a</em>', '<em>hidden rotation?</em>'], headSize: 50,
