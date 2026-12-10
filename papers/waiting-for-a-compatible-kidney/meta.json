@@ -1,0 +1,256 @@
+{
+  "slug": "waiting-for-a-compatible-kidney",
+  "title": "Waiting for a compatible kidney: when mean waits and deadline risks disagree",
+  "subtitle": "A published conjecture on chains and unpaired exchange is proved, and the mechanism with the shorter mean wait can still leave more hard-to-match patients waiting at a deadline",
+  "shortTitle": "Shorter average wait, more patients still waiting?",
+  "oneLine": "In a standard mathematical model of kidney exchange, the conjectured ratio of mean waits under chains and unpaired exchange is proved for every fixed easy compatibility; with certain easy matches and longest-waiting priority, the mechanism with the shorter mean wait can leave more hard-to-match patients waiting at later deadlines, two numbers classify every deadline and one more bridge position settles the comparison",
+  "abstract": "Kidney exchange lets incompatible patient-donor pairs swap donors. In a chain, an altruistic donor starts a sequence of donations and the last donor waits as a bridge donor; in unpaired exchange, donors and patients wait in separate queues. In a stylised model with hard- and easy-to-match patients, Akbarpour, Combe, He, Hiller, Shimer and Tercieux (2025) proved the ratio of mean waits under Chain and Unpaired when easy-to-match patients are compatible with every donor and conjectured it otherwise. Using an exact representation of the Chain queue through a classical q-series law, this release proves the conjecture for every fixed easy compatibility and bridge count, proves the limiting hard-patient wait suggested by Ashlagi, Burq, Jaillet and Manshadi (2019) and identifies where the limit fails. Mean waits do not settle deadline questions. With certain easy matches and longest-waiting priority in both mechanisms, the difference between the two survival curves changes sign at most once, two numbers decide which of three patterns occurs, and once Chain wins on mean hard wait one more bridge position wins at every deadline; for small compatibility that extra position is needed for a fraction λ(2+λ)/[2(1+λ)²] of parameter values. In a certified example Chain has the shorter mean but 391 more hard-to-match patients per 100,000 still waiting at a later deadline; the effect is of order p and small at realistic compatibility. The general case with imperfect easy matches is open; a numerical search found no second crossing. Within a mechanism, longest-waiting priority minimises time beyond every deadline but maximises the mean wait among those matched; a replay on 4,480 synthetic graphs adapted from the University of Glasgow kidney-exchange instances shows the effect. All results concern models and synthetic graphs, not real patients. AI-assisted, unrefereed candidate; no external peer review, formalisation or independent reproduction is claimed.",
+  "datePublished": "2026-12-10",
+  "version": "0.1.0-candidate",
+  "authors": [
+    "Anonymous"
+  ],
+  "status": "unrefereed-candidate",
+  "math": true,
+  "keywords": [
+    "kidney exchange",
+    "dynamic matching",
+    "donation chains",
+    "unpaired kidney exchange",
+    "waiting times",
+    "survival comparison",
+    "priority rules",
+    "q-series",
+    "market design",
+    "queueing"
+  ],
+  "repoUrl": "https://github.com/ipitchford/waiting-for-a-compatible-kidney",
+  "releaseUrl": "https://github.com/ipitchford/waiting-for-a-compatible-kidney/releases/tag/v0.1.0-candidate",
+  "pdfUrl": "https://github.com/ipitchford/waiting-for-a-compatible-kidney/releases/download/v0.1.0-candidate/waiting-for-a-compatible-kidney-0.1.0-candidate.pdf",
+  "doi": "10.5281/zenodo.25068400",
+  "conceptDoi": "10.5281/zenodo.25068399",
+  "zenodoUrl": "https://zenodo.org/records/25068400",
+  "citeText": "Anonymous (2026). Waiting for a compatible kidney: when mean waits and deadline risks disagree. Version 0.1.0-candidate. Evidence Press. https://doi.org/10.5281/zenodo.25068400",
+  "evidence": "A 33-page paper with a plain-language introduction, written proofs, a notation table, six tables, two figures, an analysts' checklist, a certification appendix, a numerical-search appendix and a reproducibility appendix. Finite numbers are certified by integer interval arithmetic and rational enclosures: stationary Chain means and variances, bridge thresholds and the two crossing examples. Two simulations and a fixed-graph replay of 35,840 paired streams on 4,480 synthetic graphs are shipped as per-stream records with summaries, and check_claims.py asserts every headline number. The release replay (CPython 3.12.11, -B, NumPy 2.5.5, SciPy 1.18.1, mpmath 1.4.1, one thread) ran the default checks, the extension spot checks and the independent cross-checks from a fresh copy: all 11 recorded outputs reproduced identically, an altered certified bound was rejected and a run with assertions disabled refused to start. GitHub CI on Linux reruns the default checks. The multi-hour simulation and graph-replay rebuild (--full) and the full u < 1 search grids were not rerun at release.",
+  "statusDetail": "Unrefereed AI-assisted research on kidney exchange models, with written proofs and certified computations. Internal checking was AI-assisted: two structured five-role reviews of the earlier draft, two rounds of proof audit by a second AI system and a verification review of the revision, with every objection dispositioned in REVIEW.md. These are AI-assisted checks, not human peer review; the proofs are not formalised, and external specialist review and independent reproduction have not been established.",
+  "pageStructureVersion": "2.0",
+  "pageStructureVariant": "canonical-theorem",
+  "pageStructureWaivers": [],
+  "recordMaturity": "current",
+  "grandfatheredAtSchemaVersion": null,
+  "metadataProvenance": "Prepared from the final manuscript (33 pages, with the release DOI), its programs and recorded outputs, the claim-to-output binding and the frozen release archive. The versioned GitHub and Zenodo research archives were checked against the frozen release assets on 10 December 2026.",
+  "keyResults": [
+    "Theorem 4.4 (proof): for fixed λ in (0,1), easy compatibility u in (0,1] and bridge count d ≥ 1, the Chain/Unpaired ratio of mean waits tends to −log(1−λ)/log(1+λ) as p → 0, for every within-type priority rule; this is the conjecture of Akbarpour et al. (2025).",
+    "Theorem 4.1 (proof): the limiting hard-patient wait under Chain equals the heuristic constant of Ashlagi, Burq, Jaillet and Manshadi (2019) for u < 1, with their three limiting comparative statics; Theorem 3.1 gives the exact q-series representation behind both.",
+    "Theorems 5.1 and 5.2 (proof; certified thresholds): the limit fails when easy compatibility vanishes with p, and the bridge count at which the means tie is identified.",
+    "Theorem 7.2, Proposition 7.3 and Corollary 7.4 (proof; u = 1, longest-waiting priority in both): the survival difference changes sign at most once, two numbers classify every deadline, d + 1 bridge positions win at every deadline once d wins on mean hard wait, and for small p the extra position is needed for a fraction λ(2+λ)/[2(1+λ)²] of compatibility levels.",
+    "Proposition 7.5 (certified): at (λ, p, u, d) = (0.6, 1/4, 1, 2) Chain has the smaller mean number of waiting hard patients (1.704228 against 1.750846), about 707 fewer per 100,000 still waiting at scaled time 1 and about 391 more at scaled time 2; the single crossing is at 1.39020.",
+    "Theorems 7.7 and 7.8 (proof): imperfect easy compatibility raises hard waiting risk under Chain and lowers it under Unpaired, and an existing single crossing persists for u close enough to 1; single crossing for general u < 1 is open, with a numerical search of 1,336 settings finding no second crossing.",
+    "Theorems 8.1 and 8.2 (proof): longest-waiting priority minimises expected time beyond every deadline and maximises the mean wait among those matched, at a common stop and with constant independent withdrawal rates; in the fixed-graph replay both changes occur together in 98.54% of 35,840 paired streams for all entrants (Table 5)."
+  ],
+  "provenance": {
+    "aiGenerated": true,
+    "aiAssisted": true,
+    "generatedBy": [
+      "AI-assisted research, proofs, computation and drafting (manuscript reproducibility and authorship appendix)",
+      "AI-assisted internal checking: two five-role reviews, two rounds of proof audit by a second AI system and a verification review, dispositioned in REVIEW.md",
+      "Claude Code: publication packaging, release replay and release"
+    ],
+    "humanRole": "Publication authority only; no human research contribution inferred.",
+    "reviewStatus": "Internal AI-assisted review, not external peer review."
+  },
+  "assurance": {
+    "availability": {
+      "state": "passed",
+      "note": "The versioned research package and paper are publicly archived on GitHub and Zenodo. Provider asset parity was checked against frozen local files; availability does not establish correctness or peer review."
+    },
+    "internalReplay": {
+      "state": "passed",
+      "note": "The default checks, extension spot checks and independent cross-checks were replayed from a fresh copy before release (CPython 3.12.11, -B, NumPy 2.5.5, SciPy 1.18.1, mpmath 1.4.1, one thread): all 11 recorded outputs reproduced identically; an altered certified bound was rejected and a run with assertions disabled refused to start. GitHub CI on Linux reruns the default checks. The --full rebuild and the full u < 1 grids were not rerun."
+    },
+    "independentRerun": {
+      "state": "not-assessed",
+      "note": "No unaffiliated rerun has been established."
+    },
+    "independentReimplementation": {
+      "state": "not-assessed",
+      "note": "No unaffiliated reimplementation has been established."
+    },
+    "formalVerification": {
+      "state": "not-assessed",
+      "note": "No proof-assistant formalisation of these results."
+    },
+    "specialistReview": {
+      "state": "not-assessed",
+      "note": "AI-assisted internal review and AI-assisted audits are not external specialist review."
+    },
+    "editorialPeerReview": {
+      "state": "not-assessed",
+      "note": "No external editorial peer review."
+    },
+    "dataEnvironmentReproducibility": {
+      "state": "passed",
+      "note": "Python 3.10 or later; the default checks use only the standard library. The graph replay uses synthetic instances adapted from the University of Glasgow archive (CC BY 4.0); the adapted graphs are rebuilt from the public archive and are not redistributed, and their digest is recorded. Local replay used CPython 3.12.11 on macOS; CI runs on Linux with CPython 3.12. Not a locked container."
+    }
+  },
+  "relatedWorks": [
+    {
+      "citation": "Adan, I., Bušić, A., Mairesse, J., & Weiss, G. (2018). Reversibility and further properties of FCFS infinite bipartite matching. Mathematics of Operations Research, 43(2), 598–621.",
+      "url": "https://doi.org/10.1287/moor.2017.0874"
+    },
+    {
+      "citation": "Adan, I., & Weiss, G. (2012). Exact FCFS matching rates for two infinite multitype sequences. Operations Research, 60(2), 475–489.",
+      "url": "https://doi.org/10.1287/opre.1110.1027"
+    },
+    {
+      "citation": "Akbarpour, M., Combe, J., He, Y., Hiller, V., Shimer, R., & Tercieux, O. (2025). Unpaired kidney exchange: Overcoming double coincidence of wants without money. The Review of Economic Studies, 92(4), 2108–2164.",
+      "url": "https://doi.org/10.1093/restud/rdae081"
+    },
+    {
+      "citation": "Akbarpour, M., Li, S., & Oveis Gharan, S. (2020). Thickness and information in dynamic matching markets. Journal of Political Economy, 128(3), 783–815.",
+      "url": "https://doi.org/10.1086/704761"
+    },
+    {
+      "citation": "Anderson, R., Ashlagi, I., Gamarnik, D., & Kanoria, Y. (2017). Efficient dynamic barter exchange. Operations Research, 65(6), 1446–1459.",
+      "url": "https://doi.org/10.1287/opre.2017.1644"
+    },
+    {
+      "citation": "Ashlagi, I., Burq, M., Jaillet, P., & Manshadi, V. (2019). On matching and thickness in heterogeneous dynamic markets. Operations Research, 67(4), 927–949.",
+      "url": "https://doi.org/10.1287/opre.2018.1826"
+    },
+    {
+      "citation": "Ashlagi, I., Nikzad, A., & Strack, P. (2023). Matching in dynamic imbalanced markets. The Review of Economic Studies, 90(3), 1084–1124.",
+      "url": "https://doi.org/10.1093/restud/rdac044"
+    },
+    {
+      "citation": "Borodin, A., & Corwin, I. (2015). Discrete time q-TASEPs. International Mathematics Research Notices, 2015(2), 499–537.",
+      "url": "https://doi.org/10.1093/imrn/rnt206"
+    },
+    {
+      "citation": "Caldentey, R., Kaplan, E. H., & Weiss, G. (2009). FCFS infinite bipartite matching of servers and customers. Advances in Applied Probability, 41(3), 695–730.",
+      "url": "https://doi.org/10.1239/aap/1253281061"
+    },
+    {
+      "citation": "Charalambides, C. A. (2024). A class of power series q-distributions. Mathematics, 12(5), 712.",
+      "url": "https://doi.org/10.3390/math12050712"
+    },
+    {
+      "citation": "Delorme, M., Garcia, S., Gondzio, J., Kalcsics, J., Manlove, D., Pettersson, W., & Trimble, J. (2021). Improved instance generation for kidney exchange programmes [Data collection]. University of Glasgow.",
+      "url": "https://doi.org/10.5525/gla.researchdata.1213"
+    },
+    {
+      "citation": "Druzsin, K., Biró, P., Klimentova, X., & Fleiner, R. (2024). Performance evaluation of national and international kidney exchange programmes with the ENCKEP simulator. Central European Journal of Operations Research, 32(4), 923–943.",
+      "url": "https://doi.org/10.1007/s10100-024-00914-3"
+    },
+    {
+      "citation": "Kerimov, S., Ashlagi, I., & Gurvich, I. (2024). Dynamic matching: Characterizing and achieving constant regret. Management Science, 70(5), 2799–2822.",
+      "url": "https://doi.org/10.1287/mnsc.2021.01215"
+    },
+    {
+      "citation": "Li, J. (1996). From FIFO to LIFO: A functional ordering of service delay via arrival discipline. Journal of Applied Probability, 33(2), 507–512.",
+      "url": "https://doi.org/10.2307/3215074"
+    },
+    {
+      "citation": "Mairesse, J., & Moyal, P. (2016). Stability of the stochastic matching model. Journal of Applied Probability, 53(4), 1064–1077.",
+      "url": "https://doi.org/10.1017/jpr.2016.65"
+    },
+    {
+      "citation": "Roth, A. E., Sönmez, T., & Ünver, M. U. (2004). Kidney exchange. The Quarterly Journal of Economics, 119(2), 457–488.",
+      "url": "https://doi.org/10.1162/0033553041382157"
+    },
+    {
+      "citation": "Shanthikumar, J. G., & Sumita, U. (1987). Convex ordering of sojourn times in single-server queues: Extremal properties of FIFO and LIFO service disciplines. Journal of Applied Probability, 24(3), 737–748.",
+      "url": "https://doi.org/10.2307/3214103"
+    },
+    {
+      "citation": "Ünver, M. U. (2010). Dynamic kidney exchange. The Review of Economic Studies, 77(1), 372–414.",
+      "url": "https://doi.org/10.1111/j.1467-937X.2009.00575.x"
+    },
+    {
+      "citation": "Vasicek, O. A. (1977). An inequality for the variance of waiting time under a general queuing discipline. Operations Research, 25(5), 879–884.",
+      "url": "https://doi.org/10.1287/opre.25.5.879"
+    },
+    {
+      "citation": "Ashlagi, I., Jaillet, P., & Manshadi, V. H. (2013). Kidney exchange in dynamic sparse heterogenous pools [Preprint]. arXiv.",
+      "url": "https://arxiv.org/abs/1301.3509"
+    },
+    {
+      "citation": "Blum, A., & Mansour, Y. (2020). Kidney exchange and endless paths: On the optimal use of an altruistic donor [Preprint]. arXiv.",
+      "url": "https://arxiv.org/abs/2010.01645"
+    },
+    {
+      "citation": "Delorme, M., García, S., Gondzio, J., Kalcsics, J., Manlove, D., Pettersson, W., & Trimble, J. (2022). Improved instance generation for kidney exchange programmes. Computers & Operations Research, 141, 105707.",
+      "url": "https://eprints.gla.ac.uk/263124/2/263124.pdf"
+    },
+    {
+      "citation": "NHS Blood and Transplant. (2026). Living donor kidney transplantation (POL274/12, effective 10 April 2026, §2.1.1). Retrieved 10 December 2026.",
+      "url": "https://nhsbtdbe.blob.core.windows.net/umbraco-assets-corp/38589/pol274.pdf"
+    }
+  ],
+  "operatingModel": {
+    "version": "1.0",
+    "workId": "ep-work:waiting-for-a-compatible-kidney",
+    "attemptIds": [
+      "ep-attempt:waiting-for-a-compatible-kidney-publication"
+    ],
+    "aims": [
+      "science"
+    ],
+    "artifactRoles": [
+      "research-output",
+      "communication"
+    ],
+    "lineageId": null,
+    "accelerationPrimitives": [
+      "adversarial-controls",
+      "assurance-vector",
+      "agent-readable-research-object"
+    ],
+    "decisionObject": {
+      "type": "other",
+      "description": "Decide whether a comparison of kidney exchange mechanisms by mean wait also settles which mechanism leaves fewer hard-to-match patients waiting at a deadline, in the standard stylised model.",
+      "scope": "Stylised dynamic matching model with independent compatibilities, Poisson arrivals, instantaneous matching and permanent bridge positions; deadline classification only with certain easy matches and common longest-waiting priority; synthetic graphs only."
+    },
+    "bottleneckTargeted": [
+      "assurance",
+      "publication"
+    ],
+    "semanticBridge": {
+      "state": "explicit",
+      "description": "The introduction explains kidney exchange, chains, bridge donors and the two mechanisms before the results; a \"What is not claimed\" paragraph states the model assumptions and that no clinical quantity is estimated; AI_INDEX.md maps each claim to its proof or check.",
+      "remainingRisks": [
+        "Single crossing with imperfect easy matches is open.",
+        "The models are stylised and the graphs synthetic; no effect on real patients is estimated.",
+        "The proofs have been checked by AI-assisted reading only."
+      ]
+    },
+    "humanJudgmentGates": [
+      "Publication is authorised; scientific endorsement is not inferred.",
+      "External specialist review and independent reproduction remain open."
+    ],
+    "parentLinks": [],
+    "assuranceTarget": {
+      "dimensions": [
+        "specialistReview",
+        "independentRerun"
+      ],
+      "nextAction": "Have a specialist in dynamic matching check the exact representation and the single-crossing proof, and rerun run_all.py.",
+      "claimCeiling": "Written proofs and replayed certified computations; internal verification is not external assurance."
+    },
+    "impactClaims": [
+      {
+        "id": "waiting-for-a-compatible-kidney-no-impact",
+        "aim": "science",
+        "outcome": "An openly inspectable proof of a published conjecture on chain and unpaired kidney exchange, with a deadline classification and replayable certificates.",
+        "setting": "AI-assisted research in dynamic matching",
+        "status": "NO_IMPACT_EVIDENCE",
+        "designClass": "none",
+        "comparator": "None registered.",
+        "estimand": "No research-speed, programme or patient effect is estimated.",
+        "evidenceRefs": [],
+        "registeredDesignRef": null,
+        "independentAssessment": null
+      }
+    ]
+  }
+}
