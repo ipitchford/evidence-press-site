@@ -117,7 +117,7 @@ Each run ends with "ALL CHECKS PASSED" only if every finite check succeeds and t
 
 ## The most valuable next projects
 
-- Decide the first two versions for finitely many rules on three or more letters.
+- Decide the first two versions for finitely many rules on three or more letters. A later release, [Two substitutions on three letters that refute two S-adic Pisot conjectures](/releases/two-substitutions-refute-s-adic-pisot-conjectures/), shows that both fail as stated with two fixed rules on three letters; the versions with uniform conditions proved here are unaffected.
 - Find out for which finite sets of rules on three or more letters the comparison of cycles holds.
 - Extend the balance theorem to determinants other than 1 and −1, where the torus must be replaced by a larger group.
 - Find the least number of words that a counterexample can have. The upper limit of the number of words of length $L$, divided by $L$, is at least $3/2$ by a theorem of Creutz and Pavlov, and at most 16 in these examples.
