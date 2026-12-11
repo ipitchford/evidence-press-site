@@ -17,7 +17,7 @@ const GROUPS = [
     id: 'research', label: 'Research', href: '/research/', hub: true,
     standfirst: 'Research releases published with their evidence attached, the map that connects them, and the articles and policy work around them.',
     sections: [
-      { label: 'Releases', title: 'All releases', href: '/', also: ['/releases/'],
+      { label: 'Releases', title: 'All releases', href: '/releases/',
         detail: 'Every research release, newest first, each with its paper, code, data and checks one click away.' },
       { label: 'Atlas', title: 'Evidence Atlas', href: '/atlas/',
         detail: 'How the releases connect: declared methods, clusters, lineages and internal citations, each with its basis and limits.' },
@@ -35,8 +35,10 @@ const GROUPS = [
     sections: [
       { label: 'Minds Explored', href: '/minds-explored/',
         detail: 'University lectures on mind, brain and behaviour, organised into topic guides and learning paths.' },
-      { label: 'Science Explored', href: '/science-explored/', also: ['/connected-history/'],
+      { label: 'Science Explored', href: '/science-explored/',
         detail: 'University lectures and courses across the sciences, with guides, learning paths and a historical atlas.' },
+      { label: 'Connected History', title: 'A Connected History of Science and Technology', href: '/connected-history/',
+        detail: 'Follow 951 discoveries across twelve periods to see how one invention made another possible.' },
       { label: 'Why Minds Break', href: '/why-minds-break/',
         detail: 'A book on the evolutionary and developmental roots of mental disorder, with free films and essays on common conditions.' },
       { label: 'Think Again', href: '/think-again/',

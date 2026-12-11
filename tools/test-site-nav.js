@@ -28,7 +28,7 @@ const eq = (a, b, msg) => { assert.equal(a, b, msg); checks++; };
 const sections = NAV.GROUPS.flatMap(g => g.sections.map(s => ({ ...s, group: g.id })));
 for (const g of NAV.GROUPS) {
   ok(/^\/[a-z-]+\/$/.test(g.href), `group ${g.id} href is a directory path`);
-  ok(g.sections.length >= 2 && g.sections.length <= 6, `group ${g.id} has 2-6 sections`);
+  ok(g.sections.length >= 2 && g.sections.length <= (g.id === 'learn' ? 7 : 6), `group ${g.id} has a bounded section menu`);
   if (g.hub) {
     ok(g.standfirst, `hub group ${g.id} has a standfirst`);
     for (const s of g.sections) ok(s.detail, `hub section ${s.href} has a detail line`);
@@ -40,8 +40,9 @@ eq(NAV.GROUPS.map(g => g.id).join(' '), 'research learn practice about shop', 'f
 
 /* ----------------------------------------------------------- placement */
 const at = p => { const h = NAV.locate(p); return [h.group && h.group.id, h.section && h.section.href]; };
-assert.deepEqual(at('/'), ['research', '/']); checks++;
-assert.deepEqual(at('/releases/some-slug/'), ['research', '/']); checks++;
+assert.deepEqual(at('/'), [null, null]); checks++;
+assert.deepEqual(at('/releases/'), ['research', '/releases/']); checks++;
+assert.deepEqual(at('/releases/some-slug/'), ['research', '/releases/']); checks++;
 assert.deepEqual(at('/articles/an-article/'), ['research', '/articles/']); checks++;
 assert.deepEqual(at('/observatory/assurance/'), ['research', '/observatory/']); checks++;
 assert.deepEqual(at('/why-minds-break/films/adhd/'), ['learn', '/why-minds-break/']); checks++;
@@ -81,7 +82,7 @@ eq(NAV.breadcrumbs('/atlas/', 'Evidence Atlas · Evidence Press'), '', 'no trail
 eq(NAV.breadcrumbs('/research/', 'Research · Evidence Press'), '', 'no trail on a hub');
 eq(NAV.breadcrumbs('/privacy/', 'Privacy policy · Evidence Press'), '', 'no trail outside the groups');
 const trail = NAV.breadcrumbs('/releases/x/', 'A <b>result</b> · Evidence Press');
-ok(trail.includes('<a href="/research/">Research</a>') && trail.includes('<a href="/">Releases</a>'), 'trail links group and section');
+ok(trail.includes('<a href="/research/">Research</a>') && trail.includes('<a href="/releases/">Releases</a>'), 'trail links group and section');
 ok(trail.includes('<li aria-current="page">A &lt;b&gt;result&lt;/b&gt;</li>'), 'trail escapes and trims the title');
 const chapter = NAV.breadcrumbs('/why-minds-break/chapter-1/', 'Chapter 1. Kinds That Hold · Why Minds Break · Evidence Press');
 ok(chapter.includes('<li aria-current="page">Chapter 1. Kinds That Hold</li>'), 'trail drops a repeated section suffix');

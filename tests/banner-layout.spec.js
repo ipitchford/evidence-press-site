@@ -1,8 +1,8 @@
 const { test, expect } = require('@playwright/test');
 for (const width of [390, 768, 1440]) {
-  test('homepage banners retain their full native frame at ' + width, async ({ page }) => {
+  test('release catalogue banners retain their full native frame at ' + width, async ({ page }) => {
     await page.setViewportSize({ width, height: 1000 });
-    await page.goto((process.env.EP_TEST_ORIGIN || 'http://127.0.0.1:8080') + '/', { waitUntil: 'load' });
+    await page.goto((process.env.EP_TEST_ORIGIN || 'http://127.0.0.1:8080') + '/releases/', { waitUntil: 'load' });
     const images = page.locator('.card-art img');
     expect(await images.count()).toBeGreaterThan(8);
     for (let i = 0; i < 9; i++) {

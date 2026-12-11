@@ -153,6 +153,13 @@
     reflect();
   });
 
+  // Keep bookmarks to filtered views of the former homepage catalogue working.
+  if ((location.pathname === '/' || location.pathname === '/index.html') &&
+      (new URLSearchParams(location.search).has('q') || location.hash === '#filter')) {
+    location.replace('/releases/' + location.search + location.hash);
+    return;
+  }
+
   /* -------------------------------------------------------- catalogue filters */
   document.querySelectorAll('.catalogue-filter').forEach(function (input) {
     var selector = input.getAttribute('data-card-selector');

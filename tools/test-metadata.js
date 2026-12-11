@@ -63,21 +63,27 @@ const atlasCss = fs.readFileSync(path.join(DIST, 'assets', 'atlas.css'), 'utf8')
 const siteCssVersion = crypto.createHash('sha256').update(siteCss).digest('hex').slice(0, 10);
 const atlasCssVersion = crypto.createHash('sha256').update(atlasCss).digest('hex').slice(0, 10);
 const atlasHtml = fs.readFileSync(path.join(DIST, 'atlas', 'index.html'), 'utf8');
-check('homepage uses a content-addressed shared stylesheet filename',
+const catalogueHtml = fs.readFileSync(path.join(DIST, 'releases', 'index.html'), 'utf8');
+check('release catalogue uses a content-addressed shared stylesheet filename',
   fs.existsSync(path.join(DIST, 'assets', `style-${siteCssVersion}.css`)) &&
-  homeHtml.includes(`/assets/style-${siteCssVersion}.css`));
+  catalogueHtml.includes(`/assets/style-${siteCssVersion}.css`));
 check('Atlas uses a content-addressed page stylesheet filename',
   fs.existsSync(path.join(DIST, 'assets', `atlas-${atlasCssVersion}.css`)) &&
   atlasHtml.includes(`/assets/atlas-${atlasCssVersion}.css`));
-function homeCardRoutes(sectionId) {
-  const section = homeHtml.match(new RegExp('<section[^>]*aria-labelledby="' + sectionId + '"[^>]*>([\\s\\S]*?)</section>'));
-  return [...(section?.[1] || '').matchAll(/<a class="programme-card(?: [^"]+)?" href="([^"]+)"/g)].map(match => match[1]);
+const homeCssAsset = homeHtml.match(/href="\/assets\/(home-[a-f0-9]{10}\.css)"/)?.[1];
+check('homepage stylesheet is fingerprinted and available', homeCssAsset && fs.existsSync(path.join(DIST, 'assets', homeCssAsset)));
+for (const slug of ['connected-history', 'why-minds-break', 'think-again']) {
+  const book = JSON.parse(fs.readFileSync(path.join(ROOT, 'pages', slug + '.json'), 'utf8'));
+  check('homepage lists ' + slug + ' with its cover and all purchase options',
+    homeHtml.includes(`href="/${slug}/"`) && homeHtml.includes(`src="${book.cover.jpg}"`) &&
+    book.editions.filter(e => e.url).every(e => homeHtml.includes(`href="${e.url}" rel="sponsored noopener"`)));
 }
-check('homepage keeps four compact programme signposts',
-  homeCardRoutes('programme-title').join(' ') === '/atlas/ /observatory/ /articles/ /productivity/' &&
-  /@media\s*\(min-width:\s*1040px\)\s*\{\s*\.programme-cards\s*\{\s*grid-template-columns:\s*repeat\(4,\s*minmax\(0,\s*1fr\)\)/.test(siteCss));
-check('homepage Learn section links both teaching atlases and the two companion programmes',
-  homeCardRoutes('learn-title').join(' ') === '/minds-explored/ /science-explored/ /why-minds-break/ /think-again/ /connected-history/');
+check('homepage links the catalogue and the main sections', ['/releases/', '/research/', '/learn/', '/practice/', '/shop/', '/about/', '/support/']
+  .every(href => homeHtml.includes(`href="${href}"`)) && !homeHtml.includes('class="card-art"'));
+const cards = [...catalogueHtml.matchAll(/<h2><a href="\/releases\/([^/"]+)\/">/g)].map(m => m[1]);
+check('searchable catalogue lists every release once, newest first', catalogueHtml.includes('id="filter"') &&
+  cards.length === papersDoc.papers.length && new Set(cards).size === cards.length &&
+  cards.every((slug, i) => slug === papersDoc.papers[i].slug));
 check('Atlas explanatory prose aligns with the page wrapper',
   /\.atlas-prose\s*\{[^}]*max-width:\s*none;[^}]*margin:\s*2\.6rem\s+0\s+0;/.test(atlasCss));
 check('every release hero art URL is bound to the exact committed SVG bytes',

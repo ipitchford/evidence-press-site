@@ -53,11 +53,11 @@ const FORBIDDEN_KEY = /(^|\.)(doi|conceptDoi|version|pdfUrl|altPdfUrl|altPdfLabe
 const PDF_SLIP_SENTENCE = 'The archived PDF retains the original wording; no new version or DOI was issued.';
 
 /* Outputs that the scoped generators write. Read from build.js: paperPage(p)
-   writes releases/SLUG/*; indexPage, atlasPage, applicationsPage, feeds,
+   writes releases/SLUG/*; releaseCataloguePage, atlasPage, applicationsPage, feeds,
    sitemap (+robots, IndexNow key), llms and api write the rest. */
 function dependencyPattern(slug) {
   return new RegExp('^(' + [
-    `releases/${slug}/[^/]+`, 'index\\.html', 'atlas/[^/]+', 'atlas/tools/[^/]+',
+    `releases/${slug}/[^/]+`, 'releases/index\\.html', 'atlas/[^/]+', 'atlas/tools/[^/]+',
     'applications/index\\.(html|md)', 'assets/applications-banner\\.svg',
     'assets/atlas-research/[^/]+', 'feed\\.(xml|json)', 'articles/feed\\.(xml|json)',
     'sitemap\\.xml', 'robots\\.txt', '[0-9a-f]{32}\\.txt', 'llms(-full)?\\.txt', 'api/.+'

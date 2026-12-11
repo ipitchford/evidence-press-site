@@ -142,7 +142,7 @@ function distContents() {
     ? fs.readdirSync(path.join(DIST, 'releases'))
       .filter(d => fs.existsSync(path.join(DIST, 'releases', d, 'index.html')))
     : [];
-  const pages = [];
+  const pages = fs.existsSync(path.join(DIST, 'releases/index.html')) ? ['/releases/'] : [];
   const walkPages = rel => {
     for (const e of fs.readdirSync(path.join(DIST, rel), { withFileTypes: true })) {
       if (!e.isDirectory()) continue;
