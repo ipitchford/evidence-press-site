@@ -1,0 +1,232 @@
+{
+  "slug": "local-edge-deletion-chromatic-budgets",
+  "title": "Local edge deletions and finite chromatic number: a classification of bipartisation budgets",
+  "subtitle": "Which budgets for making every subgraph bipartite still allow infinitely many colours, and how many colours survive under power budgets",
+  "shortTitle": "How locally bipartite can a graph of infinite chromatic number be?",
+  "oneLine": "A graph of infinite chromatic number in which every n-vertex subgraph becomes bipartite after at most f(n) edge deletions exists exactly when one exponent beta(f) is zero; under power budgets O(n^(1-1/t)) the largest number of colours that survives finite deletion is exactly floor(t) + 3; this classifies the budgets behind Erdős problem #74, whose negative answer is due to Adamczewski and Bloom",
+  "abstract": "Suppose every n-vertex subgraph of a graph G can be made bipartite by deleting at most f(n) edges. Erdős, Hajnal and Szemerédi asked in 1982 how slowly f may grow if G is to have infinite chromatic number, and Erdős later asked whether every function tending to infinity is possible (Erdős problem #74). Adamczewski and Bloom answered that question negatively in 2026: some slowly growing budget forces three colours. This release determines exactly which budgets allow infinite chromatic number. With F(n) the tail minimum of f and R(N) the largest ratio n/max(1, F(n)) for n up to N, an infinitely chromatic graph obeying the budget exists if and only if log R(N)/log N has lower limit zero; no regularity of f is assumed. For power budgets O(n^(1-1/t)) with 1 < t < infinity the largest chromatic number that survives every finite edge deletion is exactly floor(t) + 3; under the budget sqrt(n) itself (coefficient one) that largest number is at least four and at most five; for irregular budgets the same exponent fixes the number to within one colour (two at integer reciprocals). For finite k-chromatic graphs of large odd girth the best uniform exponent is 1 - 1/(k-3), below the exponent 1 - 1/(k-2) of Lovász's example. The paper also gives two-way reductions between odd girth in graphs and negative girth in signed graphs, and removes one of two logarithmic losses at integer exponents. The proofs combine edge-disjoint short odd cycles, random and deterministic low-diameter partitions, and antipodal (Borsuk-type) graphs on finer and finer meshes. Not the first answer to Erdős problem #74; no priority claim. AI-assisted, internally checked, unrefereed candidate; not peer reviewed and not formally verified; the accompanying scripts check finite instances only.",
+  "datePublished": "2026-12-11",
+  "version": "0.1.0-candidate",
+  "authors": [
+    "Anonymous"
+  ],
+  "status": "unrefereed-candidate",
+  "math": true,
+  "keywords": [
+    "chromatic number",
+    "bipartite subgraphs",
+    "edge deletion",
+    "odd girth",
+    "Erdős problems",
+    "antipodal graphs",
+    "Borsuk graphs",
+    "low-diameter partitions",
+    "signed graphs",
+    "Gallai–Lovász problem"
+  ],
+  "repoUrl": "https://github.com/ipitchford/local-edge-deletion-chromatic-budgets",
+  "releaseUrl": "https://github.com/ipitchford/local-edge-deletion-chromatic-budgets/releases/tag/v0.1.0-candidate",
+  "pdfUrl": "https://github.com/ipitchford/local-edge-deletion-chromatic-budgets/releases/download/v0.1.0-candidate/local-edge-deletion-chromatic-budgets-0.1.0-candidate.pdf",
+  "doi": "10.5281/zenodo.25091168",
+  "conceptDoi": "10.5281/zenodo.25091167",
+  "zenodoUrl": "https://zenodo.org/records/25091168",
+  "citeText": "Anonymous (2026). Local edge deletions and finite chromatic number: a classification of bipartisation budgets. Version 0.1.0-candidate. Evidence Press. https://doi.org/10.5281/zenodo.25091168",
+  "evidence": "A 17-page paper with a plain-language introduction, a claims table, a notation table, two figures, complete written proofs and two appendices (the antipodal parity count and the separator proof). Finite instances of the constructions and proof steps are checked exactly by exhaustive search and a SAT solver: the lattice graphs B_{d,M} for six parameter pairs (chromatic number exactly d + 2, odd girth, degree), expanding-layer blocks for a = 1 at three sizes (not 3-colourable, 4-colourable, bipartite after deleting the edges incident with height 0), the two signed-graph constructions on all 4096 signed graphs on four vertices and on all 21 connected graphs on 7 to 9 vertices with odd girth at least 7, and the separator exchange on all 1024 labelled graphs on five vertices. The release replay (fresh copy, CPython 3.11.14 via uv, python-sat 1.9.dev27, one thread) reproduced all three recorded outputs exactly; an altered recorded value and a broken lattice adjacency were both rejected. GitHub CI on Linux reruns the same command. The checks illustrate and do not prove the asymptotic statements.",
+  "statusDetail": "Unrefereed AI-assisted research in graph theory with complete written proofs. Internal checking was AI-assisted: a five-role review of the earlier technical report, two rounds of proof audit by a second AI system and source checks, with every objection dispositioned in REVIEW.md. These are AI-assisted checks, not human peer review; nothing is formally verified, and external specialist review and independent reproduction have not been established.",
+  "pageStructureVersion": "2.0",
+  "pageStructureVariant": "canonical-theorem",
+  "pageStructureWaivers": [],
+  "recordMaturity": "current",
+  "grandfatheredAtSchemaVersion": null,
+  "metadataProvenance": "Prepared from the final manuscript (17 pages, with the release DOI), its scripts and recorded outputs, the claim-to-output binding and the frozen release archive. The versioned GitHub and Zenodo research archives were checked against the frozen release assets on 11 December 2026.",
+  "keyResults": [
+    "Theorem 2.2 (proof): a graph of infinite chromatic number with b_G(n) ≤ f(n) for all n exists if and only if β(f) = liminf log R(N)/log N = 0, where R(N) = max{1, max over n ≤ N of n/max(1, F(n))} and F is the tail minimum of f; no regularity of f is assumed. For β(f) > 0 and every integer d > 1/β(f), every graph with b_G ≤ f becomes (d + 2)-colourable after deleting a bounded number of edges.",
+    "Corollary 2.3 (proof): for 1 < t < ∞, the largest value of χ_e(G) among graphs with b_G(n) = O(n^(1−1/t)) is exactly ⌊t⌋ + 3; for non-integral t it is attained under b_G(n) ≤ c n^(1−1/t) for every fixed c > 0.",
+    "Proposition 2.4 (proof, new in this release): for β = β(f) > 0 the supremum χ*(f) of χ_e lies in {⌈1/β⌉ + 1, ⌈1/β⌉ + 2} when 1/β is not an integer, in {t + 1, t + 2, t + 3} when 1/β = t ≥ 2, and in {3, 4} when β = 1.",
+    "Theorem 5.1 and Remark 5.2 (proof): expanding-layer graphs give χ_e ≥ a + 3 with b_G(n) = O(log(2 + n)) for a = 1 and O_a(n^(1−1/a)) for a ≥ 2; under b_G(n) ≤ √n, χ_e ≤ 5 always and χ_e ≥ 4 is possible; five at coefficient one is open.",
+    "Theorem 5.3 (proof): for finite graphs of chromatic number at least k ≥ 4 and large odd girth, the infimum of uniform cost exponents is 1 − 1/(k − 3) under two natural formulations, the first attained for k ≥ 5 and not for k = 4; Lovász's example has exponent 1 − 1/(k − 2).",
+    "Theorem 6.1 (proof): for p ≥ 2 and n ≥ p + 1, λ(n, p + 1)/3 ≤ λ_s(n, p) ≤ λ(2n, p + 1), linking the largest odd girth of graphs with χ ≥ p + 1 and the largest negative girth of signed graphs with χ_b ≥ p.",
+    "Proposition 7.1 (proof): for each integer d ≥ 2 there is c_d > 0 such that b_G(n) ≤ c_d n^(1−1/d)/log n for all large n implies χ_e(G) ≤ d + 2."
+  ],
+  "provenance": {
+    "aiGenerated": true,
+    "aiAssisted": true,
+    "generatedBy": [
+      "AI-assisted research, proofs, computation and drafting (manuscript AI-use statement)",
+      "AI-assisted internal checking: a five-role review of the earlier technical report and two rounds of proof audit by a second AI system, dispositioned in REVIEW.md",
+      "Claude Code: publication packaging, release replay and release"
+    ],
+    "humanRole": "Publication authority only; no human research contribution inferred.",
+    "reviewStatus": "Internal AI-assisted review, not external peer review."
+  },
+  "assurance": {
+    "availability": {
+      "state": "passed",
+      "note": "The versioned research package and paper are publicly archived on GitHub and Zenodo. Provider asset parity was checked against frozen local files by full download; availability does not establish correctness or peer review."
+    },
+    "internalReplay": {
+      "state": "passed",
+      "note": "Every finite check was replayed from a fresh copy before release (CPython 3.11.14 via uv, python-sat 1.9.dev27, nauty 2.9.3, one thread): all three recorded outputs reproduced exactly and both figures regenerated; an altered recorded value and a broken lattice adjacency were both rejected. GitHub CI on Linux reruns the same command."
+    },
+    "independentRerun": {
+      "state": "not-assessed",
+      "note": "No unaffiliated rerun has been established."
+    },
+    "independentReimplementation": {
+      "state": "not-assessed",
+      "note": "No unaffiliated reimplementation has been established."
+    },
+    "formalVerification": {
+      "state": "not-assessed",
+      "note": "No proof-assistant formalisation of these results; the Lean results by others cited in the paper certify their own statements only."
+    },
+    "specialistReview": {
+      "state": "not-assessed",
+      "note": "AI-assisted internal review and AI-assisted audits are not external specialist review."
+    },
+    "editorialPeerReview": {
+      "state": "not-assessed",
+      "note": "No external editorial peer review."
+    },
+    "dataEnvironmentReproducibility": {
+      "state": "passed",
+      "note": "Python 3.10 or later with python-sat and Matplotlib, and nauty's geng at /opt/homebrew/bin/geng (documented in ENVIRONMENT.txt; CI links it there on Linux). No external data. Local replay on macOS; CI on Linux with CPython 3.12. Not a locked container."
+    }
+  },
+  "relatedWorks": [
+    {
+      "citation": "T. Adamczewski and T. F. Bloom, FrontierMath Erdős, arXiv:2609.25050 (2026), Appendix B.2, Theorem 2.",
+      "url": "https://arxiv.org/abs/2609.25050"
+    },
+    {
+      "citation": "Y. Bartal, Probabilistic approximation of metric spaces and its algorithmic applications, Proceedings of the 37th Conference on Foundations of Computer Science, 184–193.",
+      "url": "https://doi.org/10.1109/SFCS.1996.548477"
+    },
+    {
+      "citation": "T. F. Bloom, Erdős problem #74, accessed 11 December 2026.",
+      "url": "https://www.erdosproblems.com/74"
+    },
+    {
+      "citation": "G. Călinescu, H. Karloff and Y. Rabani, Approximation algorithms for the 0-extension problem, SIAM J. Comput. 34(2) (2005), 358–372.",
+      "url": "https://doi.org/10.1137/S0097539701395978"
+    },
+    {
+      "citation": "P. Csorba, Homotopy types of box complexes, Combinatorica 27(6) (2007), 669–682.",
+      "url": "https://doi.org/10.1007/s00493-007-2204-x"
+    },
+    {
+      "citation": "P. Erdős, Problems and results on finite and infinite combinatorial analysis II, L'Enseignement Math. 27 (1981), 163–176.",
+      "url": "https://www.renyi.hu/~p_erdos/1981-22.pdf"
+    },
+    {
+      "citation": "P. Erdős, Some problems on finite and infinite graphs, Contemporary Mathematics 65 (1987), 223–228.",
+      "url": "https://doi.org/10.1090/conm/065/891250"
+    },
+    {
+      "citation": "P. Erdős, A. Hajnal and E. Szemerédi, On almost bipartite large chromatic graphs, in Theory and Practice of Combinatorics, Annals of Discrete Mathematics 12 (1982), 117–123.",
+      "url": "https://doi.org/10.1016/S0304-0208(08)73497-2"
+    },
+    {
+      "citation": "K. Fan, A generalization of Tucker's combinatorial lemma with topological applications, Ann. of Math. 56(3) (1952), 431–437.",
+      "url": "https://doi.org/10.2307/1969651"
+    },
+    {
+      "citation": "A. Kamal and R. Karasev, Systolic inequalities and chromatic number, arXiv:2210.17090 (2022).",
+      "url": "https://arxiv.org/abs/2210.17090"
+    },
+    {
+      "citation": "H. A. Kierstead, E. Szemerédi and W. T. Trotter, On coloring graphs with locally small chromatic number, Combinatorica 4(2–3) (1984), 183–185.",
+      "url": "https://doi.org/10.1007/BF02579219"
+    },
+    {
+      "citation": "J. Matoušek, Using the Borsuk–Ulam Theorem, Springer, Berlin, 2008.",
+      "url": "https://doi.org/10.1007/978-3-540-76649-0"
+    },
+    {
+      "citation": "preternatural-tocsin, Step H1 of Erdős problem 74, square-root variant (Lean proof), Left to Solve, 27 November 2026.",
+      "url": "https://lefttosolve.com/p/Erdos74.erdos_74.variants.sqrt.R1.H1"
+    },
+    {
+      "citation": "preternatural-tocsin, Refutation of the square-root variant of Erdős problem 74 (Lean proof), Left to Solve, 27 November 2026.",
+      "url": "https://lefttosolve.com/p/Erdos74.erdos_74.variants.sqrt"
+    },
+    {
+      "citation": "V. Rödl, Nearly bipartite graphs with large chromatic number, Combinatorica 2(4) (1982), 377–383.",
+      "url": "https://doi.org/10.1007/BF02579434"
+    },
+    {
+      "citation": "L. Wang, An Erdős–Gallai conjecture for signed graphs, arXiv:2509.07724 (2025).",
+      "url": "https://arxiv.org/abs/2509.07724"
+    },
+    {
+      "citation": "T. Zaslavsky, Signed graph coloring, Discrete Math. 39(2) (1982), 215–228.",
+      "url": "https://doi.org/10.1016/0012-365X(82)90144-3"
+    }
+  ],
+  "operatingModel": {
+    "version": "1.0",
+    "workId": "ep-work:local-edge-deletion-chromatic-budgets",
+    "attemptIds": [
+      "ep-attempt:local-edge-deletion-chromatic-budgets-publication"
+    ],
+    "aims": [
+      "science"
+    ],
+    "artifactRoles": [
+      "research-output",
+      "communication"
+    ],
+    "lineageId": null,
+    "accelerationPrimitives": [
+      "adversarial-controls",
+      "assurance-vector",
+      "agent-readable-research-object"
+    ],
+    "decisionObject": {
+      "type": "other",
+      "description": "Decide, for a given deletion budget, whether a graph of infinite chromatic number can have every n-vertex subgraph made bipartite within the budget, and how many colours survive finite deletion under power budgets.",
+      "scope": "Graphs of any cardinality; written proofs; finite checks illustrate small instances only; open cases listed in Section 8."
+    },
+    "bottleneckTargeted": [
+      "assurance",
+      "publication"
+    ],
+    "semanticBridge": {
+      "state": "explicit",
+      "description": "The introduction explains bipartiteness, the budget b_G(n) and the history of the question before the results; Table 1 lists every claim with its status and finite checks; AI_INDEX.md and VERIFICATION.md map claims to proofs and checks.",
+      "remainingRisks": [
+        "Whether β alone determines the number of surviving colours is open.",
+        "Constants at integer exponents are open.",
+        "The proofs have been checked by AI-assisted reading only."
+      ]
+    },
+    "humanJudgmentGates": [
+      "Publication is authorised; scientific endorsement is not inferred.",
+      "External specialist review and independent reproduction remain open."
+    ],
+    "parentLinks": [],
+    "assuranceTarget": {
+      "dimensions": [
+        "specialistReview",
+        "independentRerun"
+      ],
+      "nextAction": "Have a specialist in chromatic graph theory check the short-cycle colouring argument (Theorem 3.3) and the expanding-layer construction (Theorem 5.1), and rerun run_all.py.",
+      "claimCeiling": "Written proofs and replayed finite checks; internal verification is not external assurance."
+    },
+    "impactClaims": [
+      {
+        "id": "local-edge-deletion-chromatic-budgets-no-impact",
+        "aim": "science",
+        "outcome": "An openly inspectable classification of edge-deletion budgets for infinite chromatic number, with sharp colour counts for power budgets and replayable finite checks.",
+        "setting": "AI-assisted research in graph theory",
+        "status": "NO_IMPACT_EVIDENCE",
+        "designClass": "none",
+        "comparator": "None registered.",
+        "estimand": "No research-speed or downstream effect is estimated.",
+        "evidenceRefs": [],
+        "registeredDesignRef": null,
+        "independentAssessment": null
+      }
+    ]
+  }
+}
