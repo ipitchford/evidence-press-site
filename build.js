@@ -1440,7 +1440,7 @@ function homePage() {
     return `<article class="book ${slug}">
       <a class="stage" href="/${slug}/" aria-label="About ${escAttr(book.title)}"><span class="volume"><img src="${escAttr(book.cover.jpg)}" alt="" width="${book.cover.width}" height="${book.cover.height}"></span></a>
       <div class="bookbody"><span class="category">${esc(category)}</span><h2><a href="/${slug}/">${esc(book.title)}</a></h2><p>${esc(summary)}</p></div>
-      <div class="actions"><span class="buylabel">Buy on Amazon <small>Ad</small></span><div class="editions">${buy}</div><a class="companion" href="/${slug}/">${esc(companion)} <span aria-hidden="true">→</span></a></div>
+      <div class="actions"><span class="buylabel">Buy on Amazon <small>Ad</small></span><div class="editions">${buy}</div><a class="companion" href="/${slug}/">${esc(companion)}</a></div>
     </article>`;
   });
   const header = `<a class="skip" href="#books">Skip to books</a><header id="top"><div class="wrap bar">
