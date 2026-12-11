@@ -1,0 +1,185 @@
+{
+  "slug": "randic-index-matching-number-minimisers",
+  "title": "Which graphs minimise the Randić index at a given matching number?",
+  "subtitle": "Exact minimisers for large matching number, the limiting constant 3·2^{-1/3} for the classical index, and what happens as the exponent tends to 0 or 1",
+  "shortTitle": "Smallest Randić index for a given matching number",
+  "oneLine": "For each fixed exponent between 0 and 1 and every large matching number, the graphs with the smallest general Randić index are windmills with private leaves; for the classical index the best constant tends to 3·2^{-1/3}, so the known windmill upper bound is sharp",
+  "abstract": "The Randić index adds (d_i d_j)^{-1/2} over the edges of a graph and is used in chemistry to measure branching; the general index uses the exponent -p. Akbari, Ghasemi Nezhad, Ghazizadeh, Haslegrave and Tohidi asked how small the index can be for graphs whose largest matching has k edges, and how the best constant c_k in R >= c_k k^{2/3} behaves as k grows; their windmill constructions give limsup c_k <= 3·2^{-1/3} ≈ 2.381. This release proves that for each fixed 0 < p < 1 and all sufficiently large k every minimiser is a windmill with private leaves W(k, r): a clique of r hubs, each joined to both ends of the k - r remaining matching edges and to one pendant vertex, with r of order (2k)^{p/(1+p)} and an explicit rounding rule (Theorem 2.1; the threshold k_0(p) is not effective). For the classical index the minimum is given to order 1/h with h = (2k)^{1/3}, and c_k tends to 3·2^{-1/3}: the earlier upper bound is sharp (Corollary 2.2). When p tends to 1 at rate (1 - p)log(2k) -> lambda the minimum tends to min{e^{2 lambda}/2, e^{3 lambda/2}}, with cliques optimal below lambda = 2 log 2 and sparse graphs with k^{3/2+o(1)} edges beyond (Theorems 4.1-4.3); near p = 0 the correction to k disjoint edges is an explicit discrete minimum (Theorem 4.4). An exhaustive floating-point search of all connected graphs on up to ten vertices finds W(k, 1) as the unique minimiser at p = 1/2 for 2 <= k <= 5 among graphs whose components have at most ten vertices, and Conjecture 6.1 extends this to every k. AI-assisted, internally checked, not peer reviewed and not formalised; the scripts check finite statements only.",
+  "datePublished": "2026-12-11",
+  "version": "0.1.0-candidate",
+  "authors": [
+    "Anonymous"
+  ],
+  "status": "unrefereed-candidate",
+  "math": true,
+  "keywords": [
+    "Randić index",
+    "general Randić index",
+    "matching number",
+    "extremal graph theory",
+    "chemical graph theory",
+    "degree-based topological indices",
+    "windmill graphs",
+    "exhaustive search",
+    "nauty"
+  ],
+  "repoUrl": "https://github.com/ipitchford/randic-index-matching-number-minimisers",
+  "releaseUrl": "https://github.com/ipitchford/randic-index-matching-number-minimisers/releases/tag/v0.1.0-candidate",
+  "pdfUrl": "https://github.com/ipitchford/randic-index-matching-number-minimisers/releases/download/v0.1.0-candidate/randic-index-matching-number-minimisers-0.1.0-candidate.pdf",
+  "doi": "10.5281/zenodo.25091134",
+  "conceptDoi": "10.5281/zenodo.25091133",
+  "zenodoUrl": "https://zenodo.org/records/25091134",
+  "citeText": "Anonymous (2026). Which graphs minimise the Randić index at a given matching number? Version 0.1.0-candidate. Evidence Press. https://doi.org/10.5281/zenodo.25091134",
+  "evidence": "A 14-page paper with a plain-language introduction, a claims table, a notation table, written proofs, one figure and a reproducibility section. An exhaustive search in C over all connected graphs on 2 to 10 vertices (nauty geng; binary64, ties within 1e-12), a component-combination script, 60-digit checks of the closed formula, the expansions and the rounding rule, and deterministic finite tests, all compared with recorded outputs by run_all.py. The release replay (CPython 3.12.11, -B, mpmath 1.4.1, Apple clang 21, nauty 2.9.3, one thread) reran every check from a fresh copy and matched all recorded outputs; a deliberately altered recorded minimum was rejected. GitHub CI on Linux checks the digests and reruns the four Python checks; the exhaustive search needs geng and was replayed locally. The computations are not interval-certified and prove no asymptotic statement.",
+  "statusDetail": "Unrefereed AI-assisted research in extremal graph theory, with written proofs and finite computational checks. Internal checking was AI-assisted: a structured multi-role review of the earlier technical report, three rounds of proof audit by a second AI system and source checks, with every objection dispositioned in REVIEW.md. These are AI-assisted checks, not human peer review; no result is formally verified, and external specialist review and independent reproduction have not been established.",
+  "pageStructureVersion": "2.0",
+  "pageStructureVariant": "canonical-theorem",
+  "pageStructureWaivers": [],
+  "recordMaturity": "current",
+  "grandfatheredAtSchemaVersion": null,
+  "metadataProvenance": "Prepared from the final manuscript (14 pages, with the release DOI), its programs and recorded outputs, the claim-to-output binding and the frozen release archive. The versioned GitHub and Zenodo research archives were checked against the frozen release assets on 11 December 2026.",
+  "keyResults": [
+    "Theorem 2.1 (proof): for fixed 0 < p < 1 and k ≥ k_0(p), every graph of matching number k minimising R_{-p} is, up to isolated vertices, W(k, r) — a clique of r hubs, each joined to both ends of k − r disjoint edges and to one private leaf — with every minimising r within 1/2 + o(1) of h − 1 − p/(1 − p²); k_0(p) is not effective.",
+    "Corollary 2.2 (proof): for p = 1/2, with h = (2k)^{1/3}, the minimum is 3h²/2 − h − 8/3 + (3/8)dist(h − 5/3, Z)² + h^{−1/2} + O(1/h), so c_k → 3·2^{−1/3} ≈ 2.381 and the windmill upper bound of Akbari et al. is sharp.",
+    "Theorems 4.1–4.3 (proof): if (1 − p)log(2k) → λ, the minimum tends to min{e^{2λ}/2, e^{3λ/2}}; cliques K_{2k} or K_{2k+1} win for λ < 2 log 2 and minimisers have k^{3/2+o(1)} edges for λ > 2 log 2.",
+    "Theorem 4.4 (proof): near p = 0 the first correction to the value k of k disjoint edges is an explicit discrete minimum; Section 5 settles p ≤ 0, p = 1 (unique minimiser K_{2k+1}) and p > 1.",
+    "Section 6 (computation, binary64, not interval-certified): among graphs whose components have at most ten vertices, W(k, 1) is the unique minimiser at p = 1/2 for 2 ≤ k ≤ 5 (1.893847, 2.712125, 3.481532, 4.218951), with every other split worse by at least 0.106; Conjecture 6.1 extends this to every k."
+  ],
+  "provenance": {
+    "aiGenerated": true,
+    "aiAssisted": true,
+    "generatedBy": [
+      "AI-assisted research, proofs, computation and drafting (manuscript AI-use statement)",
+      "AI-assisted internal checking: a structured multi-role review and three rounds of proof audit by a second AI system, dispositioned in REVIEW.md",
+      "Claude Code: publication packaging, release replay and release"
+    ],
+    "humanRole": "Publication authority only; no human research contribution inferred.",
+    "reviewStatus": "Internal AI-assisted review, not external peer review."
+  },
+  "assurance": {
+    "availability": {
+      "state": "passed",
+      "note": "The versioned research package and paper are publicly archived on GitHub and Zenodo. Provider asset parity was checked against frozen local files; availability does not establish correctness or peer review."
+    },
+    "internalReplay": {
+      "state": "passed",
+      "note": "Every check was replayed from a fresh copy before release (CPython 3.12.11, -B, mpmath 1.4.1, Apple clang 21, nauty 2.9.3, one thread): the exhaustive search for 2 to 10 vertices and the four Python checks matched their recorded outputs, and an altered recorded minimum was rejected. GitHub CI on Linux reruns the Python checks; the search was replayed locally only."
+    },
+    "independentRerun": {
+      "state": "not-assessed",
+      "note": "No unaffiliated rerun has been established."
+    },
+    "independentReimplementation": {
+      "state": "not-assessed",
+      "note": "No unaffiliated reimplementation has been established."
+    },
+    "formalVerification": {
+      "state": "not-assessed",
+      "note": "No proof-assistant formalisation of these results."
+    },
+    "specialistReview": {
+      "state": "not-assessed",
+      "note": "AI-assisted internal review and AI-assisted audits are not external specialist review."
+    },
+    "editorialPeerReview": {
+      "state": "not-assessed",
+      "note": "No external editorial peer review."
+    },
+    "dataEnvironmentReproducibility": {
+      "state": "passed",
+      "note": "A C compiler and nauty geng for the search; Python 3.10 or later with mpmath for the numerical checks, Matplotlib for the figure. Local replay on macOS; CI on Linux for the Python checks. Not a locked container."
+    }
+  },
+  "relatedWorks": [
+    {
+      "citation": "S. Akbari, S. Ghasemi Nezhad, R. Ghazizadeh, J. Haslegrave and E. Tohidi, Lower bounds for the Randić index in terms of matching number, arXiv:2402.12884v3 (2026).",
+      "url": "https://arxiv.org/abs/2402.12884v3"
+    },
+    {
+      "citation": "A. Kalchuk, A Lean-verified sharp lower bound for the Randić index in terms of matching number, preprint and code, Zenodo (2026).",
+      "url": "https://doi.org/10.5281/zenodo.24662114"
+    },
+    {
+      "citation": "vjdad4m, Lower bounds for the Randić index in terms of matching number (Lean proof), Left to Solve, 29 November 2026.",
+      "url": "https://lefttosolve.com/p/arxiv-2402.12884"
+    },
+    {
+      "citation": "T. S. Motzkin and E. G. Straus, Maxima for graphs and a new proof of a theorem of Turán, Canad. J. Math. 17 (1965), 533–540.",
+      "url": "https://doi.org/10.4153/CJM-1965-053-6"
+    },
+    {
+      "citation": "C. Elphick and P. Wocjan, Bounds and power means for the general Randić index, arXiv:1508.07950 (2015).",
+      "url": "https://arxiv.org/abs/1508.07950"
+    },
+    {
+      "citation": "M. Randić, Characterization of molecular branching, J. Amer. Chem. Soc. 97(23) (1975), 6609–6615.",
+      "url": "https://doi.org/10.1021/ja00856a001"
+    }
+  ],
+  "operatingModel": {
+    "version": "1.0",
+    "workId": "ep-work:randic-index-matching-number-minimisers",
+    "attemptIds": [
+      "ep-attempt:randic-index-matching-number-minimisers-publication"
+    ],
+    "aims": [
+      "science"
+    ],
+    "artifactRoles": [
+      "research-output",
+      "communication"
+    ],
+    "lineageId": null,
+    "accelerationPrimitives": [
+      "adversarial-controls",
+      "assurance-vector",
+      "agent-readable-research-object"
+    ],
+    "decisionObject": {
+      "type": "other",
+      "description": "Decide which graphs minimise the general Randić index at a given matching number, and whether the windmill upper bound of Akbari et al. for the classical index is sharp.",
+      "scope": "Fixed exponent 0 < p < 1 and all large matching numbers k (no explicit threshold); moving exponents near 0 and 1; endpoint exponents; floating-point exhaustive search for small cases."
+    },
+    "bottleneckTargeted": [
+      "assurance",
+      "publication"
+    ],
+    "semanticBridge": {
+      "state": "explicit",
+      "description": "The introduction states the question, what was known and what is new before the proofs; a claims table and VERIFICATION.md map each statement to its proof or finite check; AI_INDEX.md summarises the claims for automated readers.",
+      "remainingRisks": [
+        "k_0(p) is not effective.",
+        "Conjecture 6.1 is open.",
+        "The proofs have been checked by AI-assisted reading only."
+      ]
+    },
+    "humanJudgmentGates": [
+      "Publication is authorised; scientific endorsement is not inferred.",
+      "External specialist review and independent reproduction remain open."
+    ],
+    "parentLinks": [],
+    "assuranceTarget": {
+      "dimensions": [
+        "specialistReview",
+        "independentRerun"
+      ],
+      "nextAction": "Have a specialist in extremal graph theory check the exact comparison argument of Section 3.2, and rerun run_all.py.",
+      "claimCeiling": "Written proofs and replayed finite checks; internal verification is not external assurance."
+    },
+    "impactClaims": [
+      {
+        "id": "randic-index-matching-number-minimisers-no-impact",
+        "aim": "science",
+        "outcome": "An openly inspectable determination of the Randić-index minimisers at large matching number, with replayable finite checks.",
+        "setting": "AI-assisted research in extremal graph theory",
+        "status": "NO_IMPACT_EVIDENCE",
+        "designClass": "none",
+        "comparator": "None registered.",
+        "estimand": "No research-speed or application effect is estimated.",
+        "evidenceRefs": [],
+        "registeredDesignRef": null,
+        "independentAssessment": null
+      }
+    ]
+  }
+}
