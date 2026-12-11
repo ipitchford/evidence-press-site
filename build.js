@@ -2665,7 +2665,6 @@ function simplePage(rel, title, description, mdFile, type, opts = {}) {
     ? `<meta property="${k}" content="${escAttr(v)}">`
     : `<meta name="${k}" content="${escAttr(v)}">`).join('\n') + '\n';
   const extraLinks = [
-    ...(opts.programmeLayout ? [`<link rel="stylesheet" href="/assets/${PRODUCTIVITY_CSS_ASSET}">`] : []),
     `<link rel="alternate" type="text/markdown" href="${url}index.md">`,
     ...(opts.machineRecord ? [`<link rel="describedby" type="application/json" href="${url}index.json">`] : []),
     ...(opts.audio ? [
@@ -2765,7 +2764,8 @@ function simplePage(rel, title, description, mdFile, type, opts = {}) {
     <div class="body">${companion.html}${bodyHtml}</div>
   </div></div></article>`;
 
-  const html = `${head({ title: `${title} · ${CONFIG.siteName}`, description, canonical: url, jsonld, metaExtra: social, extraLinks })}
+  const programmeStyle = opts.programmeLayout ? `<link rel="stylesheet" href="/assets/${PRODUCTIVITY_CSS_ASSET}">\n` : '';
+  const html = `${head({ title: `${title} · ${CONFIG.siteName}`, description, canonical: url, jsonld, metaExtra: social + programmeStyle, extraLinks })}
 ${pageHtml}
 ${foot}`;
   write(rel + 'index.html', html);
