@@ -1,0 +1,216 @@
+{
+  "slug": "stable-matchings-with-a-few-extra-workers",
+  "title": "How many stable matchings does a market with a few extra workers have?",
+  "subtitle": "Typical counts, moments and tails in random one-to-one markets",
+  "shortTitle": "A few extra workers: typical versus average stable matchings",
+  "oneLine": "In a random market with n firms and n + d workers, the number of stable matchings grows without bound but is typically a vanishing fraction of its average for every 1 ≤ d = o(n); the average is carried by rare markets, and the second moment, every integer moment and, near the transition, real moments and tails are computed asymptotically",
+  "abstract": "In a market with n firms and n + d workers, everyone ranks the other side independently and uniformly at random. Pittel computed the mean number S of stable matchings, about n/(e log n) with one extra worker, and asked whether S is comparable with its mean with positive probability; Atashbar (2026) showed that the second-moment route to such a statement fails and left the question open. This release answers it: for every 1 ≤ d = o(n), S tends to infinity but S/E S tends to 0 in probability. With one extra worker, S lies with high probability between n^(0.846−ε) and n/(log n)^(1.306−ε), so the typical count is below the mean by at least a power of log n, a gap that appears only slowly. The number of firms with more than one stable partner, divided by N = n/(dL) with L = log(1 + n/d), converges to a unit exponential, and Var(log S) diverges (Atashbar's Conjecture 10.2). The second moment is computed to its constant term, E S² ~ n²/(2e³) for d = 1 (Atashbar's Conjecture 10.1), together with every fixed integer moment, the probability of a unique stable matching and, near the transition N² ≍ n, real moments of order at most two and sharp tails, for example P(S ≥ E S) = N^(−0.0861…+o(1)). The model is idealised and no real labour market is modelled; no limit comes with a rate, and simulations illustrate only. The exact typical exponent with one extra worker is open. AI-assisted, internally checked, not peer reviewed and not formalised; the scripts check finite statements only.",
+  "datePublished": "2026-12-11",
+  "version": "0.1.0-candidate",
+  "authors": [
+    "Anonymous"
+  ],
+  "status": "unrefereed-candidate",
+  "math": true,
+  "keywords": [
+    "stable matching",
+    "random matching markets",
+    "Gale-Shapley",
+    "deferred acceptance",
+    "unbalanced markets",
+    "number of stable matchings",
+    "second moment",
+    "probabilistic combinatorics",
+    "large deviations",
+    "market design"
+  ],
+  "repoUrl": "https://github.com/ipitchford/stable-matchings-with-a-few-extra-workers",
+  "releaseUrl": "https://github.com/ipitchford/stable-matchings-with-a-few-extra-workers/releases/tag/v0.1.0-candidate",
+  "pdfUrl": "https://github.com/ipitchford/stable-matchings-with-a-few-extra-workers/releases/download/v0.1.0-candidate/stable-matchings-with-a-few-extra-workers-0.1.0-candidate.pdf",
+  "doi": "10.5281/zenodo.25091515",
+  "conceptDoi": "10.5281/zenodo.25091514",
+  "zenodoUrl": "https://zenodo.org/records/25091515",
+  "citeText": "Anonymous (2026). How many stable matchings does a market with a few extra workers have? Version 0.1.0-candidate. Evidence Press. https://doi.org/10.5281/zenodo.25091515",
+  "evidence": "A 57-page paper with a plain-language introduction, written proofs, a claims table, a notation table, exact small-market values, simulation summaries and an appendix with the proof of the lower-bound lemma. The programs check finite statements only: exhaustive enumeration of every preference profile for markets with up to three firms (up to 111,974,400 profiles), exact pair classes and moments, the list-shortening identities, the comparator reduction on 6,800 instances, the successor test on 25,123 reduced graphs and the Figure 1 data; six seeded simulations are recorded and summarised. The release replay (CPython 3.12.11, -B, mpmath 1.3.0, one thread) reran every quick check from a fresh copy and ended ALL PASS; a copy with one altered recorded count failed at that step. GitHub CI on Linux reruns the quick checks. The --full mode, which regenerates the simulations, was run on the frozen code before release and was not repeated.",
+  "statusDetail": "Unrefereed AI-assisted research on random stable matching, with written proofs and finite checks. Internal checking was AI-assisted: a structured five-role review of the two source drafts, proof audits by a second AI system for each headline claim and for the lower-bound lemma, and a line-by-line reconciliation of the two drafts, with every objection dispositioned in REVIEW.md. These are AI-assisted checks, not human peer review; the proofs are not formalised, and external specialist review and independent reproduction have not been established.",
+  "pageStructureVersion": "2.0",
+  "pageStructureVariant": "canonical-theorem",
+  "pageStructureWaivers": [],
+  "recordMaturity": "current",
+  "grandfatheredAtSchemaVersion": null,
+  "metadataProvenance": "Prepared from the final manuscript (57 pages, with the release DOI), its programs and recorded outputs, the claim-to-output binding and the frozen release archive. The versioned GitHub and Zenodo research archives were checked against the frozen release assets on 11 December 2026.",
+  "keyResults": [
+    "Theorem 1.1 (proof): for every 1 ≤ d = o(n), S → ∞ and S/E S → 0 in probability; with one extra worker n^(0.846−ε) ≤ S ≤ n/(log n)^(1.306−ε) with high probability, against E S ~ n/(e log n).",
+    "Theorems 9.1 and 6.3 (proof): the number of firms with more than one stable partner, divided by N = n/(dL), converges to a unit exponential; Var(log S) → ∞ (Atashbar's Conjecture 10.2), with a central limit theorem under a growth condition.",
+    "Theorem 4.6 and Corollary 4.7 (proof): the second moment to its constant term; for d = 1, E S² ~ n²/(2e³), settling Atashbar's Conjecture 10.1.",
+    "Theorem 13.1 (proof): E S^r / E S for every fixed integer r ≥ 3, also for equal sides.",
+    "Theorems 8.1, 8.3, 12.1 and Corollary 12.2 (proof): P(S = 1) E S → 1; near the transition N² ≍ n, transition probabilities (about 54.6% at h = 1), real moments of order at most two and sharp tails, for example P(S ≥ E S) = N^(−0.0861…+o(1)).",
+    "Proposition 14.1 (proof): worker rank sums concentrate whenever d/n → ∞, as Pittel expected.",
+    "Open: the exact typical exponent with one extra worker (between 0.846 and 1), real moments and tails when N²/n → ∞, and rates for every limit."
+  ],
+  "provenance": {
+    "aiGenerated": true,
+    "aiAssisted": true,
+    "generatedBy": [
+      "AI-assisted research, proofs, computation and drafting, merged from two independent drafts (manuscript status paragraph and REVIEW.md)",
+      "AI-assisted internal checking: a five-role review of the source drafts, proof audits by a second AI system and a line-by-line reconciliation, dispositioned in REVIEW.md",
+      "Claude Code: publication packaging, release replay and release"
+    ],
+    "humanRole": "Publication authority only; no human research contribution inferred.",
+    "reviewStatus": "Internal AI-assisted review, not external peer review."
+  },
+  "assurance": {
+    "availability": {
+      "state": "passed",
+      "note": "The versioned research package and paper are publicly archived on GitHub and Zenodo. Provider asset parity was checked against frozen local files; availability does not establish correctness or peer review."
+    },
+    "internalReplay": {
+      "state": "passed",
+      "note": "Every quick check was replayed from a fresh copy before release (CPython 3.12.11, -B, mpmath 1.3.0, one thread) and ended ALL PASS; a copy with one altered recorded count failed at that step. GitHub CI on Linux reruns the quick checks. The --full simulation regeneration was run on the frozen code before release and not repeated."
+    },
+    "independentRerun": {
+      "state": "not-assessed",
+      "note": "No unaffiliated rerun has been established."
+    },
+    "independentReimplementation": {
+      "state": "not-assessed",
+      "note": "No unaffiliated reimplementation has been established."
+    },
+    "formalVerification": {
+      "state": "not-assessed",
+      "note": "No proof-assistant formalisation of these results; the cited Lean projects prove other statements."
+    },
+    "specialistReview": {
+      "state": "not-assessed",
+      "note": "AI-assisted internal review and AI-assisted audits are not external specialist review."
+    },
+    "editorialPeerReview": {
+      "state": "not-assessed",
+      "note": "No external editorial peer review."
+    },
+    "dataEnvironmentReproducibility": {
+      "state": "passed",
+      "note": "Python 3.10 or later, a C compiler and the packages mpmath and reportlab; all comparisons exact. Local replay used CPython 3.12.11 on macOS arm64; CI runs on Linux with CPython 3.12. Byte-identical regeneration of the simulations (--full) was verified only on arm64 macOS. Not a locked container."
+    }
+  },
+  "relatedWorks": [
+    {
+      "citation": "Ashlagi, I., Kanoria, Y., & Leshno, J. D. (2017). Unbalanced random matching markets: The stark effect of competition. Journal of Political Economy, 125, 69–98.",
+      "url": "https://doi.org/10.1086/689869"
+    },
+    {
+      "citation": "Atashbar, T. (2026, 30 November). Pittel's second-moment conjecture for nearly balanced stable matching markets is false, and with one extra worker the true order is (log n)^2. Hexagon, 2611.01507v1, typescript version 1.3.",
+      "url": "https://hexagonmath.org/2611.01507v1"
+    },
+    {
+      "citation": "Atashbar, T. (2026, 28–29 November). Lean formalisations of the second-moment refutation, pull requests 14797 and 15561 to the open-math-agents repository.",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/14797"
+    },
+    {
+      "citation": "Chin, B., & Michelen, M. (2026). The random stable roommates problem typically has no solution.",
+      "url": "https://arxiv.org/abs/2601.07612"
+    },
+    {
+      "citation": "Cowgill, B. (2026). Concentration of the number of stable matchings in a random market. Lean formalisation.",
+      "url": "https://github.com/bocowgill/stable-matching-count-concentration"
+    },
+    {
+      "citation": "Cowgill, B. (2026). The Lennon–Pittel conjecture on random stable matchings. Lean formalisation.",
+      "url": "https://github.com/bocowgill/lennon-pittel"
+    },
+    {
+      "citation": "Gale, D., & Shapley, L. S. (1962). College admissions and the stability of marriage. American Mathematical Monthly, 69, 9–15.",
+      "url": "https://doi.org/10.1080/00029890.1962.11989827"
+    },
+    {
+      "citation": "Irving, R. W., & Leather, P. (1986). The complexity of counting stable marriages. SIAM Journal on Computing, 15, 655–667.",
+      "url": "https://doi.org/10.1137/0215048"
+    },
+    {
+      "citation": "Lennon, C., & Pittel, B. (2009). On the likely number of solutions for the stable marriage problem. Combinatorics, Probability and Computing, 18, 371–421.",
+      "url": "https://doi.org/10.1017/S0963548308009607"
+    },
+    {
+      "citation": "Mauras, S. (2020). Two-sided random matching markets: Ex-ante equivalence of the deferred acceptance procedures.",
+      "url": "https://arxiv.org/abs/2005.08584"
+    },
+    {
+      "citation": "McVitie, D. G., & Wilson, L. B. (1970). Stable marriage assignment for unequal sets. BIT, 10, 295–309.",
+      "url": "https://doi.org/10.1007/BF01934199"
+    },
+    {
+      "citation": "Pittel, B. (1989). The average number of stable matchings. SIAM Journal on Discrete Mathematics, 2, 530–549.",
+      "url": "https://doi.org/10.1137/0402048"
+    },
+    {
+      "citation": "Pittel, B. (2019). On likely solutions of the stable matching problem with unequal numbers of men and women. Mathematics of Operations Research, 44, 122–146.",
+      "url": "https://doi.org/10.1287/moor.2017.0917"
+    }
+  ],
+  "operatingModel": {
+    "version": "1.0",
+    "workId": "ep-work:stable-matchings-with-a-few-extra-workers",
+    "attemptIds": [
+      "ep-attempt:stable-matchings-with-a-few-extra-workers-publication"
+    ],
+    "aims": [
+      "science"
+    ],
+    "artifactRoles": [
+      "research-output",
+      "communication"
+    ],
+    "lineageId": null,
+    "accelerationPrimitives": [
+      "adversarial-controls",
+      "assurance-vector",
+      "agent-readable-research-object"
+    ],
+    "decisionObject": {
+      "type": "other",
+      "description": "Decide whether, in a random one-to-one market with a few more workers than firms, the number of stable matchings is comparable with its mean with positive probability, as Pittel asked.",
+      "scope": "Independent uniform complete strict preferences; one-to-one matching; asymptotic statements as n grows; real moments and tails only near the transition."
+    },
+    "bottleneckTargeted": [
+      "assurance",
+      "publication"
+    ],
+    "semanticBridge": {
+      "state": "explicit",
+      "description": "The introduction explains stability, the random model and the two scales before the results; a scope paragraph states what the model excludes and that no real labour market is modelled; AI_INDEX.md maps each claim to its proof.",
+      "remainingRisks": [
+        "The exact typical exponent with one extra worker is open.",
+        "No limit comes with a rate, and convergence is slow.",
+        "The proofs have been checked by AI-assisted reading only."
+      ]
+    },
+    "humanJudgmentGates": [
+      "Publication is authorised; scientific endorsement is not inferred.",
+      "External specialist review and independent reproduction remain open."
+    ],
+    "parentLinks": [],
+    "assuranceTarget": {
+      "dimensions": [
+        "specialistReview",
+        "independentRerun"
+      ],
+      "nextAction": "Have a specialist in random stable matching check the reference law, the comparator reduction and the second-moment constant, and rerun run_all.py.",
+      "claimCeiling": "Written proofs and replayed finite checks; internal verification is not external assurance."
+    },
+    "impactClaims": [
+      {
+        "id": "stable-matchings-with-a-few-extra-workers-no-impact",
+        "aim": "science",
+        "outcome": "An openly inspectable answer to a question of Pittel on random stable matchings, with exact moments and replayable finite checks.",
+        "setting": "AI-assisted research in probabilistic combinatorics",
+        "status": "NO_IMPACT_EVIDENCE",
+        "designClass": "none",
+        "comparator": "None registered.",
+        "estimand": "No research-speed, programme or market effect is estimated.",
+        "evidenceRefs": [],
+        "registeredDesignRef": null,
+        "independentAssessment": null
+      }
+    ]
+  }
+}

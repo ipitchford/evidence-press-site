@@ -180,6 +180,36 @@ const SPECS = {
     sub: 'For a large matching number the answer is a windmill with private leaves, and the best constant for the classical index is 3·2^(−1/3).',
     tag: 'UNREFEREED CANDIDATE', hero: require('./randic-windmill-art').thumbnailHero()
   },
+  'compositions-tangent-to-the-identity': {
+    palette: 'auto', kicker: ['RESEARCH RELEASE · 11 DECEMBER 2026', 'POLYNOMIAL MAPS · POLYDEGREE'],
+    head: ['When does composing polynomials', '<em>give independent conditions?</em>'], headSize: 40,
+    sub: 'Every vanishing coefficient of a composite tangent to the identity is an independent condition, which proves both clauses of the Polydegree Ideal Conjecture for all degrees.',
+    tag: 'UNREFEREED CANDIDATE', hero: require('./tangent-identity-art').thumbnailHero()
+  },
+  'domination-versus-maximal-matching': {
+    palette: 'auto', kicker: ['RESEARCH RELEASE · 11 DECEMBER 2026', 'GRAPH THEORY · DOMINATION VS MATCHING'],
+    head: ['When does a dominating set', '<em>beat a matching?</em>'], headSize: 44,
+    sub: 'On cubic graphs, comparing domination with a smallest maximal matching is at least as hard as Max Cut, and regular counterexamples exist in all large degrees.',
+    tag: 'UNREFEREED CANDIDATE', hero: require('./domination-transfer-art').thumbnailHero()
+  },
+  'local-edge-deletion-chromatic-budgets': {
+    palette: 'auto', kicker: ['RESEARCH RELEASE · 11 DECEMBER 2026', 'GRAPH THEORY · LOCAL EDGE DELETION'],
+    head: ['Locally bipartite,', '<em>infinitely many colours?</em>'], headSize: 50,
+    sub: 'Infinite chromatic number is possible exactly when one exponent of the deletion budget is zero; under power budgets the largest number of surviving colours is ⌊t⌋ + 3.',
+    tag: 'UNREFEREED CANDIDATE', hero: require('./local-edge-deletion-art').thumbnailHero()
+  },
+  'stable-matchings-with-a-few-extra-workers': {
+    palette: 'auto', kicker: ['RESEARCH RELEASE · 11 DECEMBER 2026', 'RANDOM MATCHING · STABLE MATCHINGS'],
+    head: ['A few extra workers:', '<em>typical versus average</em>'], headSize: 50,
+    sub: 'With a few more workers than firms, a typical random market has far fewer stable matchings than the average, which rare markets carry.',
+    tag: 'UNREFEREED CANDIDATE', hero: require('./stable-extra-workers-art').thumbnailHero()
+  },
+  'when-shifted-variables-collide': {
+    palette: 'auto', kicker: ['RESEARCH RELEASE · 11 DECEMBER 2026', 'GRAPHS · COLLIDING VARIABLES'],
+    head: ['When do colliding variables', '<em>tell the whole story?</em>'], headSize: 44,
+    sub: 'Shifting every variable of a graph together gives collision equations; they match the obvious ones, with good algebra, exactly for weakly chordal graphs.',
+    tag: 'UNREFEREED CANDIDATE', hero: require('./collision-ideals-art').thumbnailHero()
+  },
   'negative-flow-polynomials-above-six': {
     palette: 'auto', kicker: ['RESEARCH RELEASE · 11 DECEMBER 2026', 'GRAPH THEORY · FLOW POLYNOMIALS'],
     head: ['Can a flow polynomial', '<em>go negative above six?</em>'], headSize: 50,
