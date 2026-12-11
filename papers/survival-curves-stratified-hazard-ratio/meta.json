@@ -1,0 +1,292 @@
+{
+  "slug": "survival-curves-stratified-hazard-ratio",
+  "title": "What survival curves can tell us about a stratified hazard ratio",
+  "subtitle": "KEYNOTE-189 in a series of 39 published comparisons",
+  "shortTitle": "Can a rebuilt survival curve match a stratified hazard ratio?",
+  "oneLine": "Exact bounds over every exit history a published Kaplan–Meier figure allows separate reading error from missing strata: for KEYNOTE-189, under the reading rules, the overall curves allow only treatment-only hazard ratios of 0.6236–0.6312 against a reported 0.60, while synthetic stratum labels that reproduce every published subgroup result give overall stratified hazard ratios from 0.5453 to 0.6851; in the 24 of 39 published comparisons with complete ranges, a published 0.1 log-error check rejects no reconstruction that respects the drawing",
+  "abstract": "Analysts who rebuild patient-level data from published Kaplan–Meier curves often check the rebuild by asking whether a Cox model fitted to it gives the published hazard ratio (HR). When the published HR comes from a stratified model, this check mixes two sources of disagreement: imprecise reading of the curves, and information that the curves do not contain. This methods study separates the two with exact calculations. Under explicit reading rules it computes the smallest and largest treatment-only Cox estimates over every exit history that a figure allows (Theorem 1 identifies the extremal interleavings under Efron and Breslow ties). Under these rules, for the five-year KEYNOTE-189 report, the overall curves give treatment-only Efron bounds of 0.6236–0.6312, while the report gives 0.60, so no rereading recovers it without strata. On one synthetic history compatible with all five published panels, 20 assignments of the unreported smoking and platinum labels reproduce the four subgroup HRs and their 95% limits to printed precision under Efron ties (15 also under Breslow ties); their overall stratified HRs run from 0.5453 to 0.6851, mostly through 38 patients with unevaluable PD-L1 status. With the overall result withheld, the rest of the published information cannot guarantee a prediction within 0.1 on the log scale (radius at least 0.1141 under either tie rule); among assignments without strong treatment-by-stratum heterogeneity the witnesses show only 0.0715, so the 0.1 statement is open there. Across 39 overall-survival comparisons from 13 trials in one journal, 15 admit the printed HR under a treatment-only fit, 11 exclude it and 13 are undetermined; in the 24 complete panels every compatible fit lies within 0.075 of the printed HR on the log scale, so a published 0.1 log-error criterion rejects none of them. Exclusions are conditional on reading rules fixed after a pilot; the joint label counts are constructed; the exit history and labels are synthetic witnesses, not patient records. No claim is made about treatment efficacy. AI-assisted, unrefereed candidate; no external peer review, formalisation or independent reproduction is claimed.",
+  "datePublished": "2026-12-11",
+  "version": "0.1.0-candidate",
+  "authors": [
+    "Anonymous"
+  ],
+  "status": "unrefereed-candidate",
+  "math": false,
+  "keywords": [
+    "Kaplan–Meier reconstruction",
+    "individual patient data",
+    "Cox proportional hazards",
+    "stratified hazard ratio",
+    "non-collapsibility",
+    "partial identification",
+    "identified set",
+    "evidence synthesis",
+    "health technology assessment",
+    "KEYNOTE-189"
+  ],
+  "repoUrl": "https://github.com/ipitchford/survival-curves-stratified-hazard-ratio",
+  "releaseUrl": "https://github.com/ipitchford/survival-curves-stratified-hazard-ratio/releases/tag/v0.1.0-candidate",
+  "pdfUrl": "https://github.com/ipitchford/survival-curves-stratified-hazard-ratio/releases/download/v0.1.0-candidate/survival-curves-stratified-hazard-ratio-0.1.0-candidate.pdf",
+  "doi": "10.5281/zenodo.25102451",
+  "conceptDoi": "10.5281/zenodo.25102450",
+  "zenodoUrl": "https://zenodo.org/records/25102451",
+  "citeText": "Anonymous (2026). What survival curves can tell us about a stratified hazard ratio: KEYNOTE-189 in a series of 39 published comparisons. Version 0.1.0-candidate. Evidence Press. https://doi.org/10.5281/zenodo.25102451",
+  "evidence": "A 24-page methods paper with a plain-words summary, a claims table, a notation table, numbered reading rules, three figures, written proofs, a practice box and a reproduction appendix. Treatment-only decisions are certified by exact integer and rational sign tests; Theorem 1 was tested by brute force over all realisable orders in 588 random instance–rule pairs; two in-package enumerators agree on every range, the second over all 109,998 chain pairs without pruning; all 20 witnesses were refitted under both tie rules by three separately written Cox fitters, one of them R coxph; Proposition 1 was confirmed by a separate dynamic programme; the outer bound uses exact integer Bernstein certificates. The release replay (CPython 3.12.11, -B, one thread) ran the full offline audit and the 240-run tolerance sweep from a fresh extraction: every transcript and table matched the recorded files byte for byte, and three tampered copies were rejected. GitHub CI on Linux reruns the default audit. The optional R and mpmath refits and the source-PDF checks were not rerun at release.",
+  "statusDetail": "Unrefereed AI-assisted methods research in survival analysis and evidence synthesis, with written proofs and exact computations. Internal checking was AI-assisted: a five-role review, audits of each main claim by a second AI system and separately written programs, with verdicts and remaining doubts in REVIEW.md. These are AI-assisted checks, not human peer review; no result is formalised; Lemma 4 (on which only the tolerance sweep depends) has a proof sketch; exclusions are conditional on the stated reading rules; external specialist review and independent reproduction have not been established. The exit history and label strings are synthetic and are not patient records.",
+  "pageStructureVersion": "2.0",
+  "pageStructureVariant": "canonical-theorem",
+  "pageStructureWaivers": [],
+  "recordMaturity": "current",
+  "grandfatheredAtSchemaVersion": null,
+  "metadataProvenance": "Prepared from the final manuscript (24 pages, with the release DOI), its programs and recorded transcripts, the claim-to-output binding and the frozen release archive. The versioned GitHub and Zenodo research archives were checked against the frozen release assets on 11 December 2026.",
+  "keyResults": [
+    "Theorem 1 (proof): for fixed per-arm exit chains with open time windows, under a condition that keeps every fit finite, the largest treatment-only Cox estimate under Efron or Breslow ties is attained by placing every experimental-arm exit early and every control exit late, and the smallest by the reverse.",
+    "KEYNOTE-189 (certified under the reading rules): the five-year overall curves give treatment-only Efron bounds of 0.6236–0.6312 (Breslow 0.6234–0.6313), excluding the printed 0.60; a separate reading of the conference slide gives 0.6235–0.6311.",
+    "Witnesses: on one synthetic history compatible with all five panels, 20 assignments of the unreported smoking and platinum labels reproduce the four subgroup results (15 also under Breslow ties), with overall stratified HRs 0.5453–0.6851; most of the spread runs through 38 patients with unevaluable PD-L1 status.",
+    "Proposition 1 (proof, exact certificate): relabelling only those 38 exits, from the assignment that matches the report and with constructed counts, gives 0.5854–0.6174.",
+    "Proposition 2 (proof with witnesses): with the overall result withheld, no single-number prediction is guaranteed within 0.1141 on the log scale under either tie rule; below 0.4530 by the outer bound; only 0.0715 among witnesses with heterogeneity p > 0.15, so a 0.1 guarantee is open there.",
+    "Screen (certified under the reading rules): of 39 overall-survival comparisons from 13 trials, 15 admit, 11 exclude and 13 are undetermined; in 24 complete panels every compatible fit is within 0.075 of the printed HR on the log scale; nine of the 11 exclusions survive a 240-run tolerance sweep.",
+    "Not established: exclusions beyond the reading rules; the stratification result beyond one trial; the trial's actual joint label counts; optimality of the witness search; a full proof of Lemma 4; error rates across oncology; anything about treatment efficacy."
+  ],
+  "provenance": {
+    "aiGenerated": true,
+    "aiAssisted": true,
+    "generatedBy": [
+      "AI-assisted research, computation, proofs and drafting (status statement in the manuscript)",
+      "AI-assisted internal checking: a five-role review and audits by a second AI system, with verdicts in REVIEW.md",
+      "Claude Code: publication packaging, release replay and release"
+    ],
+    "humanRole": "Publication authority only; no human research contribution inferred.",
+    "reviewStatus": "Internal AI-assisted review, not external peer review."
+  },
+  "assurance": {
+    "availability": {
+      "state": "passed",
+      "note": "The versioned research package and paper are publicly archived on GitHub and Zenodo. Provider asset parity was checked against frozen local files; availability does not establish correctness or peer review."
+    },
+    "internalReplay": {
+      "state": "passed",
+      "note": "The full offline audit with the tolerance sweep was replayed from a fresh extraction before release (CPython 3.12.11, -B, one thread, 12.8 minutes): every transcript and generated table matched the recorded files byte for byte; three tampered copies were rejected. GitHub CI on Linux reruns the default audit. The optional R and mpmath refits and the source-PDF checks were not rerun at release."
+    },
+    "independentRerun": {
+      "state": "not-assessed",
+      "note": "No unaffiliated rerun has been established."
+    },
+    "independentReimplementation": {
+      "state": "not-assessed",
+      "note": "No unaffiliated reimplementation has been established; the programs in independent/ were written separately within the project, not by an unaffiliated party."
+    },
+    "formalVerification": {
+      "state": "not-assessed",
+      "note": "No proof-assistant formalisation of these results."
+    },
+    "specialistReview": {
+      "state": "not-assessed",
+      "note": "AI-assisted internal review and AI-assisted audits are not external specialist review."
+    },
+    "editorialPeerReview": {
+      "state": "not-assessed",
+      "note": "No external editorial peer review."
+    },
+    "dataEnvironmentReproducibility": {
+      "state": "passed",
+      "note": "Default audit: CPython 3.12, standard library only, no network and no source PDFs. Inputs are numbers and coordinates derived from published figures, with citations and digests; no publisher PDF or image is included. Local replay used CPython 3.12.11 on macOS; CI runs on Linux with CPython 3.12. Not a locked container."
+    }
+  },
+  "relatedWorks": [
+    {
+      "citation": "Zhao, M., Shao, H., Shao, T., Jiang, Y., Jiang, Y., Li, Y., Fang, H., & Tang, W. (2026). Restricted mean survival time ratio in oncology cost-effectiveness analysis: stability and data-driven support for treatment-effect waning modeling and survival extrapolation. International Journal of Technology Assessment in Health Care, 42(1), e89.",
+      "url": "https://doi.org/10.1017/S026646232610422X"
+    },
+    {
+      "citation": "Garassino, M. C., Gadgeel, S., Speranza, G., et al. (2023). Pembrolizumab plus pemetrexed and platinum in nonsquamous non–small-cell lung cancer: 5-year outcomes from the phase 3 KEYNOTE-189 study. Journal of Clinical Oncology, 41(11), 1992–1998. Table 1, Fig. 1, Fig. A1A.",
+      "url": "https://doi.org/10.1200/JCO.22.01989"
+    },
+    {
+      "citation": "Gadgeel, S., Rodríguez-Abreu, D., Speranza, G., et al. (2020). Updated analysis from KEYNOTE-189: pembrolizumab or placebo plus pemetrexed and platinum for previously untreated metastatic nonsquamous non–small-cell lung cancer. Journal of Clinical Oncology, 38(14), 1505–1517.",
+      "url": "https://doi.org/10.1200/JCO.19.03136"
+    },
+    {
+      "citation": "Kim, J., Chalise, P., & He, J. (2025). Reconstructing patient level survival data from published Kaplan–Meier curves. Contemporary Clinical Trials Communications, 47, 101542. Supplementary Table 1.",
+      "url": "https://doi.org/10.1016/j.conctc.2025.101542"
+    },
+    {
+      "citation": "Shitara, K., et al. (2020). Efficacy and safety of pembrolizumab or pembrolizumab plus chemotherapy vs chemotherapy alone for patients with first-line, advanced gastric cancer. JAMA Oncology, 6(10), 1571–1580. KEYNOTE-062, Figs. 2–3.",
+      "url": "https://doi.org/10.1001/jamaoncol.2020.3370"
+    },
+    {
+      "citation": "Ke, L., Song, M., Zhang, Y., Zelterman, D., Wei, W., & Gong, G. (2026). StochIKM: automated high-fidelity reconstruction of individual patient data from published Kaplan–Meier curves. arXiv:2610.29122.",
+      "url": "https://arxiv.org/abs/2610.29122"
+    },
+    {
+      "citation": "Guyot, P., Ades, A. E., Ouwens, M. J. N. M., & Welton, N. J. (2012). Enhanced secondary analysis of survival data: reconstructing the data from published Kaplan–Meier survival curves. BMC Medical Research Methodology, 12, 9.",
+      "url": "https://doi.org/10.1186/1471-2288-12-9"
+    },
+    {
+      "citation": "Liu, Z., Rich, B., & Hanley, J. A. (2014). Recovering the raw data behind a non-parametric survival curve. Systematic Reviews, 3, 151.",
+      "url": "https://doi.org/10.1186/2046-4053-3-151"
+    },
+    {
+      "citation": "Lang, L., Zhao, Y., Gao, Q., & Xu, Y. (2025). RESOLVE-IPD: high-fidelity individual patient data reconstruction and uncertainty-aware subgroup meta-analysis. arXiv:2511.01785.",
+      "url": "https://arxiv.org/abs/2511.01785"
+    },
+    {
+      "citation": "Tai, Y.-C., Wang, W., & Wells, M. T. (2026). Pseudo-IPD reconstruction from published Kaplan–Meier curves under unidentified within-interval censoring. arXiv:2611.34326.",
+      "url": "https://arxiv.org/abs/2611.34326"
+    },
+    {
+      "citation": "Coolen-Maturi, T., & Coolen, F. P. A. (2023). A monotonicity property of weighted log-rank tests. Communications in Statistics—Theory and Methods, 52, 2402–2416.",
+      "url": "https://doi.org/10.1080/03610926.2021.1952270"
+    },
+    {
+      "citation": "Sun, R., et al. (2021). Moving beyond conventional stratified analysis to assess the treatment effect in a comparative oncology study. Journal for ImmunoTherapy of Cancer, 9, e003323.",
+      "url": "https://doi.org/10.1136/jitc-2021-003323"
+    },
+    {
+      "citation": "Sofi-Mahmudi, A. (n.d.). OUT-13: Reconstruction uncertainty from digitized Kaplan–Meier curves. Open Problems in ITC & PAIC.",
+      "url": "https://choxos.github.io/ITC-open-problems/problems/OUT-13-reconstruction-uncertainty-from-digitized-kaplan-meier-curve.html"
+    },
+    {
+      "citation": "Tierney, J. F., Stewart, L. A., Ghersi, D., Burdett, S., & Sydes, M. R. (2007). Practical methods for incorporating summary time-to-event data into meta-analysis. Trials, 8, 16.",
+      "url": "https://doi.org/10.1186/1745-6215-8-16"
+    },
+    {
+      "citation": "Cox, D. R. (1972). Regression models and life-tables. Journal of the Royal Statistical Society, Series B, 34(2), 187–202.",
+      "url": "https://doi.org/10.1111/j.2517-6161.1972.tb00899.x"
+    },
+    {
+      "citation": "Gail, M. H., Wieand, S., & Piantadosi, S. (1984). Biased estimates of treatment effect in randomized experiments with nonlinear regressions and omitted covariates. Biometrika, 71(3), 431–444.",
+      "url": "https://doi.org/10.1093/biomet/71.3.431"
+    },
+    {
+      "citation": "Martinussen, T., & Vansteelandt, S. (2013). On collapsibility and confounding bias in Cox and Aalen regression models. Lifetime Data Analysis, 19(3), 279–296.",
+      "url": "https://doi.org/10.1007/s10985-013-9242-z"
+    },
+    {
+      "citation": "Hernán, M. A. (2010). The hazards of hazard ratios. Epidemiology, 21(1), 13–15.",
+      "url": "https://doi.org/10.1097/EDE.0b013e3181c1ea43"
+    },
+    {
+      "citation": "Manski, C. F. (2003). Partial Identification of Probability Distributions. Springer.",
+      "url": "https://doi.org/10.1007/b97478"
+    },
+    {
+      "citation": "Wei, Y., & Royston, P. (2017). Reconstructing time-to-event data from published Kaplan–Meier curves. Stata Journal, 17(4), 786–802.",
+      "url": "https://doi.org/10.1177/1536867X1801700402"
+    },
+    {
+      "citation": "Liu, N., Zhou, Y., & Lee, J. J. (2021). IPDfromKM: reconstruct individual patient data from published Kaplan–Meier survival curves. BMC Medical Research Methodology, 21, 111.",
+      "url": "https://doi.org/10.1186/s12874-021-01308-8"
+    },
+    {
+      "citation": "Parmar, M. K. B., Torri, V., & Stewart, L. (1998). Extracting summary statistics to perform meta-analyses of the published literature for survival endpoints. Statistics in Medicine, 17(24), 2815–2834.",
+      "url": "https://doi.org/10.1002/(SICI)1097-0258(19981230)17:24%3C2815::AID-SIM110%3E3.0.CO;2-8"
+    },
+    {
+      "citation": "Williamson, P. R., Smith, C. T., Hutton, J. L., & Marson, A. G. (2002). Aggregate data meta-analysis with time-to-event outcomes. Statistics in Medicine, 21(22), 3337–3351.",
+      "url": "https://doi.org/10.1002/sim.1303"
+    },
+    {
+      "citation": "Gandhi, L., Rodríguez-Abreu, D., Gadgeel, S., et al. (2018). Pembrolizumab plus chemotherapy in metastatic non–small-cell lung cancer. New England Journal of Medicine, 378(22), 2078–2092.",
+      "url": "https://doi.org/10.1056/NEJMoa1801005"
+    },
+    {
+      "citation": "Saluja, R., Cheng, S., delos Santos, K. A., & Chan, K. K. W. (2019). Estimating hazard ratios from published Kaplan–Meier survival curves: a methods validation study. Research Synthesis Methods, 10(3), 465–475.",
+      "url": "https://doi.org/10.1002/jrsm.1362"
+    },
+    {
+      "citation": "Tamer, E. (2010). Partial identification in econometrics. Annual Review of Economics, 2, 167–195.",
+      "url": "https://doi.org/10.1146/annurev.economics.050708.143401"
+    },
+    {
+      "citation": "Efron, B. (1977). The efficiency of Cox's likelihood function for censored data. Journal of the American Statistical Association, 72(359), 557–565.",
+      "url": "https://doi.org/10.1080/01621459.1977.10480613"
+    },
+    {
+      "citation": "Breslow, N. (1974). Covariance analysis of censored survival data. Biometrics, 30(1), 89–99.",
+      "url": "https://doi.org/10.2307/2529620"
+    },
+    {
+      "citation": "Evidence Press. (2026). What two survival curves per trial arm determine about a win ratio.",
+      "url": "https://doi.org/10.5281/zenodo.24788083"
+    },
+    {
+      "citation": "Kaplan, E. L., & Meier, P. (1958). Nonparametric estimation from incomplete observations. Journal of the American Statistical Association, 53(282), 457–481.",
+      "url": "https://doi.org/10.1080/01621459.1958.10501452"
+    },
+    {
+      "citation": "Morris, T. P., Jarvis, C. I., Cragg, W., Phillips, P. P. J., Choodari-Oskooei, B., & Sydes, M. R. (2019). Proposals on Kaplan–Meier plots in medical research and a survey of stakeholder views: KMunicate. BMJ Open, 9(9), e030215.",
+      "url": "https://doi.org/10.1136/bmjopen-2019-030215"
+    },
+    {
+      "citation": "Schulz, K. F., Altman, D. G., & Moher, D., for the CONSORT Group. (2010). CONSORT 2010 statement: updated guidelines for reporting parallel group randomised trials. BMJ, 340, c332.",
+      "url": "https://doi.org/10.1136/bmj.c332"
+    }
+  ],
+  "operatingModel": {
+    "version": "1.0",
+    "workId": "ep-work:survival-curves-stratified-hazard-ratio",
+    "attemptIds": [
+      "ep-attempt:survival-curves-stratified-hazard-ratio-publication"
+    ],
+    "aims": [
+      "science"
+    ],
+    "artifactRoles": [
+      "research-output",
+      "communication"
+    ],
+    "lineageId": null,
+    "accelerationPrimitives": [
+      "adversarial-controls",
+      "assurance-vector",
+      "agent-readable-research-object"
+    ],
+    "decisionObject": {
+      "type": "other",
+      "description": "Decide how much of a disagreement between a reconstruction from published survival curves and a published stratified hazard ratio better reading could remove, and how much no reading can remove.",
+      "scope": "Treatment-only Cox bounds from vector Kaplan–Meier figures under stated reading rules; non-identification of the KEYNOTE-189 stratified estimate by unreported labels; a screen of 39 comparisons in one journal; no treatment-efficacy claim."
+    },
+    "bottleneckTargeted": [
+      "assurance",
+      "publication"
+    ],
+    "semanticBridge": {
+      "state": "explicit",
+      "description": "A plain-words box and introduction explain reconstruction, stratification and the three questions before the results; a claims table separates proved, certified and witness statements; AI_INDEX.md maps each claim to its files and checks.",
+      "remainingRisks": [
+        "Exclusions are conditional on reading rules fixed after a pilot.",
+        "The stratification result is shown for one trial with constructed joint counts.",
+        "The results have been checked by AI-assisted reading and separately written programs only."
+      ]
+    },
+    "humanJudgmentGates": [
+      "Publication is authorised; scientific endorsement is not inferred.",
+      "External specialist review and independent reproduction remain open."
+    ],
+    "parentLinks": [],
+    "assuranceTarget": {
+      "dimensions": [
+        "specialistReview",
+        "independentRerun"
+      ],
+      "nextAction": "Have a survival-analysis specialist check Theorem 1 and the reading rules, and have the same figures read independently.",
+      "claimCeiling": "Written proofs and replayed exact computations under stated reading rules; internal verification is not external assurance."
+    },
+    "impactClaims": [
+      {
+        "id": "survival-curves-stratified-hazard-ratio-no-impact",
+        "aim": "science",
+        "outcome": "An openly inspectable method and worked case separating reading error from missing strata in reconstruction checks, with replayable exact computations.",
+        "setting": "AI-assisted methods research in survival analysis and evidence synthesis",
+        "status": "NO_IMPACT_EVIDENCE",
+        "designClass": "none",
+        "comparator": "None registered.",
+        "estimand": "No research-speed or downstream effect is estimated.",
+        "evidenceRefs": [],
+        "registeredDesignRef": null,
+        "independentAssessment": null
+      }
+    ]
+  }
+}

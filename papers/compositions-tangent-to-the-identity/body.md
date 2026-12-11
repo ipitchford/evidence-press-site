@@ -119,3 +119,4 @@ The last printed line records the wall time and is not part of `expected_output.
 | `AI_INDEX.md`, `RESEARCH_GATES.json` | Claims map; prior-work searches and open limits |
 | `REPLAY_RECEIPT.md`, `ENVIRONMENT.txt` | Release replay and environment |
 | `CITATION.cff`, `LICENSE.md`, `SHA256SUMS` | Citation, licences and digests |
+| `README.md` | Overview, commands to rerun the checks, and the dated correction note of version 0.1.1-candidate |
