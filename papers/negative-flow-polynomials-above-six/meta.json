@@ -1,0 +1,200 @@
+{
+  "slug": "negative-flow-polynomials-above-six",
+  "title": "Negative flow polynomials above six",
+  "subtitle": "A certified disproof of the Jacobsen–Salas conjecture, with density and complexity consequences",
+  "shortTitle": "Can a flow polynomial go negative above six?",
+  "oneLine": "Some cubic graph with at most 3,816 vertices, girth at least 7 and no small cut separating two cycles has a negative flow polynomial at q = 6.01, so the Jacobsen–Salas conjecture is false; existence is certified by exact integer arithmetic and no explicit graph is named; near any negative value flow roots and Potts zeros are dense and the sign is #P-hard, and the generalised Petersen graph G(16,6) gives the same on an interval above four",
+  "abstract": "The flow polynomial of a graph counts nowhere-zero flows with values in a group of order q. Seymour's six-flow theorem makes it positive at every integer q ≥ 6 for bridgeless graphs, and Jacobsen and Salas conjectured in 2013 that it is positive at every real q ≥ 6 (Conjecture 7.5 in Dong's 2019 survey). This release shows that the conjecture is false: some simple, connected, cubic, cyclically 4-edge-connected graph of girth at least 7 with at most 3,816 vertices has a negative flow polynomial at q = 6.01, and one with at most 5,216 vertices at q = 6.05. The proof sums the flow polynomials of an explicit, very large family of graphs, reduces the sum to a transfer recurrence on integer partitions, certifies in exact integer arithmetic that it is negative, and concludes by a smallest-counterexample argument; no specific graph is identified. The recurrence was checked against brute-force flow polynomials of 285,675 small graphs, and both certificate integers were confirmed exactly by an independent multi-modular recomputation. Building on Ok and Perrett and on Goldberg and Jerrum, wherever some graph is negative at q > 2, simple real flow roots are dense nearby, random-cluster zeros are dense in v < −q, and computing the sign is #P-hard. An exact computation shows that the flow polynomial of the generalised Petersen graph G(16,6) is negative between its roots 4.0252… and 4.2331…, so the same holds on that interval. Whether real flow roots are bounded remains open. AI-assisted, unrefereed candidate; no external peer review, formalisation or independent reproduction is claimed.",
+  "datePublished": "2026-12-11",
+  "version": "0.1.0-candidate",
+  "authors": [
+    "Anonymous"
+  ],
+  "status": "unrefereed-candidate",
+  "math": true,
+  "keywords": [
+    "flow polynomial",
+    "Tutte polynomial",
+    "Potts model",
+    "random-cluster model",
+    "real roots of graph polynomials",
+    "Jacobsen–Salas conjecture",
+    "counterexample",
+    "computer-assisted proof",
+    "#P-hardness",
+    "generalised Petersen graph"
+  ],
+  "repoUrl": "https://github.com/ipitchford/negative-flow-polynomials-above-six",
+  "releaseUrl": "https://github.com/ipitchford/negative-flow-polynomials-above-six/releases/tag/v0.1.0-candidate",
+  "pdfUrl": "https://github.com/ipitchford/negative-flow-polynomials-above-six/releases/download/v0.1.0-candidate/negative-flow-polynomials-above-six-0.1.0-candidate.pdf",
+  "doi": "10.5281/zenodo.25091140",
+  "conceptDoi": "10.5281/zenodo.25091139",
+  "zenodoUrl": "https://zenodo.org/records/25091140",
+  "citeText": "Anonymous (2026). Negative flow polynomials above six: a certified disproof of the Jacobsen–Salas conjecture, with density and complexity consequences. Version 0.1.0-candidate. Evidence Press. https://doi.org/10.5281/zenodo.25091140",
+  "evidence": "A 19-page paper with a plain introduction, a claims table, a notation table, two figures, written proofs, a computational record and a plain-English summary. The signs at 601/100 and 121/20 are certified by backward integer enclosures with a rigorous error recursion; the two certificate integers (26,519 and 30,321 bits) are computed exactly and confirmed by an independently written multi-modular recomputation modulo 896 and 1,040 primes (Chinese remainder theorem); the recurrence is checked against brute-force flow polynomials of 285,675 labelled graphs; the G(16,6) polynomial is computed exactly with Sturm root isolation. The lead replayed the five C++ certificate computations once in a clean copy, byte-identical. The release replay (CPython 3.12.11, -B, one thread) ran the quick checks from a fresh copy: every output matched the recorded files and a tampered residue was rejected. GitHub CI on Linux reruns the quick checks. The full C++ replay (about 90 minutes, GMP and OpenMP) was not rerun at release.",
+  "statusDetail": "Unrefereed AI-assisted research in algebraic graph theory, with written proofs and an exact computer-assisted certificate. Internal checking was AI-assisted: line-by-line rederivation, independent code, a five-role review of the earlier draft and proof audits by a second AI system, with every objection dispositioned in REVIEW.md. These are AI-assisted checks, not human peer review; the proofs are not formalised; the scripts check finite statements only; external specialist review and independent reproduction have not been established.",
+  "pageStructureVersion": "2.0",
+  "pageStructureVariant": "canonical-theorem",
+  "pageStructureWaivers": [],
+  "recordMaturity": "current",
+  "grandfatheredAtSchemaVersion": null,
+  "metadataProvenance": "Prepared from the final manuscript (19 pages, with the release DOI), its programs and recorded outputs, the claim-to-output binding and the frozen release archive. The versioned GitHub and Zenodo research archives were checked against the frozen release assets on 11 December 2026.",
+  "keyResults": [
+    "Theorem 1 (computer-assisted proof): some simple, connected, cubic, cyclically 4-edge-connected graph of girth at least 7 with at most 3,816 vertices has Φ_G(601/100) < 0; the Jacobsen–Salas conjecture is false. No explicit witness is given; the certificate proves existence.",
+    "Theorem 2 (computer-assisted proof): the same at q = 121/20 with at most 5,216 vertices.",
+    "Theorem 3 (proof): if some graph is negative at q₀ > 2, simple real flow roots are dense near q₀ and zeros of Z_G(q, v) are dense in the region v < −q near q₀; Theorem 4 gives the slice dichotomy for every real q > 2.",
+    "Corollary 5 (proof, using Lemma 2 of Goldberg and Jerrum 2014): at rational non-integer q > 2 where some graph is negative, the sign of Z_G(q, v) for rational v ≤ −q is #P-hard, including the sign of Φ_G(601/100) and Φ_G(121/20).",
+    "Theorem 6 (computer-assisted proof): Φ_G(16,6) has exactly two real roots in (4, ∞), in (4.0252, 4.0253) and (4.2331, 4.2332), and is negative between them.",
+    "Proposition 14 (proof): the certified sums stay negative for |q − 6.01| < 10^−400 and |q − 6.05| < 10^−530.",
+    "Not established: an explicit witness above six; whether real flow roots are bounded (Dong's Conjecture 7.6); growth of the threshold with the number of sockets (heuristic only)."
+  ],
+  "provenance": {
+    "aiGenerated": true,
+    "aiAssisted": true,
+    "generatedBy": [
+      "AI-assisted research, proofs, computation and drafting (statements on preparation in the manuscript)",
+      "AI-assisted internal checking: a five-role review and proof audits by a second AI system, dispositioned in REVIEW.md",
+      "Claude Code: publication packaging, release replay and release"
+    ],
+    "humanRole": "Publication authority only; no human research contribution inferred.",
+    "reviewStatus": "Internal AI-assisted review, not external peer review."
+  },
+  "assurance": {
+    "availability": {
+      "state": "passed",
+      "note": "The versioned research package and paper are publicly archived on GitHub and Zenodo. Provider asset parity was checked against frozen local files; availability does not establish correctness or peer review."
+    },
+    "internalReplay": {
+      "state": "passed",
+      "note": "The quick checks were replayed from a fresh copy before release (CPython 3.12.11, -B, one thread): both brute-force checks, the integer cross-checks, both CRT verifications and the G(16,6) computation matched the recorded files byte for byte; a tampered residue was rejected. The lead replayed the C++ certificate computations once, byte-identical. GitHub CI on Linux reruns the quick checks. The full replay was not rerun at release."
+    },
+    "independentRerun": {
+      "state": "not-assessed",
+      "note": "No unaffiliated rerun has been established."
+    },
+    "independentReimplementation": {
+      "state": "not-assessed",
+      "note": "No unaffiliated reimplementation has been established; the multi-modular recomputation was written independently within the project, not by an unaffiliated party."
+    },
+    "formalVerification": {
+      "state": "not-assessed",
+      "note": "No proof-assistant formalisation of these results."
+    },
+    "specialistReview": {
+      "state": "not-assessed",
+      "note": "AI-assisted internal review and AI-assisted audits are not external specialist review."
+    },
+    "editorialPeerReview": {
+      "state": "not-assessed",
+      "note": "No external editorial peer review."
+    },
+    "dataEnvironmentReproducibility": {
+      "state": "passed",
+      "note": "Quick checks: Python 3.10 or later, standard library only. Full checks: a C++17 compiler with OpenMP and GMP. No third-party data. Local replay used CPython 3.12.11 on macOS; CI runs on Linux with CPython 3.12. Not a locked container."
+    }
+  },
+  "relatedWorks": [
+    {
+      "citation": "Dong, F. (2019). A survey on the study of real zeros of flow polynomials. Journal of Graph Theory, 92(4), 361–376.",
+      "url": "https://doi.org/10.1002/jgt.22458"
+    },
+    {
+      "citation": "Goldberg, L. A., & Jerrum, M. (2014). The complexity of computing the sign of the Tutte polynomial. SIAM Journal on Computing, 43(6), 1921–1952.",
+      "url": "https://doi.org/10.1137/12088330X"
+    },
+    {
+      "citation": "Jacobsen, J. L., & Salas, J. (2013). Is the five-flow conjecture almost false? Journal of Combinatorial Theory, Series B, 103(4), 532–565.",
+      "url": "https://doi.org/10.1016/j.jctb.2013.06.001"
+    },
+    {
+      "citation": "Haggard, G., Pearce, D. J., & Royle, G. (2010). Computing Tutte polynomials. ACM Transactions on Mathematical Software, 37(3), 1–17.",
+      "url": "https://doi.org/10.1145/1824801.1824802"
+    },
+    {
+      "citation": "Jackson, B. (2003). Zeros of chromatic and flow polynomials of graphs. Journal of Geometry, 76, 95–109.",
+      "url": "https://doi.org/10.1007/s00022-003-1694-y"
+    },
+    {
+      "citation": "Ok, S., & Perrett, T. J. (2018). Density of real zeros of the Tutte polynomial. Combinatorics, Probability and Computing, 27(3), 398–410.",
+      "url": "https://doi.org/10.1017/S0963548318000019"
+    },
+    {
+      "citation": "Seymour, P. D. (1981). Nowhere-zero 6-flows. Journal of Combinatorial Theory, Series B, 30(2), 130–135.",
+      "url": "https://doi.org/10.1016/0095-8956(81)90058-7"
+    },
+    {
+      "citation": "JoshuaHobbes (2026). Half-integral flow polynomial values. Left to Solve, 2 December 2026.",
+      "url": "https://lefttosolve.com/p/opg-half-integral-flow-polynomial-values"
+    },
+    {
+      "citation": "Mohar, B. (2007). Half-integral flow polynomial values. Open Problem Garden, 31 May 2007.",
+      "url": "https://openproblemgarden.org/op/half_integral_flow_polynomial_values"
+    }
+  ],
+  "operatingModel": {
+    "version": "1.0",
+    "workId": "ep-work:negative-flow-polynomials-above-six",
+    "attemptIds": [
+      "ep-attempt:negative-flow-polynomials-above-six-publication"
+    ],
+    "aims": [
+      "science"
+    ],
+    "artifactRoles": [
+      "research-output",
+      "communication"
+    ],
+    "lineageId": null,
+    "accelerationPrimitives": [
+      "adversarial-controls",
+      "assurance-vector",
+      "agent-readable-research-object"
+    ],
+    "decisionObject": {
+      "type": "other",
+      "description": "Decide whether flow polynomials of bridgeless graphs are positive at every real q ≥ 6, as Jacobsen and Salas conjectured.",
+      "scope": "Existence of negative values at 601/100 and 121/20 for structured cubic graphs, by an exact certificate; consequences for density of roots and zeros and for sign complexity; no explicit witness above six."
+    },
+    "bottleneckTargeted": [
+      "assurance",
+      "publication"
+    ],
+    "semanticBridge": {
+      "state": "explicit",
+      "description": "The introduction explains flows, the flow polynomial and the conjecture before the results; a claims table separates proved, computer-assisted and heuristic statements; AI_INDEX.md maps each claim to its proof or check.",
+      "remainingRisks": [
+        "No explicit witness graph above six is known.",
+        "Boundedness of real flow roots is open.",
+        "The proofs have been checked by AI-assisted reading only."
+      ]
+    },
+    "humanJudgmentGates": [
+      "Publication is authorised; scientific endorsement is not inferred.",
+      "External specialist review and independent reproduction remain open."
+    ],
+    "parentLinks": [],
+    "assuranceTarget": {
+      "dimensions": [
+        "specialistReview",
+        "independentRerun"
+      ],
+      "nextAction": "Have a specialist in graph polynomials check the recurrence and the reduction to a structured witness, and rerun reproduce.sh full.",
+      "claimCeiling": "Written proofs and a replayed exact certificate; internal verification is not external assurance."
+    },
+    "impactClaims": [
+      {
+        "id": "negative-flow-polynomials-above-six-no-impact",
+        "aim": "science",
+        "outcome": "An openly inspectable disproof of a published conjecture on real flow roots, with replayable exact certificates.",
+        "setting": "AI-assisted research in algebraic graph theory",
+        "status": "NO_IMPACT_EVIDENCE",
+        "designClass": "none",
+        "comparator": "None registered.",
+        "estimand": "No research-speed or downstream effect is estimated.",
+        "evidenceRefs": [],
+        "registeredDesignRef": null,
+        "independentAssessment": null
+      }
+    ]
+  }
+}
