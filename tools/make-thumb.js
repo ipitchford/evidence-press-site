@@ -174,6 +174,12 @@ const SPECS = {
     sub: 'Two substitutions on three letters meet every stated condition, yet one piece of their fractal is far too large to tile.',
     tag: 'UNREFEREED CANDIDATE', hero: require('./two-substitutions-art').thumbnailHero()
   },
+  'randic-index-matching-number-minimisers': {
+    palette: 'auto', kicker: ['RESEARCH RELEASE · 11 DECEMBER 2026', 'GRAPH THEORY · RANDIĆ INDEX'],
+    head: ['Which graphs have the', '<em>smallest Randić index?</em>'], headSize: 50,
+    sub: 'For a large matching number the answer is a windmill with private leaves, and the best constant for the classical index is 3·2^(−1/3).',
+    tag: 'UNREFEREED CANDIDATE', hero: require('./randic-windmill-art').thumbnailHero()
+  },
   'waiting-for-a-compatible-kidney': {
     palette: 'auto', kicker: ['RESEARCH RELEASE · 10 DECEMBER 2026', 'KIDNEY EXCHANGE · MEAN WAIT VS DEADLINE'],
     head: ['Shorter average wait,', '<em>more patients still waiting?</em>'], headSize: 50,

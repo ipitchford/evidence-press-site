@@ -2705,6 +2705,9 @@ palette['two-substitutions-refute-s-adic-pisot-conjectures'] = twoSubstitutionsA
 const kidneyExchangeArt = require('./kidney-exchange-art');
 art['waiting-for-a-compatible-kidney'] = kidneyExchangeArt.draw;
 palette['waiting-for-a-compatible-kidney'] = kidneyExchangeArt.colors;
+const randicWindmillArt = require('./randic-windmill-art');
+art['randic-index-matching-number-minimisers'] = randicWindmillArt.draw;
+palette['randic-index-matching-number-minimisers'] = randicWindmillArt.colors;
 const actuatorLagArt = require('./actuator-lag-art');
 art['price-of-actuator-lag-collision-avoidance'] = actuatorLagArt.draw;
 palette['price-of-actuator-lag-collision-avoidance'] = actuatorLagArt.colors;
@@ -2850,6 +2853,7 @@ for (const [slug, fn] of Object.entries(art)) {
   if (slug === 'two-substitutions-refute-s-adic-pisot-conjectures') svg = withDescription(svg, twoSubstitutionsArt.description);
   if (slug === 'price-of-actuator-lag-collision-avoidance') svg = withDescription(svg, actuatorLagArt.description);
   if (slug === 'waiting-for-a-compatible-kidney') svg = withDescription(svg, kidneyExchangeArt.description);
+  if (slug === 'randic-index-matching-number-minimisers') svg = withDescription(svg, randicWindmillArt.description);
   if (slug === 'counts-certify-spare-capacity') svg = withDescription(svg, spareCapacityCountsArt.description);
   if (slug === 'lorentzian-graviton-finite-energy-consistency') svg = withDescription(svg, lorentzianSumRuleArt.description);
   if (slug === 'flux-cubic-discriminant-de-sitter') svg = withDescription(svg, fluxCubicArt.description);
