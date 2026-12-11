@@ -1017,6 +1017,7 @@ function articleJsonld(p) {
 const assetV = file => fileVersion(path.join(ROOT, 'assets', file));
 const CSS_V = assetV('style.css');
 const CSS_ASSET = `style-${CSS_V}.css`;
+const PRODUCTIVITY_CSS_ASSET = `productivity/banner-${assetV('productivity/banner.css')}.css`;
 const HOME_CSS_ASSET = `home-${assetV('home.css')}.css`;
 const JS_V = assetV('js/site.js');
 const MATH_JS_V = assetV('js/math.js');
@@ -2737,11 +2738,16 @@ function simplePage(rel, title, description, mdFile, type, opts = {}) {
     <h1>${esc(title)}</h1>
     ${opts.standfirst ? `<p class="standfirst">${inline(opts.standfirst)}</p>` : ''}`;
   const pageHtml = opts.programmeLayout ? `<article class="productivity-landing"><div class="wrap">
-    ${opts.art ? `<div class="productivity-cover"><img src="${escAttr(opts.art)}" alt="" loading="eager"></div>` : ''}
     <section class="productivity-lead" aria-labelledby="productivity-title">
-      <div>${opts.kicker ? `<p class="kicker">${esc(opts.kicker)}</p>` : ''}<h1 id="productivity-title">${esc(title)}</h1>${opts.standfirst ? `<p class="standfirst">${inline(opts.standfirst)}</p>` : ''}${opts.primaryAction ? `<p class="productivity-action"><a href="${escAttr(opts.primaryAction.url)}">${esc(opts.primaryAction.label)}</a></p>` : ''}</div>
-      ${opts.evidenceBoundary ? `<aside class="productivity-boundary" aria-label="Current evidence boundary"><strong>Current evidence boundary</strong><p>${inline(opts.evidenceBoundary)}</p></aside>` : ''}
+      ${opts.art ? `<img class="release-wall" src="${escAttr(opts.art)}" alt="" width="2400" height="834">` : ''}
+      <div class="introduction">
+        ${opts.kicker ? `<p class="kicker">${esc(opts.kicker)}</p>` : ''}
+        <h1 id="productivity-title">${esc(title)}</h1>
+        ${opts.standfirst ? `<p class="standfirst">${inline(opts.standfirst)}</p>` : ''}
+        ${opts.primaryAction ? `<p class="productivity-action"><a href="${escAttr(opts.primaryAction.url)}">${esc(opts.primaryAction.label)}</a></p>` : ''}
+      </div>
     </section>
+    ${opts.evidenceBoundary ? `<p class="productivity-note">${inline(opts.evidenceBoundary)}</p>` : ''}
     ${programmeNavHtml}
     <div class="productivity-sections">${bodyHtml}</div>
   </div></article>` : opts.releaseLayout ? `<article class="release standalone-release"><div class="wrap">
@@ -2758,7 +2764,8 @@ function simplePage(rel, title, description, mdFile, type, opts = {}) {
     <div class="body">${companion.html}${bodyHtml}</div>
   </div></div></article>`;
 
-  const html = `${head({ title: `${title} · ${CONFIG.siteName}`, description, canonical: url, jsonld, metaExtra: social, extraLinks })}
+  const programmeStyle = opts.programmeLayout ? `<link rel="stylesheet" href="/assets/${PRODUCTIVITY_CSS_ASSET}">\n` : '';
+  const html = `${head({ title: `${title} · ${CONFIG.siteName}`, description, canonical: url, jsonld, metaExtra: social + programmeStyle, extraLinks })}
 ${pageHtml}
 ${foot}`;
   write(rel + 'index.html', html);
@@ -3661,6 +3668,7 @@ if (!PAGE_FIX) fs.cpSync(path.join(ROOT, 'assets'), path.join(DIST, 'assets'), {
    Emit fingerprinted CSS filenames so each stylesheet revision has a distinct
    cache key while preserving the stable source-named copies above. */
 if (!PAGE_FIX) fs.copyFileSync(path.join(ROOT, 'assets', 'style.css'), path.join(DIST, 'assets', CSS_ASSET));
+if (!PAGE_FIX) fs.copyFileSync(path.join(ROOT, 'assets/productivity/banner.css'), path.join(DIST, 'assets', PRODUCTIVITY_CSS_ASSET));
 if (!PAGE_FIX) fs.copyFileSync(path.join(ROOT, 'assets', 'home.css'), path.join(DIST, 'assets', HOME_CSS_ASSET));
 if (!PAGE_FIX) fs.copyFileSync(path.join(ROOT, 'assets', 'atlas.css'), path.join(DIST, 'assets', ATLAS_CSS_ASSET));
 /* YouTube authoring thumbnails normally stay outside deployed assets. These
@@ -3893,8 +3901,8 @@ simplePage('research-metrics/', 'Evidence Press research metrics', 'The prospect
 });
 simplePage('productivity/', 'Productivity Protocols', 'Six working habits that multiply what one person can do with AI, each with a starter to copy, plus the Evidence Press case study and a two-week self-test.', 'productivity.md', 'WebPage', {
   og: fs.existsSync(path.join(ROOT, 'assets', 'og', 'productivity.png')) ? '/assets/og/productivity.png' : null,
-  kicker: 'A programme of Evidence Press',
-  standfirst: 'Six working habits that multiply what one person can do with AI. They run Evidence Press, and they work on ordinary jobs too.',
+  kicker: 'Working with AI',
+  standfirst: 'Six habits behind the work at Evidence Press, each with a prompt you can copy and try on a job of your own.',
   programmeLayout: true,
   art: '/assets/productivity/release-wall.webp',
   primaryAction: { url: '#six-habits-that-multiply-what-one-person-can-do', label: 'Start with the six habits →' },
@@ -3904,7 +3912,7 @@ simplePage('productivity/', 'Productivity Protocols', 'Six working habits that m
     { label: 'Measure', detail: 'The two-week self-test', url: '/productivity/measure/' },
     { label: 'Protocol library', detail: 'Bounded methods for company trials', url: '/protocols/' }
   ],
-  evidenceBoundary: 'The habits are free to use with any capable AI assistant. How much they help depends on the job, so each can be tested on real work with the two-week self-test, and results go into an open ledger.'
+  evidenceBoundary: 'The habits are free to use with any capable AI assistant. Their effect depends on the task. Use the [two-week self-test](/productivity/measure/) to compare time, rework and quality, and share your results in the open ledger.'
 });
 simplePage('productivity/case-study/', 'One Person, a Whole Press', 'Evidence Press as a live benchmark of what one person can do with AI: the work, how it compares, its trajectory, what it means for productivity growth, and six habits anyone can borrow.', 'productivity-case-study.md', 'WebPage', {
   kicker: 'Productivity Protocols · case study',

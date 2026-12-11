@@ -1,0 +1,47 @@
+/* Keep the title on solid ink as the cover wall comes into view on the right. */
+.productivity-lead {
+  position: relative;
+  isolation: isolate;
+  display: block;
+  overflow: hidden;
+  padding: clamp(1.6rem, 4vw, 3.5rem);
+  background: #102626;
+}
+.productivity-lead .release-wall {
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 0 auto;
+  width: 60%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 68% center;
+  mask-image: linear-gradient(to right, transparent, black 48%);
+}
+.productivity-lead .introduction {
+  max-width: 46%;
+}
+.productivity-lead .standfirst {
+  font-size: clamp(1.05rem, 1.65vw, 1.25rem);
+}
+.productivity-note {
+  margin: .9rem 0 0;
+  max-width: 90ch;
+  font: .95rem/1.5 var(--sans);
+  color: var(--muted);
+}
+@media (max-width: 700px) {
+  .productivity-lead {
+    padding: 1.35rem;
+    padding-top: 5.3rem;
+  }
+  .productivity-lead .release-wall {
+    inset: 0 0 auto;
+    width: 100%;
+    height: 5.7rem;
+    object-position: center 35%;
+    mask-image: linear-gradient(to bottom, black, black 22%, transparent);
+  }
+  .productivity-lead .introduction {
+    max-width: 34rem;
+  }
+}
