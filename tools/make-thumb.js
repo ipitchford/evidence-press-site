@@ -180,6 +180,12 @@ const SPECS = {
     sub: 'For a large matching number the answer is a windmill with private leaves, and the best constant for the classical index is 3·2^(−1/3).',
     tag: 'UNREFEREED CANDIDATE', hero: require('./randic-windmill-art').thumbnailHero()
   },
+  'negative-flow-polynomials-above-six': {
+    palette: 'auto', kicker: ['RESEARCH RELEASE · 11 DECEMBER 2026', 'GRAPH THEORY · FLOW POLYNOMIALS'],
+    head: ['Can a flow polynomial', '<em>go negative above six?</em>'], headSize: 50,
+    sub: 'Yes: an exact certificate shows that some cubic graph has a negative flow polynomial at 6.01, disproving the Jacobsen–Salas conjecture.',
+    tag: 'UNREFEREED CANDIDATE', hero: require('./flow-polynomial-art').thumbnailHero()
+  },
   'waiting-for-a-compatible-kidney': {
     palette: 'auto', kicker: ['RESEARCH RELEASE · 10 DECEMBER 2026', 'KIDNEY EXCHANGE · MEAN WAIT VS DEADLINE'],
     head: ['Shorter average wait,', '<em>more patients still waiting?</em>'], headSize: 50,
