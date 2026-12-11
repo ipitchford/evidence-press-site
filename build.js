@@ -830,7 +830,7 @@ function bibtex(p) {
 }
 
 /* ------------------------------------------------------------- chrome */
-function head({ title, description, canonical, jsonld, metaExtra = '', math = false, extraLinks = '', robots = 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1' }) {
+function head({ title, description, canonical, jsonld, metaExtra = '', math = false, extraLinks = '', header = null, stylesheet = CSS_ASSET, robots = 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1' }) {
   // Header, current-position marks and breadcrumbs come from tools/site-nav.js,
   // keyed by the page's own path.
   const pagePath = canonical.startsWith(BASE) ? canonical.slice(BASE.length) || '/' : '/';
@@ -849,7 +849,7 @@ function head({ title, description, canonical, jsonld, metaExtra = '', math = fa
 <link rel="alternate" type="application/rss+xml" title="${escAttr(CONFIG.siteName)} articles" href="${BASE}/articles/feed.xml">
 <link rel="alternate" type="application/feed+json" title="${escAttr(CONFIG.siteName)} articles" href="${BASE}/articles/feed.json">
 ${extraLinks}<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%23134e4a'/%3E%3Ctext x='50' y='66' font-size='46' text-anchor='middle' fill='%23fbbf24' font-family='Georgia'%3EE%CF%81%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="/assets/${CSS_ASSET}">
+<link rel="stylesheet" href="/assets/${stylesheet}">
 ${metaExtra}${math ? `<link rel="stylesheet" href="/assets/katex/katex.min.css">
 <script defer src="/assets/katex/katex.min.js"></script>
 <script defer src="/assets/katex/contrib/auto-render.min.js"></script>
@@ -860,7 +860,7 @@ ${JSON.stringify(jsonld, null, 1)}
 </script>
 </head>
 <body>
-${SITE_NAV.header(pagePath, { siteName: CONFIG.siteName })}
+${header ?? SITE_NAV.header(pagePath, { siteName: CONFIG.siteName })}
 <main>${SITE_NAV.breadcrumbs(pagePath, title, { siteName: CONFIG.siteName })}`;
 }
 
@@ -1017,6 +1017,7 @@ function articleJsonld(p) {
 const assetV = file => fileVersion(path.join(ROOT, 'assets', file));
 const CSS_V = assetV('style.css');
 const CSS_ASSET = `style-${CSS_V}.css`;
+const HOME_CSS_ASSET = `home-${assetV('home.css')}.css`;
 const JS_V = assetV('js/site.js');
 const MATH_JS_V = assetV('js/math.js');
 const ATLAS_CSS_V = assetV('atlas.css');
@@ -1428,7 +1429,41 @@ function paperApi(p) {
 }
 
 /* --------------------------------------------------------------- index */
-function indexPage() {
+function homePage() {
+  const description = 'Books from Evidence Press, original research with its evidence attached, university teaching collections and practical guides.';
+  const cards = ['connected-history', 'why-minds-break', 'think-again'].map(slug => {
+    const book = JSON.parse(fs.readFileSync(path.join(ROOT, 'pages', slug + '.json'), 'utf8'));
+    const { category, summary, companion } = book.homepage;
+    const order = ['Paperback', 'Kindle', 'Hardback'];
+    const editions = book.editions.filter(e => e.url).sort((a, b) => order.indexOf(a.format) - order.indexOf(b.format));
+    const buy = editions.map(e => `<a href="${escAttr(e.url)}" rel="sponsored noopener" aria-label="${escAttr(book.title + ' — ' + e.format + ' on Amazon')}">${esc(e.format)}</a>`).join(' ');
+    return `<article class="book ${slug}">
+      <a class="stage" href="/${slug}/" aria-label="About ${escAttr(book.title)}"><span class="volume"><img src="${escAttr(book.cover.jpg)}" alt="" width="${book.cover.width}" height="${book.cover.height}"></span></a>
+      <div class="bookbody"><span class="category">${esc(category)}</span><h2><a href="/${slug}/">${esc(book.title)}</a></h2><p>${esc(summary)}</p></div>
+      <div class="actions"><span class="buylabel">Buy on Amazon <small>Ad</small></span><div class="editions">${buy}</div><a class="companion" href="/${slug}/">${esc(companion)}</a></div>
+    </article>`;
+  });
+  const header = `<a class="skip" href="#books">Skip to books</a><header id="top"><div class="wrap bar">
+    <a class="brand" href="/"><span class="mark" aria-hidden="true">E</span>Evidence Press</a>
+    <nav aria-label="Page navigation"><a href="#books">Books</a><a href="#directory">Explore the press</a><a href="/support/">Support <span aria-hidden="true">↗</span></a></nav>
+  </div></header>`;
+  const directory = fs.readFileSync(path.join(ROOT, 'pages', 'home-directory.html'), 'utf8');
+  const title = 'Evidence Press · Books, research and learning';
+  const jsonld = { '@context': 'https://schema.org', '@graph': [websiteNode(), {
+    '@type': 'WebPage', '@id': `${BASE}/#home`, url: `${BASE}/`, name: title, description, isPartOf: { '@id': `${BASE}/#website` }
+  }] };
+  write('index.html', `${head({ title, description, canonical: BASE + '/', jsonld, header, stylesheet: HOME_CSS_ASSET })}
+<section id="books" class="wrap">
+  <div class="sectionhead"><h1>Our books</h1><p>As an Amazon Associate, Evidence Press earns from qualifying purchases.</p></div>
+  <div class="shelf">${cards.join('\n')}</div>
+</section>
+<section class="directory" id="directory"><div class="wrap"><h2>Explore the press</h2><div class="groups">${directory}</div></div></section>
+</main><footer><div class="wrap foot"><a class="brand" href="#top">Evidence Press</a>
+  <nav aria-label="Site information"><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/feed.xml">Research RSS</a><a href="/articles/feed.xml">Article RSS</a><a href="/sitemap.xml">Sitemap</a></nav>
+</div></footer></body></html>`);
+}
+
+function releaseCataloguePage() {
   const cards = papers.map(p => `
   <article class="card" data-keywords="${escAttr(p.keywords.join(' ').toLowerCase())}">
     ${p.art ? `<a class="card-art" href="/releases/${p.slug}/" tabindex="-1" aria-hidden="true"><img src="${p.art}" alt="" loading="lazy"></a>` : ''}
@@ -1453,8 +1488,8 @@ function indexPage() {
     '@graph': [
       websiteNode(),
       {
-        '@type': 'CollectionPage', '@id': `${BASE}/#index`,
-        url: `${BASE}/`, name: `${CONFIG.siteName} — releases`,
+        '@type': 'CollectionPage', '@id': `${BASE}/releases/#index`,
+        url: `${BASE}/releases/`, name: `${CONFIG.siteName} — releases`,
         isPartOf: { '@id': `${BASE}/#website` },
         mainEntity: {
           '@type': 'ItemList',
@@ -1477,83 +1512,26 @@ ${Array.from({ length: 9 }, (_, k) => {
 </svg>`;
 
   const html = `${head({
-    title: `${CONFIG.siteName} — ${CONFIG.tagline}`,
-    description: CONFIG.description, canonical: `${BASE}/`, jsonld,
+    title: `All releases · ${CONFIG.siteName}`,
+    description: CONFIG.description, canonical: `${BASE}/releases/`, jsonld,
     extraLinks: `<link rel="alternate" type="text/markdown" href="${BASE}/llms.txt">\n`
   })}
 <section class="hero">
   <div class="hero-art">${heroArt}</div>
   <div class="wrap hero-inner">
-    <h1>${esc(CONFIG.siteName)}</h1>
+    <h1>All releases</h1>
     <p class="standfirst">${esc(CONFIG.tagline)}. Each release explains one paper twice — once for curious readers, once for specialists — with the paper, code, data, and checks one click away.</p>
-  </div>
-</section>
-<section class="wrap programme-band" aria-labelledby="programme-title">
-  <h2 id="programme-title" class="sr-only">Standing programme</h2>
-  <div class="programme-cards">
-    <a class="programme-card" href="/atlas/">
-      <p class="card-date">Research map · ${RESEARCH_GRAPH.stats.releaseCount} releases · source-driven</p>
-      <h3>Evidence Atlas</h3>
-      <p>Trace declared methods, broad clusters, evidence-backed lineages, parent dependencies and internal citations. Every connection exposes its basis and inference limit.</p>
-    </a>
-    <a class="programme-card" href="/observatory/">
-      <p class="card-date">Research programme · 2 August 2026</p>
-      <h3>Policy Identification Observatory</h3>
-      <p>A standing agent-native research programme that determines what policy evidence supports, what it does not support, and which decisions remain defensible under uncertainty.</p>
-      <p class="card-links"><span class="has-audio" title="Audio briefing available">♪ audio</span><span class="has-audio" title="Video briefing available">▸ video</span></p>
-    </a>
-    <a class="programme-card" href="/articles/">
-      <p class="card-date">Essays and commentary · ${articles.length} article${articles.length === 1 ? '' : 's'}</p>
-      <h3>Articles</h3>
-      <p>Long-form arguments, syntheses and research notes, with sources, scope and corrections made explicit. Articles are not certificate-backed research releases.</p>
-    </a>
-    <a class="programme-card" href="/productivity/">
-      <p class="card-date">Practice programme · 8 August 2026</p>
-      <h3>Productivity Protocols</h3>
-      <p>Six working habits that multiply what one person can do with AI, the case study of how Evidence Press runs on them, and a way to measure the gain.</p>
-    </a>
-  </div>
-</section>
-<section class="wrap programme-band" aria-labelledby="learn-title">
-  <h2 id="learn-title" class="sr-only">Learn</h2>
-  <div class="programme-cards learn-cards">
-    <a class="programme-card minds-explored-promo" href="/minds-explored/">
-      <p class="card-date">Open learning · mind, brain and behaviour</p>
-      <h3>Minds Explored</h3>
-      <p>Start with a question. Find university lectures, follow 51 topic guides and 20 learning paths, and build a library that stays in your browser.</p>
-    </a>
-    <a class="programme-card" href="/science-explored/">
-      <p class="card-date">Open learning · science and technology</p>
-      <h3>Science Explored</h3>
-      <p>Explore university lectures and courses, from the motion of planets to the movement of ocean plates. Follow the evidence through twelve periods of scientific history.</p>
-    </a>
-    <a class="programme-card book-card" href="/why-minds-break/">
-      <p class="card-date">Book · free films and essays</p>
-      <h3>Why Minds Break</h3>
-      <p>An evolutionary and developmental programme for psychopathology, with a free film and essay on each of eleven common conditions.</p>
-    </a>
-    <a class="programme-card book-card" href="/think-again/">
-      <p class="card-date">Book · 100 puzzles</p>
-      <h3>Think Again</h3>
-      <p>Puzzles for the maths and science everyone should understand, with the sources for its facts listed puzzle by puzzle.</p>
-    </a>
-    <a class="programme-card book-card" href="/connected-history/">
-      <p class="card-date">Book · 951 discoveries</p>
-      <h3>A Connected History of Science and Technology</h3>
-      <p>3.3 million years of invention, linked wherever one discovery truly passed something to another, with every claim tied to its source.</p>
-    </a>
   </div>
 </section>
 <section class="wrap" aria-label="Releases">
   <div class="listhead">
-    <h2 class="sr-only">All releases</h2>
     <input id="filter" class="catalogue-filter" data-card-selector=".card" data-noun="release" type="search" placeholder="Filter by topic — e.g. Ramsey, SAT, affine, reshuffling" aria-label="Filter releases">
     <p class="listhead-note">What could each release be used for in practice? See <a href="/applications/">Applications</a>, a plain-English note per release.</p>
   </div>
   <div class="cards">${cards}</div>
 </section>
 ${foot}`;
-  write('index.html', html);
+  write('releases/index.html', html);
 }
 
 /* --------------------------------------------------------- group hubs */
@@ -1565,7 +1543,7 @@ function hubPages() {
   const thousands = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
   const plural = (n, noun) => `${thousands(n)} ${noun}${n === 1 ? '' : 's'}`;
   const counts = {
-    '/': plural(papers.length, 'release'),
+    '/releases/': plural(papers.length, 'release'),
     '/articles/': plural(articles.length, 'article'),
     '/science-explored/': `${thousands(science.cataloguedVideos)} catalogued videos · ${science.counts.completedGuides} topic guides · ${science.counts.completedPaths} learning paths`,
     '/minds-explored/': `${thousands(me.cataloguedVideos)} catalogued videos · ${me.counts.completedGuides} topic guides · ${me.counts.completedPaths} learning paths`
@@ -2812,7 +2790,7 @@ function feeds() {
 <rss version="2.0">
 <channel>
   <title>${esc(CONFIG.siteName)}</title>
-  <link>${BASE}/</link>
+  <link>${BASE}/releases/</link>
   <description>${esc(CONFIG.tagline)}</description>
   <language>en-gb</language>
   <lastBuildDate>${rfc822(papers[0].datePublished)}</lastBuildDate>
@@ -2822,7 +2800,7 @@ ${items}
 `);
   write('feed.json', JSON.stringify({
     version: 'https://jsonfeed.org/version/1.1',
-    title: CONFIG.siteName, home_page_url: `${BASE}/`, feed_url: `${BASE}/feed.json`,
+    title: CONFIG.siteName, home_page_url: `${BASE}/releases/`, feed_url: `${BASE}/feed.json`,
     description: CONFIG.tagline,
     items: papers.map(p => ({
       id: urlOf(p), url: urlOf(p), title: p.title,
@@ -2900,7 +2878,7 @@ function interpsychPage() {
 function sitemap(learningAtlasRoutes = ['minds-explored', 'science-explored']
   .flatMap(edition => require('./tools/minds-explored').routes(ROOT, edition))) {
   const candidates = [
-    { loc: `${BASE}/`, lastmod: papers[0].dateModified || papers[0].datePublished },
+    { loc: `${BASE}/` }, { loc: `${BASE}/releases/`, lastmod: papers[0].dateModified || papers[0].datePublished },
     { loc: `${BASE}/articles/`, lastmod: articles[0].dateModified },
     { loc: `${BASE}/about/` }, { loc: `${BASE}/support/` }, { loc: `${BASE}/shop/` }, { loc: `${BASE}/applications/` },{ loc: `${BASE}/think-again/`, lastmod: '2026-10-17' }, { loc: `${BASE}/connected-history/`, lastmod: '2026-11-26' }, { loc: `${BASE}/why-minds-break/`, lastmod: '2026-11-13' }, ...Array.from({ length: 10 }, (_, i) => ({ loc: `${BASE}/why-minds-break/chapter-${i + 1}/`, lastmod: '2026-11-02' })), { loc: `${BASE}/privacy/` }, { loc: `${BASE}/terms/` }, { loc: `${BASE}/thesis/`, lastmod: '2026-11-04' }, { loc: `${BASE}/origins-of-violence/`, lastmod: '2026-11-04' }, { loc: `${BASE}/atlas/`, lastmod: RELATIONSHIP_ARTIFACTS.registry.updated }, { loc: `${BASE}/operating-model/`, lastmod: OPERATING_ARTIFACTS.contract.effectiveDate }, { loc: `${BASE}/research-metrics/`, lastmod: OPERATING_ARTIFACTS.metricsPolicy.effectiveAt.slice(0, 10) }, { loc: `${BASE}/observatory/`, lastmod: '2026-08-02' }, { loc: `${BASE}/observatory/assurance/`, lastmod: '2026-11-04' }, { loc: `${BASE}/productivity/`, lastmod: '2026-10-20' }, { loc: `${BASE}/productivity/case-study/`, lastmod: '2026-10-20' }, { loc: `${BASE}/productivity/measure/`, lastmod: '2026-10-20' }, { loc: `${BASE}/productivity/how-we-test/`, lastmod: '2026-10-20' }, { loc: `${BASE}/ai/` },
     ...SITE_NAV.GROUPS.filter(g => g.hub).map(g => ({ loc: `${BASE}${g.href}` })),
@@ -3106,7 +3084,7 @@ function notFoundPage() {
   <p class="standfirst">The address may be mistyped, or it may never have existed. Nothing that has been published here is ever removed: every URL this site has published is recorded in a ledger, and a build that would drop one is refused.</p>
   <p>If you followed a link from elsewhere and expected a release, it may help to search the catalogue.</p>
   <ul>
-    <li><a href="/">All releases</a> — the full catalogue, filterable by topic</li>
+    <li><a href="/releases/">All releases</a> — the full catalogue, filterable by topic</li>
     <li><a href="/api/papers.json">papers.json</a> — every release as structured data</li>
     <li><a href="/articles/">Articles</a> — essays, commentary, syntheses and research notes</li>
     <li><a href="/api/articles.json">articles.json</a> — articles as a separate communication-layer index</li>
@@ -3683,6 +3661,7 @@ if (!PAGE_FIX) fs.cpSync(path.join(ROOT, 'assets'), path.join(DIST, 'assets'), {
    Emit fingerprinted CSS filenames so each stylesheet revision has a distinct
    cache key while preserving the stable source-named copies above. */
 if (!PAGE_FIX) fs.copyFileSync(path.join(ROOT, 'assets', 'style.css'), path.join(DIST, 'assets', CSS_ASSET));
+if (!PAGE_FIX) fs.copyFileSync(path.join(ROOT, 'assets', 'home.css'), path.join(DIST, 'assets', HOME_CSS_ASSET));
 if (!PAGE_FIX) fs.copyFileSync(path.join(ROOT, 'assets', 'atlas.css'), path.join(DIST, 'assets', ATLAS_CSS_ASSET));
 /* YouTube authoring thumbnails normally stay outside deployed assets. These
    current Productivity illustrations and the superseded two-item illustration
@@ -3833,14 +3812,14 @@ releaseCache.writeInputManifest(fs.realpathSync(DIST), keysBySlug);
 if (PAGE_FIX) {
   /* The release-data dependency set: every generator that reads `papers`,
      the research graph or other release-derived registers (paperPage for this
-     slug, indexPage, atlasPage, applicationsPage, feeds, sitemap, llms, api).
+     slug, releaseCataloguePage, atlasPage, applicationsPage, feeds, sitemap, llms, api).
      Everything else is copied unchanged from the verified live baseline by
      tools/page-fix.js, which also proves the result against live bytes. */
   const target = papers.find(p => p.slug === PAGE_FIX.slug);
   if (!target) throw new Error(`page-fix: unknown release slug ${PAGE_FIX.slug}`);
   fs.mkdirSync(DIST, { recursive: true });
   paperPage(target, releaseApis.get(target.slug));
-  indexPage();
+  releaseCataloguePage();
   // hubPages() is deliberately absent: hubs read only the release count, which
   // a text correction to one existing release cannot change.
   atlasPage();
@@ -3864,7 +3843,8 @@ for (const p of papers) {
 }
 console.log(`Release rendering: ${papers.length - reusedReleases} rendered, ${reusedReleases} reused (verified baseline).`);
 articles.forEach(writeArticleRecord);
-indexPage();
+homePage();
+releaseCataloguePage();
 hubPages();
 articlesIndexPage();
 atlasPage();
