@@ -210,6 +210,24 @@ const SPECS = {
     sub: 'Shifting every variable of a graph together gives collision equations; they match the obvious ones, with good algebra, exactly for weakly chordal graphs.',
     tag: 'UNREFEREED CANDIDATE', hero: require('./collision-ideals-art').thumbnailHero()
   },
+  'when-discoveries-come-in-groups': {
+    palette: 'auto', kicker: ['RESEARCH RELEASE · 11 DECEMBER 2026', 'PROBABILITY · UNSEEN SPECIES'],
+    head: ['How many new kinds', '<em>will the next survey find?</em>'], headSize: 44,
+    sub: 'When kinds are found in groups, the count of kinds seen is asymptotically normal whenever its spread grows; a Good–Toulmin interval is valid in the long run but undercovers in small surveys.',
+    tag: 'UNREFEREED CANDIDATE', hero: require('./discoveries-groups-art').thumbnailHero()
+  },
+  'survival-curves-stratified-hazard-ratio': {
+    palette: 'auto', kicker: ['RESEARCH RELEASE · 11 DECEMBER 2026', 'SURVIVAL ANALYSIS · RECONSTRUCTION'],
+    head: ['Can a rebuilt survival curve', '<em>match a stratified HR?</em>'], headSize: 44,
+    sub: 'Under explicit reading rules, exact bounds over every history a published figure allows separate reading error from information the curves do not contain.',
+    tag: 'UNREFEREED CANDIDATE', hero: require('./survival-hr-art').thumbnailHero()
+  },
+  'shuffled-gaussian-adaptive-queries': {
+    palette: 'auto', kicker: ['RESEARCH RELEASE · 11 DECEMBER 2026', 'PRIVACY · SHUFFLED TRAINING'],
+    head: ['How far off is the', '<em>standard worst case?</em>'], headSize: 50,
+    sub: 'For shuffled private training with adaptive queries, the standard pair is worst to first order as batches grow; certified bounds limit the gap at practical sizes.',
+    tag: 'UNREFEREED CANDIDATE', hero: require('./shuffled-gaussian-art').thumbnailHero()
+  },
   'negative-flow-polynomials-above-six': {
     palette: 'auto', kicker: ['RESEARCH RELEASE · 11 DECEMBER 2026', 'GRAPH THEORY · FLOW POLYNOMIALS'],
     head: ['Can a flow polynomial', '<em>go negative above six?</em>'], headSize: 50,

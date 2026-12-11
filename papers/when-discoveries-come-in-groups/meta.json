@@ -1,0 +1,320 @@
+{
+  "slug": "when-discoveries-come-in-groups",
+  "title": "When discoveries come in groups",
+  "subtitle": "Vertex counts in edge exchangeable graphs and prediction intervals for unseen species",
+  "shortTitle": "How many new kinds will a second survey find when kinds arrive in groups?",
+  "oneLine": "The number of distinct kinds seen in independent groups of bounded size is asymptotically normal whenever its spread grows without limit, answering Janson's Problem 6.9 on vertex counts of edge exchangeable graphs; a Good–Toulmin prediction interval for new kinds is valid in the long run, but on real survey tables it undercovers in small surveys and a standard ecological extrapolator is the better single guess at doubling",
+  "abstract": "Many surveys record kinds in groups: a flower visit records a plant and an insect, a forest plot every tree species inside it, an edge of a random graph its two end vertices. Groups are drawn independently, but kinds that share groups tend to be seen together, so the classical single-kind arguments do not apply. This release proves that the number of distinct kinds seen in n independent random sets of at most B kinds is asymptotically normal whenever its variance tends to infinity, with any dependence inside a set, fixed or Poisson sample sizes, and laws that may change with n. For one fixed law this answers Problem 6.9 of Janson (2018) on the number of vertices of an edge exchangeable random graph, and the variance diverges exactly when the number of new kinds found on doubling the sample does. The tool is a central limit theorem for sums of scores in which each independent input is used by a bounded number of scores, however many scores interact. A prediction interval for the number of new kinds in a further sample of up to the same size, centred on the Good–Toulmin predictor with a smoothed variance estimate, is asymptotically valid under fixed, Poisson and random-permutation designs; an earlier unbiased variance estimate can fail at doubling. On seven development and six held-out ecological tables, nominal 95% intervals covered 92–95% in larger surveys but 76–90% in surveys of 9–12 units and 51–60% where almost nothing was left to predict; dropping kinds present in every unit repaired two dense failures; and at doubling the incidence extrapolator of Chao et al. (2014) gave more accurate point forecasts in every simulated cell. AI-assisted, unrefereed candidate; no external peer review, formalisation or independent reproduction is claimed.",
+  "datePublished": "2026-12-11",
+  "version": "0.1.0-candidate",
+  "authors": [
+    "Anonymous"
+  ],
+  "status": "unrefereed-candidate",
+  "math": true,
+  "keywords": [
+    "occupancy",
+    "central limit theorem",
+    "edge exchangeable random graphs",
+    "read-k families",
+    "incidence data",
+    "Good–Toulmin predictor",
+    "prediction intervals",
+    "unseen species",
+    "species richness extrapolation",
+    "Janson Problem 6.9"
+  ],
+  "repoUrl": "https://github.com/ipitchford/when-discoveries-come-in-groups",
+  "releaseUrl": "https://github.com/ipitchford/when-discoveries-come-in-groups/releases/tag/v0.1.0-candidate",
+  "pdfUrl": "https://github.com/ipitchford/when-discoveries-come-in-groups/releases/download/v0.1.0-candidate/when-discoveries-come-in-groups-0.1.0-candidate.pdf",
+  "doi": "10.5281/zenodo.25101130",
+  "conceptDoi": "10.5281/zenodo.25101129",
+  "zenodoUrl": "https://zenodo.org/records/25101130",
+  "citeText": "Anonymous (2026). When discoveries come in groups: vertex counts in edge exchangeable graphs and prediction intervals for unseen species. Version 0.1.0-candidate. Evidence Press. https://doi.org/10.5281/zenodo.25101130",
+  "evidence": "A 47-page paper with a plain-English summary, a claims table, a notation table, two figures, written proofs, a pre-registered held-out evaluation and a status and reproduction section. An independent implementation agreed with the original in 1,152 comparisons (largest relative difference 4.3e-15), and a replay of the original 57-cell simulation grid matched all 342 rows (3.7e-16). The release replay (CPython 3.12.11, -B, one thread) ran code/verify.py from a fresh copy, with output byte-identical to the recorded file, and regenerated the 57-cell grid (ALL MATCH); two deliberately altered copies of recorded outputs were rejected. GitHub CI on Linux reruns both. The held-out evaluation, the calibration study and the point-forecast comparison were run once during the work and not rerun at release.",
+  "statusDetail": "Unrefereed AI-assisted research in probability and statistical ecology, with written proofs and simulations on recorded survey tables. Internal checking was AI-assisted: independent re-derivation of the proofs, independent code, a five-role review of an earlier draft and two rounds of adversarial audits by a second AI system, with every finding and its resolution in REVIEW.md. These are AI-assisted internal checks, not peer review; the proofs are not formalised; the guarantees are asymptotic, and coverage in small surveys was well below nominal.",
+  "pageStructureVersion": "2.0",
+  "pageStructureVariant": "canonical-theorem",
+  "pageStructureWaivers": [],
+  "recordMaturity": "current",
+  "grandfatheredAtSchemaVersion": null,
+  "metadataProvenance": "Prepared from the final manuscript (47 pages, with the release DOI), its programs and recorded outputs, the claim-to-output binding and the frozen release archive. The versioned GitHub and Zenodo research archives were checked against the frozen release assets on 11 December 2026.",
+  "keyResults": [
+    "Theorem 8 (proof): a central limit theorem for sums of scores of independent inputs in which every input is used by at most k scores, with no bound on how many scores share inputs.",
+    "Theorem 1 (proof): the number of distinct labels in n independent random sets of at most B labels is asymptotically normal whenever its variance tends to infinity, under fixed or Poisson sample sizes and laws that may change with n.",
+    "Theorem 2 (proof): for one fixed law, normality holds iff the expected number of new labels on doubling diverges; this answers Janson's Problem 6.9 on the vertex count of an edge exchangeable random graph. Proposition 3: no local limit theorem in general.",
+    "Theorems 5 and 21, Corollaries 15 and 16 (proof): the Good–Toulmin prediction interval with a smoothed variance estimate is asymptotically valid up to doubling under fixed, Poisson and random-permutation designs (the last with training and forecast fractions bounded away from zero); order zero is asymptotically conservative; ignoring labels present in every training row preserves the asymptotics.",
+    "Theorem 18 and Proposition 19 (proof): the earlier unbiased variance estimate can fail to concentrate at doubling, with an observable criterion for plant–visitor data.",
+    "Simulations: nominal 95% intervals covered 92–95% in larger surveys, 76–90% in surveys of 9–12 units and 51–60% where little was left to predict; the full-row trim repaired two dense failures; at doubling the incidence extrapolator of Chao et al. (2014) had lower root mean squared error in all 37 cells.",
+    "Not established: a rate of convergence; a lattice-adjusted local limit theorem; a valid interval around the incidence extrapolator; reliable coverage in small surveys."
+  ],
+  "provenance": {
+    "aiGenerated": true,
+    "aiAssisted": true,
+    "generatedBy": [
+      "AI-assisted research, proofs, computation and drafting (statements on preparation in the manuscript)",
+      "AI-assisted internal checking: a five-role review and adversarial audits by a second AI system, dispositioned in REVIEW.md",
+      "Claude Code: publication packaging, release replay and release"
+    ],
+    "humanRole": "Publication authority only; no human research contribution inferred.",
+    "reviewStatus": "Internal AI-assisted review, not external peer review."
+  },
+  "assurance": {
+    "availability": {
+      "state": "passed",
+      "note": "The versioned research package and paper are publicly archived on GitHub and Zenodo. Provider asset parity was checked against frozen local files; availability does not establish correctness or peer review."
+    },
+    "internalReplay": {
+      "state": "passed",
+      "note": "Before release, code/verify.py and the 57-cell grid replay were run from a fresh copy (CPython 3.12.11, -B, one thread): the verifier output was byte-identical to the recorded file and every grid table matched to a relative difference of at most 3.7e-16; two altered copies of recorded outputs were rejected. GitHub CI on Linux reruns both. The held-out evaluation, calibration study and point-forecast comparison were not rerun at release."
+    },
+    "independentRerun": {
+      "state": "not-assessed",
+      "note": "No unaffiliated rerun has been established."
+    },
+    "independentReimplementation": {
+      "state": "not-assessed",
+      "note": "No unaffiliated reimplementation has been established; the independent implementation was written within the project, not by an unaffiliated party."
+    },
+    "formalVerification": {
+      "state": "not-assessed",
+      "note": "No proof-assistant formalisation of these results."
+    },
+    "specialistReview": {
+      "state": "not-assessed",
+      "note": "AI-assisted internal review and AI-assisted audits are not external specialist review."
+    },
+    "editorialPeerReview": {
+      "state": "not-assessed",
+      "note": "No external editorial peer review."
+    },
+    "dataEnvironmentReproducibility": {
+      "state": "passed",
+      "note": "Python 3.10 or later with NumPy 2.3.5 and SciPy 1.17.0; survey tables fetched from SHA-256-pinned R package objects (not redistributed). Local replay used CPython 3.12.11 on macOS; CI runs on Linux with CPython 3.12. Not a locked container."
+    }
+  },
+  "relatedWorks": [
+    {
+      "citation": "Barbour, A. D., Karoński, M., & Ruciński, A. (1989). A central limit theorem for decomposable random variables with applications to random graphs. Journal of Combinatorial Theory, Series B, 47(2), 125–145.",
+      "url": "https://doi.org/10.1016/0095-8956(89)90014-2"
+    },
+    {
+      "citation": "Bartroff, J., Goldstein, L., & Işlak, Ü. (2018). Bounded size biased couplings, log concave distributions and concentration of measure for occupancy models. Bernoulli, 24(4B), 3283–3317.",
+      "url": "https://doi.org/10.3150/17-BEJ961"
+    },
+    {
+      "citation": "Ben-Hamou, A., Boucheron, S., & Ohannessian, M. I. (2017). Concentration inequalities in the infinite urn scheme for occupancy counts and the missing mass, with applications. Bernoulli, 23(1), 249–287.",
+      "url": "https://doi.org/10.3150/15-BEJ743"
+    },
+    {
+      "citation": "Betken, C., & Thäle, C. (2023). Approaching the coupon collector's problem with group drawings via Stein's method. Journal of Applied Probability, 60(4), 1352–1366.",
+      "url": "https://doi.org/10.1017/jpr.2023.6"
+    },
+    {
+      "citation": "Borcard, D., & Legendre, P. (1994). Environmental control and spatial structure in ecological communities: an example using oribatid mites (Acari, Oribatei). Environmental and Ecological Statistics, 1(1), 37–61.",
+      "url": "https://doi.org/10.1007/BF00714196"
+    },
+    {
+      "citation": "Chao, A., Gotelli, N. J., Hsieh, T. C., Sander, E. L., Ma, K. H., Colwell, R. K., & Ellison, A. M. (2014). Rarefaction and extrapolation with Hill numbers: a framework for sampling and estimation in species diversity studies. Ecological Monographs, 84(1), 45–67.",
+      "url": "https://doi.org/10.1890/13-0133.1"
+    },
+    {
+      "citation": "Chatterjee, S. (2008). A new method of normal approximation. The Annals of Probability, 36(4), 1584–1610.",
+      "url": "https://doi.org/10.1214/07-AOP370"
+    },
+    {
+      "citation": "Chazdon, R. (2021). Tree abundance in eight 1-ha tropical forest plots in northeastern Costa Rica from 1997–2017 [Data set]. Dryad.",
+      "url": "https://doi.org/10.5061/dryad.ncjsxksvr"
+    },
+    {
+      "citation": "Chistyakov, V. P. (2014a). On the asymptotic normality in a scheme of allocation of non-equiprobable particle sets. Matematicheskie Voprosy Kriptografii, 5(4), 129–138. In Russian.",
+      "url": "https://doi.org/10.4213/mvk138"
+    },
+    {
+      "citation": "Chistyakov, V. P. (2014b). On the asymptotic normality of the number of empty cells in a scheme of group allocation of particles. Diskretnaya Matematika, 26(3) (in Russian); English translation Discrete Mathematics and Applications, 24(6), 319–325.",
+      "url": "https://doi.org/10.4213/dm1297"
+    },
+    {
+      "citation": "Chiu, C.-H. (2023). A species richness estimator for sample-based incidence data sampled without replacement. Methods in Ecology and Evolution, 14, 2482–2493.",
+      "url": "https://doi.org/10.1111/2041-210X.14146"
+    },
+    {
+      "citation": "Choler, P. (2005). Consistent shifts in alpine plant traits along a mesotopographical gradient. Arctic, Antarctic, and Alpine Research, 37(4), 444–453.",
+      "url": "https://doi.org/10.1657/1523-0430(2005)037[0444:CSIAPT]2.0.CO;2"
+    },
+    {
+      "citation": "Colwell, R. K., Chao, A., Gotelli, N. J., Lin, S.-Y., Mao, C. X., Chazdon, R. L., & Longino, J. T. (2012). Models and estimators linking individual-based and sample-based rarefaction, extrapolation and comparison of assemblages. Journal of Plant Ecology, 5(1), 3–21.",
+      "url": "https://doi.org/10.1093/jpe/rtr044"
+    },
+    {
+      "citation": "Condit, R., Pitman, N., Leigh, E. G., Chave, J., Terborgh, J., Foster, R. B., et al. (2002). Beta-diversity in tropical forest trees. Science, 295(5555), 666–669.",
+      "url": "https://doi.org/10.1126/science.1066854"
+    },
+    {
+      "citation": "Crane, H., & Dempsey, W. (2018). Edge exchangeable models for interaction networks. Journal of the American Statistical Association, 113(523), 1311–1326.",
+      "url": "https://doi.org/10.1080/01621459.2017.1341413"
+    },
+    {
+      "citation": "Dray, S., & Dufour, A.-B. (2007). The ade4 package: implementing the duality diagram for ecologists. Journal of Statistical Software, 22(4), 1–20.",
+      "url": "https://doi.org/10.18637/jss.v022.i04"
+    },
+    {
+      "citation": "Dutko, M. (1989). Central limit theorems for infinite urn models. The Annals of Probability, 17(3), 1255–1263.",
+      "url": "https://doi.org/10.1214/aop/1176991268"
+    },
+    {
+      "citation": "Efron, B., & Thisted, R. (1976). Estimating the number of unseen species: how many words did Shakespeare know? Biometrika, 63(3), 435–447.",
+      "url": "https://doi.org/10.1093/biomet/63.3.435"
+    },
+    {
+      "citation": "Féray, V. (2018). Weighted dependency graphs. Electronic Journal of Probability, 23, paper 93, 1–65.",
+      "url": "https://doi.org/10.1214/18-EJP222"
+    },
+    {
+      "citation": "Gavinsky, D., Lovett, S., Saks, M., & Srinivasan, S. (2015). A tail bound for read-k families of functions. Random Structures & Algorithms, 47(1), 99–108.",
+      "url": "https://doi.org/10.1002/rsa.20532"
+    },
+    {
+      "citation": "Gnedin, A., Hansen, B., & Pitman, J. (2007). Notes on the occupancy problem with infinitely many boxes: general asymptotics and power laws. Probability Surveys, 4, 146–171.",
+      "url": "https://doi.org/10.1214/07-PS092"
+    },
+    {
+      "citation": "Good, I. J., & Toulmin, G. H. (1956). The number of new species, and the increase in population coverage, when a sample is increased. Biometrika, 43(1–2), 45–63.",
+      "url": "https://doi.org/10.1093/biomet/43.1-2.45"
+    },
+    {
+      "citation": "Hsieh, T. C., Ma, K. H., & Chao, A. (2016). iNEXT: an R package for rarefaction and extrapolation of species diversity (Hill numbers). Methods in Ecology and Evolution, 7(12), 1451–1456.",
+      "url": "https://doi.org/10.1111/2041-210X.12613"
+    },
+    {
+      "citation": "Hwang, H.-K., & Janson, S. (2008). Local limit theorems for finite and infinite urn models. The Annals of Probability, 36(3), 992–1022.",
+      "url": "https://doi.org/10.1214/07-AOP350"
+    },
+    {
+      "citation": "Janson, S. (2018). On edge exchangeable random graphs. Journal of Statistical Physics, 173, 448–484.",
+      "url": "https://doi.org/10.1007/s10955-017-1832-9"
+    },
+    {
+      "citation": "Karlin, S. (1967). Central limit theorems for certain infinite urn schemes. Journal of Mathematics and Mechanics, 17(4), 373–401.",
+      "url": "https://doi.org/10.1512/iumj.1968.17.17020"
+    },
+    {
+      "citation": "McLeish, D. L. (1974). Dependent central limit theorems and invariance principles. The Annals of Probability, 2(4), 620–628.",
+      "url": "https://doi.org/10.1214/aop/1176996608"
+    },
+    {
+      "citation": "Memmott, J. (1999). The structure of a plant–pollinator food web. Ecology Letters, 2(5), 276–280.",
+      "url": "https://doi.org/10.1046/j.1461-0248.1999.00087.x"
+    },
+    {
+      "citation": "Mikhailov, V. G. (1982). Asymptotic normality in a scheme of finitely dependent allocation of particles in cells. Matematicheskii Sbornik, 119(161), no. 4(12) (in Russian); English translation Mathematics of the USSR-Sbornik, 47 (1984), 499–512.",
+      "url": "https://doi.org/10.1070/SM1984v047n02ABEH002655"
+    },
+    {
+      "citation": "Orlitsky, A., Suresh, A. T., & Wu, Y. (2016). Optimal prediction of the number of unseen species. Proceedings of the National Academy of Sciences, 113(47), 13283–13288.",
+      "url": "https://doi.org/10.1073/pnas.1607774113"
+    },
+    {
+      "citation": "Shen, T.-J., Chao, A., & Lin, C.-F. (2003). Predicting the number of new species in further taxonomic sampling. Ecology, 84(3), 798–804.",
+      "url": "https://doi.org/10.1890/0012-9658(2003)084[0798:PTNONS]2.0.CO;2"
+    },
+    {
+      "citation": "Tikhomirova, M. I., & Chistyakov, V. P. (2014). Asymptotic normality of numbers of non-occurring values of m-dependent random variables. Discrete Mathematics and Applications, 24(5), 305–317.",
+      "url": "https://doi.org/10.1515/dma-2014-0027"
+    },
+    {
+      "citation": "Väre, H., Ohtonen, R., & Oksanen, J. (1995). Effects of reindeer grazing on understorey vegetation in dry Pinus sylvestris forests. Journal of Vegetation Science, 6(4), 523–530.",
+      "url": "https://doi.org/10.2307/3236351"
+    },
+    {
+      "citation": "Eriksson, E. (2026a). Edge exchangeable graphs: connectedness, Gaussianity and completeness (version 2). arXiv:2501.09511v2.",
+      "url": "https://arxiv.org/abs/2501.09511v2"
+    },
+    {
+      "citation": "Eriksson, E. (2026b). The unseen species problem revisited (version 4). arXiv:2602.08769v4.",
+      "url": "https://arxiv.org/abs/2602.08769v4"
+    },
+    {
+      "citation": "Mirakhmedov, S. M. (2026). Asymptotic approximation for a certain class of statistics associated with generalized urn models (version 1). arXiv:2611.30478v1.",
+      "url": "https://arxiv.org/abs/2611.30478v1"
+    },
+    {
+      "citation": "Anonymous (2026). Extremal laws for coupon collection with group drawings. Evidence Press, 25 November 2026.",
+      "url": "https://evidencepress.org/releases/coupon-collection-extremal-laws/"
+    },
+    {
+      "citation": "Anonymous (2026). Which dice colourings make the number of colours seen most uncertain? Fair coins, hub designs and a local limit theorem for doubly stochastic occupancy. Evidence Press, 25 November 2026.",
+      "url": "https://evidencepress.org/releases/dice-colouring-entropy-hub-designs/"
+    },
+    {
+      "citation": "Vatutin, V. A., & Mikhailov, V. G. (1982). Limit theorems for the number of empty cells in the equiprobable scheme of group disposal of particles. Teoriya Veroyatnostei i ee Primeneniya, 27(4), 684–692.",
+      "url": "https://www.mathnet.ru/eng/tvp2405"
+    }
+  ],
+  "operatingModel": {
+    "version": "1.0",
+    "workId": "ep-work:when-discoveries-come-in-groups",
+    "attemptIds": [
+      "ep-attempt:when-discoveries-come-in-groups-publication"
+    ],
+    "aims": [
+      "science"
+    ],
+    "artifactRoles": [
+      "research-output",
+      "communication"
+    ],
+    "lineageId": null,
+    "accelerationPrimitives": [
+      "adversarial-controls",
+      "assurance-vector",
+      "agent-readable-research-object"
+    ],
+    "decisionObject": {
+      "type": "other",
+      "description": "Decide whether the vertex count of an edge exchangeable random graph is asymptotically normal whenever its variance diverges (Janson's Problem 6.9), and whether a Good–Toulmin prediction interval for new kinds is usable when kinds are recorded in groups.",
+      "scope": "Limit theorems for distinct-label counts under bounded group size; asymptotic validity of a prediction interval up to doubling; behaviour on seven development and six held-out ecological tables; no rate and no finite-sample guarantee."
+    },
+    "bottleneckTargeted": [
+      "assurance",
+      "publication"
+    ],
+    "semanticBridge": {
+      "state": "explicit",
+      "description": "The introduction and plain-English summary explain grouped sampling and the two questions before the results; a claims table separates proved and empirical statements; Section 12 states the limits; AI_INDEX.md maps each claim to its proof or check.",
+      "remainingRisks": [
+        "No rate of convergence or local limit theorem.",
+        "Coverage is unreliable in small surveys and at short horizons.",
+        "The proofs have been checked by AI-assisted reading only."
+      ]
+    },
+    "humanJudgmentGates": [
+      "Publication is authorised; scientific endorsement is not inferred.",
+      "External specialist review and independent reproduction remain open."
+    ],
+    "parentLinks": [],
+    "assuranceTarget": {
+      "dimensions": [
+        "specialistReview",
+        "independentRerun"
+      ],
+      "nextAction": "Have a specialist in occupancy limit theory check Theorems 2 and 8 and the fixed-size conditioning, and have an ecologist rerun the held-out evaluation on new field surveys.",
+      "claimCeiling": "Written proofs and replayed simulations; internal verification is not external assurance."
+    },
+    "impactClaims": [
+      {
+        "id": "when-discoveries-come-in-groups-no-impact",
+        "aim": "science",
+        "outcome": "An openly inspectable answer to a published problem on edge exchangeable graphs, with a tested prediction interval and its limits.",
+        "setting": "AI-assisted research in probability and statistical ecology",
+        "status": "NO_IMPACT_EVIDENCE",
+        "designClass": "none",
+        "comparator": "None registered.",
+        "estimand": "No research-speed or downstream effect is estimated.",
+        "evidenceRefs": [],
+        "registeredDesignRef": null,
+        "independentAssessment": null
+      }
+    ]
+  }
+}

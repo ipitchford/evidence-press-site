@@ -1,0 +1,265 @@
+{
+  "slug": "shuffled-gaussian-adaptive-queries",
+  "title": "Asymptotic worst cases and finite certificates for shuffled Gaussian mechanisms with adaptive queries",
+  "subtitle": "How far the conjectured worst case of shuffled, adaptive private training can understate the privacy loss, as batches grow and at practical sizes",
+  "shortTitle": "How far off is the standard worst case for shuffled private training?",
+  "oneLine": "For shuffled DP-SGD with adaptive queries, at fixed epsilon and with noise fixed or falling slowly, the conjectured pair of Gaussian mixtures is worst to first order in the forward direction as the number of batches grows; at one pass, epsilon 1 and noise multiplier 1, certified brackets confine the gap within a factor 2.63 at 1,000 batches and 1.07 at a million, so finite certificates remain necessary at practical sizes",
+  "abstract": "Private training of machine-learning models (DP-SGD) adds Gaussian noise to clipped sums of gradients. Many implementations shuffle the data once per pass and cut it into equal batches, and the training procedure may choose each query after seeing earlier noisy outputs. Chua et al. proposed one pair of Gaussian mixtures as the worst case for this setting; Mausberg, Shmalo and an anonymous preprint showed that adaptive policies beat the pair at every finite number of batches. This release asks how much the pair can understate the worst privacy loss. For fixed epsilon > 0, a noise multiplier that is fixed or falls slowly, and a number of passes below an explicit power of the number of batches T, it proves that the pair attains the worst forward privacy loss up to a factor 1 + o(1), uniformly over heterogeneous records, batch sizes, dimensions and adaptive policies; a different example attains the reverse direction. The proof exchanges two hidden labels while holding the released transcript fixed, which gives a finite inequality valid at every size. Evaluated with directed rounding at one pass, epsilon 1 and noise multiplier 1, this inequality and an exact test on the pair confine the worst forward loss within a factor 2.63 at 1,000 batches and 1.07 at a million; at noise multiplier 2 the factors are 14.3 and 1.24. On twelve published benchmark settings with 1,000 batches the inequality certifies smaller sufficient budgets than the published values (transcribed, not rerun) in seven settings, by 0.6–17.7%, and larger ones in five, by 1.1–9.0%; new lower tests exceed the per-pass maximum test, recomputed in the same arithmetic, in eleven settings, by up to 40.3%. The sparse-mixture detection limits known for independent contamination are shown to hold for the adaptive experiment with fixed batch capacity, and a fixed-noise central limit theorem is proved; neither has a numerical test. The rare-event formula falls outside seven of the twelve certified intervals and the moderate-deviation formula outside all twelve. AI-assisted, unrefereed candidate; no external peer review, formalisation or independent reproduction is claimed.",
+  "datePublished": "2026-12-11",
+  "version": "0.1.0-candidate",
+  "authors": [
+    "Anonymous"
+  ],
+  "status": "unrefereed-candidate",
+  "math": true,
+  "keywords": [
+    "differential privacy",
+    "DP-SGD",
+    "shuffling",
+    "Gaussian mechanism",
+    "adaptive composition",
+    "hockey-stick divergence",
+    "sparse mixture detection",
+    "large deviations",
+    "privacy accounting",
+    "certified computation"
+  ],
+  "repoUrl": "https://github.com/ipitchford/shuffled-gaussian-adaptive-queries",
+  "releaseUrl": "https://github.com/ipitchford/shuffled-gaussian-adaptive-queries/releases/tag/v0.1.0-candidate",
+  "pdfUrl": "https://github.com/ipitchford/shuffled-gaussian-adaptive-queries/releases/download/v0.1.0-candidate/shuffled-gaussian-adaptive-queries-0.1.0-candidate.pdf",
+  "doi": "10.5281/zenodo.25102316",
+  "conceptDoi": "10.5281/zenodo.25102315",
+  "zenodoUrl": "https://zenodo.org/records/25102316",
+  "citeText": "Anonymous (2026). Asymptotic worst cases and finite certificates for shuffled Gaussian mechanisms with adaptive queries. Version 0.1.0-candidate. Evidence Press. https://doi.org/10.5281/zenodo.25102316",
+  "evidence": "A 33-page paper with a plain-terms box, a claims table, a notation table, two figures, written proofs and a section on how the results were checked, plus a one-page guide to two benchmark decisions. Sixteen scripts recompute every certified number with outward-rounded GNU MPFR interval arithmetic and exact integer convolution and compare their output byte for byte with stored logs; exact rational enumeration checks the exchange identity for T = 2 to 5; two independent floating-point cross-checks (two-batch quadrature and a convolution at 1,000 batches) agree and certify nothing. The release replay (CPython 3.12.11, -B, mpmath 1.3.0, MPFR 4.2.2, one thread) reran all sixteen scripts from a fresh copy with every output identical to its log; one altered log digit, one altered benchmark value and disabled assertions were each caught. GitHub CI on Linux reruns the same checks. The cross-checks and the optional parameter search were not rerun at release; comparator values were transcribed, not rerun.",
+  "statusDetail": "Unrefereed AI-assisted research in privacy accounting and probability, with hand-written proofs and certified finite computations. Internal checking was AI-assisted: a five-role review of the source draft, independent code by the revising lead, two rounds of adversarial audits by a second AI model family (nine audits) and a verification re-review with spot recomputation, with every finding and its resolution in REVIEW.md. These are AI-assisted checks, not human peer review; no proof is formalised; Theorems 2.3 and 2.4 have no numerical test; no training system was audited.",
+  "pageStructureVersion": "2.0",
+  "pageStructureVariant": "canonical-theorem",
+  "pageStructureWaivers": [],
+  "recordMaturity": "current",
+  "grandfatheredAtSchemaVersion": null,
+  "metadataProvenance": "Prepared from the final manuscript (33 pages, with the release DOI), its scripts and recorded logs, the claim-to-output binding and the frozen release archive. The versioned GitHub and Zenodo research archives were checked against the frozen release assets on 11 December 2026.",
+  "keyResults": [
+    "Theorem 2.1 and Corollary 2.2 (proof): for fixed epsilon > 0, s = 2/sigma bounded away from zero with s^2/log T -> q in [0,2) and limsup log K/log T < r(q), the worst forward and replacement divergences are asymptotic to K H_s(Tc), attained by the conjectured pair, uniformly over data, batch sizes, dimensions and adaptive policies; the worst reverse divergence is asymptotic to K H_{s/2}(Tc), attained by a different example. The pair is not a worst case in the reverse direction.",
+    "Lemmas 3.2–3.3 and Corollary 3.4 (proof): exchanging the target with an ordinary label at a fixed transcript, then dominating the adaptive weights in convex order, gives a finite comparison inequality valid for every batch count, batch size, dimension and policy.",
+    "Proposition 5.1 (certified computation): at one pass, zero-out adjacency and epsilon 1, the certified upper and lower brackets of the worst forward divergence differ by factors of at most 2.63 at 1,000 batches and 1.07 at a million (noise multiplier 1), and 14.3 and 1.24 (noise multiplier 2).",
+    "Table 5 (certified computation): at twelve published settings with 1,000 batches and delta 1e-8, smaller certified budgets than the published values in seven settings (0.6–17.7%) and larger in five (1.1–9.0%); five passes at noise multiplier 2 certify 0.690 against a published 0.71; new lower tests exceed the recomputed per-pass maximum test in eleven settings, by up to 40.3%.",
+    "Theorems 2.3 and 2.4 (proof, no numerical test): the sparse-detection transition for many passes at vanishing noise, with the regimes known for independent contamination, and a fixed-noise central limit theorem with a moderate-deviation refinement.",
+    "Prior work, confirmed at two batches by independent floating-point quadrature (an estimate, not a certificate): adaptive policies beat the pair at every finite number of batches (Mausberg; Shmalo; an anonymous preprint).",
+    "Not established: the exact finite worst case for three or more batches; whether identical ordinary records suffice at finite sizes; a rate for the o(1); a pair dominating in both directions; any audit of a training system."
+  ],
+  "provenance": {
+    "aiGenerated": true,
+    "aiAssisted": true,
+    "generatedBy": [
+      "AI-assisted research, proofs, computation and drafting (statement on provenance and use of AI in the manuscript)",
+      "AI-assisted internal checking: a five-role review, independent code by the lead, two rounds of adversarial audits by a second AI model family and a verification re-review, dispositioned in REVIEW.md",
+      "Claude Code: publication packaging, release replay and release"
+    ],
+    "humanRole": "Publication authority only; no human research contribution inferred.",
+    "reviewStatus": "Internal AI-assisted review, not external peer review."
+  },
+  "assurance": {
+    "availability": {
+      "state": "passed",
+      "note": "The versioned research package and paper are publicly archived on GitHub and Zenodo. Provider asset parity was checked against frozen local files; availability does not establish correctness or peer review."
+    },
+    "internalReplay": {
+      "state": "passed",
+      "note": "Before release, verify.py was run from a fresh copy with the README command (CPython 3.12.11, -B, mpmath 1.3.0, GNU MPFR 4.2.2, one thread): all sixteen certified scripts matched their stored logs byte for byte; an altered log digit, an altered benchmark value and disabled assertions were each caught. GitHub CI on Linux reruns the same checks. The floating-point cross-checks and the optional parameter search were not rerun at release."
+    },
+    "independentRerun": {
+      "state": "not-assessed",
+      "note": "No unaffiliated rerun has been established."
+    },
+    "independentReimplementation": {
+      "state": "not-assessed",
+      "note": "No unaffiliated reimplementation has been established; the cross-checks were written within the project, not by an unaffiliated party."
+    },
+    "formalVerification": {
+      "state": "not-assessed",
+      "note": "No proof-assistant formalisation of these results; the certificates check finite inequalities proved by hand."
+    },
+    "specialistReview": {
+      "state": "not-assessed",
+      "note": "AI-assisted internal review and AI-assisted audits are not external specialist review."
+    },
+    "editorialPeerReview": {
+      "state": "not-assessed",
+      "note": "No external editorial peer review."
+    },
+    "dataEnvironmentReproducibility": {
+      "state": "passed",
+      "note": "CPython 3.12 with mpmath 1.3.0 and GNU MPFR and GMP loaded through ctypes; otherwise the standard library. No network access, random draws or private data. Local replay on macOS (MPFR 4.2.2, GMP 6.3.0); CI on Linux with distribution MPFR and GMP. Not a locked container."
+    }
+  },
+  "relatedWorks": [
+    {
+      "citation": "Anonymous (2026). Adaptive queries beat the conjectured worst case of shuffled DP-SGD (Version 1.0). Zenodo.",
+      "url": "https://doi.org/10.5281/zenodo.24451490"
+    },
+    {
+      "citation": "Anonymous (2026). Exact identical-record optimality for three shuffled Gaussian batches at high noise (Version 1.1). Zenodo.",
+      "url": "https://doi.org/10.5281/zenodo.24635305"
+    },
+    {
+      "citation": "Anonymous (2026). When shuffling attains the unamplified Gaussian privacy profile (Version 1.2). Zenodo.",
+      "url": "https://doi.org/10.5281/zenodo.24635067"
+    },
+    {
+      "citation": "Annamalai, M. S. M. S., Balle, B., Hayes, J., & De Cristofaro, E. (2026). To shuffle or not to shuffle: Auditing DP-SGD with shuffling. Network and Distributed System Security Symposium.",
+      "url": "https://arxiv.org/abs/2411.10614"
+    },
+    {
+      "citation": "Ben Arous, G., Bogachev, L. V., & Molchanov, S. A. (2005). Limit theorems for sums of random exponentials. Probability Theory and Related Fields, 132, 579–612.",
+      "url": "https://doi.org/10.1007/s00440-004-0406-3"
+    },
+    {
+      "citation": "Cai, T. T., Jeng, X. J., & Jin, J. (2011). Optimal detection of heterogeneous and heteroscedastic mixtures. Journal of the Royal Statistical Society: Series B, 73(5), 629–662.",
+      "url": "https://doi.org/10.1111/j.1467-9868.2011.00778.x"
+    },
+    {
+      "citation": "Chua, L., Ghazi, B., Kamath, P., Kumar, R., Manurangsi, P., Sinha, A., & Zhang, C. (2024). How private are DP-SGD implementations? Proceedings of the 41st International Conference on Machine Learning, PMLR 235, 8904–8918.",
+      "url": "https://arxiv.org/abs/2403.17673"
+    },
+    {
+      "citation": "Chua, L., Ghazi, B., Kamath, P., Kumar, R., Manurangsi, P., Sinha, A., & Zhang, C. (2024). Scalable DP-SGD: Shuffling vs. Poisson subsampling. Advances in Neural Information Processing Systems 37, 70026–70047.",
+      "url": "https://arxiv.org/abs/2411.04205"
+    },
+    {
+      "citation": "Denisov, D., Dieker, A. B., & Shneer, V. (2008). Large deviations for random walks under subexponentiality: The big-jump domain. Annals of Probability, 36(5), 1946–1991.",
+      "url": "https://doi.org/10.1214/07-AOP382"
+    },
+    {
+      "citation": "Ditzhaus, M., & Janssen, A. (2018). Detectability of nonparametric signals: Higher criticism versus likelihood ratio. Electronic Journal of Statistics, 12(2), 4094–4137. Numbering follows arXiv version 2.",
+      "url": "https://arxiv.org/abs/1709.07264v2"
+    },
+    {
+      "citation": "Ertan, M. B., & van Dijk, M. (2026). Fundamental limitations of favorable privacy-utility guarantees for DP-SGD (Version 3).",
+      "url": "https://arxiv.org/abs/2601.10237v3"
+    },
+    {
+      "citation": "Fan, X., Grama, I., & Liu, Q. (2013). Cramér large deviation expansions for martingales under Bernstein's condition. Stochastic Processes and their Applications, 123, 3919–3942.",
+      "url": "https://doi.org/10.1016/j.spa.2013.06.010"
+    },
+    {
+      "citation": "Feldman, V., & Shenfeld, M. (2025). Privacy amplification by random allocation.",
+      "url": "https://arxiv.org/abs/2502.08202"
+    },
+    {
+      "citation": "Feldman, V., & Shenfeld, M. (2026). Privacy amplification by shuffling via random allocation among clones.",
+      "url": "https://arxiv.org/abs/2611.37850"
+    },
+    {
+      "citation": "Feldman, V., & Shenfeld, M. (2026). Fast privacy loss accounting for random allocation via multiscale FFT.",
+      "url": "https://arxiv.org/abs/2610.42117"
+    },
+    {
+      "citation": "Feldman, V., & Shenfeld, M. (2026). Gaussian approximation for composition and subsampling of differentially private algorithms.",
+      "url": "https://arxiv.org/abs/2610.33333"
+    },
+    {
+      "citation": "Feldman, V., & Shenfeld, M. (2026). Gaussian single-pass results [Data file], revision 156c6cf, results/gaussian_single_pass.json. MIT licence.",
+      "url": "https://github.com/moshenfeld/shuffling_amplification_via_random_allocation/blob/156c6cf31d8173d7d1b43bce6e1054a1065a6ac8/results/gaussian_single_pass.json"
+    },
+    {
+      "citation": "Grama, I., & Haeusler, E. (2000). Large deviations for martingales via Cramér's method. Stochastic Processes and their Applications, 85, 279–293.",
+      "url": "https://doi.org/10.1016/S0304-4149(99)00079-4"
+    },
+    {
+      "citation": "Lebeda, C. J., Regehr, M., Kamath, G., & Steinke, T. (2025). Avoiding pitfalls for privacy accounting of subsampled mechanisms under composition. IEEE Conference on Secure and Trustworthy Machine Learning, 996–1006.",
+      "url": "https://doi.org/10.1109/SaTML64287.2025.00060"
+    },
+    {
+      "citation": "Mausberg, S. (2026). Certified accounting for adaptive shuffled Gaussian training.",
+      "url": "https://doi.org/10.5281/zenodo.23244258"
+    },
+    {
+      "citation": "Shmalo, Y. (2026). The conjectured dominating pair for DP-SGD with shuffled batches is not dominating.",
+      "url": "https://doi.org/10.5281/zenodo.24215419"
+    },
+    {
+      "citation": "Shvets, A. (2026). Uniform Rényi privacy amplification by shuffling (Version 2).",
+      "url": "https://doi.org/10.5281/zenodo.24088069"
+    },
+    {
+      "citation": "Su, P., Cheng, H., & Wang, P. (2026). Decomposition-based optimal bounds for privacy amplification via shuffling. IEEE Symposium on Security and Privacy.",
+      "url": "https://arxiv.org/abs/2504.07414"
+    },
+    {
+      "citation": "Takagi, S., & Liew, S. P. (2026). Analysis of shuffling beyond pure local differential privacy. Proceedings of the ACM on Management of Data, 4(2).",
+      "url": "https://arxiv.org/abs/2601.19154"
+    },
+    {
+      "citation": "van Dijk, M., & Ertan, M. B. (2026). Trade-off functions for DP-SGD with subsampling based on random allocation: Tight upper and lower bounds.",
+      "url": "https://arxiv.org/abs/2605.06259"
+    }
+  ],
+  "operatingModel": {
+    "version": "1.0",
+    "workId": "ep-work:shuffled-gaussian-adaptive-queries",
+    "attemptIds": [
+      "ep-attempt:shuffled-gaussian-adaptive-queries-publication"
+    ],
+    "aims": [
+      "science"
+    ],
+    "artifactRoles": [
+      "research-output",
+      "communication"
+    ],
+    "lineageId": null,
+    "accelerationPrimitives": [
+      "adversarial-controls",
+      "assurance-vector",
+      "agent-readable-research-object"
+    ],
+    "decisionObject": {
+      "type": "other",
+      "description": "Decide how far the conjectured worst-case pair for shuffled, adaptive DP-SGD can understate the privacy loss, asymptotically and at practical batch counts, and give certified finite bounds where the asymptotics are not enough.",
+      "scope": "Whole sequence of noisy releases with uniform secret shuffles, fresh Gaussian noise and responses in the unit ball; first-order asymptotics at fixed epsilon; certified brackets at one pass and twelve published settings at 1,000 batches; no audit of a training system."
+    },
+    "bottleneckTargeted": [
+      "assurance",
+      "publication"
+    ],
+    "semanticBridge": {
+      "state": "explicit",
+      "description": "The abstract, the plain-terms box and the introduction explain shuffled batches, adaptivity and the conjectured pair before the results; a claims table separates proved, certified and open statements; Section 11 states the limits; AI_INDEX.md maps each claim to its proof or check.",
+      "remainingRisks": [
+        "No rate for the asymptotic error.",
+        "Brackets are wide at small batch counts and at noise multiplier 2.",
+        "Theorems 2.3 and 2.4 have no numerical test.",
+        "The proofs have been checked by AI-assisted reading only."
+      ]
+    },
+    "humanJudgmentGates": [
+      "Publication is authorised; scientific endorsement is not inferred.",
+      "External specialist review and independent reproduction remain open."
+    ],
+    "parentLinks": [],
+    "assuranceTarget": {
+      "dimensions": [
+        "specialistReview",
+        "independentRerun"
+      ],
+      "nextAction": "Have a privacy-accounting specialist check the label-exchange argument (Lemmas 3.2–3.3) and Theorem 2.1, and have an unaffiliated party rerun verify.py on Linux.",
+      "claimCeiling": "Written proofs and replayed certified computations; internal verification is not external assurance."
+    },
+    "impactClaims": [
+      {
+        "id": "shuffled-gaussian-adaptive-queries-no-impact",
+        "aim": "science",
+        "outcome": "An openly inspectable measure of how far the conjectured worst case for shuffled DP-SGD can be off, with certified finite bounds and their limits.",
+        "setting": "AI-assisted research in privacy accounting and probability",
+        "status": "NO_IMPACT_EVIDENCE",
+        "designClass": "none",
+        "comparator": "None registered.",
+        "estimand": "No research-speed or downstream effect is estimated.",
+        "evidenceRefs": [],
+        "registeredDesignRef": null,
+        "independentAssessment": null
+      }
+    ]
+  }
+}
