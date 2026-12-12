@@ -228,6 +228,18 @@ const SPECS = {
     sub: 'One server clearing a backlog of jobs that abandon, with no arrivals and exponential times: with equal rewards, the faster kind should always go first exactly when its service rate times its abandonment rate is at least the other kind’s.',
     tag: 'UNREFEREED CANDIDATE', hero: require('./one-queue-first-art').thumbnailHero()
   },
+  'deletion-channel-run-history': {
+    palette: 'auto', kicker: ['RESEARCH RELEASE · 12 DECEMBER 2026', 'INFORMATION THEORY · DELETION CHANNEL'],
+    head: ['How much run history', '<em>does an input need?</em>'], headSize: 48,
+    sub: 'A proposed proof of the Kanoria–Montanari conjecture: inputs with independent run lengths fall short of the deletion channel’s capacity at order d⁴, and about 2 log₂(1/d) remembered run lengths are needed for a loss of order d⁶.',
+    tag: 'UNREFEREED CANDIDATE', hero: require('./deletion-run-history-art').thumbnailHero()
+  },
+  'rayleigh-benard-wall-response': {
+    palette: 'auto', kicker: ['RESEARCH RELEASE · 12 DECEMBER 2026', 'FLUID DYNAMICS · CONVECTION BOUNDS'],
+    head: ['How much heat can pass', '<em>near a rigid wall?</em>'], headSize: 46,
+    sub: 'Convection between rigid plates: a finite-Prandtl heat-transport bound with sharper logarithms, and the exact logarithmic loss when the temperature is known only to be bounded. The exponent 1/2 at fixed Prandtl number is not improved.',
+    tag: 'UNREFEREED CANDIDATE', hero: require('./rayleigh-benard-wall-art').thumbnailHero()
+  },
   'when-discoveries-come-in-groups': {
     palette: 'auto', kicker: ['RESEARCH RELEASE · 11 DECEMBER 2026', 'PROBABILITY · UNSEEN SPECIES'],
     head: ['How many new kinds', '<em>will the next survey find?</em>'], headSize: 44,

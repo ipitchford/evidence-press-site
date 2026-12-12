@@ -1,0 +1,253 @@
+{
+  "slug": "deletion-channel-run-history",
+  "title": "The fourth-order loss of independent-run inputs on the binary deletion channel",
+  "subtitle": "A proposed proof of the Kanoria–Montanari conjecture, and the price of finite run memory",
+  "shortTitle": "How much run history does a deletion channel input need?",
+  "oneLine": "A proposed proof that the independent-run source of Kanoria and Montanari falls short of the binary deletion channel's capacity by K d⁴ with K ≈ 19.525 nats per input bit, with a capacity upper bound valid for every input law; the best independent-run source still loses about 0.46% of that, so optimal inputs need dependence between runs, and a source that remembers k run lengths loses K_k d⁴ with K_k ~ 2·2^(−k)/k²; asymptotic only, with no capacity bound at any fixed deletion rate",
+  "abstract": "The binary deletion channel loses each transmitted bit independently with probability d, and the receiver does not learn where; its capacity has no known formula. Kanoria and Montanari (2013) found the capacity for small d up to order d², showed that a source X† with independent, slightly tilted geometric run lengths is optimal to that order, and conjectured that its loss is of exact order d⁴ (Conjecture VI.4). This release gives a proposed proof that the capacity exceeds the rate of X† by K d⁴ + O(d⁵), with K ≈ 19.5252 nats (28.17 bits) per input bit, and that the upper bound holds for every input law. The key step writes capacity plus the binary entropy of d as (1 − d) times the pressure of an explicit local function of the output, up to an error exponentially small in its range; capacity plus the binary entropy of d therefore has an asymptotic expansion in powers of d to every order, though convergence is not claimed. Two 36-bit words with the same runs in a different order show that any input within o(d⁴) of capacity must distinguish them, so the best source with independent run lengths still loses K₀ d⁴, K₀ ≈ 0.0889 nats, about 0.46% of K. A source that remembers its last k run lengths loses K_k d⁴, with K₁ ≈ 0.0268, K₂ ≈ 0.0050 and K_k ~ 2·2^(−k)/k²; about 2 log₂(1/d) − 2 log₂ log₂(1/d) remembered lengths, up to a constant that is not explicit, are necessary and sufficient for a loss of order d⁶, and an explicit run-ending rule attains this. Parts of the argument appear in two public, AI-generated, unverified notes of 3 and 7 December 2026 in the Agentic Information Theory repository (revision 4b4561a2), credited in Section 1.6. All results are asymptotic; no capacity bound at any fixed d follows. AI-assisted, unrefereed candidate; no external peer review, formalisation or independent reproduction is claimed.",
+  "datePublished": "2026-12-12",
+  "version": "0.1.0-candidate",
+  "authors": [
+    "Anonymous"
+  ],
+  "status": "unrefereed-candidate",
+  "math": true,
+  "keywords": [
+    "deletion channel",
+    "channel capacity",
+    "synchronization errors",
+    "small deletion probability",
+    "Kanoria–Montanari conjecture",
+    "run-length inputs",
+    "finite-memory sources",
+    "thermodynamic formalism",
+    "topological pressure",
+    "asymptotic expansion"
+  ],
+  "repoUrl": "https://github.com/ipitchford/deletion-channel-run-history",
+  "releaseUrl": "https://github.com/ipitchford/deletion-channel-run-history/releases/tag/v0.1.0-candidate",
+  "pdfUrl": "https://github.com/ipitchford/deletion-channel-run-history/releases/download/v0.1.0-candidate/deletion-channel-run-history-0.1.0-candidate.pdf",
+  "doi": "10.5281/zenodo.25110392",
+  "conceptDoi": "10.5281/zenodo.25110391",
+  "zenodoUrl": "https://zenodo.org/records/25110392",
+  "citeText": "Anonymous (2026). The fourth-order loss of independent-run inputs on the binary deletion channel: a proposed proof of the Kanoria–Montanari conjecture, and the price of finite run memory. Version 0.1.0-candidate. Evidence Press. https://doi.org/10.5281/zenodo.25110392",
+  "evidence": "A 39-page paper with a plain introduction, a claims table, a notation table, a proof overview with a dependency diagram, four figures, written proofs, numerical values, consistency checks and a limitations section. Twelve standard-library Python programs check the finite statements and numbers: the run decomposition on all 524,286 words of lengths 1 to 18; the 36-bit witness and its exact constant from first principles; the exact witness variance 2^−35; the signed inverse source on an example with negative entries; integer interval enclosures of K, K − K₀, K₀/K and K_k to 18 decimal places; an independent 40-digit recomputation that also reproduces the second-order constants of Kanoria and Montanari to all printed digits; a Monte Carlo estimate of K. The release replay (CPython 3.12.11, one thread, 258 s) ran every program from a fresh copy: all exact outputs matched the recorded files byte for byte, and a rearranged witness word and an altered digit of K were rejected. GitHub CI on Linux reruns every program except the three-minute exhaustive length-18 check.",
+  "statusDetail": "Unrefereed AI-assisted research in information theory, with written proofs and computer checks of finite statements and numerical values. Internal checking was AI-assisted: the proofs were read by an AI reviewer and audited adversarially by a second AI model, one audit per headline claim, with every objection dispositioned in REVIEW.md. Neither is peer review; the proofs are not formalised; Theorem 7 (the uniform memory bound) is the least independently checked; external specialist review and independent reproduction have not been established.",
+  "pageStructureVersion": "2.0",
+  "pageStructureVariant": "canonical-theorem",
+  "pageStructureWaivers": [],
+  "recordMaturity": "current",
+  "grandfatheredAtSchemaVersion": null,
+  "metadataProvenance": "Prepared from the final manuscript (39 pages, with the release DOI), its programs and recorded outputs, and the frozen release archive. The versioned GitHub and Zenodo research archives were checked against the frozen release assets on 12 December 2026.",
+  "keyResults": [
+    "Theorem 1 (proposed proof): for every input law, C(d) + b(d) equals (1 − d) times the topological pressure of an explicit output function of range 2R, up to an error exponentially small in R.",
+    "Theorem 2 (proposed proof): C(d) + b(d) has an asymptotic expansion in powers of d to every fixed order; convergence is not claimed.",
+    "Theorem 3 (proposed proof of Kanoria–Montanari Conjecture VI.4): C(d) − I_d(X†) = K d⁴ + O(d⁵) with K ∈ [19.525151333012617611, 19.525151333012617612] nats per input bit, and C − C_run = Θ(d⁴); no source with independent run lengths achieves capacity on any interval [0, d₀).",
+    "Corollary 1.1: through order d³ the capacity and the rate of the single source X† have the same expansion, so the cubic capacity coefficient A₃ is that of X† (not evaluated here).",
+    "Theorem 4 (proposed proof): with ω = (00100)³, U = ω101101ω and V = ω101011ω, every input within o(d⁴) of capacity has Pr(U) − Pr(V) = 2^−36 ln(156250000/600362847) d² + o(d²), although U and V have the same runs.",
+    "Theorems 5 and 6 (proposed proofs): for each fixed k, k remembered run lengths, or k hidden run-boundary states, leave a loss of order d⁴ (o(d⁴) if and only if k(d) → ∞); for fixed k the loss with k lengths is K_k d⁴ + o(d⁴), K₀ ≈ 0.0888940, K₁ ≈ 0.0267717, K₂ ≈ 0.0049715 nats, and K_k ~ 2·2^(−k)/k² (approached slowly; overstated by about 4.2 at k = 8).",
+    "Theorem 7 (proposed proof): a loss of order d⁶ needs, and is attained with, 2 log₂(1/d) − 2 log₂ log₂(1/d) − O(1) remembered run lengths; an explicit run-ending rule attains it. The O(1) term and the rule's window constant are not explicit.",
+    "Not established: any capacity bound at a fixed d; a certified cutoff; convergence of the series; A₃; a positive sixth-order loss above the threshold."
+  ],
+  "provenance": {
+    "aiGenerated": true,
+    "aiAssisted": true,
+    "generatedBy": [
+      "AI-assisted research, proofs, computation and drafting (statements on preparation in the manuscript)",
+      "AI-assisted internal checking: an AI reviewer and adversarial proof audits by a second AI model, dispositioned in REVIEW.md",
+      "Claude Code: publication packaging, release replay and release"
+    ],
+    "humanRole": "Publication authority only; no human research contribution inferred.",
+    "reviewStatus": "Internal AI-assisted review, not external peer review."
+  },
+  "assurance": {
+    "availability": {
+      "state": "passed",
+      "note": "The versioned research package and paper are publicly archived on GitHub and Zenodo. Provider asset parity was checked by full download against frozen local files; availability does not establish correctness or peer review."
+    },
+    "internalReplay": {
+      "state": "passed",
+      "note": "Every program was replayed from a fresh copy before release (CPython 3.12.11, one thread, 258 s): all exact outputs matched the recorded files byte for byte, the floating-point outputs passed their tolerances and were also identical, and two negative controls were rejected. GitHub CI on Linux reruns every program except the exhaustive length-18 check."
+    },
+    "independentRerun": {
+      "state": "not-assessed",
+      "note": "No unaffiliated rerun has been established."
+    },
+    "independentReimplementation": {
+      "state": "not-assessed",
+      "note": "No unaffiliated reimplementation has been established; the independent programs were written within the project, not by an unaffiliated party."
+    },
+    "formalVerification": {
+      "state": "not-assessed",
+      "note": "No proof-assistant formalisation of these results."
+    },
+    "specialistReview": {
+      "state": "not-assessed",
+      "note": "AI-assisted internal review and AI-assisted audits are not external specialist review."
+    },
+    "editorialPeerReview": {
+      "state": "not-assessed",
+      "note": "No external editorial peer review."
+    },
+    "dataEnvironmentReproducibility": {
+      "state": "passed",
+      "note": "Python 3.10 or later, standard library only; about four minutes and 40 MB on one thread. No third-party data. Local replay used CPython 3.12.11 on macOS; CI runs on Linux with CPython 3.12. Not a locked container."
+    }
+  },
+  "relatedWorks": [
+    {
+      "citation": "Kanoria, Y., & Montanari, A. (2013). Optimal coding for the binary deletion channel with small deletion probability. IEEE Transactions on Information Theory, 59(10), 6192–6219. Preprint arXiv:1104.5546.",
+      "url": "https://doi.org/10.1109/TIT.2013.2262020"
+    },
+    {
+      "citation": "Kanoria, Y., & Montanari, A. (2010). On the deletion channel with small deletion probability. Proceedings of the IEEE International Symposium on Information Theory (ISIT 2010), 1002–1006.",
+      "url": "https://doi.org/10.1109/ISIT.2010.5513745"
+    },
+    {
+      "citation": "Kalai, A., Mitzenmacher, M., & Sudan, M. (2010). Tight asymptotic bounds for the deletion channel with small deletion probabilities. Proceedings of the IEEE International Symposium on Information Theory (ISIT 2010), 997–1001.",
+      "url": "https://doi.org/10.1109/ISIT.2010.5513746"
+    },
+    {
+      "citation": "Agentic Information Theory (2026). Localisation and renewal expansion. Note dated 3 December 2026, folder attempts/deletion-channel-small-d-asymptotics/ at revision 4b4561a2. AI-generated; marked unverified.",
+      "url": "https://github.com/gokhanmergen/agentic-information-theory/tree/4b4561a2e83cdd26bb0704ed996a907827426204/attempts/deletion-channel-small-d-asymptotics"
+    },
+    {
+      "citation": "Agentic Information Theory (2026). Fourth-order renewal perturbation. Note dated 7 December 2026, folder attempts/deletion-channel-small-d-asymptotics/ at revision 4b4561a2. AI-generated; marked unverified.",
+      "url": "https://github.com/gokhanmergen/agentic-information-theory/tree/4b4561a2e83cdd26bb0704ed996a907827426204/attempts/deletion-channel-small-d-asymptotics"
+    },
+    {
+      "citation": "Agentic Information Theory (2026). Analytic finite-block excess (2 December 2026); Divergence of the renewal-input expansion and Cubic coefficient of optimised finite blocks (3 December 2026); Optimised run laws in a solvable in-run model (8 December 2026). Notes in the same folder at revision 4b4561a2. AI-generated; marked unverified.",
+      "url": "https://github.com/gokhanmergen/agentic-information-theory/tree/4b4561a2e83cdd26bb0704ed996a907827426204/attempts/deletion-channel-small-d-asymptotics"
+    },
+    {
+      "citation": "Khodaiemehr, H., Feng, C., & Duman, T. M. (2026). Improved lower bounds on the capacity of the binary deletion channel via a learning approach to run-length inputs. arXiv:2609.24908v2.",
+      "url": "https://arxiv.org/abs/2609.24908v2"
+    },
+    {
+      "citation": "Singhvi, S., Sabary, O., Bar-Lev, D., & Yaakobi, E. (2025). Conditional entropies of k-deletion/insertion channels. arXiv:2407.10026v2.",
+      "url": "https://arxiv.org/abs/2407.10026v2"
+    },
+    {
+      "citation": "Papailiopoulos, D. (2026). Binary deletion channel capacity to within one hundredth of a bit. arXiv:2609.19412.",
+      "url": "https://arxiv.org/abs/2609.19412"
+    },
+    {
+      "citation": "Mitzenmacher, M. (2009). A survey of results for deletion channels and related synchronization channels. Probability Surveys, 6, 1–33.",
+      "url": "https://doi.org/10.1214/08-PS141"
+    },
+    {
+      "citation": "Cheraghchi, M., & Ribeiro, J. (2021). An overview of capacity results for synchronization channels. IEEE Transactions on Information Theory, 67(6), 3207–3232.",
+      "url": "https://doi.org/10.1109/TIT.2020.2997329"
+    },
+    {
+      "citation": "Mitzenmacher, M., & Drinea, E. (2006). A simple lower bound for the capacity of the deletion channel. IEEE Transactions on Information Theory, 52(10), 4657–4660.",
+      "url": "https://doi.org/10.1109/TIT.2006.881844"
+    },
+    {
+      "citation": "Drinea, E., & Mitzenmacher, M. (2007). Improved lower bounds for the capacity of i.i.d. deletion and duplication channels. IEEE Transactions on Information Theory, 53(8), 2693–2714.",
+      "url": "https://doi.org/10.1109/TIT.2007.901221"
+    },
+    {
+      "citation": "Kirsch, A., & Drinea, E. (2010). Directly lower bounding the information capacity for channels with i.i.d. deletions and duplications. IEEE Transactions on Information Theory, 56(1), 86–102.",
+      "url": "https://doi.org/10.1109/TIT.2009.2034883"
+    },
+    {
+      "citation": "Venkataramanan, R., Tatikonda, S., & Ramchandran, K. (2013). Achievable rates for channels with deletions and insertions. IEEE Transactions on Information Theory, 59(11), 6990–7013.",
+      "url": "https://doi.org/10.1109/TIT.2013.2278181"
+    },
+    {
+      "citation": "Diggavi, S., Mitzenmacher, M., & Pfister, H. D. (2007). Capacity upper bounds for the deletion channel. Proceedings of the IEEE International Symposium on Information Theory (ISIT 2007), 1716–1720.",
+      "url": "https://doi.org/10.1109/ISIT.2007.4557469"
+    },
+    {
+      "citation": "Fertonani, D., & Duman, T. M. (2010). Novel bounds on the capacity of the binary deletion channel. IEEE Transactions on Information Theory, 56(6), 2753–2765.",
+      "url": "https://doi.org/10.1109/TIT.2010.2046210"
+    },
+    {
+      "citation": "Rahmati, M., & Duman, T. M. (2015). Upper bounds on the capacity of deletion channels using channel fragmentation. IEEE Transactions on Information Theory, 61(1), 146–156.",
+      "url": "https://doi.org/10.1109/TIT.2014.2368553"
+    },
+    {
+      "citation": "Iyengar, A. R., Siegel, P. H., & Wolf, J. K. (2016). On the capacity of channels with timing synchronization errors. IEEE Transactions on Information Theory, 62(2), 793–810.",
+      "url": "https://doi.org/10.1109/TIT.2015.2504358"
+    },
+    {
+      "citation": "Li, Y., & Tan, V. Y. F. (2021). On the capacity of channels with deletions and states. IEEE Transactions on Information Theory, 67(5), 2663–2679.",
+      "url": "https://doi.org/10.1109/TIT.2020.3043117"
+    },
+    {
+      "citation": "Tal, I., Pfister, H. D., Fazeli, A., & Vardy, A. (2022). Polar codes for the deletion channel: weak and strong polarization. IEEE Transactions on Information Theory, 68(4), 2239–2265.",
+      "url": "https://doi.org/10.1109/TIT.2021.3136440"
+    },
+    {
+      "citation": "Han, G., & Marcus, B. (2009). Asymptotics of input-constrained binary symmetric channel capacity. Annals of Applied Probability, 19(3), 1063–1091.",
+      "url": "https://doi.org/10.1214/08-AAP570"
+    }
+  ],
+  "operatingModel": {
+    "version": "1.0",
+    "workId": "ep-work:deletion-channel-run-history",
+    "attemptIds": [
+      "ep-attempt:deletion-channel-run-history-publication"
+    ],
+    "aims": [
+      "science"
+    ],
+    "artifactRoles": [
+      "research-output",
+      "communication"
+    ],
+    "lineageId": null,
+    "accelerationPrimitives": [
+      "adversarial-controls",
+      "assurance-vector",
+      "agent-readable-research-object"
+    ],
+    "decisionObject": {
+      "type": "other",
+      "description": "Decide whether the independent-run source of Kanoria and Montanari loses exactly order d⁴ against the capacity of the binary deletion channel, and how much run history an optimal input needs.",
+      "scope": "Small-d asymptotics of capacity and of restricted source classes (independent runs, k remembered run lengths, hidden run-boundary states); no fixed-d bounds."
+    },
+    "bottleneckTargeted": [
+      "assurance",
+      "publication"
+    ],
+    "semanticBridge": {
+      "state": "explicit",
+      "description": "The introduction explains the channel, runs and the conjecture before the results; a claims table separates proved, checked and open statements; AI_INDEX.md maps each claim to its proof or check.",
+      "remainingRisks": [
+        "All results are asymptotic; constants are not explicit.",
+        "Theorem 7 is the least independently checked argument.",
+        "The proofs have been checked by AI-assisted reading only."
+      ]
+    },
+    "humanJudgmentGates": [
+      "Publication is authorised; scientific endorsement is not inferred.",
+      "External specialist review and independent reproduction remain open."
+    ],
+    "parentLinks": [],
+    "assuranceTarget": {
+      "dimensions": [
+        "specialistReview",
+        "independentRerun"
+      ],
+      "nextAction": "Have an information theorist check the penalty lemma, the signed inverse and the uniform memory theorem, and rerun reproduce.sh.",
+      "claimCeiling": "Written proofs and replayed finite checks; internal verification is not external assurance."
+    },
+    "impactClaims": [
+      {
+        "id": "deletion-channel-run-history-no-impact",
+        "aim": "science",
+        "outcome": "An openly inspectable proposed proof of a published conjecture on the deletion channel, with replayable checks.",
+        "setting": "AI-assisted research in information theory",
+        "status": "NO_IMPACT_EVIDENCE",
+        "designClass": "none",
+        "comparator": "None registered.",
+        "estimand": "No research-speed or downstream effect is estimated.",
+        "evidenceRefs": [],
+        "registeredDesignRef": null,
+        "independentAssessment": null
+      }
+    ]
+  }
+}
