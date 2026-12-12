@@ -91,7 +91,7 @@ bash code/replay.sh                    # Python 3.12, SymPy 1.14.0, mpmath 1.3.0
 The replay takes about 6 seconds after the first package download and under 100 MB of memory; it compares every output field except interpreter version lines with the recorded copies in `data/`. `tectonic -X compile manuscript.tex` rebuilds the paper. To rebuild the Lean files, install Lean 4.32.1 and check out mathlib at the commit below, then compare the output with `logs/lean-all.txt`:
 
 ```sh
-# mathlib commit 520045ab14e26149ee970e2e617ca04b09bde5d6
+git -C /path/to/mathlib4 checkout 520045ab14e26149ee970e2e617ca04b09bde5d6
 bash code/verify-lean.sh /path/to/mathlib4
 ```
 
