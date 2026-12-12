@@ -13,9 +13,11 @@ Each link ends in one class:
 
     ok          the address answered (any status below 400), or its DOI is registered
     blocked     the server refused this client (403, 429 and similar); not known broken
-    dead        404, 410, an unregistered DOI or a host with no DNS entry, and only
-                when two consecutive attempts agree
-    unverified  anything else: time-outs, certificate failures, server errors
+    dead        404, 410, an unregistered DOI or a host name that does not exist,
+                and only when two attempts agree and a third, at least ten
+                minutes later, agrees as well
+    unverified  anything else: time-outs, certificate failures, server errors, a
+                name lookup that failed without the DNS saying the name is gone
     superseded  a retired address that data/LINK_SUCCESSORS.json already replaces;
                 it is not requested and not reported as dead
 
@@ -23,6 +25,15 @@ Requests go one at a time to each host, spaced, with the headers a browser sends
 A doi.org link is checked through the handle API (responseCode 1 = registered), so
 that no publisher's landing page is asked. A page that answers 200 with the text
 of an error page still counts as ok; the check cannot see that.
+
+Failures come in runs: a resolver remembers a lookup that failed, and an archive's
+playback answers 404 for a minute. So the retry a few seconds later proves little,
+and a link found dead is asked once more at the end, at least ten minutes after it
+was found. A name lookup that fails on this machine is not evidence either. The
+name counts as gone only when a public resolver, asked over HTTPS (dns.google,
+then cloudflare-dns.com), answers that it does not exist. A host that keeps
+answering 429 after the waits it asked for is left alone: its remaining links are
+reported as blocked without being requested.
 
 --suggest looks for an Internet Archive capture of each dead address, fetches the
 capture's original bytes to confirm that they are a document and not an error page,
@@ -64,6 +75,11 @@ DEAD_STATUSES = frozenset({404, 410})
 # Statuses by which a server declines this client while the page may well exist.
 BLOCKED_STATUSES = frozenset({401, 403, 406, 429, 451, 999})
 MAX_ATTEMPTS = 3
+# Seconds between finding a link dead and asking it the last time.
+RECHECK_WAIT = 600.0
+# Links in a row that one host may answer with 429 before the rest are not asked.
+RATE_LIMIT_PATIENCE = 3
+NOT_ASKED = 'not-asked-host-rate-limited'
 
 DOI_HOSTS = frozenset({'doi.org', 'dx.doi.org', 'www.doi.org'})
 DOI_PATTERN = re.compile(r'10\.\d{4,9}/\S+')
@@ -85,6 +101,9 @@ BROWSER_HEADERS = {
 DEFAULT_DELAY = 2.0
 HOST_DELAYS = {'doi.org': 0.25, 'github.com': 1.0, 'arxiv.org': 3.0, 'archive.org': 3.0, 'web.archive.org': 5.0}
 CONTROL_HOSTS = ('doi.org', 'github.com', 'archive.org')
+# Resolvers that answer in JSON with the DNS status code; 3 is "no such name".
+DNS_RESOLVERS = ('https://dns.google/resolve', 'https://cloudflare-dns.com/dns-query')
+DNS_NO_SUCH_NAME = 3
 ARCHIVE_SPACING = 6.0
 CAPTURE_BYTE_LIMIT = 60 * 1024 * 1024
 
@@ -287,13 +306,57 @@ def network_is_up():
         return _network_state['up']
 
 
+def dns_answer(payload):
+    """One resolver's JSON answer: 'gone' when the name does not exist, 'exists' when
+    the answer carries a record, 'unknown' when the resolver could not find out."""
+    if not isinstance(payload, dict):
+        return 'unknown'
+    if payload.get('Status') == DNS_NO_SUCH_NAME:
+        return 'gone'
+    return 'exists' if payload.get('Status') == 0 and payload.get('Answer') else 'unknown'
+
+
+def _dns_fetch(endpoint, host, timeout):
+    address = endpoint + '?' + urllib.parse.urlencode({'name': host, 'type': 'A'})
+    request = urllib.request.Request(address, headers={'Accept': 'application/dns-json'})
+    try:
+        with urllib.request.urlopen(request, timeout=timeout) as response:
+            return json.loads(response.read().decode('utf-8', 'replace'))
+    except (urllib.error.URLError, http.client.HTTPException, OSError, ValueError):
+        return None
+
+
+_dns_lock = threading.Lock()
+_dns_said = {}
+
+
+def public_dns_status(host, timeout=10.0, fetch=_dns_fetch, clock=time.monotonic):
+    """'gone', 'exists' or 'unknown' for a host name, from the first public resolver
+    that can say. Remembered for a minute, so a host with many links is asked once
+    per pass and the last attempt, ten minutes later, asks afresh."""
+    with _dns_lock:
+        said = _dns_said.get(host)
+    if said and clock() - said[1] < 60:
+        return said[0]
+    verdict = 'unknown'
+    for endpoint in DNS_RESOLVERS:
+        verdict = dns_answer(fetch(endpoint, host, timeout))
+        if verdict != 'unknown':
+            break
+    with _dns_lock:
+        _dns_said[host] = (verdict, clock())
+    return verdict
+
+
 def error_name(error, host):
     reason = error.reason if isinstance(error, urllib.error.URLError) else error
     if isinstance(reason, socket.gaierror):
         if reason.errno in (socket.EAI_NONAME, getattr(socket, 'EAI_NODATA', socket.EAI_NONAME)):
             if not network_is_up():
                 return 'network-down'
-            return 'dns-failure' if host_resolves(host) else 'no-dns'
+            # This machine's lookup found nothing. That is the same error for a name
+            # that does not exist and for a resolver that could not answer in time.
+            return 'no-dns' if public_dns_status(host) == 'gone' else 'dns-failure'
         return 'dns-failure'
     if isinstance(reason, ssl.SSLCertVerificationError):
         return 'tls-certificate'
@@ -413,7 +476,31 @@ def check_link(address, attempt, pace, confirm_wait=8.0):
             return settle(attempts) + (attempts,)
 
 
-def check_all(links, successors, options, progress=None):
+def recheck_dead(records, found_at, ask, options, sleep=time.sleep, clock=time.monotonic):
+    """Ask each link found dead once more, at least options.recheck_wait seconds after
+    it was found. It stays dead only if this answer is dead too; otherwise it takes
+    the class of this answer. Returns how many links were asked."""
+    paces = {}
+    for address in sorted(found_at, key=found_at.get):
+        pause = found_at[address] + options.recheck_wait - clock()
+        if pause > 0:
+            sleep(pause)
+        key = rate_key(address)
+        pace = paces.setdefault(key, Pace(options.host_delays.get(key, options.delay), sleep, clock))
+        pace.wait()
+        try:
+            klass, reason = classify_attempt(ask(address))
+        except Exception as error:  # as in the first pass, one odd address must not lose the run
+            klass, reason = UNVERIFIED, 'checker-error-' + type(error).__name__
+        pace.done()
+        record = records[address]
+        record['attempts'] = record.get('attempts', [record['reason']]) + [reason]
+        record['askedAgainAfter'] = round(clock() - found_at[address])
+        record['class'], record['reason'] = klass, reason
+    return len(found_at)
+
+
+def check_all(links, successors, options, progress=None, sleep=time.sleep, clock=time.monotonic, note=None):
     """{address: record} for every collected link."""
     records, groups = {}, collections.defaultdict(list)
     for address in links:
@@ -423,22 +510,30 @@ def check_all(links, successors, options, progress=None):
         else:
             groups[rate_key(address)].append(address)
     lock, total = threading.Lock(), sum(len(group) for group in groups.values())
+    ask = lambda target: attempt_link(target, options.timeout)
+    found_dead_at = {}
 
     def work(key):
-        pace = Pace(options.host_delays.get(key, options.delay))
+        pace = Pace(options.host_delays.get(key, options.delay), sleep, clock)
+        refusals = 0
         for address in groups[key]:
-            try:
-                klass, reason, attempts = check_link(
-                    address, lambda target: attempt_link(target, options.timeout), pace, options.confirm_wait)
-            except Exception as error:  # one odd address must not lose the whole run
-                klass, reason, attempts = UNVERIFIED, 'checker-error-' + type(error).__name__, [{}]
-            record = {'class': klass, 'reason': reason}
-            if len(attempts) > 1:
-                record['attempts'] = [classify_attempt(attempt)[1] for attempt in attempts]
-            if attempts[-1].get('final'):
-                record['final'] = attempts[-1]['final']
+            if refusals >= RATE_LIMIT_PATIENCE:
+                record = {'class': BLOCKED, 'reason': NOT_ASKED}
+            else:
+                try:
+                    klass, reason, attempts = check_link(address, ask, pace, options.confirm_wait)
+                except Exception as error:  # one odd address must not lose the whole run
+                    klass, reason, attempts = UNVERIFIED, 'checker-error-' + type(error).__name__, [{}]
+                refusals = refusals + 1 if attempts[-1].get('status') == 429 else 0
+                record = {'class': klass, 'reason': reason}
+                if len(attempts) > 1:
+                    record['attempts'] = [classify_attempt(attempt)[1] for attempt in attempts]
+                if attempts[-1].get('final'):
+                    record['final'] = attempts[-1]['final']
             with lock:
                 records[address] = record
+                if record['class'] == DEAD:
+                    found_dead_at[address] = clock()
                 if progress:
                     progress(len(records), total)
 
@@ -447,6 +542,10 @@ def check_all(links, successors, options, progress=None):
     with concurrent.futures.ThreadPoolExecutor(max_workers=options.workers) as pool:
         for future in [pool.submit(work, key) for key in order]:
             future.result()
+    if found_dead_at and note:
+        note('%d link(s) look dead; each is asked once more %d minutes after it was found'
+             % (len(found_dead_at), round(options.recheck_wait / 60)))
+    recheck_dead(records, found_dead_at, ask, options, sleep, clock)
     return records
 
 
@@ -473,24 +572,28 @@ def build_report(links, records, pages, options, started, successors, source_com
             entry['successorOf'] = current_of[address]
         entries[address] = entry
     finished = datetime.datetime.now(datetime.timezone.utc)
+    asked_again = sum(1 for record in records.values() if 'askedAgainAfter' in record)
     return {
-        'schemaVersion': '1.0.0',
+        'schemaVersion': '1.1.0',
         'tool': 'tools/check-outbound-links.py',
         'startedAt': started.strftime('%Y-%m-%dT%H:%M:%SZ'),
         'finishedAt': finished.strftime('%Y-%m-%dT%H:%M:%SZ'),
         'dist': str(Path(options.dist).resolve()),
         'sourceCommit': source_commit,
         'settings': {'delay': options.delay, 'hostDelays': options.host_delays, 'confirmWait': options.confirm_wait,
-                     'timeout': options.timeout, 'workers': options.workers, 'onlyHosts': options.only_host},
+                     'recheckWait': options.recheck_wait, 'timeout': options.timeout, 'workers': options.workers,
+                     'onlyHosts': options.only_host},
         'scope': {'pages': pages, 'atlasesIncluded': bool(options.include_atlases),
                   'hosts': len({rate_key(address) for address in links})},
         'counts': {'collected': len(links), 'checked': sum(counts[name] for name in CHECKED_CLASSES),
                    **{name: counts[name] for name in CHECKED_CLASSES}, SUPERSEDED: counts[SUPERSEDED]},
+        # Links that looked dead on the first two attempts, and how many still did later.
+        'confirmation': {'askedAgain': asked_again, 'stillDead': counts[DEAD]},
         'classes': {
             OK: 'answered, or the DOI is registered',
             BLOCKED: 'the server refused this client; not known broken',
-            DEAD: '404, 410, unregistered DOI or no DNS entry, on two consecutive attempts',
-            UNVERIFIED: 'time-out, certificate failure, server error or an unconfirmed dead result',
+            DEAD: '404, 410, unregistered DOI or a host name that does not exist; on two attempts and again later',
+            UNVERIFIED: 'time-out, certificate failure, server error, failed name lookup or an unconfirmed dead result',
             SUPERSEDED: 'retired address with a successor in data/LINK_SUCCESSORS.json; not requested',
         },
         'links': entries,
@@ -512,7 +615,10 @@ def summary_text(report):
     ]
     if counts[SUPERSEDED]:
         lines.append('not requested: %d retired address(es) with a recorded successor still appear on pages' % counts[SUPERSEDED])
-    lines += ['', 'DEAD (%d): 404, 410, unregistered DOI or no DNS entry, twice running' % counts[DEAD]]
+    recovered = report.get('confirmation', {}).get('askedAgain', 0) - counts[DEAD]
+    if recovered > 0:
+        lines.append('%d link(s) looked dead at first and not when asked again later; each has the class of its later answer' % recovered)
+    lines += ['', 'DEAD (%d): 404, 410, unregistered DOI or a host name that does not exist; twice, and again later' % counts[DEAD]]
     for address, entry in of_class(DEAD):
         lines.append('  %s  [%s]' % (address, entry['reason']))
         if entry.get('successorOf'):
@@ -670,6 +776,8 @@ def parse_arguments(argv):
     parser.add_argument('--delay', type=float, default=DEFAULT_DELAY, help='seconds between requests to one host (default %(default)s)')
     parser.add_argument('--host-delay', action='append', default=[], metavar='HOST=SECONDS')
     parser.add_argument('--confirm-wait', type=float, default=8.0, help='seconds before asking a failed address again')
+    parser.add_argument('--recheck-wait', type=float, default=RECHECK_WAIT,
+                        help='seconds between finding a link dead and asking it the last time (default %(default)s)')
     parser.add_argument('--workers', type=int, default=12, help='hosts asked at the same time (default %(default)s)')
     parser.add_argument('--timeout', type=float, default=25.0)
     parser.add_argument('--suggest', action='store_true', help='look for an archived copy of each dead link and print a proposed successor entry')
@@ -730,7 +838,8 @@ def main(argv=None):
         if done % step == 0 or done == len(links):
             print('[%s] %d of %d links settled' % (time.strftime('%H:%M:%S'), done, len(links)), file=sys.stderr, flush=True)
 
-    records = check_all(links, successors, options, progress)
+    note = lambda text: print('[%s] %s' % (time.strftime('%H:%M:%S'), text), file=sys.stderr, flush=True)
+    records = check_all(links, successors, options, progress, note=note)
     report = build_report(links, records, pages, options, started, successors, source_commit)
     summary = summary_text(report)
     if options.report:

@@ -99,9 +99,11 @@ These parts of the build serve general search engines and link previews. None of
   `tools/check-outbound-links.py` finds the retired addresses. It reads a built `dist/`, collects the outbound links on the host site's pages (the two learning atlases only with `--include-atlases`) and asks each address whether it still answers: one request at a time to each host, spaced, with the headers a browser sends. A `doi.org` link is checked against the handle system, so no publisher's page is asked. Each link ends in one class:
 
   - **ok**: the address answered, or the DOI is registered. A page that answers with the text of an error page still counts as ok; the check does not read pages.
-  - **blocked**: the server refused the check (403, 429 and similar). This says nothing about the page.
-  - **dead**: 404, 410, an unregistered DOI or a host with no DNS entry, on two consecutive attempts.
-  - **unverified**: anything else, such as a time-out, a certificate failure or a server error.
+  - **blocked**: the server refused the check (403, 429 and similar). This says nothing about the page. A host that answers 429 to three links in a row, after the waits it asked for, is left alone: its remaining links are reported as blocked without being requested.
+  - **dead**: 404, 410, an unregistered DOI or a host name that does not exist. Two attempts must agree, and so must a third, at least ten minutes after the link was found dead.
+  - **unverified**: anything else, such as a time-out, a certificate failure, a server error or a name lookup that failed.
+
+  The third attempt is there because failures come in runs. A resolver remembers a lookup that failed, and an archive's playback answers 404 for a minute, so a retry a few seconds later proves little. The first monthly run (12 December 2026), which did not yet have that attempt, called twelve links dead; ten of those verdicts did not hold when the links were asked again within the hour. A name lookup that fails on the machine is not evidence either: the same error covers a name that does not exist and a resolver that did not answer in time. The name counts as gone only when a public resolver, asked over HTTPS (`dns.google`, then `cloudflare-dns.com`), answers that it does not exist.
 
   A retired address that already has a successor is not requested and not counted as dead; the summary lists it apart if a page still carries it. `--report` writes every result as JSON; `--summary` writes the counts and each dead link with the pages that carry it.
 

@@ -7,6 +7,7 @@ import importlib.util
 import json
 import socket
 import tempfile
+import urllib.error
 from pathlib import Path
 
 spec = importlib.util.spec_from_file_location('outbound', Path(__file__).with_name('check-outbound-links.py'))
@@ -106,6 +107,96 @@ expect(run([{'status': 429, 'retryAfter': 12.0}, fine]), (OK, 'http-200', 1, [14
 expect(run([{'status': 429}, {'status': 429}]), (BLOCKED, 'http-429', 1, [32.0], 4.0), 'a second 429 is a refusal')
 expect(run([{'status': 429, 'retryAfter': 3600.0}, refused])[3], [92.0], 'a long Retry-After is capped')
 
+# A name lookup that fails here is evidence only when a public resolver says the
+# name does not exist.
+for payload, wanted in [
+    ({'Status': 3}, 'gone'),
+    ({'Status': 0, 'Answer': [{'name': 'a.example.', 'type': 1, 'data': '192.0.2.1'}]}, 'exists'),
+    ({'Status': 0}, 'unknown'),
+    ({'Status': 2}, 'unknown'),
+    (None, 'unknown'),
+    ([], 'unknown'),
+]:
+    expect(checker.dns_answer(payload), wanted, 'resolver answer %r' % (payload,))
+
+resolver_calls = []
+
+
+def resolvers(*answers):
+    script = list(answers)
+
+    def fetch(endpoint, host, _timeout):
+        resolver_calls.append((endpoint.split('/')[2], host))
+        return script.pop(0)
+    return fetch
+
+
+moment = [100.0]
+status = lambda host, fetch: checker.public_dns_status(host, fetch=fetch, clock=lambda: moment[0])
+expect(status('gone.example', resolvers({'Status': 3})), 'gone', 'the first resolver says the name does not exist')
+expect(status('second.example', resolvers({'Status': 2}, {'Status': 3})), 'gone', 'the second resolver is asked when the first cannot say')
+expect(status('quiet.example', resolvers(None, None)), 'unknown', 'no resolver could say')
+expect(status('here.example', resolvers({'Status': 0, 'Answer': [{'data': '192.0.2.1'}]})), 'exists', 'the name has an address')
+expect(resolver_calls, [('dns.google', 'gone.example'), ('dns.google', 'second.example'), ('cloudflare-dns.com', 'second.example'),
+                        ('dns.google', 'quiet.example'), ('cloudflare-dns.com', 'quiet.example'), ('dns.google', 'here.example')],
+       'resolvers asked, in order')
+expect(status('gone.example', resolvers()), 'gone', 'an answer is remembered for a minute')
+moment[0] += 61
+expect(status('gone.example', resolvers({'Status': 0, 'Answer': [{'data': '192.0.2.1'}]})), 'exists', 'and asked afresh after that')
+
+lookup_failed = urllib.error.URLError(socket.gaierror(socket.EAI_NONAME, 'nodename nor servname provided, or not known'))
+real_network_is_up, real_public_dns_status = checker.network_is_up, checker.public_dns_status
+checker.network_is_up = lambda: True
+for said, wanted in [('gone', 'no-dns'), ('exists', 'dns-failure'), ('unknown', 'dns-failure')]:
+    checker.public_dns_status = lambda _host, said=said: said
+    expect(checker.error_name(lookup_failed, 'a.example'), wanted, 'failed lookup while the public DNS says %r' % said)
+checker.network_is_up = lambda: False
+expect(checker.error_name(lookup_failed, 'a.example'), 'network-down', 'failed lookup while this machine is offline')
+checker.network_is_up, checker.public_dns_status = real_network_is_up, real_public_dns_status
+expect(checker.classify_attempt({'error': 'dns-failure'}), (UNVERIFIED, 'dns-failure'), 'a lookup that merely failed is not dead')
+
+
+# The last attempt: a link found dead is asked again later and stays dead only if
+# that answer is dead too.
+class Settings:
+    recheck_wait, delay, host_delays = 600.0, 2.0, {}
+
+
+def recheck(found_at, late, settings=Settings, start=5000.0):
+    clock, sleeps = [start], []
+
+    def sleep(seconds):
+        sleeps.append(round(seconds, 3))
+        clock[0] += seconds
+
+    records = {address: {'class': DEAD, 'reason': 'http-404', 'attempts': ['http-404', 'http-404']} for address in found_at}
+    records['https://b.example/untouched'] = {'class': OK, 'reason': 'http-200'}
+    asked = checker.recheck_dead(records, found_at, lambda address: late[address], settings, sleep, lambda: clock[0])
+    return asked, sleeps, records
+
+
+asked, sleeps, records = recheck(
+    {'https://a.example/1': 4900.0, 'https://a.example/2': 4950.0, 'https://b.example/3': 4990.0},
+    {'https://a.example/1': {'status': 404}, 'https://a.example/2': {'status': 200}, 'https://b.example/3': {'error': 'timeout'}})
+expect((asked, sleeps), (3, [500.0, 50.0, 40.0]), 'each is asked ten minutes after it was found')
+expect({address: (record['class'], record['reason']) for address, record in records.items()}, {
+    'https://a.example/1': (DEAD, 'http-404'), 'https://a.example/2': (OK, 'http-200'),
+    'https://b.example/3': (UNVERIFIED, 'timeout'), 'https://b.example/untouched': (OK, 'http-200')},
+    'dead only when the later answer is dead as well')
+expect(records['https://a.example/2']['attempts'], ['http-404', 'http-404', 'http-200'], 'the earlier answers stay on record')
+expect(records['https://a.example/1']['askedAgainAfter'], 600, 'how long after it was found')
+expect('askedAgainAfter' in records['https://b.example/untouched'], False, 'a link that was never dead is not asked again')
+
+
+class NoWait(Settings):
+    recheck_wait = 0.0
+
+
+asked, sleeps, records = recheck({'https://a.example/1': 5000.0, 'https://a.example/2': 5000.0},
+                                 {'https://a.example/1': {'status': 410}, 'https://a.example/2': {'status': 403}}, NoWait)
+expect(sleeps, [2.0], 'two links on one host keep the host gap')
+expect([records[address]['class'] for address in sorted(records)[:2]], [DEAD, BLOCKED], 'a refusal at the last attempt is a refusal')
+
 # doi.org links go to the handle system; everything else is asked directly.
 for address, wanted in [
     ('https://doi.org/10.5281/zenodo.1234567', '10.5281/zenodo.1234567'),
@@ -164,20 +255,57 @@ with tempfile.TemporaryDirectory() as folder:
         return {'status': 404} if address.endswith('/one') else {'status': 200}
 
     checker.attempt_link = scripted
-    options = checker.parse_arguments(['--dist', str(dist), '--delay', '0', '--confirm-wait', '0', '--workers', '2'])
+    options = checker.parse_arguments(['--dist', str(dist), '--delay', '0', '--confirm-wait', '0', '--recheck-wait', '0', '--workers', '2'])
     options.host_delays = {}
-    records = checker.check_all(links, successors, options)
+    notes = []
+    records = checker.check_all(links, successors, options, note=notes.append)
     expect(sorted(set(asked)), ['https://example.org/one', 'https://example.org/q?a=1&b=2', 'https://notevidencepress.org/z'],
            'the retired address is not requested')
+    expect(asked.count('https://example.org/one'), 3, 'a dead link is asked twice and then once more')
+    expect(len(notes), 1, 'the run says that it is waiting to ask again')
     expect({address: record['class'] for address, record in records.items()}, {
         'https://example.org/one': DEAD, 'https://example.org/q?a=1&b=2': OK,
         'https://notevidencepress.org/z': OK, 'https://retired.example/paper.pdf': checker.SUPERSEDED}, 'classes')
     report = checker.build_report(links, records, 3, options, datetime.datetime.now(datetime.timezone.utc), successors)
     expect(report['counts'], {'collected': 4, 'checked': 3, 'ok': 2, 'blocked': 0, 'dead': 1, 'unverified': 0, 'superseded': 1}, 'counts')
+    expect(report['confirmation'], {'askedAgain': 1, 'stillDead': 1}, 'what the last attempt confirmed')
     summary = checker.summary_text(report)
     for needle in ('checked 3 | ok 2 | blocked 0 | dead 1 | unverified 0', 'https://example.org/one  [http-404]',
                    '    on /releases/a', 'SUPERSEDED https://retired.example/paper.pdf'):
         expect(needle in summary, True, 'summary carries %r' % needle)
+    expect('looked dead at first' in summary, False, 'nothing recovered, nothing said about it')
+
+    # A link that looks dead and answers at the last attempt is not dead, and the summary says so.
+    answers = {'https://example.org/one': [{'status': 404}, {'status': 404}, {'status': 200}]}
+    checker.attempt_link = lambda address, _timeout: answers[address].pop(0) if address in answers else {'status': 200}
+    records = checker.check_all(links, successors, options)
+    report = checker.build_report(links, records, 3, options, datetime.datetime.now(datetime.timezone.utc), successors)
+    expect((report['counts']['dead'], report['counts']['ok'], report['confirmation']), (0, 3, {'askedAgain': 1, 'stillDead': 0}),
+           'a 404 that answers ten minutes later is ok')
+    expect('1 link(s) looked dead at first and not when asked again later' in checker.summary_text(report), True, 'and the summary says so')
+
+    # A host that answers 429 to three links running, after the waits it asked for, is left alone.
+    def rate_limited(pattern):
+        calls, clock, guard = [], [0.0], __import__('threading').Lock()
+
+        def sleep(seconds):
+            with guard:
+                clock[0] += seconds
+
+        def answer(address, _timeout):
+            calls.append(address)
+            return {'status': 429} if pattern[int(address[-1])] else {'status': 200}
+
+        checker.attempt_link = answer
+        busy = {'https://busy.example/%d' % index: ['/'] for index in range(len(pattern))}
+        return checker.check_all(busy, {}, options, sleep=sleep, clock=lambda: clock[0]), calls
+
+    records, calls = rate_limited([1, 1, 1, 1, 1, 1])
+    expect([records['https://busy.example/%d' % index]['reason'] for index in range(6)],
+           ['http-429'] * 3 + [checker.NOT_ASKED] * 3, 'the rest of the host is not asked')
+    expect((len(calls), {record['class'] for record in records.values()}), (6, {BLOCKED}), 'three links, each asked twice; all blocked')
+    records, calls = rate_limited([1, 1, 0, 1, 1, 0])
+    expect(sum(1 for record in records.values() if record['reason'] == checker.NOT_ASKED), 0, 'an answer in between starts the count again')
 
 # What an archived capture's bytes are.
 pdf = b'%PDF-1.4\n' + b'x' * 600 + b'\n%%EOF\n'
