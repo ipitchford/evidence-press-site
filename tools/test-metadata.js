@@ -103,6 +103,15 @@ check('Atlas uses a content-addressed page stylesheet filename',
   check('the InterPsych page is offered to search engines consistently',
     sitemapXml.includes('<loc>https://evidencepress.org/interpsych/</loc>') && headerRules.has('/interpsych/*') &&
     !/noindex/.test(fs.readFileSync(path.join(DIST, 'interpsych', 'index.html'), 'utf8')));
+  {
+    const successors = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'LINK_SUCCESSORS.json'), 'utf8')).successors;
+    const releasePages = fs.readdirSync(path.join(DIST, 'releases'), { withFileTypes: true }).filter(entry => entry.isDirectory())
+      .map(entry => fs.readFileSync(path.join(DIST, 'releases', entry.name, 'index.html'), 'utf8')).join('\n');
+    const attr = value => value.replace(/&/g, '&amp;');
+    check('retired reference addresses link their recorded successors', successors.length >= 16 &&
+      successors.every(entry => /^https:\/\//.test(entry.current) && /^\d{4}-\d\d-\d\d$/.test(entry.checked) &&
+        !releasePages.includes(`href="${attr(entry.retired)}"`) && releasePages.includes(`href="${attr(entry.current)}"`)));
+  }
   check('the Bing ownership file names the configured code',
     /^<\?xml version="1\.0"\?>\n<users>\n\t<user>[0-9A-F]{32}<\/user>\n<\/users>\n$/.test(fs.readFileSync(path.join(DIST, 'BingSiteAuth.xml'), 'utf8')));
   check('every response asks browsers to keep to HTTPS', headerRules.get('/*').includes('Strict-Transport-Security: max-age=31536000'));

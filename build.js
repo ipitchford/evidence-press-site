@@ -363,12 +363,34 @@ function materializeResearchDefinitions(meta, body) {
     orderedDistinctAverageFormula(meta.orderedProductAverage));
 }
 
+/* Link rot. A release record keeps the address it cited at publication. When that
+   address is retired, data/LINK_SUCCESSORS.json records the address to link in its
+   place, and the problem link and reference links use it. Every entry must still be
+   cited by some record, so the list cannot go stale. */
+const LINK_SUCCESSORS = new Map(JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'LINK_SUCCESSORS.json'), 'utf8'))
+  .successors.map(entry => [entry.retired, entry]));
+const citedSuccessors = new Set();
+function linkSuccessor(address) {
+  const entry = LINK_SUCCESSORS.get(address);
+  if (entry) citedSuccessors.add(address);
+  return entry;
+}
+function withLinkSuccessors(meta) {
+  const problem = meta.problem && linkSuccessor(meta.problem.url);
+  if (problem) meta.problem = { ...meta.problem, url: problem.current };
+  if (Array.isArray(meta.relatedWorks)) meta.relatedWorks = meta.relatedWorks.map(work => {
+    const entry = linkSuccessor(work.url);
+    return entry ? { ...work, url: entry.current, ...(entry.note ? { citation: `${work.citation} ${entry.note}` } : {}) } : work;
+  });
+}
+
 const papersDir = path.join(ROOT, 'papers');
 const papers = fs.readdirSync(papersDir)
   .filter(d => !d.startsWith('_') && fs.existsSync(path.join(papersDir, d, 'meta.json')))
   .map(d => {
     const meta = JSON.parse(fs.readFileSync(path.join(papersDir, d, 'meta.json'), 'utf8'));
     releaseLicense.scope(meta);
+    withLinkSuccessors(meta);
     const bodySource = fs.readFileSync(path.join(papersDir, d, 'body.md'), 'utf8');
     if (!meta.slug) meta.slug = d;
     const body = materializeResearchDefinitions(meta, bodySource);
@@ -390,6 +412,9 @@ const papers = fs.readdirSync(papersDir)
     return { ...meta, body };
   })
   .sort((a, b) => b.datePublished.localeCompare(a.datePublished) || a.slug.localeCompare(b.slug));
+for (const address of LINK_SUCCESSORS.keys()) {
+  if (!citedSuccessors.has(address)) throw new Error(`data/LINK_SUCCESSORS.json: no release record cites ${address}`);
+}
 
 const urlOf = p => `${BASE}/releases/${p.slug}/`;
 const articles = loadArticles(ROOT, { releaseSlugs: papers.map(paper => paper.slug) });
