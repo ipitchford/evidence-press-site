@@ -54,6 +54,8 @@ Because the evidence is executable. A traditional preprint asks readers to trust
 
 The research in the current releases was generated largely by AI systems (the specific models are credited on each release and in each Zenodo record), with human problem selection, mediation, and publication management. The project treats this as a fact to disclose prominently, not a claim of authority: AI authorship makes independent verification *more* important, not less, and the evidence packages are designed accordingly. Where releases depend on prior human results, those results are cited and, where necessary, pinned as explicit external dependencies with recorded hashes.
 
+Releases without a personal byline are recorded as Anonymous. Google Scholar includes a work only when its record gives an author's name, so since December 2026 the indexing metadata of most of these releases names Aphonic Drift, the pen name under which the Evidence Press research programme publishes. The pen name refers to the programme as a whole. Citations, manuscripts and archived records still read Anonymous.
+
 ## Reading, listening, reusing
 
 Each release offers several forms: the press page, the paper PDF, a narrated audio briefing of the plain-language summary, a Markdown version of the page, and structured metadata (JSON, BibTeX). Everything original on this site and in the releases is dedicated to the public domain under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) — reuse, republish, or build on any of it without permission. Preserving the unrefereed framing when quoting results is a scholarly request, not a legal condition.
