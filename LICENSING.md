@@ -11,6 +11,10 @@ page of the deployed site:
 
     https://creativecommons.org/publicdomain/zero/1.0/
 
+The files in manuscripts/ are unchanged copies of archived release
+manuscripts, served beside their release pages. Each carries the licence
+stated in its own release record; the MIT licence does not apply to them.
+
 Third-party components keep their own licences. KaTeX, vendored in
 assets/katex/, is MIT licensed by Khan Academy and contributors.
 

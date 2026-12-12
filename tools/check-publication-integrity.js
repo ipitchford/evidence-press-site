@@ -457,6 +457,21 @@ function preserveReleaseOperatingModels(livePapers, candidatePapers, legacySlugs
   }
 }
 
+/* A manuscript copy served beside a live release page is the address scholarly
+   indexers hold for it (citation_pdf_url). The candidate must still serve it.
+   Bytes are pinned separately by data/SITE_PDF_COPIES.json and the build. */
+function liveSitePdfPath(liveHtml, slug) {
+  const tag = /<meta name="citation_pdf_url" content="([^"]+)">/.exec(String(liveHtml));
+  const prefix = `${BASE}/releases/${slug}/`;
+  if (!tag || !tag[1].startsWith(prefix)) return null;
+  const file = tag[1].slice(prefix.length);
+  return /^[A-Za-z0-9][A-Za-z0-9._-]*\.pdf$/.test(file) ? `releases/${slug}/${file}` : null;
+}
+function preserveSitePdf(label, liveHtml, slug, exists = rel => fs.existsSync(path.join(DIST, rel))) {
+  const served = liveSitePdfPath(liveHtml, slug);
+  if (served && !exists(served)) failures.push(`${label}: dropped the served manuscript copy /${served}`);
+}
+
 function resetFailures() { failures.length = 0; }
 function listedFailures() { return [...failures]; }
 
@@ -693,6 +708,7 @@ async function main() {
     const liveHtml = await fetchFresh(`${BASE}/releases/${live.slug}/`, false);
     preserveLayout(`release ${live.slug}`, liveHtml, nextHtml,
       presentationCorrection ? new Set(['video-embed']) : new Set());
+    preserveSitePdf(`release ${live.slug}`, liveHtml, live.slug);
     for (const item of live.media || []) {
       const recordedVideoReplacement = item.type === 'video' && isRecordedVideoReplacement(
         item.url, candidate.media, live.slug, livePresentationEvents, candidatePresentationEvents
@@ -780,6 +796,7 @@ module.exports = {
   preserveMedia,
   preserveReleaseOperatingModels,
   preserveSchemaNode,
+  preserveSitePdf,
   preserveWorkLedger,
   resetFailures
 };
