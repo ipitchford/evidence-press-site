@@ -9,6 +9,27 @@ bibliography, unless the related work is explicitly marked page-only context:
     {"citation": "...", "url": "https://doi.org/...",
      "pageOnly": true, "pageOnlyReason": "why the page, not the paper, cites it"}
 
+Two narrower confirmations cover what the reader of the reference list cannot see.
+Both need a reason, both are refused where the ordinary check already passes, and
+neither waives the registry comparison of title, first author and year:
+
+    {"citation": "...", "url": "https://doi.org/...",
+     "manuscriptQuote": "the passage of the manuscript that refers to this work, verbatim",
+     "manuscriptQuoteReason": "why the reference list cannot be matched to this DOI",
+     "manuscriptQuoteSource": "optional: another file of the same release that holds the passage"}
+
+The quote must be in the text of the manuscript (letters and digits are compared;
+case, accents, spacing, punctuation and line breaks are ignored). It serves a work
+cited in running text, under another identifier, or in a second manuscript of the
+release. A source must lie in the folder of pdfUrl, or in the download folder or
+tagged source tree of the release's GitHub release.
+
+    {"citation": "...", "url": "https://doi.org/...",
+     "registryTitleAbsent": true, "registryTitleAbsentReason": "what the registry record lacks"}
+
+This is honoured only while the registry record has no title; the manuscript's
+reference list must then give the DOI itself.
+
 The release's own DOI and concept DOI are skipped. Standard library only, so the
 same file is vendored into the site repository as tools/cited_reference_check.py.
 
@@ -46,6 +67,8 @@ LEDGER_SCHEMA = '1.0'
 STOP = set('a an the of and in on for to with by from at as is are its via into or over under between using'.split())
 TITLE_MIN = 0.75
 BIB_TITLE_MIN = 0.8
+QUOTE_MIN = 20
+NO_TITLE = 'registry record has no title to compare'
 DOI_START = re.compile(r'10\.\d{4,9}/')
 
 
@@ -71,6 +94,15 @@ def containment(needle, haystack):
         return 0.0
     have = set(tokens(haystack))
     return sum(t in have for t in need) / len(need)
+
+
+def squeeze(s):
+    """Letters and digits only: a comparison that ignores case, accents, ligatures, spacing, punctuation
+    and line-break hyphens. Unlike norm(), nothing that looks like markup is dropped."""
+    s = unicodedata.normalize('NFKD', s or '')
+    s = ''.join(c for c in s if not unicodedata.combining(c))
+    s = s.lower().replace('ß', 'ss').replace('ø', 'o').replace('ł', 'l').replace('æ', 'ae')
+    return re.sub(r'[^a-z0-9]+', '', s)
 
 
 def years_in(text):
@@ -265,16 +297,17 @@ def match_citation(meta, citation, work=None, doi=''):
     reasons = []
     title = meta.get('title') or ''
     full = (title + ' ' + (meta.get('subtitle') or '')).strip()
-    if work.get('title'):
+    if not title:
+        score = 0.0
+        reasons.append(NO_TITLE)
+    elif work.get('title'):
         cited = work['title']
         score = min(containment(title, cited), containment(cited, full))
         if score < 0.9:
             reasons.append(f'cited title "{cited}" differs from registry title "{title}"')
     else:
-        score = max(containment(title, citation), containment(full, citation)) if title else 0.0
-        if not title:
-            reasons.append('registry record has no title to compare')
-        elif score < TITLE_MIN:
+        score = max(containment(title, citation), containment(full, citation))
+        if score < TITLE_MIN:
             reasons.append(f'registry title "{title}" is not in the page citation '
                            f'({score:.0%} of title words; need {TITLE_MIN:.0%})')
     authors = meta.get('authors') or []
@@ -424,6 +457,77 @@ def emit_related_works(paths):
     return out
 
 
+# ---------- confirmations recorded on a related work ----------
+
+QUOTE_FIELDS = ('manuscriptQuote', 'manuscriptQuoteReason', 'manuscriptQuoteSource')
+
+
+def has_quote(work):
+    return any(k in work for k in QUOTE_FIELDS)
+
+
+def release_file_prefixes(meta):
+    """URL prefixes under which a file belongs to the release itself: the folder of its manuscript PDF, and the
+    download folder and tagged source tree of its GitHub release."""
+    out = []
+    pdf = str(meta.get('pdfUrl') or '')
+    if re.match(r'^https://[^/]+/.+/[^/]+$', pdf):
+        out.append(pdf.rsplit('/', 1)[0] + '/')
+    repo = str(meta.get('repoUrl') or '').rstrip('/')
+    m = re.match(r'^https://github\.com/([\w.-]+/[\w.-]+)$', repo)
+    t = re.match(re.escape(repo) + r'/releases/tag/([\w.+-]+)$', str(meta.get('releaseUrl') or '')) if m else None
+    if t:
+        out.append(f'{repo}/releases/download/{t.group(1)}/')
+        out.append(f'https://raw.githubusercontent.com/{m.group(1)}/{t.group(1)}/')
+    return out
+
+
+def quote_shape_error(work, meta):
+    """What is wrong with a manuscriptQuote confirmation before any text is read; None when well formed."""
+    quote, source = work.get('manuscriptQuote'), work.get('manuscriptQuoteSource')
+    if not isinstance(quote, str) or len(squeeze(quote)) < QUOTE_MIN:
+        return f'manuscriptQuote must quote at least {QUOTE_MIN} letters or digits of the manuscript'
+    if not str(work.get('manuscriptQuoteReason') or '').strip():
+        return 'manuscriptQuote entries need a non-empty manuscriptQuoteReason'
+    if 'manuscriptQuoteSource' in work:
+        own = isinstance(source, str) and not re.search(r'\.\.|[?#\s]', source) and \
+            any(source.startswith(p) and len(source) > len(p) for p in release_file_prefixes(meta))
+        if not own:
+            return ('manuscriptQuoteSource must be a file of this release: in the folder of its pdfUrl, or in the '
+                    'download folder or tagged source tree of its GitHub release')
+    return None
+
+
+def quote_fingerprint(work):
+    text = work.get('manuscriptQuote', '') + '\n' + (work.get('manuscriptQuoteSource') or '')
+    return 'quote:' + hashlib.sha256(text.encode('utf-8')).hexdigest()[:16]
+
+
+def text_of_download(url, data):
+    """Text of a downloaded manuscript file: a PDF through pdftotext, anything else as UTF-8."""
+    if url.lower().endswith('.pdf'):
+        with tempfile.TemporaryDirectory() as d:
+            p = os.path.join(d, 'manuscript.pdf')
+            with open(p, 'wb') as f:
+                f.write(data)
+            return read_manuscript(p)
+    return data.decode('utf-8', errors='replace')
+
+
+def title_absent_reasons(work, rec, reasons):
+    """Apply a registryTitleAbsent declaration to the reasons from match_citation. It is honoured only while the
+    registry record has no title, with a reason, and never beside pageOnly or a manuscript quote: with no title
+    to compare, the manuscript's reference list has to give the DOI itself."""
+    if rec.get('title'):
+        return reasons + ['registryTitleAbsent is not needed: the registry record has a title; remove it']
+    if not str(work.get('registryTitleAbsentReason') or '').strip():
+        return reasons + ['registryTitleAbsent entries need a non-empty registryTitleAbsentReason']
+    if work.get('pageOnly') is True or has_quote(work):
+        return reasons + ['registryTitleAbsent cannot be combined with pageOnly or manuscriptQuote: with no '
+                          'registry title, the reference list of the manuscript must give the DOI itself']
+    return [r for r in reasons if r != NO_TITLE]
+
+
 # ---------- ledger (offline fallback and cache) ----------
 
 def load_ledger(path):
@@ -527,9 +631,43 @@ def check_release(meta, body='', citations=None, manuscripts=(), net=None, mode=
                        f'or mark the entry "pageOnly": true with a "pageOnlyReason"'
             ledger['bibliography'].setdefault(slug, {}).setdefault('members', {})[doi] = how
             return None
-        if not live and doi in prior.get('members', {}) and prior.get('pdfUrl') == meta.get('pdfUrl'):
+        how = str(prior.get('members', {}).get(doi) or '')
+        if not live and how and not how.startswith('quote:') and prior.get('pdfUrl') == meta.get('pdfUrl'):
             return None
         return f'manuscript bibliography unavailable ({bib_error or "no --manuscript and no pdfUrl"})'
+
+    squeezed = {}                                             # source ('' = the manuscript) -> squeezed text
+
+    def quote_error(w, doi, rec):
+        """Check a manuscriptQuote confirmation; None when the quote is in the manuscript text."""
+        err = quote_shape_error(w, meta)
+        if err:
+            return err
+        fingerprint, source = quote_fingerprint(w), w.get('manuscriptQuoteSource') or ''
+        if not live:
+            if prior.get('members', {}).get(doi) == fingerprint and prior.get('pdfUrl') == meta.get('pdfUrl'):
+                return None
+            return 'manuscriptQuote cannot be checked offline and is not in the ledger'
+        if bib is not None and bib.membership(doi, rec if rec.get('resolved') else None)[0]:
+            return 'manuscriptQuote is not needed: the reference list already matches this work; remove it'
+        if source not in squeezed:
+            if source:
+                status, data = net.fetch(source, accept='*/*')
+                if status != 200:
+                    return f'cannot download manuscriptQuoteSource {source} (HTTP {status})'
+                try:
+                    squeezed[source] = squeeze(text_of_download(source, data))
+                except Exception as e:
+                    return f'cannot read manuscriptQuoteSource {source} ({e})'
+            elif sources:
+                squeezed[source] = squeeze('\n'.join(text for _, text in sources))
+            else:
+                return f'manuscript unavailable ({bib_error or "no --manuscript and no pdfUrl"}); ' \
+                       f'name the file that holds the passage in manuscriptQuoteSource'
+        if squeeze(w['manuscriptQuote']) not in squeezed[source]:
+            return 'manuscriptQuote is not in the text of ' + (source or 'the manuscript')
+        ledger['bibliography'].setdefault(slug, {}).setdefault('members', {})[doi] = fingerprint
+        return None
 
     for i, w, doi in works:
         rec = metadata(doi)
@@ -545,6 +683,9 @@ def check_release(meta, body='', citations=None, manuscripts=(), net=None, mode=
             item['reasons'].append(rec.get('error'))
         else:
             ok, reasons, scores = match_citation(rec, w.get('citation') or '', w, doi)
+            if w.get('registryTitleAbsent') is True:
+                reasons = title_absent_reasons(w, rec, reasons)
+                ok = not reasons
             item.update(scores=scores, registryTitle=rec.get('title'), registryAuthors=(rec.get('authors') or [])[:3])
             item['status'] = 'OK' if ok else 'MISMATCH'
             item['reasons'] += reasons
@@ -552,9 +693,17 @@ def check_release(meta, body='', citations=None, manuscripts=(), net=None, mode=
             if not str(w.get('pageOnlyReason') or '').strip():
                 item['status'] = 'FAILED' if item['status'] == 'OK' else item['status']
                 item['reasons'].append('pageOnly entries need a non-empty pageOnlyReason')
+            if has_quote(w):
+                item['status'] = 'FAILED' if item['status'] == 'OK' else item['status']
+                item['reasons'].append('manuscriptQuote cannot be combined with pageOnly: a page-only work is one '
+                                       'the manuscript does not refer to')
             item['bibliography'] = 'page-only'
         elif item['status'] in ('OK', 'MISMATCH'):
-            err = in_bibliography(doi, rec)
+            if has_quote(w):
+                err = quote_error(w, doi, rec)
+                item['bibliography'] = 'manuscript-quote'
+            else:
+                err = in_bibliography(doi, rec)
             if err:
                 item['status'] = 'NOT-IN-BIBLIOGRAPHY' if item['status'] == 'OK' else item['status']
                 item['reasons'].append(err)

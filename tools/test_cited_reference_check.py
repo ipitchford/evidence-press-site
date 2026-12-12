@@ -17,13 +17,18 @@ def crossref(title, families, year, typ='journal-article'):
 class FakeNet:
     """doi.org/Crossref/DataCite stand-in: records maps DOI -> Crossref body (None = no metadata)."""
 
-    def __init__(self, records, down=False, pdf=None):
+    def __init__(self, records, down=False, pdf=None, files=None):
         self.records, self.down, self.pdf, self.calls = records, down, pdf, []
+        self.files = files or {}
 
     def fetch(self, url, accept='application/json'):
         self.calls.append(url)
         if self.down:
             return -1, b''
+        if url in self.files:
+            return 200, self.files[url]
+        if url.startswith(('https://github.com/', 'https://raw.githubusercontent.com/')) and not url.endswith('.pdf'):
+            return 404, b''
         if url.endswith('.pdf'):
             return (200, self.pdf) if self.pdf else (404, b'')
         for prefix in ('https://doi.org/api/handles/', 'https://api.crossref.org/works/',
@@ -277,6 +282,187 @@ class Gate(Scratch):
         stale = crc.check_release(meta([work], pdfUrl='https://example.invalid/new.pdf'), '', None, [],
                                   FakeNet({}, down=True), 'offline', crc.load_ledger(path), log=lambda *_: None)
         self.assertEqual(stale['status'], 'failed')
+
+
+DAVIS_CITATION = 'Davis and Yin (2017), A three-operator splitting scheme and its optimization applications.'
+PROSE = """A note on splitting
+
+The three-operator scheme of Davis and Yin (2017) is the start-
+ing point; their convergence rate is used in Section 3. For the Bercovici\u2013Voiculescu
+weak continuity result see the list below. The degree-di\ufb00erence principle is not needed.
+
+References
+[1] M. Menshikov and D. Petritis. Explosion, implosion, and moments of passage times for
+    continuous-time Markov chains. Stoch. Proc. Appl. 124 (2014).
+[2] H. Bercovici and D. Voiculescu. Indiana Univ. Math. J. 42 (1993). doi:10.1512/iumj.1993.42.42033
+"""
+IUMJ = '10.1512/iumj.1993.42.42033'
+REPO = 'https://github.com/example/release-repo'
+RELEASE = {'pdfUrl': REPO + '/releases/download/v1.0/main.pdf', 'repoUrl': REPO, 'releaseUrl': REPO + '/releases/tag/v1.0'}
+AUDIT_URL = 'https://raw.githubusercontent.com/example/release-repo/v1.0/searches/audit.txt'
+SECOND_URL = REPO + '/releases/download/v1.0/second.txt'
+
+
+class Confirmations(Scratch):
+    """manuscriptQuote and registryTitleAbsent: narrow, reasoned, checked against the text, refused when not needed."""
+
+    def setUp(self):
+        super().setUp()
+        with open(self.bib, 'w', encoding='utf-8') as f:
+            f.write(PROSE)
+
+    def quoted(self, quote='scheme of Davis and Yin (2017) is the starting point', reason='Cited in running text only.',
+               **extra):
+        work = {'citation': DAVIS_CITATION, 'url': 'https://doi.org/' + DAVIS, 'manuscriptQuote': quote, **extra}
+        if reason is not None:
+            work['manuscriptQuoteReason'] = reason
+        return work
+
+    def problems(self, rep):
+        return ' | '.join(rep['problems'])
+
+    def test_running_text_citation_fails_without_a_quote(self):
+        rep = self.run_check([{'citation': DAVIS_CITATION, 'url': 'https://doi.org/' + DAVIS}])
+        self.assertEqual(rep['items'][0]['status'], 'NOT-IN-BIBLIOGRAPHY')
+
+    def test_quote_in_the_manuscript_text_is_accepted(self):
+        # The manuscript breaks 'start-/ing' across a line; the quote is compared on letters and digits.
+        rep = self.run_check([self.quoted()])
+        self.assertEqual(rep['status'], 'passed', rep['problems'])
+        self.assertEqual(rep['items'][0]['bibliography'], 'manuscript-quote')
+
+    def test_quote_ignores_case_accents_ligatures_and_punctuation(self):
+        rep = self.run_check([self.quoted('THE DEGREE-DIFFERENCE PRINCIPLE; is not needed')])
+        self.assertEqual(rep['status'], 'passed', rep['problems'])
+
+    def test_quote_absent_from_the_manuscript_fails(self):
+        rep = self.run_check([self.quoted('the scheme of Davis and Yin (2018) is the starting point')])
+        self.assertEqual(rep['items'][0]['status'], 'NOT-IN-BIBLIOGRAPHY')
+        self.assertIn('manuscriptQuote is not in the text of the manuscript', self.problems(rep))
+
+    def test_quote_needs_length_and_reason(self):
+        self.assertIn('at least 20 letters or digits', self.problems(self.run_check([self.quoted('Davis and Yin')])))
+        self.assertIn('at least 20 letters or digits', self.problems(self.run_check([self.quoted(None)])))
+        self.assertIn('non-empty manuscriptQuoteReason', self.problems(self.run_check([self.quoted(reason=' ')])))
+        self.assertIn('non-empty manuscriptQuoteReason', self.problems(self.run_check([self.quoted(reason=None)])))
+        lone = {'citation': DAVIS_CITATION, 'url': 'https://doi.org/' + DAVIS, 'manuscriptQuoteReason': 'No quote.'}
+        self.assertEqual(self.run_check([lone])['status'], 'failed')
+
+    def test_quote_is_refused_where_the_reference_list_already_matches(self):
+        work = {'citation': 'Menshikov and Petritis (2014), Explosion, implosion, and moments of passage times for '
+                            'continuous-time Markov chains.', 'url': 'https://doi.org/' + MENSHIKOV,
+                'manuscriptQuote': 'M. Menshikov and D. Petritis. Explosion, implosion', 'manuscriptQuoteReason': 'x'}
+        self.assertIn('manuscriptQuote is not needed', self.problems(self.run_check([work])))
+
+    def test_quote_does_not_waive_the_registry_comparison(self):
+        work = self.quoted()
+        work['citation'] = 'Smith (2009), An unrelated paper.'
+        rep = self.run_check([work])
+        self.assertEqual(rep['items'][0]['status'], 'MISMATCH')
+        missing = self.quoted()
+        missing['url'] = 'https://doi.org/10.9999/not-real'
+        self.assertEqual(self.run_check([missing])['items'][0]['status'], 'NOT-RESOLVING')
+
+    def test_quote_cannot_be_combined_with_page_only(self):
+        work = self.quoted(pageOnly=True, pageOnlyReason='Reader context.')
+        self.assertIn('cannot be combined with pageOnly', self.problems(self.run_check([work])))
+
+    def test_quote_source_must_be_a_file_of_the_release(self):
+        files = {AUDIT_URL: b'The Davis and Yin splitting paper (DOI 10.1007/s11228-017-0421-z) was inspected.',
+                 SECOND_URL: 'Second manuscript. [3] D. Davis and W. Yin, A three-operator splitting scheme.'.encode()}
+        net = lambda: FakeNet(RECORDS, files=files)
+        run = lambda work, **m: crc.check_release(meta([work], **{**RELEASE, **m}), '', None, [self.bib], net(),
+                                                  'online', None, log=lambda *_: None)
+        tagged = self.quoted('Davis and Yin splitting paper (DOI 10.1007/s11228-017-0421-z)', manuscriptQuoteSource=AUDIT_URL)
+        self.assertEqual(run(tagged)['status'], 'passed')
+        second = self.quoted('D. Davis and W. Yin, A three-operator splitting scheme', manuscriptQuoteSource=SECOND_URL)
+        self.assertEqual(run(second)['status'], 'passed')
+        # The same quote is not in the main manuscript, so the source is what carries it.
+        self.assertIn('not in the text of the manuscript',
+                      self.problems(run(self.quoted('D. Davis and W. Yin, A three-operator splitting scheme'))))
+        self.assertIn('not in the text of ' + AUDIT_URL, self.problems(run(self.quoted(manuscriptQuoteSource=AUDIT_URL))))
+        for foreign in ('https://example.org/elsewhere.txt', AUDIT_URL.replace('/v1.0/', '/main/'),
+                        REPO + '/releases/download/v2.0/second.txt', REPO + '/releases/download/v1.0/',
+                        REPO + '/releases/download/v1.0/../v2.0/x.txt', AUDIT_URL + '?token=1', None, 7):
+            rep = run(self.quoted(manuscriptQuoteSource=foreign))
+            self.assertIn('manuscriptQuoteSource must be a file of this release', self.problems(rep), foreign)
+        gone = self.quoted(manuscriptQuoteSource=REPO + '/releases/download/v1.0/absent.txt')
+        self.assertIn('cannot download manuscriptQuoteSource', self.problems(run(gone)))
+        # Without a GitHub release recorded, only the folder of the manuscript PDF counts.
+        self.assertIn('must be a file of this release', self.problems(run(tagged, releaseUrl=None)))
+
+    def test_quote_with_a_source_serves_a_release_that_has_no_manuscript_pdf(self):
+        files = {AUDIT_URL: b'The Davis and Yin splitting paper (DOI 10.1007/s11228-017-0421-z) was inspected.'}
+        release = {k: v for k, v in RELEASE.items() if k != 'pdfUrl'}
+        work = self.quoted('Davis and Yin splitting paper (DOI 10.1007/s11228-017-0421-z)', manuscriptQuoteSource=AUDIT_URL)
+        rep = crc.check_release(meta([work], **release), '', None, [], FakeNet(RECORDS, files=files), 'online', None,
+                                log=lambda *_: None)
+        self.assertEqual(rep['status'], 'passed', rep['problems'])
+        bare = crc.check_release(meta([self.quoted()], **release), '', None, [], FakeNet(RECORDS), 'online', None,
+                                 log=lambda *_: None)
+        self.assertIn('manuscript unavailable', self.problems(bare))
+
+    def test_quote_offline_needs_the_same_quote_in_the_ledger(self):
+        ledger = crc.load_ledger(None)
+        args = dict(pdfUrl='https://example.invalid/p.pdf')
+        online = crc.check_release(meta([self.quoted()], **args), '', None, [self.bib], FakeNet(RECORDS), 'online',
+                                   ledger, log=lambda *_: None)
+        self.assertEqual(online['status'], 'passed', online['problems'])
+        offline = lambda work: crc.check_release(meta([work], **args), '', None, [], FakeNet({}, down=True), 'offline',
+                                                 json.loads(json.dumps(ledger)), log=lambda *_: None)
+        self.assertEqual(offline(self.quoted())['status'], 'passed')
+        self.assertIn('cannot be checked offline', self.problems(offline(self.quoted('their convergence rate is used in Section 3'))))
+        # A quote recorded in the ledger admits that quote only: the same DOI without it is not a member.
+        plain = {'citation': DAVIS_CITATION, 'url': 'https://doi.org/' + DAVIS}
+        self.assertIn('manuscript bibliography unavailable', self.problems(offline(plain)))
+
+    def titleless(self, **extra):
+        return {'citation': 'Bercovici and Voiculescu (1993), Free convolution of measures with unbounded support.',
+                'url': 'https://doi.org/' + IUMJ, **extra}
+
+    def records(self, title=''):
+        return dict(RECORDS, **{IUMJ: crossref(title, ['Bercovici', 'Voiculescu'], 1993)})
+
+    def test_registry_record_without_title_fails_unless_declared(self):
+        rep = self.run_check([self.titleless()], FakeNet(self.records()))
+        self.assertIn('registry record has no title to compare', self.problems(rep))
+        explicit = self.run_check([self.titleless(title='Free convolution of measures with unbounded support')],
+                                  FakeNet(self.records()))
+        self.assertIn('registry record has no title to compare', self.problems(explicit))
+        declared = self.titleless(registryTitleAbsent=True, registryTitleAbsentReason='Crossref holds no title.')
+        ok = self.run_check([declared], FakeNet(self.records()))
+        self.assertEqual(ok['status'], 'passed', ok['problems'])
+        self.assertIn('non-empty registryTitleAbsentReason',
+                      self.problems(self.run_check([self.titleless(registryTitleAbsent=True)], FakeNet(self.records()))))
+
+    def test_title_absent_is_refused_once_the_registry_has_a_title(self):
+        declared = self.titleless(registryTitleAbsent=True, registryTitleAbsentReason='Crossref holds no title.')
+        rep = self.run_check([declared], FakeNet(self.records('Free convolution of measures with unbounded support')))
+        self.assertIn('registryTitleAbsent is not needed', self.problems(rep))
+
+    def test_title_absent_still_needs_the_doi_in_the_reference_list_and_the_author(self):
+        declared = self.titleless(registryTitleAbsent=True, registryTitleAbsentReason='Crossref holds no title.')
+        with open(self.bib, 'w', encoding='utf-8') as f:
+            f.write(PROSE.replace(' doi:' + IUMJ, ''))
+        self.assertEqual(self.run_check([declared], FakeNet(self.records()))['items'][0]['status'], 'NOT-IN-BIBLIOGRAPHY')
+        quoted = dict(declared, manuscriptQuote='For the Bercovici–Voiculescu weak continuity result',
+                      manuscriptQuoteReason='Named in the text.')
+        self.assertIn('registryTitleAbsent cannot be combined', self.problems(self.run_check([quoted], FakeNet(self.records()))))
+        page = dict(declared, pageOnly=True, pageOnlyReason='Context.')
+        self.assertIn('registryTitleAbsent cannot be combined', self.problems(self.run_check([page], FakeNet(self.records()))))
+        with open(self.bib, 'w', encoding='utf-8') as f:
+            f.write(PROSE)
+        wrong = dict(declared, citation='Smith (1993), Free convolution of measures with unbounded support.')
+        self.assertIn('first author', self.problems(self.run_check([wrong], FakeNet(self.records()))))
+
+    def test_release_file_prefixes(self):
+        self.assertEqual(crc.release_file_prefixes(RELEASE),
+                         [REPO + '/releases/download/v1.0/', REPO + '/releases/download/v1.0/',
+                          'https://raw.githubusercontent.com/example/release-repo/v1.0/'])
+        self.assertEqual(crc.release_file_prefixes({'pdfUrl': 'https://zenodo.org/records/1/files/p.pdf'}),
+                         ['https://zenodo.org/records/1/files/'])
+        self.assertEqual(crc.release_file_prefixes({'repoUrl': REPO, 'releaseUrl': 'https://github.com/other/repo/releases/tag/v1'}), [])
+        self.assertEqual(crc.release_file_prefixes({}), [])
 
 
 class Emit(unittest.TestCase):
