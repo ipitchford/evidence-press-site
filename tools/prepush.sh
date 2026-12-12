@@ -58,6 +58,7 @@ for t in test-svg-xml check-svg-wellformed test-render test-site-nav test-deploy
          test-implementation-status test-art-direction test-release-art; do
   node "tools/$t.js" > /dev/null
 done
+python3 -B tools/test-check-outbound-links.py > /dev/null
 node tools/build-audio-provenance-status.js --check
 
 step "protocol manifests"
