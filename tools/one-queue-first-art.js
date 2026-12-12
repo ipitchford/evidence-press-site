@@ -1,22 +1,31 @@
 'use strict';
 // Banner for when-one-queue-always-goes-first (DOI 10.5281/zenodo.25107988).
-// "This image helps the reader understand" that one server at one doorway must choose between a line of impatient jobs
-// (hourglasses with sand running low) and a line of quicker jobs of varying length (short and long cards), and that the
-// answer is a region of rates: behind the lines a soft field is split by a diagonal into a teal region (one class first at
-// every backlog) and a plum region, with a thin plum wedge along the boundary where a reward premium is needed.
-// Sources. The field is the right panel of Figure 1 of the paper (Theorem 1(2) at equal reward rates, m = 1, n = 1.25, axes
-// 1/a and 1/b on [0, 3]); check() re-derives every polygon from the two inequalities of (3) on a grid of sample points.
-// The two lines are a state of Figure 2 (right panel): 7 Retail node 3 jobs (cards; the faster, more patient group) and
-// 5 Platinum jobs (hourglasses; the more impatient group), at which the optimal first action is Platinum, so the lead
-// hourglass is at the doorway. check() recomputes that action with the first-event optimality equations (Section 2) at the
-// printed hourly rates, unit rewards, and compares it with the recorded exact value. Card lengths and sand levels are
-// schematic (service and patience times are random); no numbers or text appear in the banner.
-// Reference: house style of earlier banners (dark ground, soft ink, one readable relationship over exact structure).
+// "This image helps the reader understand" that one server clears a backlog of two kinds of job that may give up waiting,
+// that with equal rewards the faster kind need not go first (here the more impatient kind starts), and that the answer is
+// a map of rates: a large region where class 1 goes first at every backlog, a region where the two-job check fails, and a
+// thin band between them where both published checks pass but a reward premium is needed.
+// Layout: house layout of the banners since late September (tools/discoveries-groups-art.js): headline, plain statement
+// and caveat in the left column; on the right a labelled backlog and a labelled map. All text goes through text().
+// Sources. The map is the right panel of Figure 1 of the paper (Theorem 1(2) at equal reward rates, m = 1, n = 1.25, axes
+// 1/a and 1/b on [0, 3]); check() re-derives every polygon from the two inequalities of (3) on a grid of sample points,
+// and checkLabels() asserts that each region label and the leader to the band lie in the region they name.
+// The backlog is a state of Figure 2 (right panel, equal rewards): 7 Retail node 3 jobs (cards; the faster, more patient
+// group) and 5 Platinum jobs (hourglasses; the more impatient group), at which the optimal first action is Platinum, so
+// the first hourglass is in the server. check() recomputes that action with the first-event optimality equations
+// (Section 2) at the printed hourly rates, unit rewards, and compares it with the recorded exact value. Sand levels and
+// the varied card lengths of the thumbnail are schematic (service and patience times are random). The banner shows no
+// numbers; group names and the bank are not named (the page calls that section an illustration).
+// The thumbnail keeps the earlier doorway scene (field() and scene() below), unchanged.
 const GROUND = '#1a1420', ink = '#f4f0e8', dim = '#c9c2cf';
 const AMBER = '#f0c987', ROSE = '#f2a7c3', MINT = '#9fe0c3';
 const TEAL = '#3f8f87', PLUM = '#7d3f5c', WEDGE = '#e08fb4';
 const colors = [MINT, ROSE, AMBER];
 const W = 1200, H = 400;
+const SANS = 'Arial,Helvetica,sans-serif';
+const text = (x, y, s, size = 18, color = ink, anchor = 'start', weight = 'normal', cls = 'og-hide') => {
+  if (/[<&]/.test(s)) throw new Error('unescaped < or & in SVG text: ' + s);
+  return `<text class="${cls}" x="${x}" y="${y}" fill="${color}" font-family="${SANS}" font-size="${size}" font-weight="${weight}" text-anchor="${anchor}">${s}</text>`;
+};
 
 // ---- Figure 1, right panel: equal reward rates, time in units of the class-1 mean service time ----
 const FIG1 = { m: 1, n: 1.25, span: 3 };
@@ -93,7 +102,7 @@ function check() {
   if (SAND.some((l) => l <= 0 || l >= 0.5)) throw new Error('sand must be running low');
 }
 
-// ---- drawing ----
+// ---- doorway scene of the thumbnail (field(), card() and scene() serve only thumbnailHero; f() and hourglass() are shared) ----
 const f = (v) => v.toFixed(1);
 const X = (x) => (W * x) / FIG1.span, Y = (y) => H - (H * y) / FIG1.span;
 const pts = (poly) => poly.map(([x, y]) => `${f(X(x))},${f(Y(y))}`).join(' ');
@@ -135,8 +144,8 @@ function card(x, base, len, h) {
   return [o, w];
 }
 
-// The doorway and the two lines. The hourglass line runs on the upper lane, the card line on the lower lane; the lead
-// hourglass stands in the doorway (the optimal first start at this backlog).
+// Thumbnail only: the doorway and the two lines. The hourglass line runs on the upper lane, the card line on the lower
+// lane; the first hourglass stands in the doorway (the optimal first start at this backlog).
 function scene(s = 1) {
   const door = { x: 884, base: 372, w: 124, h: 224 };
   const dx = door.x, top = door.base - door.h, r = door.w / 2, lane = 318;
@@ -159,15 +168,108 @@ function scene(s = 1) {
   return o;
 }
 
+// ---- banner scene (right side): a labelled backlog at one server, and a labelled map of Figure 1 ----
+// Map of Figure 1, right panel: x = 1/a (class-1 mean patience), y = 1/b (class-2 mean patience), both on [0, 3].
+const MAP = { x0: 876, y0: 62, s: 88 };
+const MX = (x) => MAP.x0 + x * MAP.s, MY = (y) => MAP.y0 + (FIG1.span - y) * MAP.s;
+const mpts = (poly) => poly.map(([x, y]) => `${f(MX(x))},${f(MY(y))}`).join(' ');
+// Region labels in map units (baseline of the first line); checkLabels() keeps each inside the region it names, and the
+// leader of the band label must end inside the band.
+const MAP_LABELS = [
+  { region: 'teal', x: 0.2, y: 2.55, lines: ['class 1 first', 'at every backlog'], size: 13, weight: 'bold', color: ink, anchor: 'start' },
+  { region: 'fails', x: 2.25, y: 1.2, lines: ['premium needed'], size: 13, weight: 'bold', color: ROSE, anchor: 'middle', to: [2.3, 2.2] },
+  { region: 'fails', x: 2.1, y: 0.42, lines: ['two-job check fails'], size: 13, weight: 'bold', color: dim, anchor: 'middle' },
+];
+const LINE = 1.45; // line height of stacked labels, in em
+function checkLabels() {
+  for (const L of MAP_LABELS) {
+    L.lines.forEach((s, i) => {
+      // generous Arial widths (bold about 0.6 em per character, regular about 0.53 em), in map units
+      const w = (s.length * L.size * (L.weight === 'bold' ? 0.6 : 0.53)) / MAP.s;
+      const base = L.y - (i * L.size * LINE) / MAP.s, top = base + (0.75 * L.size) / MAP.s, bot = base - (0.22 * L.size) / MAP.s;
+      const x0 = L.anchor === 'middle' ? L.x - w / 2 : L.x, x1 = x0 + w;
+      for (const x of [x0, (x0 + x1) / 2, x1]) for (const y of [bot, top]) {
+        if (x < 0 || x > FIG1.span || y < 0 || y > FIG1.span || region(x, y) !== L.region) throw new Error('map label "' + s + '" leaves the ' + L.region + ' region');
+      }
+    });
+    if (L.to && region(L.to[0], L.to[1]) !== 'wedge') throw new Error('the leader must end in the premium band');
+  }
+  if (!MAP_LABELS.some((L) => L.region === 'teal') || !MAP_LABELS.some((L) => L.to)) throw new Error('every region needs its label');
+}
+
+function regionMap() {
+  const side = FIG1.span * MAP.s, x0 = MAP.x0, yb = MAP.y0 + side, c = 1 / FIG1.n - 1 / FIG1.m;
+  let o = '';
+  o += `<polygon points="${mpts(POLY.teal)}" fill="${TEAL}" fill-opacity="0.66"/>`;
+  o += `<polygon points="${mpts(POLY.fails)}" fill="${dim}" fill-opacity="0.15"/>`;
+  o += `<polygon points="${mpts(POLY.wedge)}" fill="${WEDGE}" fill-opacity="0.95" stroke="${ROSE}" stroke-width="1.2" stroke-linejoin="round"/>`;
+  // dashed line: the two-job comparison is exactly zero there (x + 1/n = y + 1/m)
+  o += `<path d="M${f(MX(-c))} ${f(MY(0))}L${f(MX(FIG1.span))} ${f(MY(FIG1.span + c))}" stroke="${ink}" stroke-opacity="0.75" stroke-width="1.3" stroke-dasharray="5 4"/>`;
+  // axes, with arrowheads pointing to longer patience
+  o += `<path d="M${x0} ${yb}H${x0 + side + 12}M${x0} ${yb}V${MAP.y0 - 12}" fill="none" stroke="${dim}" stroke-opacity="0.85" stroke-width="1.4"/>`;
+  o += `<path d="M${x0 + side + 16} ${yb}l-8 -4v8z" fill="${dim}"/><path d="M${x0} ${MAP.y0 - 16}l-4 8h8z" fill="${dim}"/>`;
+  o += text(MX(FIG1.span / 2), yb + 22, 'class-1 mean patience', 12.5, dim, 'middle');
+  o += `<g transform="rotate(-90 ${x0 - 12} ${MY(FIG1.span / 2)})">${text(x0 - 12, MY(FIG1.span / 2), 'class-2 mean patience', 12.5, dim, 'middle')}</g>`;
+  o += text(MX(FIG1.span / 2), MAP.y0 - 22, 'same reward per unit of service time', 12.5, dim, 'middle', 'bold');
+  for (const L of MAP_LABELS) {
+    L.lines.forEach((s, i) => { o += text(f(MX(L.x)), f(MY(L.y) + i * L.size * LINE), s, L.size, L.color, L.anchor, L.weight); });
+    if (L.to) {
+      o += `<path d="M${f(MX(L.x))} ${f(MY(L.y) - L.size - 3)}L${f(MX(L.to[0]))} ${f(MY(L.to[1]))}" stroke="${L.color}" stroke-width="1.3"/>`;
+      o += `<circle cx="${f(MX(L.to[0]))}" cy="${f(MY(L.to[1]))}" r="2.6" fill="${L.color}"/>`;
+    }
+  }
+  return o;
+}
+
+// The backlog of Figure 2 at one server: the impatient line on the upper lane, the faster line on the lower lane, and
+// the first impatient job already in the server (the optimal first start at this backlog, equal rewards).
+const BACK = { sx: 748, sy: 134, sw: 60, sh: 132, top: 192, low: 242, step: 40, card: 24, gap: 7 };
+function token(xr, cy) {
+  const w = BACK.card, h = 16;
+  return `<rect x="${f(xr - w)}" y="${f(cy - h / 2)}" width="${w}" height="${h}" rx="3" fill="${MINT}" fill-opacity="0.85" stroke="${ink}" stroke-opacity="0.6" stroke-width="1"/>`;
+}
+function backlog() {
+  const { sx, sy, sw, sh, top, low, step, card, gap } = BACK, scx = sx + sw / 2;
+  let o = '';
+  // lanes into the server
+  const xh = sx - 26 - (SAND.length - 2) * step - 18, xc = sx - 14 - CARDS.length * (card + gap) + gap;
+  o += `<path d="M${f(xh)} ${top + 4}H${sx}M${f(xc)} ${low + 13}H${sx}" stroke="${dim}" stroke-opacity="0.4" stroke-width="1.2" stroke-dasharray="4 5"/>`;
+  // the server, with the first impatient job inside
+  o += `<rect x="${sx}" y="${sy}" width="${sw}" height="${sh}" rx="12" fill="${AMBER}" fill-opacity="0.07" stroke="${ink}" stroke-opacity="0.85" stroke-width="2"/>`;
+  o += `<ellipse cx="${scx}" cy="${top - 21}" rx="${sw / 2 - 5}" ry="34" fill="${AMBER}" fill-opacity="0.16"/>`;
+  o += hourglass(scx, top + 2, 46, SAND[0]);
+  for (let k = 1; k < SAND.length; k++) o += hourglass(sx - 26 - (k - 1) * step, top, 38, SAND[k]);
+  for (let k = 0; k < CARDS.length; k++) o += token(sx - 14 - k * (card + gap), low);
+  const hm = sx - 26 - ((SAND.length - 2) * step) / 2, cm = sx - 14 - (CARDS.length * (card + gap) - gap) / 2;
+  o += text(scx, sy - 12, 'one server', 13, ink, 'middle', 'bold');
+  o += text(f(hm), top - 50, 'more impatient', 13, ROSE, 'middle', 'bold');
+  o += text(f(cm), low + 34, 'faster, more patient', 13, MINT, 'middle', 'bold');
+  o += text(scx, sy + sh + 22, 'starts first', 13, AMBER, 'middle', 'bold');
+  o += text(scx, sy + sh + 38, 'with equal rewards', 12, dim, 'middle');
+  return o;
+}
+
 const draw = () => {
   check();
-  let s = field('oqf');
-  s += scene().replace(/__ID__/g, 'oqf');
-  if (/<(text|tspan|title|desc|foreignObject)\b/.test(s)) throw new Error('the banner carries no text or numbers');
+  checkLabels();
+  let s = '';
+  s += text(40, 72, 'Quick jobs or', 32, ink, 'start', 'bold');
+  s += text(40, 108, 'impatient jobs first?', 32, ink, 'start', 'bold');
+  s += text(40, 152, 'One server clears a backlog of two kinds of job that may', 15, ink);
+  s += text(40, 173, 'give up waiting. With equal rewards, the faster kind', 15, ink);
+  s += text(40, 194, 'should always go first exactly when its service rate', 15, ink);
+  s += text(40, 215, "times its abandonment rate is at least the other kind's.", 15, ink);
+  s += text(40, 236, 'With unequal rewards, two published checks can miss a', 15, ink);
+  s += text(40, 257, 'needed reward premium; its exact size is computed.', 15, ink);
+  s += text(40, 316, 'Idealised model: one server, no arrivals and', 12, dim);
+  s += text(40, 332, 'exponential service and patience times. Nothing', 12, dim);
+  s += text(40, 348, 'here is advice for any real service.', 12, dim);
+  s += backlog();
+  s += regionMap();
   return s;
 };
 
-const description = 'Banner for a paper on when one class of jobs should always be served first when waiting jobs give up. On a dark ground, a soft field is split by a shallow diagonal: teal above and to the left, deep plum below and to the right, and a thin bright plum wedge running along part of the boundary. The field follows the right panel of Figure 1 of the paper, where teal marks rates at which one class goes first at every backlog and the plum wedge marks rates at which a reward premium is needed. In front of it, two short lines of figures wait at one arched doorway lit from within. The upper line is five small hourglasses with their sand running low, standing for impatient jobs; the first hourglass already stands in the doorway. The lower line is seven cards of different lengths, short and long, standing for jobs that differ in service time. The lines match a backlog in Figure 2 of the paper at which the more impatient group should start first. There are no numbers or words.';
+const description = 'Banner for a paper on when one kind of job should always be served first when waiting jobs may give up. Headline: Quick jobs or impatient jobs first? Text: one server clears a backlog of two kinds of job that may give up waiting; with equal rewards, the faster kind should always go first exactly when its service rate times its abandonment rate is at least the other kind\'s; with unequal rewards, two published checks can miss a needed reward premium, and its exact size is computed. A note says that the model is idealised, with one server, no arrivals and exponential service and patience times, and that nothing here is advice for any real service. In the middle, a rounded box labelled "one server" holds one hourglass in a soft amber glow. To its left wait four more small hourglasses with their sand running low, labelled "more impatient", and below them a line of seven small mint cards, labelled "faster, more patient". Under the box, the words "starts first" and "with equal rewards" mark that at this backlog the more impatient kind should start first; the backlog follows Figure 2 of the paper. On the right, a square map titled "same reward per unit of service time", with axes labelled "class-1 mean patience" and "class-2 mean patience", follows the right panel of Figure 1 of the paper: a large teal region at the upper left is labelled "class 1 first at every backlog", a grey region at the lower right is labelled "two-job check fails", and between them a thin pink band runs diagonally above a dashed line, joined by a thin line to the label "premium needed". The map shows no scale values.';
 
 const thumbnailHero = () => {
   check();
