@@ -834,16 +834,25 @@ function head({ title, description, canonical, jsonld, metaExtra = '', math = fa
   // Header, current-position marks and breadcrumbs come from tools/site-nav.js,
   // keyed by the page's own path.
   const pagePath = canonical.startsWith(BASE) ? canonical.slice(BASE.length) || '/' : '/';
-  // Sharing tags. A page that supplies none of its own gets a plain summary card from its
-  // title and description, so every page previews sensibly when its link is shared.
+  // Sharing tags. A page that supplies none of its own gets a card from its title and
+  // description, so every page previews sensibly when its link is shared.
   const suffix = ` · ${CONFIG.siteName}`;
   const shareTitle = title.endsWith(suffix) && title.length > suffix.length ? title.slice(0, -suffix.length) : title;
+  // A page with no share image of its own shows the site card (assets/og/site.png).
+  const ownImage = /property="og:image"/.test(metaExtra);
+  const siteCard = `${BASE}/assets/og/site.png`;
   const shareDefaults = [
     ...(/property="og:title"/.test(metaExtra) ? [] : [['property', 'og:type', 'website'], ['property', 'og:site_name', CONFIG.siteName],
       ['property', 'og:title', shareTitle], ['property', 'og:description', description], ['property', 'og:url', canonical]]),
-    ...(/name="twitter:card"/.test(metaExtra) ? [] : [['name', 'twitter:card', /property="og:image"/.test(metaExtra) ? 'summary_large_image' : 'summary'],
-      ['name', 'twitter:title', shareTitle], ['name', 'twitter:description', description]])
+    ...(ownImage ? [] : [['property', 'og:image', siteCard], ['property', 'og:image:width', '1200'], ['property', 'og:image:height', '630'],
+      ['property', 'og:image:alt', `${CONFIG.siteName}: books, research and learning`]]),
+    ...(/name="twitter:card"/.test(metaExtra) ? [] : [['name', 'twitter:card', 'summary_large_image'],
+      ['name', 'twitter:title', shareTitle], ['name', 'twitter:description', description],
+      ...(ownImage ? [] : [['name', 'twitter:image', siteCard]])])
   ].map(([attr, key, value]) => `<meta ${attr}="${key}" content="${escAttr(value)}">\n`).join('');
+  // A page that asked for the small card because it had no image now has the site card.
+  const pageMeta = ownImage ? metaExtra : metaExtra.replace('<meta name="twitter:card" content="summary">',
+    `<meta name="twitter:card" content="summary_large_image">\n<meta name="twitter:image" content="${escAttr(siteCard)}">`);
   return `<!DOCTYPE html>
 <html lang="${CONFIG.language}">
 <head>
@@ -862,7 +871,7 @@ ${extraLinks}<link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/${stylesheet}">
-${shareDefaults}${metaExtra}${math ? `<link rel="stylesheet" href="/assets/katex/katex.min.css">
+${shareDefaults}${pageMeta}${math ? `<link rel="stylesheet" href="/assets/katex/katex.min.css">
 <script defer src="/assets/katex/katex.min.js"></script>
 <script defer src="/assets/katex/contrib/auto-render.min.js"></script>
 <script defer src="/assets/js/math.js?v=${MATH_JS_V}"></script>
@@ -2895,10 +2904,29 @@ function interpsychPage() {
   write('interpsych/index.html', hosted);
 }
 
+/* A learning atlas is imported whole, so each of its pages last changed on the edition date:
+   the build time its manifest records or, failing that, the one fixed date its source
+   archive is stamped with at import (the DOS date of the archive's first entry). */
+function atlasEditionDate(edition) {
+  const { builtAt } = JSON.parse(fs.readFileSync(path.join(ROOT, 'pages', edition, 'manifest.json'), 'utf8'));
+  let date = typeof builtAt === 'string' ? builtAt.slice(0, 10) : null;
+  if (!date) {
+    const head = Buffer.alloc(14), fd = fs.openSync(path.join(ROOT, 'tools', `${edition}-source.zip`), 'r');
+    try { fs.readSync(fd, head, 0, 14, 0); } finally { fs.closeSync(fd); }
+    if (head.readUInt32LE(0) !== 0x04034b50) throw new Error(`${edition} source archive has no leading entry to date the edition`);
+    const stamp = head.readUInt16LE(12), two = n => String(n).padStart(2, '0');
+    date = `${1980 + (stamp >> 9)}-${two((stamp >> 5) & 15)}-${two(stamp & 31)}`;
+  }
+  if (!/^20\d\d-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/.test(date)) throw new Error(`${edition} edition date is not a calendar date: ${date}`);
+  return date;
+}
+const datedAtlasRoutes = (edition, routes) => { const lastmod = atlasEditionDate(edition); return routes.map(route => ({ ...route, lastmod })); };
+
 function sitemap(learningAtlasRoutes = ['minds-explored', 'science-explored']
-  .flatMap(edition => require('./tools/minds-explored').routes(ROOT, edition))) {
+  .flatMap(edition => datedAtlasRoutes(edition, require('./tools/minds-explored').routes(ROOT, edition)))) {
   const candidates = [
-    { loc: `${BASE}/` }, { loc: `${BASE}/releases/`, lastmod: papers[0].dateModified || papers[0].datePublished },
+    { loc: `${BASE}/`, lastmod: [papers[0].dateModified || papers[0].datePublished, articles[0].dateModified].sort().pop() },
+    { loc: `${BASE}/releases/`, lastmod: papers[0].dateModified || papers[0].datePublished },
     { loc: `${BASE}/articles/`, lastmod: articles[0].dateModified },
     { loc: `${BASE}/about/` }, { loc: `${BASE}/support/` }, { loc: `${BASE}/shop/` }, { loc: `${BASE}/applications/` },{ loc: `${BASE}/think-again/`, lastmod: '2026-10-17' }, { loc: `${BASE}/connected-history/`, lastmod: '2026-11-26' }, { loc: `${BASE}/why-minds-break/`, lastmod: '2026-11-13' }, ...Array.from({ length: 10 }, (_, i) => ({ loc: `${BASE}/why-minds-break/chapter-${i + 1}/`, lastmod: '2026-11-02' })), { loc: `${BASE}/privacy/` }, { loc: `${BASE}/terms/` }, { loc: `${BASE}/thesis/`, lastmod: '2026-11-04' }, { loc: `${BASE}/origins-of-violence/`, lastmod: '2026-11-04' }, { loc: `${BASE}/atlas/`, lastmod: RELATIONSHIP_ARTIFACTS.registry.updated }, { loc: `${BASE}/operating-model/`, lastmod: OPERATING_ARTIFACTS.contract.effectiveDate }, { loc: `${BASE}/research-metrics/`, lastmod: OPERATING_ARTIFACTS.metricsPolicy.effectiveAt.slice(0, 10) }, { loc: `${BASE}/observatory/`, lastmod: '2026-08-02' }, { loc: `${BASE}/observatory/assurance/`, lastmod: '2026-11-04' }, { loc: `${BASE}/productivity/`, lastmod: '2026-10-20' }, { loc: `${BASE}/productivity/case-study/`, lastmod: '2026-10-20' }, { loc: `${BASE}/productivity/measure/`, lastmod: '2026-10-20' }, { loc: `${BASE}/productivity/how-we-test/`, lastmod: '2026-10-20' }, { loc: `${BASE}/ai/` },
     ...SITE_NAV.GROUPS.filter(g => g.hub).map(g => ({ loc: `${BASE}${g.href}` })),
@@ -3766,6 +3794,7 @@ if (!PAGE_FIX) write('_headers', `/*
   Content-Security-Policy: ${BASELINE_CSP}
   Permissions-Policy: ${PERMISSIONS_POLICY}
   Link: <${BASE}/llms.txt>; rel="alternate"; type="text/markdown"
+  Strict-Transport-Security: max-age=31536000
 
 https://evidence-press.pages.dev/*
   X-Robots-Tag: noindex
@@ -3780,11 +3809,9 @@ https://evidence-press.pages.dev/*
   Cache-Control: public, max-age=0, must-revalidate
 
 /interpsych
-  X-Robots-Tag: noindex, nofollow, noarchive
   Cache-Control: public, max-age=0, must-revalidate, no-transform
 
 /interpsych/*
-  X-Robots-Tag: noindex, nofollow, noarchive
   Cache-Control: public, max-age=0, must-revalidate, no-transform
 
 /assets/interpsych/*
@@ -3793,9 +3820,26 @@ https://evidence-press.pages.dev/*
 
 /releases/*/paper.json
   Access-Control-Allow-Origin: *
+  X-Robots-Tag: noindex
+
+/releases/*/index.md
+  X-Robots-Tag: noindex
+
+/releases/*/cite.bib
+  X-Robots-Tag: noindex
+
+/releases/*/linkset.json
+  X-Robots-Tag: noindex
+
+/releases/*/ro-crate-metadata.json
+  X-Robots-Tag: noindex
 
 /articles/*/article.json
   Access-Control-Allow-Origin: *
+  X-Robots-Tag: noindex
+
+/articles/*/index.md
+  X-Robots-Tag: noindex
 
 /observatory/index.json
   Access-Control-Allow-Origin: *
@@ -4056,7 +4100,7 @@ applicationsPage();
 thinkAgainPage();
 connectedHistoryPage();
 const learningAtlasRoutes = ['minds-explored', 'science-explored']
-  .flatMap(edition => require('./tools/minds-explored').build(ROOT, DIST, edition));
+  .flatMap(edition => datedAtlasRoutes(edition, require('./tools/minds-explored').build(ROOT, DIST, edition)));
 whyMindsBreakPages();
 require('./tools/why-minds-break-films').build({ root: ROOT, base: BASE, head, write, markdown, esc, escAttr });
 interpsychPage();
