@@ -213,6 +213,11 @@ jobs:
           node tools/check-links.js
           node tools/test-site-nav.js --built
 
+      - name: Outbound link checker classification (offline; the check itself is not a gate)
+        run: |
+          python3 -B tools/test-check-outbound-links.py
+          python3 -O -B tools/test-check-outbound-links.py
+
       - name: Publication-preservation gate
         # Refuses any build that would drop a previously published URL.
         run: |
