@@ -1209,6 +1209,54 @@ check('company starter owns the staged-learning cover',
     checkManuscriptPdf(built, wrongVersion).some(e => e.includes('names version')));
 }
 
+{
+  /* Same-site manuscript copies: the register, the built bytes and the
+     citation_pdf_url of every release, with hostile controls. */
+  const copies = require('./site-pdf-copies');
+  const register = copies.loadCopies();
+  const built = papersDoc.papers;
+  const base = 'https://evidencepress.org';
+  const sourceErrors = copies.checkSitePdfCopies(built, register);
+  check('every same-site manuscript copy is byte-identical to its registered archive manuscript',
+    sourceErrors.length === 0, sourceErrors.join('; '));
+  const builtErrors = copies.checkBuiltCopies(built, register, DIST, base);
+  check('citation_pdf_url names the same-directory copy where one is registered and the archive elsewhere',
+    builtErrors.length === 0, builtErrors.join('; '));
+  check('releases with a same-site copy keep the archive link in the public record and on the page',
+    register.copies.length > 0 && register.copies.every(copy => {
+      const paper = built.find(p => p.slug === copy.slug);
+      const html = fs.readFileSync(path.join(DIST, 'releases', copy.slug, 'index.html'), 'utf8');
+      const perRelease = JSON.parse(fs.readFileSync(path.join(DIST, 'releases', copy.slug, 'paper.json'), 'utf8'));
+      return paper && perRelease.pdfUrl === paper.pdfUrl && !paper.pdfUrl.startsWith(base) &&
+        html.includes(`<a class="btn-pdf" href="${paper.pdfUrl}"`) &&
+        html.includes(`<link rel="item" type="application/pdf" href="${paper.pdfUrl}">`);
+    }));
+  const first = register.copies[0];
+  const mutate = change => ({ ...register, copies: register.copies.map((copy, i) => i === 0 ? change(copy) : copy) });
+  const rejects = (label, hostile, needle, papers = built) => check(label,
+    copies.checkSitePdfCopies(papers, hostile).some(e => e.includes(needle)));
+  rejects('copy gate rejects bytes that differ from the registered hash',
+    mutate(copy => ({ ...copy, sha256: '0'.repeat(64) })), 'not the archived manuscript');
+  rejects('copy gate rejects a wrong byte count',
+    mutate(copy => ({ ...copy, bytes: copy.bytes + 1 })), 'register says');
+  rejects('copy gate rejects a copy of a manuscript the record no longer links',
+    register, 'so the served copy matches the linked version',
+    built.map(p => p.slug === first.slug ? { ...p, pdfUrl: p.pdfUrl.replace(/\.pdf$/, '-next.pdf') } : p));
+  rejects('copy gate rejects a copy recorded for another version',
+    mutate(copy => ({ ...copy, version: '99.0.0' })), 'but the record is DOI');
+  rejects('copy gate rejects a file name that leaves the release directory',
+    mutate(copy => ({ ...copy, file: '../' + copy.file })), 'plain .pdf file name');
+  rejects('copy gate rejects a copy for an unknown release',
+    mutate(copy => ({ ...copy, slug: 'hostile-unknown-release' })), 'unknown release');
+  rejects('copy gate rejects a manuscript file missing from the register',
+    { ...register, copies: register.copies.slice(1) }, 'not in data/SITE_PDF_COPIES.json');
+  rejects('copy gate rejects a copy above the indexing size limit',
+    mutate(copy => ({ ...copy, bytes: copies.MAX_BYTES + 1 })), 'no larger than');
+  check('built-site check rejects a page whose citation_pdf_url disagrees with the register',
+    copies.checkBuiltCopies(built, { ...register, copies: register.copies.slice(1) }, DIST, base)
+      .some(e => e.includes(`releases/${first.slug}/`)));
+}
+
 console.log(failures === 0
   ? '\nALL METADATA TESTS PASSED'
   : `\n${failures} METADATA TEST(S) FAILED`);
