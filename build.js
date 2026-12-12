@@ -2990,7 +2990,12 @@ function llms() {
     `- [Productivity Protocols](${BASE}/productivity/): six working habits for getting more done with AI, each with a starter prompt; an Evidence Press case study (${BASE}/productivity/case-study/); a two-week self-test and open results ledger (${BASE}/productivity/measure/, ${BASE}/assets/productivity/results.json). Effects on people's working time are not yet measured. Registry: ${BASE}/protocols/ (machine-readable index: ${BASE}/protocols/api/protocols.json)`,
     `- [For AI agents](${BASE}/ai/): metadata conventions and suggested uses (verification, formalisation, follow-up research)`
   ];
-  write('llms.txt', lines.join('\n') + '\n');
+  /* One of this site's addresses followed directly by ';' or ',' is read by plain-text
+     crawlers with the punctuation attached, and then reported as a missing page. Markdown
+     autolink brackets end the address unambiguously. */
+  const own = BASE.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const delimited = lines.map(line => line.replace(new RegExp(`(^|[\\s(])(${own}/[^\\s<>()]*?)(?=[;,](?:\\s|$))`, 'g'), '$1<$2>'));
+  write('llms.txt', delimited.join('\n') + '\n');
 
   const full = [`# ${CONFIG.siteName} — full text`, '',
     ...papers.flatMap(p => [

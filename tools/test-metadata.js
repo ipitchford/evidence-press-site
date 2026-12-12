@@ -88,6 +88,8 @@ check('Atlas uses a content-addressed page stylesheet filename',
     ['/atlas/?', '/minds-explored/corrections/?', '/minds-explored/search/?', '/science-explored/search/?']
       .every(prefix => robotsTxt.split('\n').filter(line => line === `Disallow: ${prefix}`).length >= 1) &&
     !/^Disallow: \/\s*$/m.test(robotsTxt) && /^Sitemap: https:\/\/\S+\/sitemap\.xml$/m.test(robotsTxt));
+  check('llms.txt has no site address with punctuation attached',
+    !/(?:^|[\s(])https:\/\/evidencepress\.org\/[^\s<>()]*[;,](?:\s|$)/m.test(fs.readFileSync(path.join(DIST, 'llms.txt'), 'utf8')));
   check('sitemap lists no error page and no query-string address', !/<loc>[^<]*(?:\/404\/|\?)[^<]*<\/loc>/.test(sitemapXml));
   check('only the deployment host is marked noindex in _headers',
     /^https:\/\/evidence-press\.pages\.dev\/\*\n  X-Robots-Tag: noindex$/m.test(headersFile) &&

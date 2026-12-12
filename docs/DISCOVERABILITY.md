@@ -81,6 +81,7 @@ These parts of the build serve general search engines and link previews. None of
 - **Publisher logo.** The `Organization` record in every page's JSON-LD names `assets/icon-512.png`.
 - **Crawl rules.** `robots.txt` asks crawlers not to fetch four query-string views (`/atlas/?`, `/minds-explored/corrections/?`, `/minds-explored/search/?`, `/science-explored/search/?`). Each is the same page as its plain address and already names that address as canonical. No page that can be listed is excluded.
 - **Deployment host.** `_headers` marks `evidence-press.pages.dev` as `noindex`, so that only the canonical host is listed. The rule is scoped to that host by its absolute address.
+- **`llms.txt`.** One of the site's own addresses followed directly by `;` or `,` is written as a Markdown autolink (`<https://…>`). Plain-text crawlers otherwise read the punctuation as part of the address and report a missing page.
 - **Learning atlases.** Science Explored and Minds Explored write their own descriptions, summary cards and `WebPage`/`BreadcrumbList` records; see `SCIENCE_EXPLORED.md` and `MINDS_EXPLORED.md`.
 
 `tools/test-metadata.js` checks each of these on the built site. Whether and when a search engine lists a page remains that search engine's decision.
