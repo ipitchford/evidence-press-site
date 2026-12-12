@@ -1154,6 +1154,29 @@ for(const [label, mutate, expectedError] of [
   check(label,expectedError?errors.some(e=>e.includes(expectedError)):errors.length===0,errors.join('\n  '));
 }
 
+{
+  /* A manuscript copy served beside a live release page must stay served. */
+  const tag = url => `<head><meta name="citation_pdf_url" content="${url}"></head>`;
+  const failuresFor = (html, present) => {
+    publicationIntegrity.resetFailures();
+    publicationIntegrity.preserveSitePdf('release fixture', html, 'fixture', rel => present.includes(rel));
+    const found = publicationIntegrity.listedFailures();
+    publicationIntegrity.resetFailures();
+    return found;
+  };
+  const served = 'https://evidencepress.org/releases/fixture/paper-v1.pdf';
+  check('a served manuscript copy that the candidate keeps passes',
+    failuresFor(tag(served), ['releases/fixture/paper-v1.pdf']).length === 0);
+  check('a served manuscript copy that the candidate drops is refused',
+    failuresFor(tag(served), []).some(e => e.includes('/releases/fixture/paper-v1.pdf')));
+  check('an archive-hosted manuscript link asks nothing of the candidate',
+    failuresFor(tag('https://github.com/example/repo/releases/download/v1/paper-v1.pdf'), []).length === 0 &&
+    failuresFor('<head></head>', []).length === 0);
+  check('a same-site address outside the release directory is not treated as a served copy',
+    failuresFor(tag('https://evidencepress.org/releases/fixture/../other/paper.pdf'), []).length === 0 &&
+    failuresFor(tag('https://evidencepress.org/releases/other/paper.pdf'), []).length === 0);
+}
+
 console.log(failures === 0
   ? '\nALL OPERATING MODEL TESTS PASSED'
   : `\n${failures} OPERATING MODEL TEST(S) FAILED`);

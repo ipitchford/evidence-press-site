@@ -27,6 +27,7 @@ const { loadBaselineReceipt, validateBaselineReceipt } = require('./tools/baseli
 const { loadArticles, articleAttribution } = require('./tools/articles');
 const { withBriefingAudio } = require('./tools/audio-media');
 const { checkManuscriptPdf } = require('./tools/manuscript-pdf-gate');
+const sitePdfCopies = require('./tools/site-pdf-copies');
 const SITE_NAV = require('./tools/site-nav');
 const ATLAS_ROUTE_LIBRARY = require('./data/ATLAS_RESEARCH_ROUTES.json');
 require('./assets/js/atlas-route-core').validateLibrary(ATLAS_ROUTE_LIBRARY);
@@ -763,6 +764,28 @@ validatePapers(papers);
     process.exit(1);
   }
 }
+/* Same-site manuscript copies (data/SITE_PDF_COPIES.json). A registered release
+   also serves its archived manuscript from its own directory and names that
+   copy in citation_pdf_url, which scholarly indexers require to sit beside the
+   abstract page. The copy must be byte-identical to the archived manuscript of
+   the version the record links; anything else refuses the build. The visible
+   page and the public JSON keep linking the archive. */
+const SITE_PDF_COPIES = sitePdfCopies.loadCopies();
+{
+  const copyErrors = sitePdfCopies.checkSitePdfCopies(papers, SITE_PDF_COPIES, ROOT);
+  if (copyErrors.length) {
+    console.error(`Same-site manuscript copy gate refused the build:\n  - ${copyErrors.join('\n  - ')}`);
+    process.exit(1);
+  }
+}
+const sitePdfUrl = p => {
+  const copy = sitePdfCopies.currentCopy(p, SITE_PDF_COPIES);
+  return copy ? `${BASE}/${sitePdfCopies.publicPath(copy)}` : null;
+};
+function writeSitePdfCopies(p) {
+  for (const copy of sitePdfCopies.copiesFor(p.slug, SITE_PDF_COPIES))
+    write(sitePdfCopies.publicPath(copy), fs.readFileSync(sitePdfCopies.sourceFile(ROOT, copy)));
+}
 validateOperatingModel({ root: ROOT, papers, artifacts: OPERATING_ARTIFACTS });
 const CLAIM_ASSURANCE_RESULT = buildClaimAssuranceRegister(loadClaimAssurance(ROOT), { root: ROOT, papers });
 if (CLAIM_ASSURANCE_RESULT.errors.length) {
@@ -1095,7 +1118,7 @@ function citationMeta(p) {
     ['citation_publication_date', p.datePublished.replace(/-/g, '/')],
     ['citation_online_date', p.datePublished.replace(/-/g, '/')],
     ['citation_doi', p.doi],
-    ...(p.pdfUrl ? [['citation_pdf_url', p.pdfUrl]] : []),
+    ...(p.pdfUrl ? [['citation_pdf_url', sitePdfUrl(p) || p.pdfUrl]] : []),
     ['citation_abstract_html_url', urlOf(p)],
     ['citation_technical_report_institution', CONFIG.publisher],
     ['citation_language', 'en'],
@@ -3916,7 +3939,8 @@ const releaseSharedKey = renderDigest([1, renderCode, CONFIG, SCHEMA_VERSION, CS
 const releaseApis = new Map(papers.map(p => [p.slug, paperApi(p)]));
 const keysBySlug = Object.fromEntries(papers.map(p => [p.slug, renderDigest([
   releaseSharedKey, p, releaseApis.get(p.slug),
-  niceDate(p.datePublished), publicCorrectionsOf(p).map(c => niceDate(c.date))
+  niceDate(p.datePublished), publicCorrectionsOf(p).map(c => niceDate(c.date)),
+  sitePdfUrl(p)
 ])]));
 // A fresh page-fix --out may use macOS's /var -> /private/var alias.
 releaseCache.writeInputManifest(fs.realpathSync(DIST), keysBySlug);
@@ -3930,6 +3954,7 @@ if (PAGE_FIX) {
   if (!target) throw new Error(`page-fix: unknown release slug ${PAGE_FIX.slug}`);
   fs.mkdirSync(DIST, { recursive: true });
   paperPage(target, releaseApis.get(target.slug));
+  writeSitePdfCopies(target);
   releaseCataloguePage();
   // hubPages() is deliberately absent: hubs read only the release count, which
   // a text correction to one existing release cannot change.
@@ -3951,6 +3976,8 @@ for (const p of papers) {
   } else {
     paperPage(p, releaseApis.get(p.slug));
   }
+  // After the page: a restored release directory must not exist beforehand.
+  writeSitePdfCopies(p);
 }
 console.log(`Release rendering: ${papers.length - reusedReleases} rendered, ${reusedReleases} reused (verified baseline).`);
 articles.forEach(writeArticleRecord);

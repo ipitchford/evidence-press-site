@@ -70,7 +70,16 @@ Do not bulk-submit or let an agent represent an unreviewed candidate as an accep
 
 ## Google Scholar boundary
 
-Evidence Press emits standard article and reference metadata, indexable HTML, stable canonical URLs, and direct PDF links. Indexing and citation-alert behavior remain decisions of external crawlers. A successful build or Zenodo update is not evidence of Google Scholar inclusion. Hosting each PDF in the same release directory remains a possible future compatibility improvement; external repository PDF URLs are currently retained.
+Evidence Press emits standard article and reference metadata, indexable HTML, stable canonical URLs, and direct PDF links. Indexing and citation-alert behavior remain decisions of external crawlers. A successful build or Zenodo update is not evidence of Google Scholar inclusion.
+
+### Same-site manuscript copies (pilot, 12 December 2026)
+
+Google Scholar's inclusion guidelines ask that `citation_pdf_url` name a file in the same directory as the abstract page. For the releases listed in `data/SITE_PDF_COPIES.json`, the build therefore also serves the archived manuscript at `/releases/<slug>/<file>` and names that copy in `citation_pdf_url`. Nothing else changes: the button on the page, `pdfUrl` in the machine records and the JSON-LD still point to the archive, which remains the version of record. Every other release keeps its archive address in `citation_pdf_url`.
+
+- **Bytes.** A copy is the archived file, unchanged. `node tools/site-pdf-copies.js add <slug>` downloads it from the GitHub release and from Zenodo, refuses unless the two are identical, stores it under `manuscripts/<slug>/` and records its size and SHA-256. The build stops if a stored file differs from the register, is absent from it, or is larger than the 5 MB that Scholar indexes.
+- **New versions.** When a record's `pdfUrl` moves to a new version, the build stops until `add` is run for that release, so the tag never names a superseded manuscript. A copy of an earlier version stays served at its own address.
+- **Preservation.** `tools/check-publication-integrity.js` refuses a deploy that drops a copy the live page names.
+- **Status.** Ten releases carry a copy, to test whether the same-directory address changes coverage. No effect is claimed. Whether and when Google Scholar lists a page remains its decision.
 
 ## Search and sharing surface (12 December 2026)
 
