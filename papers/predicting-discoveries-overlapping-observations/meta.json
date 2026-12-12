@@ -1,0 +1,316 @@
+{
+  "slug": "predicting-discoveries-overlapping-observations",
+  "title": "Predicting discoveries from overlapping observations",
+  "subtitle": "Sharp limits up to doubling, and the first transition beyond it",
+  "shortTitle": "How many new labels will the next survey find, at best?",
+  "oneLine": "How accurately can anyone forecast the new labels (species, genome positions, products) that a second survey will find, when each observation records a set of labels at once? Up to doubling the survey, the sharp worst-case error is now known to first order, with an explicit constant; a forecast that is best in the worst case need not be best on typical data, and on genuinely separate second surveys the intervals missed four times out of five",
+  "abstract": "A survey has recorded which labels (species, genome positions, products) occurred in n independent observations, each a set of at most B labels. How many new labels will m further observations reveal, with m up to n? For every ratio r = m/n up to 1 this release determines the smallest worst-case mean squared error that any forecast can achieve: nB²C(r)(1+o(1)) with an explicit constant, equal to 0.993681 at doubling when the sample sizes are fixed. When the sizes are Poisson with known means, a count adjustment lowers the worst-case constant at doubling from 2 to 1.206098. It gives the sharp interval length, a ratio-consistent variance estimate and the reasons it must use joint counts and damping (on one sampling law an undamped estimate can be negative with limiting probability 0.316435), and the cost of a change in the sampling law between the surveys. A worst-case optimum need not be accurate on typical data: the ecological extrapolator of Chao et al. (2014), more accurate on forest data, has error of order n on some laws, while a smoothed forecast keeps the sharp constant at doubling and removes most avoidable error. Slightly above doubling the constants persist until (r−1)log n ≈ 2 log log n, and the transition there is described; this concerns astronomically large n. In applications to sequencing reads, forest surveys and retail invoices the intervals were close to nominal on random splits, but missed in four of five comparisons with a genuinely separate second survey. It builds on the companion release When discoveries come in groups. AI-assisted, unrefereed candidate; ten supporting real-number statements are machine checked in Coq; no external peer review or independent reproduction is claimed.",
+  "datePublished": "2026-12-11",
+  "version": "0.1.0-candidate",
+  "authors": [
+    "Anonymous"
+  ],
+  "status": "unrefereed-candidate",
+  "math": true,
+  "keywords": [
+    "unseen species",
+    "Good–Toulmin forecast",
+    "minimax risk",
+    "overlapping observations",
+    "incidence data",
+    "prediction intervals",
+    "missing mass",
+    "species richness extrapolation",
+    "sequencing coverage",
+    "change of law"
+  ],
+  "repoUrl": "https://github.com/ipitchford/predicting-discoveries-overlapping-observations",
+  "releaseUrl": "https://github.com/ipitchford/predicting-discoveries-overlapping-observations/releases/tag/v0.1.0-candidate",
+  "pdfUrl": "https://github.com/ipitchford/predicting-discoveries-overlapping-observations/releases/download/v0.1.0-candidate/predicting-discoveries-overlapping-observations-0.1.0-candidate.pdf",
+  "doi": "10.5281/zenodo.25107949",
+  "conceptDoi": "10.5281/zenodo.25107948",
+  "zenodoUrl": "https://zenodo.org/records/25107949",
+  "citeText": "Anonymous (2026). Predicting discoveries from overlapping observations: sharp limits up to doubling, and the first transition beyond it. Version 0.1.0-candidate. Evidence Press. https://doi.org/10.5281/zenodo.25107949",
+  "evidence": "A 53-page paper with a plain-English summary, a claims table, a notation table, figures, written proofs, an empirical section with a timestamped plan for the retail forecast, limitations and a status and reproduction section. Independently written code recomputed the constants (C_F(1) = 0.993681, C_P(1) = 1.206098, C_H(1) = 0.847573), the exact Good–Toulmin risk under uniform laws up to n = 10^5, the extrapolator limits of Proposition 14, the smoothed forecast and Table 3, the forest coverage with and without the trim (Table 5) and the coefficient claims of the transition theorem. Ten real-number statements used in the lower bound compile in Coq 8.20.1 and pass the standalone checker. The release replay (CPython 3.12.11, -B, one thread) ran the six package checks, the sequencing replay, the retail regeneration, the timestamp verification and the Coq replay from a fresh copy: every output identical to the recorded one or within a relative difference of 4.1e-11; a false variant of a Coq lemma and a perturbed recorded value were both rejected. GitHub CI on Linux reruns all but the Coq replay. The regeneration of all 499,999 reallocations, the forest data fetch and simulation, and the independent scripts were run in review and not rerun at release.",
+  "statusDetail": "Unrefereed AI-assisted research in mathematical statistics and applied probability, with written proofs, a small machine-checked formal core and applications to public data. Internal checking was AI-assisted: a review of the submitted draft from five perspectives, adversarial audits of every headline claim and of the material new in this version by a second AI model, and independently written code, with every finding and its resolution in REVIEW.md. These are AI-assisted internal checks, not peer review; the probabilistic arguments are not formalised; every guarantee is asymptotic and worst case, and in four of five genuinely separate comparisons the interval missed.",
+  "pageStructureVersion": "2.0",
+  "pageStructureVariant": "canonical-theorem",
+  "pageStructureWaivers": [],
+  "recordMaturity": "current",
+  "grandfatheredAtSchemaVersion": null,
+  "metadataProvenance": "Prepared from the final manuscript (53 pages, with the release DOI), its programs and recorded outputs, the claim-to-output binding and the frozen release archive. The versioned GitHub and Zenodo research archives were checked against the frozen release assets on 11 December 2026.",
+  "keyResults": [
+    "Theorem 1 (proof): for every r = m/n in (0,1], fixed or Poisson sizes, and the realised count or its conditional mean, the minimax mean squared error over all forecasts is nB²C(r)(1+o(1)); at doubling C = 0.993681 (fixed sizes, Good–Toulmin), 1.206098 (Poisson sizes, count-adjusted, instead of 2) and 0.847573 (conditional mean). For Poisson sizes and r up to (√17−3)/2 ≈ 0.5616 the constant is r.",
+    "Theorem 13, Theorem 10, Proposition 11 and Theorem 12 (proof): the sharp error probability and expected interval length, attained with an estimated variance; a ratio-consistent variance estimate with geometric damping; on one law (Poisson sizes at doubling, B = 2) an undamped estimate is negative with limiting probability 0.316435; with fixed sizes no estimate from label totals alone is ratio consistent.",
+    "Proposition 14 and Corollary 15 (proof): the incidence extrapolator of Chao et al. (2014) has error of order n on some laws, so no interval centred on it keeps the sharp length; a smoothed forecast keeps the sharp constant at doubling and removes most avoidable error on easy laws (Table 3).",
+    "Theorem 16 and Corollary 17 (proof): the sharp cost of a change of sampling law between the surveys, given an external bound on the change, with local tail and interval adjustments and, for fixed sizes, finite-sample adjustments.",
+    "Theorem 18 (proof): just above doubling the doubling constants persist while (r−1)log n − 2 log log n tends to minus infinity, and the risk is described across that boundary; this concerns astronomically large n and gives no interval.",
+    "Applications (Section 12, Tables 4 and 5): intervals close to nominal on random splits of one pool; the interval covered in one of five genuinely separate comparisons (sequencing single-end and paired-end, retail invoices with a timestamped plan, two forest re-censuses); on small forest matrices the companion procedure with its full-row trim was better calibrated.",
+    "Not established: an adaptive interval around the smoothed forecast; the exact finite-n minimax risk below r ≈ 0.5616; a Poisson-size prospective test; any estimate of a change of law from the data."
+  ],
+  "provenance": {
+    "aiGenerated": true,
+    "aiAssisted": true,
+    "generatedBy": [
+      "AI-assisted research, proofs, computation and drafting (statements on preparation in the manuscript)",
+      "AI-assisted internal checking: a five-perspective review and adversarial audits by a second AI model, dispositioned in REVIEW.md",
+      "Claude Code: publication packaging, release replay and release"
+    ],
+    "humanRole": "Publication authority only; no human research contribution inferred.",
+    "reviewStatus": "Internal AI-assisted review, not external peer review."
+  },
+  "assurance": {
+    "availability": {
+      "state": "passed",
+      "note": "The versioned research package and paper are publicly archived on GitHub and Zenodo. Provider asset parity was checked against frozen local files; availability does not establish correctness or peer review."
+    },
+    "internalReplay": {
+      "state": "passed",
+      "note": "Before release, the six package checks, the sequencing replay, the retail regeneration, the RFC 3161 timestamp verification and the Coq replay were run from a fresh copy (CPython 3.12.11, -B, one thread): every output identical to the recorded one or within a relative difference of 4.1e-11; a false variant of a Coq lemma and a perturbed recorded value were rejected. GitHub CI on Linux reruns all but the Coq replay. The full reallocation regeneration, the forest simulation and the independent scripts were not rerun at release."
+    },
+    "independentRerun": {
+      "state": "not-assessed",
+      "note": "No unaffiliated rerun has been established."
+    },
+    "independentReimplementation": {
+      "state": "not-assessed",
+      "note": "No unaffiliated reimplementation has been established; the independent code was written within the project, not by an unaffiliated party."
+    },
+    "formalVerification": {
+      "state": "partial",
+      "note": "Ten real-number statements used in the lower bound (the kernel envelope, Gram reduction, projection pairing, the exact and limiting normalised Gram sums, the one-step limit, the score-span approximation and the risk combination) are machine checked in Coq 8.20.1 with coqchk; the probabilistic arguments (the probability experiment, the derivation of the Gram formula from a Poisson expectation and the minimax theorem) are proved in prose only."
+    },
+    "specialistReview": {
+      "state": "not-assessed",
+      "note": "AI-assisted internal review and AI-assisted audits are not external specialist review."
+    },
+    "editorialPeerReview": {
+      "state": "not-assessed",
+      "note": "No external editorial peer review."
+    },
+    "dataEnvironmentReproducibility": {
+      "state": "passed",
+      "note": "Python 3.10 or later with NumPy, SciPy, mpmath and Matplotlib; GCC with OpenMP; Coq 8.20.1. Derived public data ship with their licences; the forest matrices are fetched by SHA-256-pinned scripts. Local replay used CPython 3.12.11 on macOS; CI runs on Linux with CPython 3.12 and pinned packages. Not a locked container."
+    }
+  },
+  "relatedWorks": [
+    {
+      "citation": "Acharya, J., Bao, Y., Kang, Y., & Sun, Z. (2018). Improved bounds for minimax risk of estimating missing mass. 2018 IEEE International Symposium on Information Theory, 326–330.",
+      "url": "https://doi.org/10.1109/ISIT.2018.8437620"
+    },
+    {
+      "citation": "Armstrong, T. B., & Kolesár, M. (2020). Simple and honest confidence intervals in nonparametric regression. Quantitative Economics, 11(1), 1–39.",
+      "url": "https://doi.org/10.3982/QE1199"
+    },
+    {
+      "citation": "Baldi, P., & Rinott, Y. (1989). On normal approximations of distributions in terms of dependency graphs. The Annals of Probability, 17(4), 1646–1650.",
+      "url": "https://doi.org/10.1214/aop/1176991178"
+    },
+    {
+      "citation": "Barbour, A. D., Karoński, M., & Ruciński, A. (1989). A central limit theorem for decomposable random variables with applications to random graphs. Journal of Combinatorial Theory, Series B, 47(2), 125–145.",
+      "url": "https://doi.org/10.1016/0095-8956(89)90014-2"
+    },
+    {
+      "citation": "Chao, A., Gotelli, N. J., Hsieh, T. C., Sander, E. L., Ma, K. H., Colwell, R. K., & Ellison, A. M. (2014). Rarefaction and extrapolation with Hill numbers: a framework for sampling and estimation in species diversity studies. Ecological Monographs, 84(1), 45–67.",
+      "url": "https://doi.org/10.1890/13-0133.1"
+    },
+    {
+      "citation": "Chatterjee, S. (2008). A new method of normal approximation. The Annals of Probability, 36(4), 1584–1610.",
+      "url": "https://doi.org/10.1214/07-AOP370"
+    },
+    {
+      "citation": "Chazdon, R. (2021). Tree abundance in eight 1-ha tropical forest plots in northeastern Costa Rica from 1997–2017 [Data set]. Dryad. Matrices as packaged in iNEXT.beta3D 1.0.2.",
+      "url": "https://doi.org/10.5061/dryad.ncjsxksvr"
+    },
+    {
+      "citation": "Chen, D. (2015). Online Retail [Data set]. UCI Machine Learning Repository (creator recorded as Unknown in the DOI registry).",
+      "url": "https://doi.org/10.24432/C5BW33"
+    },
+    {
+      "citation": "Colwell, R. K., Chao, A., Gotelli, N. J., Lin, S.-Y., Mao, C. X., Chazdon, R. L., & Longino, J. T. (2012). Models and estimators linking individual-based and sample-based rarefaction, extrapolation and comparison of assemblages. Journal of Plant Ecology, 5(1), 3–21.",
+      "url": "https://doi.org/10.1093/jpe/rtr044"
+    },
+    {
+      "citation": "Daley, T., & Smith, A. D. (2013). Predicting the molecular complexity of sequencing libraries. Nature Methods, 10(4), 325–327.",
+      "url": "https://doi.org/10.1038/nmeth.2375"
+    },
+    {
+      "citation": "Daley, T., & Smith, A. D. (2014). Modeling genome coverage in single-cell sequencing. Bioinformatics, 30(22), 3159–3165.",
+      "url": "https://doi.org/10.1093/bioinformatics/btu540"
+    },
+    {
+      "citation": "Dutko, M. (1989). Central limit theorems for infinite urn models. The Annals of Probability, 17(3), 1255–1263.",
+      "url": "https://doi.org/10.1214/aop/1176991268"
+    },
+    {
+      "citation": "Efron, B., & Thisted, R. (1976). Estimating the number of unseen species: how many words did Shakespeare know? Biometrika, 63(3), 435–447.",
+      "url": "https://doi.org/10.1093/biomet/63.3.435"
+    },
+    {
+      "citation": "Evidence Press (Anonymous) (2026). When discoveries come in groups: vertex counts in edge exchangeable graphs and prediction intervals for unseen species. Research preprint.",
+      "url": "https://doi.org/10.5281/zenodo.25101130"
+    },
+    {
+      "citation": "Gavinsky, D., Lovett, S., Saks, M., & Srinivasan, S. (2015). A tail bound for read-k families of functions. Random Structures & Algorithms, 47(1), 99–108.",
+      "url": "https://doi.org/10.1002/rsa.20532"
+    },
+    {
+      "citation": "Gill, R. D., & Levit, B. Y. (1995). Applications of the van Trees inequality: a Bayesian Cramér–Rao bound. Bernoulli, 1(1–2), 59–79.",
+      "url": "https://doi.org/10.2307/3318681"
+    },
+    {
+      "citation": "Good, I. J., & Toulmin, G. H. (1956). The number of new species, and the increase in population coverage, when a sample is increased. Biometrika, 43(1–2), 45–63.",
+      "url": "https://doi.org/10.1093/biomet/43.1-2.45"
+    },
+    {
+      "citation": "Hall, P., & Heyde, C. C. (1980). Martingale limit theory and its application (Chapter 3). Academic Press.",
+      "url": "https://doi.org/10.1016/C2013-0-10818-5"
+    },
+    {
+      "citation": "Hwang, H.-K., & Janson, S. (2008). Local limit theorems for finite and infinite urn models. The Annals of Probability, 36(3), 992–1022.",
+      "url": "https://doi.org/10.1214/07-AOP350"
+    },
+    {
+      "citation": "Ionita-Laza, I., Lange, C., & Laird, N. M. (2009). Estimating the number of unseen variants in the human genome. Proceedings of the National Academy of Sciences, 106(13), 5008–5013.",
+      "url": "https://doi.org/10.1073/pnas.0807815106"
+    },
+    {
+      "citation": "Janson, S. (2018). On edge exchangeable random graphs. Journal of Statistical Physics, 173, 448–484.",
+      "url": "https://doi.org/10.1007/s10955-017-1832-9"
+    },
+    {
+      "citation": "Karlin, S. (1967). Central limit theorems for certain infinite urn schemes. Journal of Mathematics and Mechanics, 17(4), 373–401.",
+      "url": "https://doi.org/10.1512/iumj.1968.17.17020"
+    },
+    {
+      "citation": "McDiarmid, C. (1989). On the method of bounded differences. In J. Siemons (Ed.), Surveys in combinatorics, 1989 (pp. 148–188). Cambridge University Press.",
+      "url": "https://doi.org/10.1017/CBO9781107359949.008"
+    },
+    {
+      "citation": "Orlitsky, A., Suresh, A. T., & Wu, Y. (2016). Optimal prediction of the number of unseen species. Proceedings of the National Academy of Sciences, 113(47), 13283–13288.",
+      "url": "https://doi.org/10.1073/pnas.1607774113"
+    },
+    {
+      "citation": "Pagès, H. pasillaBamSubset: Subset of BAM files from Pasilla experiment (R package, DOI record 2017; version 0.52.0 of 2026 used). Bioconductor.",
+      "url": "https://doi.org/10.18129/B9.bioc.pasillaBamSubset"
+    },
+    {
+      "citation": "Shen, T.-J., Chao, A., & Lin, C.-F. (2003). Predicting the number of new species in further taxonomic sampling. Ecology, 84(3), 798–804.",
+      "url": "https://doi.org/10.1890/0012-9658(2003)084[0798:PTNONS]2.0.CO;2"
+    },
+    {
+      "citation": "Zhang, C.-H. (2005). Estimation of sums of random variables: examples and information bounds. The Annals of Statistics, 33(5), 2022–2041.",
+      "url": "https://doi.org/10.1214/009053605000000390"
+    },
+    {
+      "citation": "Eriksson, E. (2026, May 6). Edge exchangeable graphs: connectedness, Gaussianity and completeness (Version 2). arXiv.",
+      "url": "https://arxiv.org/abs/2501.09511v2"
+    },
+    {
+      "citation": "Eriksson, E. (2026, September 9). The unseen species problem revisited (Version 4). arXiv.",
+      "url": "https://arxiv.org/abs/2602.08769v4"
+    },
+    {
+      "citation": "Long, C. D. (2026, December 2). Good–Turing risk and calibrated discovery for overlapping batches (Research draft 0.1). Hexagon.",
+      "url": "https://hexagonmath.org/pdf/2612.00339v1"
+    },
+    {
+      "citation": "Long, C. D. (2026, December 9). The exact logarithmic minimax rate for long-extrapolation species prediction (Draft 0.2). GitHub, source at commit 0969a7bf.",
+      "url": "https://github.com/long-mathematics/partial-population-inference/blob/0969a7bffe1f535ea2b3e000a1768f4c151d2548/manuscripts/unseen_species_minimax.tex"
+    },
+    {
+      "citation": "Long, C. D. (2026, December 10). The leading minimax constant for species prediction: a Gaussian experiment on a strip (Draft 0.1). GitHub, source at commit 0969a7bf.",
+      "url": "https://github.com/long-mathematics/partial-population-inference/blob/0969a7bffe1f535ea2b3e000a1768f4c151d2548/manuscripts/species_prediction_constant.tex"
+    },
+    {
+      "citation": "Polyanskiy, Y., & Wu, Y. (2019). Dualizing Le Cam's method for functional estimation, with applications to estimating the unseens. arXiv.",
+      "url": "https://arxiv.org/abs/1902.05616"
+    },
+    {
+      "citation": "Raghunathan, A., Valiant, G., & Zou, J. (2017). Estimating the unseen from multiple populations. Proceedings of Machine Learning Research, 70, 2855–2863.",
+      "url": "https://proceedings.mlr.press/v70/raghunathan17a.html"
+    },
+    {
+      "citation": "Rajaraman, N., Thangaraj, A., & Suresh, A. T. (2017). Minimax risk for missing mass estimation. arXiv.",
+      "url": "https://arxiv.org/abs/1705.05006"
+    },
+    {
+      "citation": "Yi, J., & You, L. (2026, December 5). Minimax missing-mass estimation beyond uniformity (Version 1). arXiv.",
+      "url": "https://arxiv.org/abs/2612.09184"
+    },
+    {
+      "citation": "Yi, J., & You, L. (2026, December 5). The price of similarity in Good–Turing estimation (Version 2). arXiv.",
+      "url": "https://arxiv.org/abs/2611.38912v2"
+    },
+    {
+      "citation": "Anonymous (2026). Which dice colourings make the number of colours seen most uncertain? Fair coins, hub designs and a local limit theorem for doubly stochastic occupancy. Evidence Press, 25 November 2026.",
+      "url": "https://evidencepress.org/releases/dice-colouring-entropy-hub-designs/"
+    }
+  ],
+  "operatingModel": {
+    "version": "1.0",
+    "workId": "ep-work:predicting-discoveries-overlapping-observations",
+    "attemptIds": [
+      "ep-attempt:predicting-discoveries-overlapping-observations-publication"
+    ],
+    "aims": [
+      "science"
+    ],
+    "artifactRoles": [
+      "research-output",
+      "communication"
+    ],
+    "lineageId": null,
+    "accelerationPrimitives": [
+      "adversarial-controls",
+      "assurance-vector",
+      "agent-readable-research-object"
+    ],
+    "decisionObject": {
+      "type": "other",
+      "description": "Decide how accurately the number of new labels in a second survey can be forecast when observations record sets of labels, and what that worst-case limit means for forecasts and intervals used on real data.",
+      "scope": "Sharp asymptotic worst-case constants for ratios up to doubling and the first transition beyond it; interval length and variance estimation; cost of a change of law; applications to sequencing, forest and retail data; no finite-sample minimax risk and no estimate of a change of law."
+    },
+    "bottleneckTargeted": [
+      "assurance",
+      "publication"
+    ],
+    "semanticBridge": {
+      "state": "explicit",
+      "description": "The introduction and plain-English summary explain the survey question and the companion results before the theorems; a claims table separates proved and empirical statements; Sections 10, 12 and 15 state the worst-case scope, the empirical record and the limits; AI_INDEX.md maps each claim to its proof or check.",
+      "remainingRisks": [
+        "Every sharp statement is worst case and asymptotic; it does not rank forecasts on a particular law.",
+        "The intervals missed in four of five genuinely separate comparisons.",
+        "The probabilistic proofs have been checked by AI-assisted reading only."
+      ]
+    },
+    "humanJudgmentGates": [
+      "Publication is authorised; scientific endorsement is not inferred.",
+      "External specialist review and independent reproduction remain open."
+    ],
+    "parentLinks": [],
+    "assuranceTarget": {
+      "dimensions": [
+        "specialistReview",
+        "independentRerun"
+      ],
+      "nextAction": "Have a specialist in unseen-species minimax theory check the lower-bound construction of Section 5 and the transition theorem, and have a practitioner test the intervals on new paired surveys.",
+      "claimCeiling": "Written proofs, a ten-statement formal core and replayed computations; internal verification is not external assurance."
+    },
+    "impactClaims": [
+      {
+        "id": "predicting-discoveries-overlapping-observations-no-impact",
+        "aim": "science",
+        "outcome": "An openly inspectable statement of how accurate discovery forecasts can be, with tested procedures and an honest empirical record.",
+        "setting": "AI-assisted research in mathematical statistics",
+        "status": "NO_IMPACT_EVIDENCE",
+        "designClass": "none",
+        "comparator": "None registered.",
+        "estimand": "No research-speed or downstream effect is estimated.",
+        "evidenceRefs": [],
+        "registeredDesignRef": null,
+        "independentAssessment": null
+      }
+    ]
+  }
+}

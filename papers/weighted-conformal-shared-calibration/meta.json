@@ -1,0 +1,300 @@
+{
+  "slug": "weighted-conformal-shared-calibration",
+  "title": "Shared calibration in weighted conformal multiple testing",
+  "subtitle": "Sharp first-order constants, finite bounds and batches with signals",
+  "shortTitle": "How far above 5% can a shared calibration sample push a test?",
+  "oneLine": "When m weighted conformal p-values share one calibration sample of size n and the weights differ by at most a factor B, the worst first-order excess of the Simes test and Benjamini–Hochberg at level q under the global null is (qmB/n)(1 − 1/B)C(q), with C(q) = (1 − q)/2 up to log 2, as Lim conjectured, and strictly larger above; an explicit law and a finite bound put the worst size of a 100-test design at nominal 5%, averaged over calibration samples, between 5.00824% and an upper bound of 5.01577%, and 4.984% restores the guarantee; with signals the excess is of order √(mB/(nq)), with a factor of about six left open",
+  "abstract": "Weighted conformal p-values adapt conformal inference to covariate shift by reweighting a calibration sample with a known density ratio. When many tests share one calibration sample their p-values are dependent, and the Benjamini–Hochberg (BH) procedure and the Simes global test can exceed their nominal level q. Lim (arXiv:2611.21509) posed the problem, bounded this excess and asked how large it can be; the perturbation calculus and the one-block construction used here are also Lim's. With n calibration points, m tests and raw weights in [1, B]: when every null is true, as m grows and mB/n tends to zero, the largest rejection probability over all score laws is q + (qmB/n)[(1 − 1/B)C(q) + o(1)], with C(q) from a short recurrence in Borel probabilities. C(q) = (1 − q)/2 for q ≤ log 2, as Lim conjectured, and is strictly larger above; on (log 2, q₂], q₂ ≈ 0.82675, the value was implicit in Lim's construction, so there only the matching upper bound is new. A finite-sample bound holds for every n, m and B with arbitrary ties. For 100 tests, 19,999 calibration points and weight ratio two at nominal 5%, the largest false-alarm probability lies between 5.00824% and the upper bound 5.01577%; Lim's Theorem 17 with the same information gives the upper bound 5.72924%; the level 4.984% guarantees 5%, and an offline calculator gives the corrected level for other designs. With signals present the relative excess is of order √(mB/(nq)); in units of that scale and in large-batch limits, the exact constant of Lim's envelope bound is 0.60874, BH upper coefficients are 0.4026 in general and 0.331907 for identically distributed reports, and a two-block construction attains 0.0556 at q = 0.10 as the weight ratio grows, above Lim's one-block 0.05407, leaving a factor of about six open. All guarantees average over calibration samples; with one fixed calibration sample the size in the worked design varies with a standard deviation of about 1.5 percentage points. First-order constants are limits, not finite guarantees. Estimated weights are not covered. AI-assisted, unrefereed candidate; no external peer review, formalisation or independent reproduction is claimed.",
+  "datePublished": "2026-12-11",
+  "version": "0.1.0-candidate",
+  "authors": [
+    "Anonymous"
+  ],
+  "status": "unrefereed-candidate",
+  "math": false,
+  "keywords": [
+    "weighted conformal p-values",
+    "covariate shift",
+    "Benjamini–Hochberg",
+    "Simes test",
+    "false discovery rate",
+    "multiple testing",
+    "shared calibration",
+    "Borel distribution",
+    "finite-sample bound",
+    "conformal inference"
+  ],
+  "repoUrl": "https://github.com/ipitchford/weighted-conformal-shared-calibration",
+  "releaseUrl": "https://github.com/ipitchford/weighted-conformal-shared-calibration/releases/tag/v0.1.0-candidate",
+  "pdfUrl": "https://github.com/ipitchford/weighted-conformal-shared-calibration/releases/download/v0.1.0-candidate/weighted-conformal-shared-calibration-0.1.0-candidate.pdf",
+  "doi": "10.5281/zenodo.25107894",
+  "conceptDoi": "10.5281/zenodo.25107893",
+  "zenodoUrl": "https://zenodo.org/records/25107894",
+  "citeText": "Anonymous (2026). Shared calibration in weighted conformal multiple testing: Sharp first-order constants, finite bounds and batches with signals. Version 0.1.0-candidate. Evidence Press. https://doi.org/10.5281/zenodo.25107894",
+  "evidence": "A 53-page paper in two parts with a plain-terms box, a claims table, a notation table, three figures, written proofs, a worked design, a discussion of limits and open problems, and appendices on the Poisson-to-sampling passage and the numerical certificates; an offline calculator. Finite statements are certified by standard-library scripts in exact rational, integer or outward-rounded interval arithmetic; the 19 supplied checks (18 certificates and one floating-point diagnostic) replay byte for byte against recorded outputs; key constants and both worked-design laws were recomputed by separately written code, including a floating-point dynamic programme validated against exact rational values; the calculator is checked against exact rational arithmetic on 70 cases. The release replay (CPython 3.12.11, -B, one thread) reran the 19 supplied checks and the calculator test from a fresh extraction: all 19 outputs matched byte for byte and the calculator test passed; three tampered copies were rejected and a run with assertions disabled was refused. GitHub CI on Linux reruns the same commands. The separately written checks in checks/independent/ and the three-stratum search, which supplies the lower end of the worked-design bracket, were run for the candidate and not rerun at release.",
+  "statusDetail": "Unrefereed AI-assisted research in statistical theory (multiple testing and conformal inference), with written proofs and certified computations. Every proof was read in full by an AI reviewer and audited adversarially by a second AI model, with a second round on new and rewritten proofs; findings and resolutions are in REVIEW.md. These are AI-assisted internal checks, not peer review; no result is formalised; the first-order and asymptotic results have no explicit finite remainder; the exact worst size in the worked design and the sharp coefficient with signals are open; external specialist review and independent reproduction have not been established.",
+  "pageStructureVersion": "2.0",
+  "pageStructureVariant": "canonical-theorem",
+  "pageStructureWaivers": [],
+  "recordMaturity": "current",
+  "grandfatheredAtSchemaVersion": null,
+  "metadataProvenance": "Prepared from the final manuscript (53 pages, with the release DOI), its certificates and recorded outputs, the separately written checks, the claim-to-output binding and the frozen release archive. The versioned GitHub and Zenodo research archives were checked against the frozen release assets on 11 December 2026.",
+  "keyResults": [
+    "Theorem 3.1 (proof): as m → ∞ with mB/n → 0, the largest global-null rejection probability is q + (qmB/n)[(1 − 1/B)C(q) + o(1)], with C(q) from a recurrence in Borel probabilities; C(q) = (1 − q)/2 for q ≤ log 2 (Lim's Conjecture 20) and strictly larger above; on (log 2, q₂], q₂ ≈ 0.82675, the value was implicit in Lim's construction and only the matching upper bound is new.",
+    "Lemma 6.1 and Remark 6.2 (proof): the band curvatures change sign once, from negative to positive, and K₁, …, K_(m−1) are all positive exactly when q < m(1 − 2^(−1/(m−2))) (m ≥ 3), settling Lim's positive-curvature question; Theorem 6.3 gives the exact first-order optimum at each m.",
+    "Theorem 8.1 and Corollary 8.3 (proofs): a finite-sample bound for every n, m and B with arbitrary ties, given by an explicit series when mB/(n + 1) ≤ 1/2 and linear in m at every fixed level.",
+    "Section 10 (proof with certificates): for m = 100, n = 19,999, B = 2 and q = 0.05 the worst size lies between 5.00824% and 5.01577% (upper bound); Lim's Theorem 17 with the same information gives the upper bound 5.72924%; 4.984% guarantees 5%.",
+    "Theorems 11.1, 12.1 and 13.1 with Section 13.2 (proofs, certified constants; large-batch limits): with signals the relative excess is of order √(mB/(nq)); in those units the envelope constant is 0.60874, BH upper coefficients are 0.4026 in general and 0.331907 for identically distributed reports, and a two-block construction attains 0.0556 at q = 0.10 as B grows, above Lim's one-block 0.05407.",
+    "Also proved: a finite bound under bounded overlap (Theorem 14.1), simultaneous subset bounds and a weight-error transform (Section 15), the rank-grid cost at constant weight (Theorem 16.1) and a corrected Poisson-to-sampling transfer (Theorem A.1).",
+    "Not established: the exact worst size in the worked design; the sharp coefficient with signals (between 0.0556 and 0.3320 at q = 0.10); finite remainders for the asymptotic results; any guarantee given one fixed calibration sample; estimated weights."
+  ],
+  "provenance": {
+    "aiGenerated": true,
+    "aiAssisted": true,
+    "generatedBy": [
+      "AI-assisted research, proofs, computation and drafting (statement in the manuscript)",
+      "AI-assisted internal checking: an AI reviewer and adversarial audits by a second AI model, with findings in REVIEW.md",
+      "Claude Code: publication packaging, release replay and release"
+    ],
+    "humanRole": "Publication authority only; no human research contribution inferred.",
+    "reviewStatus": "Internal AI-assisted review, not external peer review."
+  },
+  "assurance": {
+    "availability": {
+      "state": "passed",
+      "note": "The versioned research package and paper are publicly archived on GitHub and Zenodo. Provider asset parity was checked against frozen local files; availability does not establish correctness or peer review."
+    },
+    "internalReplay": {
+      "state": "passed",
+      "note": "The 19 supplied checks (18 certificates and one floating-point diagnostic) and the calculator test were replayed from a fresh extraction before release (CPython 3.12.11, -B, one thread, 86 s and 1.4 s): all 19 outputs matched the recorded files byte for byte and the calculator test passed; three tampered copies were rejected and a run with assertions disabled was refused. GitHub CI on Linux reruns the same commands. The separately written checks and the three-stratum search were not rerun at release."
+    },
+    "independentRerun": {
+      "state": "not-assessed",
+      "note": "No unaffiliated rerun has been established."
+    },
+    "independentReimplementation": {
+      "state": "not-assessed",
+      "note": "No unaffiliated reimplementation has been established; the programs in checks/independent/ were written separately within the project, not by an unaffiliated party."
+    },
+    "formalVerification": {
+      "state": "not-assessed",
+      "note": "No proof-assistant formalisation of these results."
+    },
+    "specialistReview": {
+      "state": "not-assessed",
+      "note": "AI-assisted internal review and AI-assisted audits are not external specialist review."
+    },
+    "editorialPeerReview": {
+      "state": "not-assessed",
+      "note": "No external editorial peer review."
+    },
+    "dataEnvironmentReproducibility": {
+      "state": "passed",
+      "note": "Certificates: Python 3.10 or later, standard library only, no network; calculator test: Node.js. No field data are used. Local replay used CPython 3.12.11 on macOS; CI runs on Linux with CPython 3.12 and Node.js 22. Not a locked container."
+    }
+  },
+  "relatedWorks": [
+    {
+      "citation": "Abramson, J., & Pitman, J. (2011). Concave majorants of random walks and related Poisson processes. Combinatorics, Probability and Computing, 20(5), 651–682.",
+      "url": "https://doi.org/10.1017/S0963548311000307"
+    },
+    {
+      "citation": "Barber, R. F., Candès, E. J., Ramdas, A., & Tibshirani, R. J. (2023). Conformal prediction beyond exchangeability. The Annals of Statistics, 51(2), 816–845.",
+      "url": "https://doi.org/10.1214/23-AOS2276"
+    },
+    {
+      "citation": "Bates, S., Candès, E., Lei, L., Romano, Y., & Sesia, M. (2023). Testing for outliers with conformal p-values. The Annals of Statistics, 51(1), 149–178.",
+      "url": "https://doi.org/10.1214/22-AOS2244"
+    },
+    {
+      "citation": "Benjamini, Y., & Hochberg, Y. (1995). Controlling the false discovery rate: A practical and powerful approach to multiple testing. Journal of the Royal Statistical Society B, 57(1), 289–300.",
+      "url": "https://doi.org/10.1111/j.2517-6161.1995.tb02031.x"
+    },
+    {
+      "citation": "Benjamini, Y., & Yekutieli, D. (2001). The control of the false discovery rate in multiple testing under dependency. The Annals of Statistics, 29(4), 1165–1188.",
+      "url": "https://doi.org/10.1214/aos/1013699998"
+    },
+    {
+      "citation": "Blanchard, G., Neuvial, P., & Roquain, E. (2020). Post hoc confidence bounds on false positives using reference families. The Annals of Statistics, 48(3), 1281–1303.",
+      "url": "https://doi.org/10.1214/19-AOS1847"
+    },
+    {
+      "citation": "Dempster, A. P. (1959). Generalized Dₙ⁺ statistics. The Annals of Mathematical Statistics, 30(2), 593–597.",
+      "url": "https://doi.org/10.1214/aoms/1177706275"
+    },
+    {
+      "citation": "Deng, M., & Fu, Y. (2026). Smoothed conformal testing with small calibration sets [Preprint]. arXiv.",
+      "url": "https://arxiv.org/abs/2611.27315"
+    },
+    {
+      "citation": "Finner, H., Kern, P., & Scheer, M. (2015). On some compound distributions with Borel summands. Insurance: Mathematics and Economics, 62, 234–244.",
+      "url": "https://doi.org/10.1016/j.insmatheco.2015.03.012"
+    },
+    {
+      "citation": "Finner, H., & Roters, M. (2001). On the false discovery rate and expected type I errors. Biometrical Journal, 43(8), 985–1005.",
+      "url": "https://doi.org/10.1002/1521-4036(200112)43:8<985::AID-BIMJ985>3.0.CO;2-4"
+    },
+    {
+      "citation": "Finner, H., & Roters, M. (2002). Multiple hypotheses testing and expected number of type I errors. The Annals of Statistics, 30(1), 220–238.",
+      "url": "https://doi.org/10.1214/aos/1015362191"
+    },
+    {
+      "citation": "Fithian, W., & Lei, L. (2022). Conditional calibration for false discovery rate control under dependence. The Annals of Statistics, 50(6), 3091–3118.",
+      "url": "https://doi.org/10.1214/21-AOS2137"
+    },
+    {
+      "citation": "Gazin, U., Blanchard, G., & Roquain, E. (2024). Transductive conformal inference with adaptive scores. Proceedings of Machine Learning Research, 238, 1504–1512.",
+      "url": "https://proceedings.mlr.press/v238/gazin24a.html"
+    },
+    {
+      "citation": "Goeman, J. J., Meijer, R. J., Krebs, T. J. P., & Solari, A. (2019). Simultaneous control of all false discovery proportions in large-scale multiple hypothesis testing. Biometrika, 106(4), 841–856.",
+      "url": "https://doi.org/10.1093/biomet/asz041"
+    },
+    {
+      "citation": "Goeman, J. J., & Solari, A. (2011). Multiple testing for exploratory research. Statistical Science, 26(4), 584–597.",
+      "url": "https://doi.org/10.1214/11-STS356"
+    },
+    {
+      "citation": "Hommel, G. (1983). Tests of the overall hypothesis for arbitrary dependence structures. Biometrical Journal, 25(5), 423–430.",
+      "url": "https://doi.org/10.1002/bimj.19830250502"
+    },
+    {
+      "citation": "Janssen, A. J. E. M., & van Leeuwaarden, J. S. H. (2007). On Lerch’s transcendent and the Gaussian random walk. The Annals of Applied Probability, 17(2), 421–439.",
+      "url": "https://doi.org/10.1214/105051606000000781"
+    },
+    {
+      "citation": "Jin, Y., & Candès, E. J. (2026). Model-free selective inference under covariate shift via weighted conformal p-values. Biometrika, 113(1), asaf066.",
+      "url": "https://doi.org/10.1093/biomet/asaf066"
+    },
+    {
+      "citation": "Jin, Y., Ren, Z., & Candès, E. J. (2023). Sensitivity analysis of individual treatment effects: A robust conformal inference approach. Proceedings of the National Academy of Sciences, 120(6), e2214889120.",
+      "url": "https://doi.org/10.1073/pnas.2214889120"
+    },
+    {
+      "citation": "Lei, L., & Candès, E. J. (2021). Conformal inference of counterfactuals and individual treatment effects. Journal of the Royal Statistical Society B, 83(5), 911–938.",
+      "url": "https://doi.org/10.1111/rssb.12445"
+    },
+    {
+      "citation": "Lim, R. (2026). Almost controlled: The FDR of Benjamini–Hochberg on weighted conformal p-values [Preprint, v1, 16 November]. arXiv.",
+      "url": "https://arxiv.org/abs/2611.21509v1"
+    },
+    {
+      "citation": "Magnani, C. G., Sesia, M., & Solari, A. (2026). Collective outlier detection and enumeration with conformalized closed testing. Journal of the American Statistical Association.",
+      "url": "https://doi.org/10.1080/01621459.2026.2699463"
+    },
+    {
+      "citation": "Marandon, A., Lei, L., Mary, D., & Roquain, E. (2024). Adaptive novelty detection with false discovery rate guarantee. The Annals of Statistics, 52(1), 157–183.",
+      "url": "https://doi.org/10.1214/23-AOS2338"
+    },
+    {
+      "citation": "Mary, D., & Roquain, E. (2022). Semi-supervised multiple testing. Electronic Journal of Statistics, 16(2), 4926–4981.",
+      "url": "https://doi.org/10.1214/22-EJS2050"
+    },
+    {
+      "citation": "Pournaderi, M. (2026). Weighted conformal prediction under covariate shift: Process limits, estimated weights and efficiency [Preprint]. arXiv.",
+      "url": "https://arxiv.org/abs/2611.20052"
+    },
+    {
+      "citation": "Sarkar, S. K. (1998). Some probability inequalities for ordered MTP₂ random variables: A proof of the Simes conjecture. The Annals of Statistics, 26(2), 494–504.",
+      "url": "https://doi.org/10.1214/aos/1028144846"
+    },
+    {
+      "citation": "Sarkar, S. K. (2002). Some results on false discovery rate in stepwise multiple testing procedures. The Annals of Statistics, 30(1), 239–257.",
+      "url": "https://doi.org/10.1214/aos/1015362192"
+    },
+    {
+      "citation": "Simes, R. J. (1986). An improved Bonferroni procedure for multiple tests of significance. Biometrika, 73(3), 751–754.",
+      "url": "https://doi.org/10.1093/biomet/73.3.751"
+    },
+    {
+      "citation": "Song, Z., Jin, Y., & Candès, E. J. (2026). Everywhere valid bounds on false discovery proportions in conformal inference [Preprint]. arXiv.",
+      "url": "https://arxiv.org/abs/2605.20726v2"
+    },
+    {
+      "citation": "Spitzer, F. (1956). A combinatorial lemma and its application to probability theory. Transactions of the American Mathematical Society, 82(2), 323–339.",
+      "url": "https://doi.org/10.1090/S0002-9947-1956-0079851-X"
+    },
+    {
+      "citation": "Tibshirani, R. J., Foygel Barber, R., Candès, E. J., & Ramdas, A. (2019). Conformal prediction under covariate shift. In Advances in Neural Information Processing Systems 32.",
+      "url": "https://arxiv.org/abs/1904.06019"
+    },
+    {
+      "citation": "Anonymous (2026). Product mixtures in discovery matrices for e-values. Evidence Press.",
+      "url": "https://doi.org/10.5281/zenodo.24789614",
+      "pageOnly": true,
+      "pageOnlyReason": "Earlier Evidence Press release on simultaneous discovery bounds, linked from the page for readers; not cited by the manuscript."
+    },
+    {
+      "citation": "Anonymous (2026). Linear-time rows for quadratic e-value discovery matrices. Evidence Press.",
+      "url": "https://doi.org/10.5281/zenodo.24264048",
+      "pageOnly": true,
+      "pageOnlyReason": "Earlier Evidence Press release on simultaneous discovery bounds, linked from the page for readers; not cited by the manuscript."
+    }
+  ],
+  "operatingModel": {
+    "version": "1.0",
+    "workId": "ep-work:weighted-conformal-shared-calibration",
+    "attemptIds": [
+      "ep-attempt:weighted-conformal-shared-calibration-publication"
+    ],
+    "aims": [
+      "science"
+    ],
+    "artifactRoles": [
+      "research-output",
+      "communication"
+    ],
+    "lineageId": null,
+    "accelerationPrimitives": [
+      "adversarial-controls",
+      "assurance-vector",
+      "agent-readable-research-object"
+    ],
+    "decisionObject": {
+      "type": "other",
+      "description": "Decide how far a shared calibration sample can push weighted conformal multiple tests above their nominal level, and what level guarantees a target false-alarm rate.",
+      "scope": "Global-null size of Simes and BH on weighted conformal p-values with a known, bounded weight ratio: sharp first-order constants, a finite bound and a worked design; batches with signals bracketed; marginal over calibration samples."
+    },
+    "bottleneckTargeted": [
+      "assurance",
+      "publication"
+    ],
+    "semanticBridge": {
+      "state": "explicit",
+      "description": "A plain-terms box and introduction explain shared calibration, weights and what the guarantees mean before the results; a claims table separates proved, certified and open statements; AI_INDEX.md maps each claim to its files and checks; an offline calculator applies the finite bound.",
+      "remainingRisks": [
+        "All guarantees average over calibration samples.",
+        "First-order constants are limits without finite remainders.",
+        "The results have been checked by AI-assisted reading and separately written programs only."
+      ]
+    },
+    "humanJudgmentGates": [
+      "Publication is authorised; scientific endorsement is not inferred.",
+      "External specialist review and independent reproduction remain open."
+    ],
+    "parentLinks": [],
+    "assuranceTarget": {
+      "dimensions": [
+        "specialistReview",
+        "independentRerun"
+      ],
+      "nextAction": "Have a specialist in multiple testing check Theorems 3.1 and 8.1, and have the certificates rerun independently.",
+      "claimCeiling": "Written proofs and replayed certified computations; internal verification is not external assurance."
+    },
+    "impactClaims": [
+      {
+        "id": "weighted-conformal-shared-calibration-no-impact",
+        "aim": "science",
+        "outcome": "An openly inspectable answer to Lim's global-null questions for weighted conformal multiple testing, with a finite bound, an offline calculator and replayable certificates.",
+        "setting": "AI-assisted research in statistical theory",
+        "status": "NO_IMPACT_EVIDENCE",
+        "designClass": "none",
+        "comparator": "None registered.",
+        "estimand": "No research-speed or downstream effect is estimated.",
+        "evidenceRefs": [],
+        "registeredDesignRef": null,
+        "independentAssessment": null
+      }
+    ]
+  }
+}
