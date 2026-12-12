@@ -289,12 +289,15 @@ PROSE = """A note on splitting
 
 The three-operator scheme of Davis and Yin (2017) is the start-
 ing point; their convergence rate is used in Section 3. For the Bercovici\u2013Voiculescu
-weak continuity result see the list below. The degree-di\ufb00erence principle is not needed.
+weak continuity result see the list below. Davis\u2013Yin splitting is e\ufb03cient here and the
+degree-di\ufb00erence principle is not needed.
 
 References
 [1] M. Menshikov and D. Petritis. Explosion, implosion, and moments of passage times for
     continuous-time Markov chains. Stoch. Proc. Appl. 124 (2014).
-[2] H. Bercovici and D. Voiculescu. Indiana Univ. Math. J. 42 (1993). doi:10.1512/iumj.1993.42.42033
+[2] H. Bercovici and D. Voiculescu. Free convolution of measures with unbounded support.
+    Indiana Univ. Math. J. 42 (1993). doi:10.1512/iumj.1993.42.42033
+[3] A. Author. An arXiv-only entry. arXiv:2001.00001 (2020).
 """
 IUMJ = '10.1512/iumj.1993.42.42033'
 REPO = 'https://github.com/example/release-repo'
@@ -332,8 +335,20 @@ class Confirmations(Scratch):
         self.assertEqual(rep['items'][0]['bibliography'], 'manuscript-quote')
 
     def test_quote_ignores_case_accents_ligatures_and_punctuation(self):
-        rep = self.run_check([self.quoted('THE DEGREE-DIFFERENCE PRINCIPLE; is not needed')])
+        rep = self.run_check([self.quoted('DAVIS-YIN SPLITTING IS EFFICIENT HERE; and the degree-difference principle')])
         self.assertEqual(rep['status'], 'passed', rep['problems'])
+
+    def test_quote_must_name_the_work(self):
+        # In the manuscript, long enough, reasoned, and about nothing in particular.
+        vague = self.run_check([self.quoted('their convergence rate is used in Section 3')])
+        self.assertIn('manuscriptQuote does not name the work', self.problems(vague))
+        self.assertTrue(crc.quote_names_work('see doi:10.1007/s11228-017-0421-z for the scheme', DAVIS, {}))
+        self.assertTrue(crc.quote_names_work('as in arXiv:2501.09272, Section 2', '10.48550/arxiv.2501.09272', {}))
+        rec = {'title': 'A three-operator splitting scheme and its optimization applications', 'authors': ['Davis', 'Yin']}
+        self.assertTrue(crc.quote_names_work('the three-operator splitting scheme', DAVIS, rec))
+        self.assertFalse(crc.quote_names_work('the splitting scheme of the previous section', DAVIS, rec))
+        self.assertFalse(crc.quote_names_work('a passage naming nobody and nothing', DAVIS, {'title': '', 'authors': []}))
+        self.assertTrue(crc.quote_names_work('Lorentzian polynomials are used', '10.1/x', {'title': 'Lorentzian polynomials'}))
 
     def test_quote_absent_from_the_manuscript_fails(self):
         rep = self.run_check([self.quoted('the scheme of Davis and Yin (2018) is the starting point')])
@@ -383,7 +398,8 @@ class Confirmations(Scratch):
         self.assertIn('not in the text of ' + AUDIT_URL, self.problems(run(self.quoted(manuscriptQuoteSource=AUDIT_URL))))
         for foreign in ('https://example.org/elsewhere.txt', AUDIT_URL.replace('/v1.0/', '/main/'),
                         REPO + '/releases/download/v2.0/second.txt', REPO + '/releases/download/v1.0/',
-                        REPO + '/releases/download/v1.0/../v2.0/x.txt', AUDIT_URL + '?token=1', None, 7):
+                        REPO + '/releases/download/v1.0/../v2.0/x.txt', AUDIT_URL + '?token=1', None, 7,
+                        AUDIT_URL.replace('/v1.0/', '/v1.0/%2e%2e/main/'), AUDIT_URL.replace('https://', 'https://x@')):
             rep = run(self.quoted(manuscriptQuoteSource=foreign))
             self.assertIn('manuscriptQuoteSource must be a file of this release', self.problems(rep), foreign)
         gone = self.quoted(manuscriptQuoteSource=REPO + '/releases/download/v1.0/absent.txt')
@@ -454,6 +470,45 @@ class Confirmations(Scratch):
             f.write(PROSE)
         wrong = dict(declared, citation='Smith (1993), Free convolution of measures with unbounded support.')
         self.assertIn('first author', self.problems(self.run_check([wrong], FakeNet(self.records()))))
+
+    def test_title_absent_takes_the_manuscript_reference_in_place_of_the_title(self):
+        # A registry record with no title, author or year compares nothing, so the manuscript's entry must.
+        sparse = dict(RECORDS, **{IUMJ: json.dumps({'message': {'title': [], 'type': 'journal-issue'}}).encode()})
+        declared = self.titleless(registryTitleAbsent=True, registryTitleAbsentReason='Crossref holds no title.')
+        self.assertEqual(self.run_check([declared], FakeNet(sparse))['status'], 'passed')
+        other = dict(declared, citation='Smith (1993), On something else entirely.')
+        self.assertIn('does not match the manuscript reference list beside this DOI',
+                      self.problems(self.run_check([other], FakeNet(sparse))))
+        # The comparison does not depend on entry splitting: a year at the start of a line cuts the entry here.
+        with open(self.bib, 'w', encoding='utf-8') as f:
+            f.write(PROSE.replace('Indiana Univ. Math. J. 42 (1993). doi:', 'Indiana Univ. Math. J. 42,\n    1993. doi:'))
+        self.assertEqual(self.run_check([declared], FakeNet(sparse))['status'], 'passed')
+        blank = dict(RECORDS, **{IUMJ: crossref('  ', ['Bercovici', 'Voiculescu'], 1993)})
+        self.assertEqual(self.run_check([declared], FakeNet(blank))['status'], 'passed')
+        # An arXiv identifier in the list is not the DOI itself.
+        ax = '10.48550/arxiv.2001.00001'
+        arxiv = {'citation': 'Author (2020), An arXiv-only entry.', 'url': 'https://arxiv.org/abs/2001.00001',
+                 'registryTitleAbsent': True, 'registryTitleAbsentReason': 'No title registered.'}
+        rep = self.run_check([arxiv], FakeNet(dict(RECORDS, **{ax: crossref('', ['Author'], 2020)})))
+        self.assertIn('needs the DOI itself', self.problems(rep))
+
+    def test_confirmation_fields_are_typed_and_never_silently_ignored(self):
+        records = FakeNet(self.records())
+        for flag in ('true', 1, False, None):
+            work = self.titleless(registryTitleAbsent=flag, registryTitleAbsentReason='Crossref holds no title.')
+            self.assertIn('registryTitleAbsent must be true', self.problems(self.run_check([work], records)), flag)
+        orphan = self.titleless(registryTitleAbsentReason='Crossref holds no title.')
+        self.assertIn('registryTitleAbsent must be true', self.problems(self.run_check([orphan], records)))
+        for reason in (['a', 'list'], {'why': 'x'}, 7, True):
+            work = self.titleless(registryTitleAbsent=True, registryTitleAbsentReason=reason)
+            self.assertIn('non-empty registryTitleAbsentReason', self.problems(self.run_check([work], records)), reason)
+            self.assertIn('non-empty manuscriptQuoteReason', self.problems(self.run_check([self.quoted(reason=reason)])), reason)
+        # An entry with no DOI is not checked at all, so it cannot carry a confirmation.
+        for extra in ({'manuscriptQuote': 'scheme of Davis and Yin (2017) is the starting point', 'manuscriptQuoteReason': 'x'},
+                      {'registryTitleAbsent': True, 'registryTitleAbsentReason': 'x'}):
+            rep = self.run_check([{'citation': 'A web page.', 'url': 'https://example.org/page', **extra}])
+            self.assertIn('this entry gives neither', self.problems(rep))
+        self.assertEqual(self.run_check([{'citation': 'A web page.', 'url': 'https://example.org/page'}])['status'], 'passed')
 
     def test_release_file_prefixes(self):
         self.assertEqual(crc.release_file_prefixes(RELEASE),

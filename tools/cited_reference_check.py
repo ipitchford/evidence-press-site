@@ -19,16 +19,19 @@ neither waives the registry comparison of title, first author and year:
      "manuscriptQuoteSource": "optional: another file of the same release that holds the passage"}
 
 The quote must be in the text of the manuscript (letters and digits are compared;
-case, accents, spacing, punctuation and line breaks are ignored). It serves a work
-cited in running text, under another identifier, or in a second manuscript of the
-release. A source must lie in the folder of pdfUrl, or in the download folder or
+case, accents, spacing, punctuation and line breaks are ignored) and must name the
+work: by its DOI or arXiv identifier, by the first author's surname, or by three
+words of the registered title. It serves a work cited in running text, under
+another identifier, or in a second manuscript of the release. A source must lie in the folder of pdfUrl, or in the download folder or
 tagged source tree of the release's GitHub release.
 
     {"citation": "...", "url": "https://doi.org/...",
      "registryTitleAbsent": true, "registryTitleAbsentReason": "what the registry record lacks"}
 
-This is honoured only while the registry record has no title; the manuscript's
-reference list must then give the DOI itself.
+This is honoured only while the registry record has no title. The manuscript's
+reference list must then give the DOI itself, and the page citation must agree
+with the reference-list text beside the DOI, which stands in for the missing
+title.
 
 The release's own DOI and concept DOI are skipped. Standard library only, so the
 same file is vendored into the site repository as tools/cited_reference_check.py.
@@ -68,6 +71,7 @@ STOP = set('a an the of and in on for to with by from at as is are its via into 
 TITLE_MIN = 0.75
 BIB_TITLE_MIN = 0.8
 QUOTE_MIN = 20
+ABSENT_TITLE_MIN = 0.5
 NO_TITLE = 'registry record has no title to compare'
 DOI_START = re.compile(r'10\.\d{4,9}/')
 
@@ -295,7 +299,7 @@ def match_citation(meta, citation, work=None, doi=''):
     """Compare registry metadata with the page's citation. Returns (ok, reasons, scores)."""
     work = work or {}
     reasons = []
-    title = meta.get('title') or ''
+    title = str(meta.get('title') or '').strip()
     full = (title + ' ' + (meta.get('subtitle') or '')).strip()
     if not title:
         score = 0.0
@@ -395,11 +399,18 @@ class Bibliography:
             kind = 'bib' if path.endswith('.bib') else 'tex' if path.endswith(('.tex', '.bbl')) else 'text'
             self.entries.extend(bibliography_entries(text, kind))
             self.sources.append(path)
-        joined = '\n'.join(self.entries)
+        joined = self._joined = '\n'.join(self.entries)
         self._compact = re.sub(r'\s+', '', joined).lower()    # PDF text breaks DOIs across lines
         self.dois = {d.lower() for d in extract_dois(joined)} | {d.lower() for d in extract_dois(self._compact)}
         self._extracted = '\n'.join(e for (path, text) in sources if not path.endswith(('.bib', '.tex', '.bbl'))
                                     for e in bibliography_entries(text, 'text'))
+
+    def beside(self, doi, before=400, after=100):
+        """Reference-list text around each place the DOI is given, a DOI wrapped across lines included. It does
+        not depend on how the list splits into entries."""
+        pattern = r'\s*'.join(map(re.escape, doi))
+        return [self._joined[max(0, m.start() - before):m.end() + after]
+                for m in re.finditer(pattern, self._joined, re.I)]
 
     def _underscore_as_space(self, doi):
         """pdftotext renders an underscore in a typeset DOI/URL as a space: '10.1007/978-3-0348-7943-9_3'
@@ -487,15 +498,29 @@ def quote_shape_error(work, meta):
     quote, source = work.get('manuscriptQuote'), work.get('manuscriptQuoteSource')
     if not isinstance(quote, str) or len(squeeze(quote)) < QUOTE_MIN:
         return f'manuscriptQuote must quote at least {QUOTE_MIN} letters or digits of the manuscript'
-    if not str(work.get('manuscriptQuoteReason') or '').strip():
+    reason = work.get('manuscriptQuoteReason')
+    if not isinstance(reason, str) or not reason.strip():
         return 'manuscriptQuote entries need a non-empty manuscriptQuoteReason'
     if 'manuscriptQuoteSource' in work:
-        own = isinstance(source, str) and not re.search(r'\.\.|[?#\s]', source) and \
+        own = isinstance(source, str) and not re.search(r'\.\.|[?#%@\\\s]', source) and \
             any(source.startswith(p) and len(source) > len(p) for p in release_file_prefixes(meta))
         if not own:
             return ('manuscriptQuoteSource must be a file of this release: in the folder of its pdfUrl, or in the '
                     'download folder or tagged source tree of its GitHub release')
     return None
+
+
+def quote_names_work(quote, doi, rec):
+    """A quoted passage has to name the work it confirms: its DOI or arXiv identifier, the registry's first
+    author by surname, or three content words of the registered title (all of them when it has fewer)."""
+    squeezed = squeeze(quote)
+    if squeeze(doi) in squeezed or (arxiv_id(doi) and squeeze(arxiv_id(doi)) in squeezed):
+        return True
+    first = norm(((rec or {}).get('authors') or [''])[0])
+    if first and surname_in(first, quote):
+        return True
+    title = set(tokens((rec or {}).get('title') or ''))
+    return bool(title) and len(title & set(tokens(quote))) >= min(3, len(title))
 
 
 def quote_fingerprint(work):
@@ -514,13 +539,20 @@ def text_of_download(url, data):
     return data.decode('utf-8', errors='replace')
 
 
+def declares_absent_title(work):
+    return 'registryTitleAbsent' in work or 'registryTitleAbsentReason' in work
+
+
 def title_absent_reasons(work, rec, reasons):
     """Apply a registryTitleAbsent declaration to the reasons from match_citation. It is honoured only while the
     registry record has no title, with a reason, and never beside pageOnly or a manuscript quote: with no title
     to compare, the manuscript's reference list has to give the DOI itself."""
-    if rec.get('title'):
+    if work.get('registryTitleAbsent') is not True:
+        return reasons + ['registryTitleAbsent must be true where it or its reason is given']
+    if str(rec.get('title') or '').strip():
         return reasons + ['registryTitleAbsent is not needed: the registry record has a title; remove it']
-    if not str(work.get('registryTitleAbsentReason') or '').strip():
+    reason = work.get('registryTitleAbsentReason')
+    if not isinstance(reason, str) or not reason.strip():
         return reasons + ['registryTitleAbsent entries need a non-empty registryTitleAbsentReason']
     if work.get('pageOnly') is True or has_quote(work):
         return reasons + ['registryTitleAbsent cannot be combined with pageOnly or manuscriptQuote: with no '
@@ -589,6 +621,9 @@ def check_release(meta, body='', citations=None, manuscripts=(), net=None, mode=
             url = str(w.get('url') or '')
             if 'doi.org/' in url.lower():
                 problems.append(f'relatedWorks[{i}]: unparseable DOI URL {url}')
+            elif has_quote(w) or declares_absent_title(w):
+                problems.append(f'relatedWorks[{i}]: manuscriptQuote and registryTitleAbsent confirm a work linked by '
+                                f'its DOI or arXiv identifier; this entry gives neither')
             continue
         if doi in own:
             continue
@@ -636,6 +671,20 @@ def check_release(meta, body='', citations=None, manuscripts=(), net=None, mode=
             return None
         return f'manuscript bibliography unavailable ({bib_error or "no --manuscript and no pdfUrl"})'
 
+    def absent_title_error(w, doi):
+        """With no registry title the manuscript's own reference stands in for it: the reference list must give
+        the DOI itself, and the page citation must agree with the text beside it."""
+        need = 'registryTitleAbsent needs the DOI itself in the manuscript reference list'
+        if bib is None:
+            return None if prior.get('members', {}).get(doi) == 'doi' else need
+        if bib.membership(doi, None)[0] != 'doi':
+            return need
+        share = max((containment(w.get('citation') or '', text) for text in bib.beside(doi)), default=0.0)
+        if share < ABSENT_TITLE_MIN:
+            return (f'page citation does not match the manuscript reference list beside this DOI '
+                    f'({share:.0%} of its words; need {ABSENT_TITLE_MIN:.0%})')
+        return None
+
     squeezed = {}                                             # source ('' = the manuscript) -> squeezed text
 
     def quote_error(w, doi, rec):
@@ -650,6 +699,9 @@ def check_release(meta, body='', citations=None, manuscripts=(), net=None, mode=
             return 'manuscriptQuote cannot be checked offline and is not in the ledger'
         if bib is not None and bib.membership(doi, rec if rec.get('resolved') else None)[0]:
             return 'manuscriptQuote is not needed: the reference list already matches this work; remove it'
+        if not quote_names_work(w['manuscriptQuote'], doi, rec):
+            return ('manuscriptQuote does not name the work: quote a passage that gives its DOI or arXiv '
+                    'identifier, the first author\'s surname, or three words of the registered title')
         if source not in squeezed:
             if source:
                 status, data = net.fetch(source, accept='*/*')
@@ -683,7 +735,7 @@ def check_release(meta, body='', citations=None, manuscripts=(), net=None, mode=
             item['reasons'].append(rec.get('error'))
         else:
             ok, reasons, scores = match_citation(rec, w.get('citation') or '', w, doi)
-            if w.get('registryTitleAbsent') is True:
+            if declares_absent_title(w):
                 reasons = title_absent_reasons(w, rec, reasons)
                 ok = not reasons
             item.update(scores=scores, registryTitle=rec.get('title'), registryAuthors=(rec.get('authors') or [])[:3])
@@ -704,6 +756,8 @@ def check_release(meta, body='', citations=None, manuscripts=(), net=None, mode=
                 item['bibliography'] = 'manuscript-quote'
             else:
                 err = in_bibliography(doi, rec)
+                if not err and declares_absent_title(w):
+                    err = absent_title_error(w, doi)
             if err:
                 item['status'] = 'NOT-IN-BIBLIOGRAPHY' if item['status'] == 'OK' else item['status']
                 item['reasons'].append(err)
