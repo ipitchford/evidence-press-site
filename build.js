@@ -366,8 +366,8 @@ function materializeResearchDefinitions(meta, body) {
 
 /* Link rot. A release record keeps the address it cited at publication. When that
    address is retired, data/LINK_SUCCESSORS.json records the address to link in its
-   place, and the problem link and reference links use it. Every entry must still be
-   cited by some record, so the list cannot go stale. */
+   place, and the problem link, the reference links and links in the page text use it.
+   Every entry must still be cited by some record, so the list cannot go stale. */
 const LINK_SUCCESSORS = new Map(JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'LINK_SUCCESSORS.json'), 'utf8'))
   .successors.map(entry => [entry.retired, entry]));
 const citedSuccessors = new Set();
@@ -385,6 +385,17 @@ function withLinkSuccessors(meta) {
   });
 }
 
+function bodyWithLinkSuccessors(source) {
+  let text = source;
+  for (const [retired, entry] of LINK_SUCCESSORS) {
+    const target = `](${retired})`;
+    if (!text.includes(target)) continue;
+    citedSuccessors.add(retired);
+    text = text.split(target).join(`](${entry.current})`);
+  }
+  return text;
+}
+
 const papersDir = path.join(ROOT, 'papers');
 const papers = fs.readdirSync(papersDir)
   .filter(d => !d.startsWith('_') && fs.existsSync(path.join(papersDir, d, 'meta.json')))
@@ -392,7 +403,7 @@ const papers = fs.readdirSync(papersDir)
     const meta = JSON.parse(fs.readFileSync(path.join(papersDir, d, 'meta.json'), 'utf8'));
     releaseLicense.scope(meta);
     withLinkSuccessors(meta);
-    const bodySource = fs.readFileSync(path.join(papersDir, d, 'body.md'), 'utf8');
+    const bodySource = bodyWithLinkSuccessors(fs.readFileSync(path.join(papersDir, d, 'body.md'), 'utf8'));
     if (!meta.slug) meta.slug = d;
     const body = materializeResearchDefinitions(meta, bodySource);
     const audioFile = path.join(ROOT, 'assets', 'audio', meta.slug + '.mp3');
@@ -3866,7 +3877,8 @@ https://evidence-press.pages.dev/*
 
 /assets/interpsych/*
   X-Robots-Tag: noindex, nofollow, noarchive
-  Cache-Control: public, max-age=604800, no-transform
+  ! Cache-Control
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
 
 /releases/*/paper.json
   Access-Control-Allow-Origin: *

@@ -39,3 +39,5 @@ preceded by the lecture, course and provider. A course's description gives its p
 entries. Where a lecture or course shares its name with another page, the document title gains the course, position
 or term; headings on the page keep the original name. The rebuilt atlas passed `verify.py`, and a comparison with the
 previous edition found every page body and every other file unchanged.
+
+Since 12 December 2026 `seo.py` also names the atlas's share card, `assets/share-card.png` in the authoring project, as the Open Graph and Twitter image of every page, and asks for the large summary card. `tools/atlas-share-cards.py` in the host repository draws the card.

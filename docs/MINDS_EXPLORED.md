@@ -83,3 +83,5 @@ course pages. The "Page not found" page is marked `noindex` and left out of the 
 now reports a `noindex` page found in the sitemap. The application tests number 60. A clean `npm ci` build of the updated
 `tools/minds-explored-source.zip` reproduced the imported atlas apart from its build timestamp; apart from the dated
 line on the About page, page bodies are unchanged.
+
+A second change on the same day added the atlas's share card, `public/assets/share-card.png` in the authoring copy: `layout()` names it as the Open Graph and Twitter image of every page and asks for the large summary card. `tools/atlas-share-cards.py` in the host repository draws the card.
