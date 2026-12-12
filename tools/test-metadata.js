@@ -108,13 +108,19 @@ check('Atlas uses a content-addressed page stylesheet filename',
     const releasePages = fs.readdirSync(path.join(DIST, 'releases'), { withFileTypes: true }).filter(entry => entry.isDirectory())
       .map(entry => fs.readFileSync(path.join(DIST, 'releases', entry.name, 'index.html'), 'utf8')).join('\n');
     const attr = value => value.replace(/&/g, '&amp;');
-    check('retired reference addresses link their recorded successors', successors.length >= 16 &&
+    check('retired reference addresses link their recorded successors', successors.length >= 17 &&
       successors.every(entry => /^https:\/\//.test(entry.current) && /^\d{4}-\d\d-\d\d$/.test(entry.checked) &&
         !releasePages.includes(`href="${attr(entry.retired)}"`) && releasePages.includes(`href="${attr(entry.current)}"`)));
   }
   check('the Bing ownership file names the configured code',
     /^<\?xml version="1\.0"\?>\n<users>\n\t<user>[0-9A-F]{32}<\/user>\n<\/users>\n$/.test(fs.readFileSync(path.join(DIST, 'BingSiteAuth.xml'), 'utf8')));
   check('every response asks browsers to keep to HTTPS', headerRules.get('/*').includes('Strict-Transport-Security: max-age=31536000'));
+  /* The InterPsych package is updated in place under fixed names. Its rule must detach the week-long
+     Cache-Control of /assets/* (a narrower rule otherwise adds to the broader one) and must follow it. */
+  check('InterPsych package files are revalidated on every request',
+    JSON.stringify(headerRules.get('/assets/interpsych/*')) === JSON.stringify(['X-Robots-Tag: noindex, nofollow, noarchive',
+      '! Cache-Control', 'Cache-Control: public, max-age=0, must-revalidate, no-transform']) &&
+    [...headerRules.keys()].indexOf('/assets/*') >= 0 && [...headerRules.keys()].indexOf('/assets/*') < [...headerRules.keys()].indexOf('/assets/interpsych/*'));
   /* Sitemap dates: the home page and every learning-atlas page carry a real calendar date. */
   const sitemapEntries = [...sitemapXml.matchAll(/<url><loc>([^<]+)<\/loc>(?:<lastmod>([^<]+)<\/lastmod>)?<\/url>/g)].map(m => ({ loc: m[1], lastmod: m[2] }));
   const atlasEntries = sitemapEntries.filter(e => /^https:\/\/evidencepress\.org\/(?:minds|science)-explored\//.test(e.loc));
@@ -136,6 +142,20 @@ check('Atlas uses a content-addressed page stylesheet filename',
     (h => JSON.stringify(ogImages(h)) === JSON.stringify([siteCard]) && h.includes('<meta name="twitter:card" content="summary_large_image">') &&
       h.includes(`<meta name="twitter:image" content="${siteCard}">`) && !h.includes('content="summary">'))(fs.readFileSync(path.join(DIST, 'about', 'index.html'), 'utf8')));
   check('a release page keeps its own share image', ogImages(aRelease).length === 1 && ogImages(aRelease)[0] !== siteCard);
+  /* Each learning atlas has its own share card, named on every one of its pages. */
+  for (const atlas of ['science-explored', 'minds-explored']) {
+    const card = `https://evidencepress.org/${atlas}/assets/share-card.png`;
+    const cardBytes = fs.readFileSync(path.join(DIST, atlas, 'assets', 'share-card.png'));
+    const lecture = fs.readdirSync(path.join(DIST, atlas, 'resources'), { withFileTypes: true }).filter(d => d.isDirectory()).map(d => d.name).sort()[0];
+    const pages = [path.join(DIST, atlas, 'index.html'), path.join(DIST, atlas, 'resources', lecture, 'index.html'), path.join(DIST, atlas, 'about', 'index.html')]
+      .map(file => fs.readFileSync(file, 'utf8'));
+    check(`${atlas}: the share card is a 1200 by 630 PNG`, cardBytes.toString('latin1', 1, 4) === 'PNG' && cardBytes.readUInt32BE(16) === 1200 && cardBytes.readUInt32BE(20) === 630);
+    check(`${atlas}: pages show the atlas share card as a large summary card`, pages.every(h =>
+      JSON.stringify([...h.matchAll(/<meta property="og:image" content="([^"]+)"\s*\/?>/g)].map(m => m[1])) === JSON.stringify([card]) &&
+      JSON.stringify([...h.matchAll(/<meta name="twitter:image" content="([^"]+)"\s*\/?>/g)].map(m => m[1])) === JSON.stringify([card]) &&
+      /<meta name="twitter:card" content="summary_large_image"\s*\/?>/.test(h) && !/content="summary"/.test(h) &&
+      /<meta property="og:image:alt" content="[^"]{20,}"\s*\/?>/.test(h)));
+  }
 }
 const homeCssAsset = homeHtml.match(/href="\/assets\/(home-[a-f0-9]{10}\.css)"/)?.[1];
 check('homepage stylesheet is fingerprinted and available', homeCssAsset && fs.existsSync(path.join(DIST, 'assets', homeCssAsset)));
