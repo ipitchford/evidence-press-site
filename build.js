@@ -28,6 +28,7 @@ const { loadArticles, articleAttribution } = require('./tools/articles');
 const { withBriefingAudio } = require('./tools/audio-media');
 const { checkManuscriptPdf } = require('./tools/manuscript-pdf-gate');
 const sitePdfCopies = require('./tools/site-pdf-copies');
+const indexingPenName = require('./tools/indexing-pen-name');
 const SITE_NAV = require('./tools/site-nav');
 const ATLAS_ROUTE_LIBRARY = require('./data/ATLAS_RESEARCH_ROUTES.json');
 require('./assets/js/atlas-route-core').validateLibrary(ATLAS_ROUTE_LIBRARY);
@@ -775,6 +776,21 @@ validatePapers(papers);
     process.exit(1);
   }
 }
+/* Indexing pen name (data/INDEXING_PEN_NAME.json). Google Scholar includes a
+   page only when an author tag gives a name it can read, and "Anonymous" is
+   not read as one. A release recorded as Anonymous therefore names the pen
+   name in citation_author, unless the register holds it back. The record, the
+   JSON-LD, the BibTeX and every visible line keep the authors as published. */
+const INDEXING_PEN_NAME = indexingPenName.load();
+{
+  const penNameErrors = indexingPenName.check(papers, INDEXING_PEN_NAME);
+  if (penNameErrors.length) {
+    console.error(`Indexing pen name gate refused the build:\n  - ${penNameErrors.join('\n  - ')}`);
+    process.exit(1);
+  }
+}
+const indexingAuthors = p => indexingPenName.authorsFor(p, INDEXING_PEN_NAME);
+
 /* Same-site manuscript copies (data/SITE_PDF_COPIES.json). A registered release
    also serves its archived manuscript from its own directory and names that
    copy in citation_pdf_url, which scholarly indexers require to sit beside the
@@ -1125,7 +1141,7 @@ function sameAssetPath(left, right) {
 function citationMeta(p) {
   const lines = [
     ['citation_title', p.title],
-    ...p.authors.map(a => ['citation_author', a]),
+    ...indexingAuthors(p).map(a => ['citation_author', a]),
     ['citation_publication_date', p.datePublished.replace(/-/g, '/')],
     ['citation_online_date', p.datePublished.replace(/-/g, '/')],
     ['citation_doi', p.doi],

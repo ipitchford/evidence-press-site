@@ -81,6 +81,17 @@ Google Scholar's inclusion guidelines ask that `citation_pdf_url` name a file in
 - **Preservation.** `tools/check-publication-integrity.js` refuses a deploy that drops a copy the live page names.
 - **Status.** Ten releases carry a copy, to test whether the same-directory address changes coverage. No effect is claimed. Whether and when Google Scholar lists a page remains its decision.
 
+### Author name in indexing metadata (12 December 2026)
+
+Google Scholar's guidelines ask for "the full name of at least the first author" and treat a page without one as having no meta tags at all. On 12 December 2026 Scholar listed 7 of 386 releases. They were exactly the releases whose `citation_author` held a string Scholar reads as a name and which also had a `citation_pdf_url`: it showed `OpenAI Codex` as "OAI Codex", `Claude Opus 4.8 / 5` as "C Opus" and `Anthropic Fable 5` as "A Fable", kept the readable tag of a pair and dropped the other. No release tagged `Anonymous` was listed (375 releases), nor any tagged `Anonymous author(s)`, `Anonymous agentic research candidate` or `Release contributors`. Eight exact-title searches the same day agreed. This is a pattern across pages; no page had its tag changed and was then read again.
+
+A release whose recorded authors are exactly `["Anonymous"]` therefore names the pen name of `data/INDEXING_PEN_NAME.json` (Aphonic Drift) in `citation_author`. Nothing else changes: `meta.json`, `paper.json`, the JSON-LD, `cite.bib`, the manuscript and the archive keep the authors as published, and a release with any other author string keeps its own tags. The About page states the pen name.
+
+- **Rule and gate.** `tools/indexing-pen-name.js` holds the rule; `build.js` refuses a build whose register is malformed or holds back a release that is not recorded as Anonymous. `tools/test-metadata.js` reads the author tags of every built release page, checks that the pen name appears nowhere else on a page, and replays the gate with hostile controls.
+- **Held back.** The ten releases of the manuscript pilot above and eight untouched releases of the same age keep the tag `Anonymous` until the pilot is read in January 2027, so that the two effects can be told apart. Removing a slug from `heldBack.slugs` gives that release the pen name.
+- **Other readers of the tag.** Reference managers that read Highwire tags record the pen name as the author; the BibTeX file and the DOI record give Anonymous.
+- **Status.** No effect is claimed. Whether and when Google Scholar lists a page remains its decision.
+
 ## Search and sharing surface (12 December 2026)
 
 These parts of the build serve general search engines and link previews. None of them changes a release's content or assurance status.

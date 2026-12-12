@@ -1257,6 +1257,52 @@ check('company starter owns the staged-learning cover',
       .some(e => e.includes(`releases/${first.slug}/`)));
 }
 
+{
+  /* Indexing pen name: the register, and the author tags of every built
+     release page, with hostile controls. */
+  const penName = require('./indexing-pen-name');
+  const register = penName.load();
+  const built = papersDoc.papers;
+  const page = slug => fs.readFileSync(path.join(DIST, 'releases', slug, 'index.html'), 'utf8');
+  const registerErrors = penName.check(built, register);
+  check('the indexing pen name register is well formed and holds back only releases recorded as Anonymous',
+    registerErrors.length === 0, registerErrors.join('; '));
+  const builtErrors = penName.checkBuilt(built, register, page);
+  check('every release page gives indexes the author names the rule sets, and the pen name appears nowhere else on it',
+    builtErrors.length === 0, builtErrors.slice(0, 5).join('; '));
+  const unnamed = built.filter(penName.isUnnamed);
+  const named = unnamed.filter(p => penName.applies(p, register));
+  const held = unnamed.filter(p => !penName.applies(p, register));
+  check('a release recorded as Anonymous names the pen name once in citation_author',
+    named.length > 0 && named.length === unnamed.length - register.heldBack.slugs.length &&
+    named.every(p => page(p.slug).split(`<meta name="citation_author" content="${register.penName}">`).length === 2));
+  check('held-back releases keep the tag Anonymous',
+    held.length === register.heldBack.slugs.length &&
+    held.every(p => page(p.slug).includes('<meta name="citation_author" content="Anonymous">')));
+  check('the record and the BibTeX of a pen-named release still give the authors as published',
+    named.every(p => {
+      const dir = path.join(DIST, 'releases', p.slug);
+      const record = JSON.parse(fs.readFileSync(path.join(dir, 'paper.json'), 'utf8'));
+      const bib = fs.readFileSync(path.join(dir, 'cite.bib'), 'utf8');
+      return JSON.stringify(record.authors) === '["Anonymous"]' && /author\s*=\s*\{Anonymous\}/.test(bib) &&
+        !bib.includes(register.penName) && !JSON.stringify(record).includes(register.penName);
+    }));
+  check('the About page states the pen name',
+    fs.readFileSync(path.join(DIST, 'about', 'index.html'), 'utf8').includes(register.penName));
+  const refuses = (label, hostile, needle) => check(label,
+    penName.check(built, hostile).some(error => error.includes(needle)));
+  refuses('pen name gate rejects a single word', { ...register, penName: 'Drift' }, 'two or more capitalised words');
+  refuses('pen name gate rejects a name built on Anonymous', { ...register, penName: 'Anonymous Author' }, 'must not contain');
+  refuses('pen name gate rejects a held-back slug that is not a release',
+    { ...register, heldBack: { ...register.heldBack, slugs: ['no-such-release'] } }, 'not a release');
+  const namedAuthor = built.find(p => !penName.isUnnamed(p));
+  refuses('pen name gate rejects holding back a release with a recorded author name',
+    { ...register, heldBack: { ...register.heldBack, slugs: [namedAuthor.slug] } }, 'whose authors are not');
+  check('built-site check rejects a page whose author tag disagrees with the rule',
+    penName.checkBuilt(built, { ...register, heldBack: { ...register.heldBack, slugs: [] } }, page)
+      .some(error => error.includes(`releases/${held[0].slug}/`)));
+}
+
 console.log(failures === 0
   ? '\nALL METADATA TESTS PASSED'
   : `\n${failures} METADATA TEST(S) FAILED`);
