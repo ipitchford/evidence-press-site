@@ -210,6 +210,24 @@ const SPECS = {
     sub: 'Shifting every variable of a graph together gives collision equations; they match the obvious ones, with good algebra, exactly for weakly chordal graphs.',
     tag: 'UNREFEREED CANDIDATE', hero: require('./collision-ideals-art').thumbnailHero()
   },
+  'weighted-conformal-shared-calibration': {
+    palette: 'auto', kicker: ['RESEARCH RELEASE · 11 DECEMBER 2026', 'STATISTICS · CONFORMAL TESTING'],
+    head: ['How far above 5% can', '<em>a shared sample push?</em>'], headSize: 48,
+    sub: 'When weighted conformal p-values share one calibration sample, the worst first-order excess of Simes and Benjamini–Hochberg is explicit, and a finite bound gives a nominal level that keeps the target, averaged over calibration samples.',
+    tag: 'UNREFEREED CANDIDATE', hero: require('./weighted-conformal-art').thumbnailHero()
+  },
+  'predicting-discoveries-overlapping-observations': {
+    palette: 'auto', kicker: ['RESEARCH RELEASE · 11 DECEMBER 2026', 'PROBABILITY · UNSEEN SPECIES'],
+    head: ['How well can anyone forecast', '<em>the next survey?</em>'], headSize: 42,
+    sub: 'When each observation records a set of labels, the sharp worst-case error of forecasting new labels up to doubling is known to first order; a forecast that is best in the worst case need not be best on typical data.',
+    tag: 'UNREFEREED CANDIDATE', hero: require('./overlapping-discoveries-art').thumbnailHero()
+  },
+  'when-one-queue-always-goes-first': {
+    palette: 'auto', kicker: ['RESEARCH RELEASE · 11 DECEMBER 2026', 'QUEUEING · SCHEDULING'],
+    head: ['When can one queue', '<em>always go first?</em>'], headSize: 50,
+    sub: 'One server clearing a backlog of jobs that abandon, with no arrivals and exponential times: with equal rewards, the faster kind should always go first exactly when its service rate times its abandonment rate is at least the other kind’s.',
+    tag: 'UNREFEREED CANDIDATE', hero: require('./one-queue-first-art').thumbnailHero()
+  },
   'when-discoveries-come-in-groups': {
     palette: 'auto', kicker: ['RESEARCH RELEASE · 11 DECEMBER 2026', 'PROBABILITY · UNSEEN SPECIES'],
     head: ['How many new kinds', '<em>will the next survey find?</em>'], headSize: 44,

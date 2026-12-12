@@ -1,0 +1,223 @@
+{
+  "slug": "when-one-queue-always-goes-first",
+  "title": "When can one queue always go first?",
+  "subtitle": "Exact priority thresholds for jobs that abandon",
+  "shortTitle": "When should one queue always go first?",
+  "oneLine": "For one server clearing a backlog of jobs that abandon, with no arrivals and exponential times, the faster of two equally valuable kinds should always go first exactly when its service rate times its abandonment rate is at least the other kind's; for unequal rewards the two published checks are necessary, sufficient in the conjectured cases, and the exact break-even reward ratio is computed by a terminating algorithm",
+  "abstract": "A single server must clear a finite backlog of jobs from two or more classes, with no new arrivals. Each job earns a fixed reward when its service starts, waiting jobs abandon, and all service and patience times are independent exponentials. When is it optimal, from every possible backlog, to give one class strict priority? For two classes with equal rewards, Argon, Ziya and Righter (2008) conjectured that the faster class should go first whenever the product of its service and abandonment rates is the larger, and had already proved the aligned case. This release proves the conjecture together with its converse: if class 1 has the faster service rate m > n, putting it first is optimal at every backlog exactly when ma >= nb, where a and b are the abandonment rates. For general rewards it proves both parts of Conjecture 1 of Chen, Gayon and Lemaire (2023). Their two conditions, one comparing reward per unit of service time and one comparing the two orders with a single job of each class, are necessary, and they are also sufficient when the service rates, the abandonment rates or the rewards are equal. In general the exact break-even reward ratio is larger. At equal reward rates it requires one further condition, a weak submajorisation of mean durations. Otherwise the break-even ratio is attained at a finite backlog and computed exactly by a terminating algorithm, although no fixed finite list of backlogs decides every case. A Coq proof checks the equal-reward equivalence and specified two-class sufficient conditions from the optimality equations. For unequal reward rates the optimal adaptive policy departs from priority by reward rate only on a finite computable set of backlogs, which can be very large. For any number of classes the release characterises the orders that are optimal for every decreasing profile of reward rates, gives a sharp half-rate condition for common patience, certifies the worst-case losses of fixed orders, and gives a decision procedure for distinct reward rates, extended to ties among the lowest rates, whose bounds are far too large to run. Published examples and rate estimates for 17 customer groups of a US bank call centre serve as an illustration only. The model has one server, no arrivals and exponential times. AI-assisted, unrefereed candidate; no external peer review or independent reproduction is claimed.",
+  "datePublished": "2026-12-11",
+  "version": "0.1.0-candidate",
+  "authors": [
+    "Anonymous"
+  ],
+  "status": "unrefereed-candidate",
+  "math": true,
+  "keywords": [
+    "stochastic scheduling",
+    "abandonment",
+    "impatient jobs",
+    "clearing system",
+    "strict priority",
+    "Markov decision process",
+    "weak submajorisation",
+    "worst-case loss",
+    "Coq"
+  ],
+  "repoUrl": "https://github.com/ipitchford/when-one-queue-always-goes-first",
+  "releaseUrl": "https://github.com/ipitchford/when-one-queue-always-goes-first/releases/tag/v0.1.0-candidate",
+  "pdfUrl": "https://github.com/ipitchford/when-one-queue-always-goes-first/releases/download/v0.1.0-candidate/when-one-queue-always-goes-first-0.1.0-candidate.pdf",
+  "doi": "10.5281/zenodo.25107988",
+  "conceptDoi": "10.5281/zenodo.25107987",
+  "zenodoUrl": "https://zenodo.org/records/25107988",
+  "citeText": "Anonymous (2026). When can one queue always go first? Exact priority thresholds for jobs that abandon. Version 0.1.0-candidate. Evidence Press. https://doi.org/10.5281/zenodo.25107988",
+  "evidence": "A 34-page paper with a plain-English summary, a claims table, a notation table, two figures and complete written proofs. A Coq 8.20.1 development checks the equal-reward equivalence, both necessary inequalities and specified two-class sufficient conditions from the first-event optimality equations. The computations use exact rational arithmetic or outward-rounded integer bounds, apart from two size examples computed in double precision; two separate dynamic programmes agree on every decision checked, and seven separately written programs recompute the main numbers from the model statement alone. The release replay (CPython 3.12.11, and CPython 3.11.14 with SymPy for the identity check; one thread for numerical libraries) ran verify.py, the Coq kernel check and the seven checks from a fresh copy; deliberately altered copies of a recorded output and of a Coq statement were rejected. GitHub CI on Linux reruns verify.py and the checks.",
+  "statusDetail": "Unrefereed AI-assisted research in stochastic scheduling, with written proofs, a partial machine-checked proof and exact computations. Internal checking was AI-assisted: the proofs were read line by line by an AI reviewer and audited adversarially by a second AI model, one audit per headline claim and a second round for the revised proofs, with every objection and its disposition in REVIEW.md. These are AI-assisted internal checks, not peer review; only the two-class statements listed in the paper are machine-checked; the model has one server, no arrivals and exponential times.",
+  "pageStructureVersion": "2.0",
+  "pageStructureVariant": "canonical-theorem",
+  "pageStructureWaivers": [],
+  "recordMaturity": "current",
+  "grandfatheredAtSchemaVersion": null,
+  "metadataProvenance": "Prepared from the final manuscript (34 pages, with the release DOI), its programs and recorded outputs, the claim-to-output binding and the frozen release archive. The versioned GitHub and Zenodo research archives were checked against the frozen release assets on 11 December 2026.",
+  "keyResults": [
+    "Corollary 7 (proof; Coq for the equal-reward equivalence): with equal rewards, priority to class 1 at every backlog is optimal exactly when m >= n and ma >= nb (service rates m, n and abandonment rates a, b of classes 1 and 2). This proves the conjecture of Argon, Ziya and Righter (2008) with its converse; they had already proved the aligned case.",
+    "Theorem 1(1) (proof; Coq for both necessary inequalities and specified sufficient conditions): the two comparisons of Chen, Gayon and Lemaire (2023) are necessary (rewards w, v); together they suffice if m = n, a = b or w = v, and also if m >= n and w >= v, or if m >= n, m >= a and n >= b.",
+    "Theorem 1(2) (proof): at equal reward rates the critical reward ratio equals the floor n/m exactly when 1/a + 1/n <= 1/b + 1/m and min(a, n) >= min(b, m), a weak submajorisation of mean durations (Figure 1).",
+    "Theorem 1(3) and Proposition 10 (proof): otherwise the critical ratio exceeds n/m, is attained at a finite backlog and is computed by a terminating exact calculation (rational rates give a rational threshold); no fixed finite set of backlogs decides every case.",
+    "Theorems 11 to 16 and Proposition 17 (proof): a sharp half-rate condition for common patience; orders optimal for every decreasing reward-rate profile, found by sorting; worst-case losses of fixed orders computed exactly when the favoured class has the higher reward rate (the relative loss also at equal reward rates); a finite exception table for the adaptive optimum when reward rates differ; a decision procedure for separated reward rates, extended to ties among the lowest rates, with bounds far too large to run.",
+    "Section 11 (computation; illustration): exact thresholds 1.23184398, 0.90781913 and 0.89066529 for the three published counterexamples of Chen et al.; in the bank illustration, from summary rates transcribed from Ata and Kaşıkaralar (2026) and fed into the model with one server, no arrivals and exponential times, 92 of 136 pairs admit an order at equal rewards and 44 admit neither. No operational or causal claim.",
+    "Not established: arrivals, several servers or non-exponential times; a finite test for many classes with ties in general; a simple sufficient condition for three or more classes; whether the single-interval structure of the computed bank maps holds in general; any a priori size bound on certificates and exception tables."
+  ],
+  "provenance": {
+    "aiGenerated": true,
+    "aiAssisted": true,
+    "generatedBy": [
+      "AI-assisted research, proofs, computation and drafting (statement of status in the manuscript)",
+      "AI-assisted internal checking: line-by-line proof reading and adversarial audits by a second AI model, dispositioned in REVIEW.md",
+      "AI publication agent: packaging, release replay and release"
+    ],
+    "humanRole": "Publication authority only; no human research contribution inferred.",
+    "reviewStatus": "Internal AI-assisted review, not external peer review."
+  },
+  "assurance": {
+    "availability": {
+      "state": "passed",
+      "note": "The versioned research package and paper are publicly archived on GitHub and Zenodo. Provider asset parity was checked against frozen local files; availability does not establish correctness or peer review."
+    },
+    "internalReplay": {
+      "state": "passed",
+      "note": "Before release, verify.py, the Coq kernel check and the seven checks were run from a fresh copy (CPython 3.12.11, and CPython 3.11.14 with SymPy for t7; one thread for numerical libraries; Coq 8.20.1): every expected line was printed, the Coq transcript matched the recorded one, and the checks matched their recorded outputs (t5 apart from its optional transcription step, which is skipped without the source text); an altered recorded output and an altered Coq statement were rejected. GitHub CI on Linux reruns verify.py and the checks."
+    },
+    "independentRerun": {
+      "state": "not-assessed",
+      "note": "No unaffiliated rerun has been established."
+    },
+    "independentReimplementation": {
+      "state": "not-assessed",
+      "note": "No unaffiliated reimplementation has been established; the separately written check programs were written within the project, not by an unaffiliated party."
+    },
+    "formalVerification": {
+      "state": "partial",
+      "note": "Coq 8.20.1 checks the equal-reward equivalence, both necessary inequalities and specified two-class sufficient conditions from the first-event optimality equations. The link from the stochastic model to those equations, the many-class results, the certificates and the numerical examples are not formalised."
+    },
+    "specialistReview": {
+      "state": "not-assessed",
+      "note": "AI-assisted internal review and AI-assisted audits are not external specialist review."
+    },
+    "editorialPeerReview": {
+      "state": "not-assessed",
+      "note": "No external editorial peer review."
+    },
+    "dataEnvironmentReproducibility": {
+      "state": "passed",
+      "note": "Python 3.9 or later, standard library only, for the numerical replay; SymPy for one identity check; Coq 8.20.1 for the formal check. Bank inputs are transcribed published summary rates (SEE Laboratory data credited, not redistributed). Local replay used CPython 3.12.11 on macOS (CPython 3.11.14 for the SymPy check); CI runs on Linux with CPython 3.12. Not a locked container."
+    }
+  },
+  "relatedWorks": [
+    {
+      "citation": "Argon, N. T., Ziya, S., & Righter, R. (2008). Scheduling impatient jobs in a clearing system with insights on patient triage in mass casualty incidents. Probability in the Engineering and Informational Sciences, 22(3), 301–332.",
+      "url": "https://doi.org/10.1017/S0269964808000272"
+    },
+    {
+      "citation": "Ata, B., & Kaşıkaralar, E. (2026). Dynamic scheduling of a multiclass queue in the Halfin–Whitt regime: A computational approach for high-dimensional problems. Management Science, 72(7), 6309–6333. Version 2 of the preprint (2025) is hosted by the authors.",
+      "url": "https://doi.org/10.1287/mnsc.2023.03921"
+    },
+    {
+      "citation": "Atar, R., Giat, C., & Shimkin, N. (2010). The cμ/θ rule for many-server queues with abandonment. Operations Research, 58(5), 1427–1439.",
+      "url": "https://doi.org/10.1287/opre.1100.0826"
+    },
+    {
+      "citation": "Bhulai, S., Blok, H., & Spieksma, F. M. (2022, online 2019). K competing queues with customer abandonment: Optimality of a generalised cμ-rule by the Smoothed Rate Truncation method. Annals of Operations Research, 317, 387–416.",
+      "url": "https://doi.org/10.1007/s10479-019-03131-3"
+    },
+    {
+      "citation": "Chen, G., Gayon, J.-P., & Lemaire, P. (2023). Technical note—Stochastic scheduling with abandonment: Necessary and sufficient conditions for the optimality of a strict priority policy. Operations Research, 71(5), 1789–1793.",
+      "url": "https://doi.org/10.1287/opre.2022.2285"
+    },
+    {
+      "citation": "Down, D. G., Koole, G., & Lewis, M. E. (2011). Dynamic control of a single-server system with abandonments. Queueing Systems, 67, 63–90.",
+      "url": "https://doi.org/10.1007/s11134-010-9201-2"
+    },
+    {
+      "citation": "Gayon, J.-P., Chen, G., & Lemaire, P. (2021). Stochastic scheduling with abandonment: Necessary and sufficient conditions for the optimality of a strict priority policy [Conference abstract]. ROADEF 2021.",
+      "url": "https://roadef2021.sciencesconf.org/350950/Conf_ROADEF_2021_Ordo_stochastique_New_version_.pdf"
+    },
+    {
+      "citation": "Glazebrook, K. D., Ansell, P. S., Dunn, R. T., & Lumley, R. R. (2004). On the optimal allocation of service to impatient tasks. Journal of Applied Probability, 41(1), 51–72.",
+      "url": "https://doi.org/10.1239/jap/1077134667"
+    },
+    {
+      "citation": "Jacobson, E. U., Argon, N. T., & Ziya, S. (2012). Priority assignment in emergency response. Operations Research, 60(4), 813–832.",
+      "url": "https://doi.org/10.1287/opre.1120.1075"
+    },
+    {
+      "citation": "Li, D., & Glazebrook, K. D. (2010). An approximate dynamic programing approach to the development of heuristics for the scheduling of impatient jobs in a clearing system. Naval Research Logistics, 57(3), 225–236.",
+      "url": "https://doi.org/10.1002/nav.20395"
+    },
+    {
+      "citation": "Ross, S. M. (2015). A sequential scheduling problem with impatient jobs. Naval Research Logistics, 62(8), 659–663.",
+      "url": "https://doi.org/10.1002/nav.21670"
+    },
+    {
+      "citation": "Salch, A., Gayon, J.-P., & Lemaire, P. (2013). Optimal static priority rules for stochastic scheduling with impatience. Operations Research Letters, 41(1), 81–85.",
+      "url": "https://doi.org/10.1016/j.orl.2012.11.008"
+    },
+    {
+      "citation": "Service Engineering Enterprise (SEE) Laboratory, Technion – Israel Institute of Technology. US Bank call-centre database.",
+      "url": "https://see-center.iem.technion.ac.il/databases/USBank/"
+    },
+    {
+      "citation": "Xu, Y., Ghuge, R., & Perez-Salazar, S. (2026). Sequential selection with expirations (Version 2). arXiv.",
+      "url": "https://arxiv.org/abs/2406.15691v2"
+    },
+    {
+      "citation": "Yu, L., Iravani, S., & Perry, O. (2025). Asymptotically optimal clearing control of backlogs in multiclass processing systems. Operations Research, 73(4), 2061–2078.",
+      "url": "https://doi.org/10.1287/opre.2022.0570"
+    }
+  ],
+  "operatingModel": {
+    "version": "1.0",
+    "workId": "ep-work:when-one-queue-always-goes-first",
+    "attemptIds": [
+      "ep-attempt:when-one-queue-always-goes-first-publication"
+    ],
+    "aims": [
+      "science"
+    ],
+    "artifactRoles": [
+      "research-output",
+      "communication"
+    ],
+    "lineageId": null,
+    "accelerationPrimitives": [
+      "adversarial-controls",
+      "assurance-vector",
+      "agent-readable-research-object"
+    ],
+    "decisionObject": {
+      "type": "other",
+      "description": "Decide when strict priority to one kind of job is optimal at every backlog for a single server clearing jobs that abandon, settling the conjectures of Argon, Ziya and Righter (2008) and Chen, Gayon and Lemaire (2023).",
+      "scope": "Exact optimality at every finite backlog for one server, no arrivals, no pre-emption, independent exponential times and rewards at the start of service; several classes; worst-case losses; adaptive exception tables. Arrivals, several servers and non-exponential times are outside the scope."
+    },
+    "bottleneckTargeted": [
+      "assurance",
+      "publication"
+    ],
+    "semanticBridge": {
+      "state": "explicit",
+      "description": "The paper opens with a plain-English summary, the history of both conjectures, a translation table between the three notations, a claims table and a notation table; Section 13 states the limits; AI_INDEX.md maps each claim to its proof or check.",
+      "remainingRisks": [
+        "The model has one server, no arrivals and exponential times.",
+        "Finite certificates and exception tables have no a priori size bound.",
+        "Proofs beyond the Coq-checked two-class statements have been checked by AI-assisted reading only."
+      ]
+    },
+    "humanJudgmentGates": [
+      "Publication is authorised; scientific endorsement is not inferred.",
+      "External specialist review and independent reproduction remain open."
+    ],
+    "parentLinks": [],
+    "assuranceTarget": {
+      "dimensions": [
+        "specialistReview",
+        "formalVerification"
+      ],
+      "nextAction": "Have a specialist in stochastic scheduling check the interchange argument (Lemma 5, Theorems 6 and 8) and the exterior bounds of Section 5, and extend the Coq development to Lemma 2 and the many-class results.",
+      "claimCeiling": "Written proofs, a partial machine-checked proof and replayed exact computations; internal verification is not external assurance."
+    },
+    "impactClaims": [
+      {
+        "id": "when-one-queue-always-goes-first-no-impact",
+        "aim": "science",
+        "outcome": "An openly inspectable answer to two published conjectures on priority scheduling with abandonment, with exact thresholds and their limits.",
+        "setting": "AI-assisted research in stochastic scheduling",
+        "status": "NO_IMPACT_EVIDENCE",
+        "designClass": "none",
+        "comparator": "None registered.",
+        "estimand": "No research-speed or downstream effect is estimated.",
+        "evidenceRefs": [],
+        "registeredDesignRef": null,
+        "independentAssessment": null
+      }
+    ]
+  }
+}
