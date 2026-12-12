@@ -54,13 +54,13 @@ const PDF_SLIP_SENTENCE = 'The archived PDF retains the original wording; no new
 
 /* Outputs that the scoped generators write. Read from build.js: paperPage(p)
    writes releases/SLUG/*; releaseCataloguePage, atlasPage, applicationsPage, feeds,
-   sitemap (+robots, IndexNow key), llms and api write the rest. */
+   sitemap (+robots, IndexNow key, Bing ownership file), llms and api write the rest. */
 function dependencyPattern(slug) {
   return new RegExp('^(' + [
     `releases/${slug}/[^/]+`, 'releases/index\\.html', 'atlas/[^/]+', 'atlas/tools/[^/]+',
     'applications/index\\.(html|md)', 'assets/applications-banner\\.svg',
     'assets/atlas-research/[^/]+', 'feed\\.(xml|json)', 'articles/feed\\.(xml|json)',
-    'sitemap\\.xml', 'robots\\.txt', '[0-9a-f]{32}\\.txt', 'llms(-full)?\\.txt', 'api/.+'
+    'sitemap\\.xml', 'robots\\.txt', '[0-9a-f]{32}\\.txt', 'BingSiteAuth\\.xml', 'llms(-full)?\\.txt', 'api/.+'
   ].join('|') + ')$');
 }
 

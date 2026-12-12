@@ -79,7 +79,7 @@ t('build stamps are ignored, content is not', () => {
 });
 t('dependency set covers the release page and shared outputs only', () => {
   const d = pf.dependencyPattern('abc');
-  for (const f of ['releases/abc/index.html', 'releases/index.html', 'api/papers.json', 'sitemap.xml', 'feed.xml', 'llms-full.txt', 'atlas/index.html']) assert.ok(d.test(f), f);
+  for (const f of ['releases/abc/index.html', 'releases/index.html', 'api/papers.json', 'sitemap.xml', 'BingSiteAuth.xml', 'feed.xml', 'llms-full.txt', 'atlas/index.html']) assert.ok(d.test(f), f);
   for (const f of ['releases/abd/index.html', 'index.html', 'about/index.html', 'assets/style.css', '_headers', 'protocols/index.html']) assert.ok(!d.test(f), f);
 });
 t('live URL mapping follows Pages pretty URLs', () => {
