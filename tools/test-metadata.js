@@ -103,6 +103,8 @@ check('Atlas uses a content-addressed page stylesheet filename',
   check('the InterPsych page is offered to search engines consistently',
     sitemapXml.includes('<loc>https://evidencepress.org/interpsych/</loc>') && headerRules.has('/interpsych/*') &&
     !/noindex/.test(fs.readFileSync(path.join(DIST, 'interpsych', 'index.html'), 'utf8')));
+  check('the Bing ownership file names the configured code',
+    /^<\?xml version="1\.0"\?>\n<users>\n\t<user>[0-9A-F]{32}<\/user>\n<\/users>\n$/.test(fs.readFileSync(path.join(DIST, 'BingSiteAuth.xml'), 'utf8')));
   check('every response asks browsers to keep to HTTPS', headerRules.get('/*').includes('Strict-Transport-Security: max-age=31536000'));
   /* Sitemap dates: the home page and every learning-atlas page carry a real calendar date. */
   const sitemapEntries = [...sitemapXml.matchAll(/<url><loc>([^<]+)<\/loc>(?:<lastmod>([^<]+)<\/lastmod>)?<\/url>/g)].map(m => ({ loc: m[1], lastmod: m[2] }));

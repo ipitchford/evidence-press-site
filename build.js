@@ -2966,6 +2966,8 @@ Sitemap: ${BASE}/sitemap.xml
      content is the key itself; keeping it fixed (not generated) preserves the
      byte-identical-rebuild guarantee. */
   if (CONFIG.indexNowKey) write(`${CONFIG.indexNowKey}.txt`, CONFIG.indexNowKey);
+  // Bing Webmaster Tools reads this file to confirm who runs the site; removing it ends the verification.
+  if (CONFIG.bingSiteVerification) write('BingSiteAuth.xml', `<?xml version="1.0"?>\n<users>\n\t<user>${CONFIG.bingSiteVerification}</user>\n</users>\n`);
 }
 
 function llms() {
