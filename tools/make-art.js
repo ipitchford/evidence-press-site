@@ -2732,6 +2732,12 @@ palette['predicting-discoveries-overlapping-observations'] = overlappingDiscover
 const oneQueueFirstArt = require('./one-queue-first-art');
 art['when-one-queue-always-goes-first'] = oneQueueFirstArt.draw;
 palette['when-one-queue-always-goes-first'] = oneQueueFirstArt.colors;
+const deletionRunHistoryArt = require('./deletion-run-history-art');
+art['deletion-channel-run-history'] = deletionRunHistoryArt.draw;
+palette['deletion-channel-run-history'] = deletionRunHistoryArt.colors;
+const rayleighBenardWallArt = require('./rayleigh-benard-wall-art');
+art['rayleigh-benard-wall-response'] = rayleighBenardWallArt.draw;
+palette['rayleigh-benard-wall-response'] = rayleighBenardWallArt.colors;
 const dominationTransferArt = require('./domination-transfer-art');
 art['domination-versus-maximal-matching'] = dominationTransferArt.draw;
 palette['domination-versus-maximal-matching'] = dominationTransferArt.colors;
@@ -2902,6 +2908,8 @@ for (const [slug, fn] of Object.entries(art)) {
   if (slug === 'weighted-conformal-shared-calibration') svg = withDescription(svg, weightedConformalArt.description);
   if (slug === 'predicting-discoveries-overlapping-observations') svg = withDescription(svg, overlappingDiscoveriesArt.description);
   if (slug === 'when-one-queue-always-goes-first') svg = withDescription(svg, oneQueueFirstArt.description);
+  if (slug === 'deletion-channel-run-history') svg = withDescription(svg, deletionRunHistoryArt.description);
+  if (slug === 'rayleigh-benard-wall-response') svg = withDescription(svg, rayleighBenardWallArt.description);
   if (slug === 'counts-certify-spare-capacity') svg = withDescription(svg, spareCapacityCountsArt.description);
   if (slug === 'lorentzian-graviton-finite-energy-consistency') svg = withDescription(svg, lorentzianSumRuleArt.description);
   if (slug === 'flux-cubic-discriminant-de-sitter') svg = withDescription(svg, fluxCubicArt.description);
