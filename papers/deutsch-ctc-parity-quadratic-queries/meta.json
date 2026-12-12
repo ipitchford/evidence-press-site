@@ -1,0 +1,247 @@
+{
+  "slug": "deutsch-ctc-parity-quadratic-queries",
+  "title": "Parity through a Deutsch loop",
+  "subtitle": "How the size of a returning register trades against input queries",
+  "shortTitle": "How much of the input must each round of a time-travel loop read?",
+  "oneLine": "In Deutsch's purely theoretical model of a closed timelike curve, computing the parity of n bits needs about n/D input reads per pass with a D-state classical register but only about n/D² with a D-dimensional quantum register, with matching consequences for oracles, communication with private coins and coin-bias testing; counts are per pass and the noise tolerance is tiny",
+  "abstract": "Deutsch's model of a closed timelike curve is a theoretical consistency condition: a register must leave one pass of a computation in exactly the state in which it entered. No physical mechanism that enforces it is known. Within the model, with correctness required at every consistent state, this release asks how many input bits one pass must read as a function of the size of the returning register. For the parity of n bits, a register with D classical labels needs Θ(max{1, n/D}) queries per pass and a quantum register of dimension D needs Θ(max{1, n/D²}). The quantum construction uses two ladders of levels whose mean values coincide exactly at odd Hamming weight, so that the mean Hamiltonian has a loss-free (dark) vector only for odd inputs. Consequences: relative to an oracle, returning qubits need asymptotically about half the width of returning classical bits; matched per-pass bounds for inner product with private coins; and Θ(N²) classical states against quantum dimension Θ(√N) for deciding the parity of a coin bias on a grid of N + 1 values. The construction tolerates per-pass noise of order 2⁻³⁰N⁻³, and numerically fails at about 32 times that level for N ≤ 32. Counts are per pass, not total work. AI-assisted, unrefereed candidate; no external peer review, formalisation or independent reproduction is claimed.",
+  "datePublished": "2026-12-12",
+  "version": "0.1.0-candidate",
+  "authors": [
+    "Anonymous"
+  ],
+  "status": "unrefereed-candidate",
+  "math": true,
+  "keywords": [
+    "closed timelike curves",
+    "Deutsch consistency",
+    "query complexity",
+    "polynomial method",
+    "sign rank",
+    "quantum memory",
+    "dark states",
+    "finite automata",
+    "coin problem",
+    "oracle separation"
+  ],
+  "repoUrl": "https://github.com/ipitchford/deutsch-ctc-parity-quadratic-queries",
+  "releaseUrl": "https://github.com/ipitchford/deutsch-ctc-parity-quadratic-queries/releases/tag/v0.1.0-candidate",
+  "pdfUrl": "https://github.com/ipitchford/deutsch-ctc-parity-quadratic-queries/releases/download/v0.1.0-candidate/deutsch-ctc-parity-quadratic-queries-0.1.0-candidate.pdf",
+  "doi": "10.5281/zenodo.25136353",
+  "conceptDoi": "10.5281/zenodo.25136352",
+  "zenodoUrl": "https://zenodo.org/records/25136353",
+  "citeText": "Anonymous (2026). Parity through a Deutsch loop: how the size of a returning register trades against input queries. Version 0.1.0-candidate. Evidence Press. https://doi.org/10.5281/zenodo.25136353",
+  "evidence": "A 20-page paper with a plain-English opening, a claims table, a notation table, two figures, written proofs, a plain-English summary and a limitations section. Three programs check the construction for m ≤ 4: stationary equations at 75 digits and exactly for m ≤ 2, an independent full-channel solve with and without dephasing, and the reset channel at N = 8. The release replay (CPython 3.12.11, one thread) from a fresh copy reproduced the outputs of two programs and both data tables byte for byte; six floating-point lines of the third agreed to about 12 significant figures and are compared with declared tolerances (risk values to relative 1e-9; residuals at most 1e-12); on Linux the residual column of the full-channel solve differs in its last digits and is compared against a bound of 1e-12. Two altered copies of recorded outputs were rejected. GitHub CI on Linux reruns all three programs.",
+  "statusDetail": "Unrefereed AI-assisted research in quantum computational complexity, about Deutsch's model of closed timelike curves, a purely theoretical model with no known physical realisation. Internal checking was AI-assisted: a break attempt against the literature, a five-perspective review, adversarial proof audits by a second AI system in two rounds, and independent computation for small cases. These are AI-assisted checks, not human peer review; the proofs are not formalised. Counts are per pass, not total work; Theorem 2 depends on private coins.",
+  "pageStructureVersion": "2.0",
+  "pageStructureVariant": "canonical-theorem",
+  "pageStructureWaivers": [],
+  "recordMaturity": "current",
+  "grandfatheredAtSchemaVersion": null,
+  "metadataProvenance": "Prepared from the final manuscript (20 pages, with the release DOI), its programs and recorded outputs, the claim binding and the frozen release archive. The versioned GitHub and Zenodo research archives were checked against the frozen release assets on 12 December 2026.",
+  "keyResults": [
+    "Theorem 1 (proof): parity of n bits needs Θ(max{1, n/D}) queries per pass with D classical labels and Θ(max{1, n/D²}) with a D-dimensional quantum register, in Deutsch's model with correctness at every fixed state.",
+    "Equation (1) (proof): the decision of any loop is the sign of one polynomial of degree at most 2qs in the input bits (s = D or D²).",
+    "Lemma 1 and Proposition 1 (proof): the coincident-level loop is correct with probability at least 7/8 at every state with residual at most 2⁻²⁹N⁻³, and has a unique fixed state; checked numerically for m ≤ 4.",
+    "Corollary 1 (proof, relativised): relative to an oracle, w returning qubits decide a language that (2 − α)w returning bits or (1 − α)w returning qubits cannot.",
+    "Corollary 2 (proof): per-pass noise within diamond distance 2⁻²⁹N⁻³, or dephasing up to 2⁻³⁰N⁻³, is tolerated; numerically the 2/3 crossing is about 32 times the proved level for N ≤ 32.",
+    "Theorem 2 (proof): with private coins, inner product with one party holding the register costs Θ(n/s + log(2 + n/log(s+1))) per pass.",
+    "Theorem 3 (proof): deciding the parity of k for a coin of bias k/N needs Θ(N²) classical states and quantum dimension Θ(√N).",
+    "Not established: any physical realisation; total work; an asymptotic noise constant; unrelativised separations; shared-coin communication; constructions for functions other than parity."
+  ],
+  "provenance": {
+    "aiGenerated": true,
+    "aiAssisted": true,
+    "generatedBy": [
+      "AI-assisted research, proofs, computation and drafting",
+      "AI-assisted internal checking: a five-perspective review and adversarial proof audits by a second AI system in two rounds",
+      "Claude Code: publication packaging, release replay and release"
+    ],
+    "humanRole": "Publication authority only; no human research contribution inferred.",
+    "reviewStatus": "Internal AI-assisted review, not external peer review."
+  },
+  "assurance": {
+    "availability": {
+      "state": "passed",
+      "note": "The versioned research package and paper are publicly archived on GitHub and Zenodo. Provider asset parity was checked against frozen local files; availability does not establish correctness or peer review."
+    },
+    "internalReplay": {
+      "state": "passed",
+      "note": "Before release the three programs and the figure script were run from a fresh copy (CPython 3.12.11, one thread). Outputs matched byte for byte except six floating-point lines of channel_checks.py (relative difference at most 3.3e-11, compared at a declared relative 1e-9, with residuals at most 1e-12); on Linux CI the residual column of parity_loop.py also differs in its last digits and is compared against a bound of 1e-12. Two altered copies of recorded outputs were rejected."
+    },
+    "independentRerun": {
+      "state": "not-assessed",
+      "note": "No unaffiliated rerun has been established."
+    },
+    "independentReimplementation": {
+      "state": "not-assessed",
+      "note": "The independent full-channel solve was written within the project, not by an unaffiliated party."
+    },
+    "formalVerification": {
+      "state": "not-assessed",
+      "note": "No proof-assistant formalisation of these results."
+    },
+    "specialistReview": {
+      "state": "not-assessed",
+      "note": "AI-assisted internal review and AI-assisted audits are not external specialist review."
+    },
+    "editorialPeerReview": {
+      "state": "not-assessed",
+      "note": "No external editorial peer review."
+    },
+    "dataEnvironmentReproducibility": {
+      "state": "passed",
+      "note": "Python 3.12 with NumPy 2.3.5, mpmath 1.3.0, SymPy 1.14.0 and Matplotlib 3.10.7; no network access needed. Local replay on macOS arm64; CI on Linux. Not a locked container."
+    }
+  },
+  "relatedWorks": [
+    {
+      "citation": "Aaronson, S., & Drucker, A. (2011). Advice coins for classical and quantum computation. In Automata, Languages and Programming (ICALP 2011). Springer.",
+      "url": "https://doi.org/10.1007/978-3-642-22006-7_6"
+    },
+    {
+      "citation": "Aaronson, S., & Watrous, J. (2009). Closed timelike curves make quantum and classical computing equivalent. Proceedings of the Royal Society A, 465(2102), 631–647 (published online 2008).",
+      "url": "https://doi.org/10.1098/rspa.2008.0350"
+    },
+    {
+      "citation": "Anantharam, V., & Tsoucas, P. (1989). A proof of the Markov chain tree theorem. Statistics & Probability Letters, 8(2), 189–192.",
+      "url": "https://doi.org/10.1016/0167-7152(89)90016-3"
+    },
+    {
+      "citation": "Bacon, D. (2004). Quantum computational complexity in the presence of closed timelike curves. Physical Review A, 70(3), 032309.",
+      "url": "https://doi.org/10.1103/PhysRevA.70.032309"
+    },
+    {
+      "citation": "Beals, R., Buhrman, H., Cleve, R., Mosca, M., & de Wolf, R. (2001). Quantum lower bounds by polynomials. Journal of the ACM, 48(4), 778–797.",
+      "url": "https://doi.org/10.1145/502090.502097"
+    },
+    {
+      "citation": "Bennett, C. H., Leung, D., Smith, G., & Smolin, J. A. (2009). Can closed timelike curves or nonlinear quantum mechanics improve quantum state discrimination or help solve hard problems? Physical Review Letters, 103(17), 170502.",
+      "url": "https://doi.org/10.1103/PhysRevLett.103.170502"
+    },
+    {
+      "citation": "Brun, T. A. (2003). Computers with closed timelike curves can solve hard problems efficiently. Foundations of Physics Letters, 16(3), 245–253.",
+      "url": "https://doi.org/10.1023/A:1025967225931"
+    },
+    {
+      "citation": "Bub, J., & Stairs, A. (2014). Quantum interactions with closed timelike curves and superluminal signaling. Physical Review A, 89(2), 022311.",
+      "url": "https://doi.org/10.1103/PhysRevA.89.022311"
+    },
+    {
+      "citation": "Dawson, C. M., & Nielsen, M. A. (2006). The Solovay–Kitaev algorithm. Quantum Information and Computation, 6(1), 81–95.",
+      "url": "https://doi.org/10.48550/arXiv.quant-ph/0505030"
+    },
+    {
+      "citation": "Deutsch, D. (1991). Quantum mechanics near closed timelike lines. Physical Review D, 44(10), 3197–3217.",
+      "url": "https://doi.org/10.1103/PhysRevD.44.3197"
+    },
+    {
+      "citation": "Forster, J. (2002). A linear lower bound on the unbounded error probabilistic communication complexity. Journal of Computer and System Sciences, 65(4), 612–625.",
+      "url": "https://doi.org/10.1016/S0022-0000(02)00019-3"
+    },
+    {
+      "citation": "Kindler, G., & O'Donnell, R. (2017). Quantum automata cannot detect biased coins, even in the limit. Leibniz International Proceedings in Informatics (ICALP 2017), 80, Article 15.",
+      "url": "https://doi.org/10.4230/LIPIcs.ICALP.2017.15"
+    },
+    {
+      "citation": "Le, T. P., Donati, L., Severini, S., & Caruso, F. (2018). How to suppress dark states in quantum networks and bio-engineered structures. Journal of Physics A: Mathematical and Theoretical, 51(36), 365306.",
+      "url": "https://doi.org/10.1088/1751-8121/aad3e6"
+    },
+    {
+      "citation": "Leighton, F. T., & Rivest, R. L. (1986). Estimating a probability using finite memory. IEEE Transactions on Information Theory, 32(6), 733–742.",
+      "url": "https://doi.org/10.1109/TIT.1986.1057250"
+    },
+    {
+      "citation": "Lloyd, S., Maccone, L., Garcia-Patron, R., Giovannetti, V., Shikano, Y., Pirandola, S., Rozema, L. A., Darabi, A., Soudagar, Y., Shalm, L. K., & Steinberg, A. M. (2011). Closed timelike curves via postselection: theory and experimental test of consistency. Physical Review Letters, 106(4), 040403.",
+      "url": "https://doi.org/10.1103/PhysRevLett.106.040403"
+    },
+    {
+      "citation": "O'Donnell, R., & Say, A. C. C. (2014). One time-traveling bit is as good as logarithmically many. Leibniz International Proceedings in Informatics (FSTTCS 2014), 29, 469–480.",
+      "url": "https://doi.org/10.4230/LIPIcs.FSTTCS.2014.469"
+    },
+    {
+      "citation": "O'Donnell, R., & Say, A. C. C. (2018). The weakness of CTC qubits and the power of approximate counting. ACM Transactions on Computation Theory, 10(2), Article 5.",
+      "url": "https://doi.org/10.1145/3196832"
+    },
+    {
+      "citation": "Samaniego, F. J. (1973). Estimating a binomial parameter with finite memory. IEEE Transactions on Information Theory, 19(5), 636–643.",
+      "url": "https://doi.org/10.1109/TIT.1973.1055081"
+    },
+    {
+      "citation": "Say, A. C. C., & Yakaryılmaz, A. (2012). Computation with multiple CTCs of fixed length and width. Natural Computing, 11(4), 579–594.",
+      "url": "https://doi.org/10.1007/s11047-012-9337-6"
+    },
+    {
+      "citation": "Anonymous (2026). One qubit of memory for estimating a coin's bias: a quadratic gain, its noise threshold, and sharp classical constants. Version 0.1.0-candidate. Evidence Press. Companion release published alongside this one.",
+      "url": "https://doi.org/10.5281/zenodo.25136304",
+      "pageOnly": true,
+      "pageOnlyReason": "Companion release on finite quantum memory, published alongside this one; linked from the page for readers, not cited by the frozen manuscript."
+    }
+  ],
+  "operatingModel": {
+    "version": "1.0",
+    "workId": "ep-work:deutsch-ctc-parity-quadratic-queries",
+    "attemptIds": [
+      "ep-attempt:deutsch-ctc-parity-quadratic-queries-publication"
+    ],
+    "aims": [
+      "science"
+    ],
+    "artifactRoles": [
+      "research-output",
+      "communication"
+    ],
+    "lineageId": null,
+    "accelerationPrimitives": [
+      "adversarial-controls",
+      "assurance-vector",
+      "agent-readable-research-object"
+    ],
+    "decisionObject": {
+      "type": "other",
+      "description": "Decide how many input queries per pass parity needs in Deutsch's closed-timelike-curve model as a function of the size of a returning classical or quantum register.",
+      "scope": "Per-pass query, communication and memory bounds in a theoretical model; small-size numerical checks; no physical claim and no total-work bound."
+    },
+    "bottleneckTargeted": [
+      "assurance",
+      "publication"
+    ],
+    "semanticBridge": {
+      "state": "explicit",
+      "description": "The paper opens with a plain-language account of the model, its status and what is not claimed; a claims table separates proved and computed statements; Sections 10 and 11 give a plain-English summary and the limits; AI_INDEX.md maps each claim to its proof or check.",
+      "remainingRisks": [
+        "The model has no known physical realisation.",
+        "Per-pass counts can be misread as total work.",
+        "The proofs have been checked by AI-assisted reading and small-case computation only."
+      ]
+    },
+    "humanJudgmentGates": [
+      "Publication is authorised; scientific endorsement is not inferred.",
+      "External specialist review and independent reproduction remain open."
+    ],
+    "parentLinks": [],
+    "assuranceTarget": {
+      "dimensions": [
+        "specialistReview",
+        "independentRerun"
+      ],
+      "nextAction": "Have a quantum complexity theorist check Theorem 1, Lemma 1 and Corollary 2, and the Theorem 2 case analysis.",
+      "claimCeiling": "Written proofs and small-case computation in a theoretical model; internal verification is not external assurance."
+    },
+    "impactClaims": [
+      {
+        "id": "deutsch-ctc-parity-quadratic-queries-no-impact",
+        "aim": "science",
+        "outcome": "An openly inspectable statement of per-pass query bounds in Deutsch's model, with its limits.",
+        "setting": "AI-assisted research in quantum computational complexity",
+        "status": "NO_IMPACT_EVIDENCE",
+        "designClass": "none",
+        "comparator": "None registered.",
+        "estimand": "No research-speed or downstream effect is estimated.",
+        "evidenceRefs": [],
+        "registeredDesignRef": null,
+        "independentAssessment": null
+      }
+    ]
+  }
+}

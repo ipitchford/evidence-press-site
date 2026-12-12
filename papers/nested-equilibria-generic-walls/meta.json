@@ -1,0 +1,278 @@
+{
+  "slug": "nested-equilibria-generic-walls",
+  "title": "Generic walls carry no smooth nested equilibrium",
+  "subtitle": "Nonexistence of smooth nested magnetohydrostatic equilibria with fixed sheared profiles at a residual set of edge rotational transforms",
+  "shortTitle": "Fix the profiles first: almost every wall says no",
+  "oneLine": "For a residual set of edge rotational transforms, any fixed smooth pressure and sheared transform profiles are realised by a smooth nested magnetohydrostatic equilibrium only on a meagre set of smooth walls",
+  "abstract": "Magnetic confinement devices are designed on the assumption that the field lines of an ideal equilibrium lie on nested toroidal surfaces. Grad asked in 1967 whether smooth nested equilibria with nonconstant pressure can exist without continuous symmetry. This release proves a nonexistence theorem in the category sense. There is a dense G_δ set 𝒢 of irrational numbers such that, for any edge rotational transform in 𝒢 and any smooth pressure and transform profiles in physical toroidal flux with that edge value and nonzero derivatives at the wall, a residual set of smooth walls near any smooth torus (C^∞ normal-graph topology) bounds no smooth nested equilibrium with these profiles, not even on an arbitrarily thin collar inside the wall. The collar width, the angular coordinates and the field speed are unrestricted, and no continuous dependence of a solution on the wall is assumed. By the Kuratowski–Ulam theorem, for a residual set of walls the admissible profile pairs form a meagre set. 𝒢 is not explicit and may have Lebesgue measure zero; the result is not a probability statement and decides no individual edge value. The proof combines an infinite-codimension theorem for the linearized wall problem at rational edge, a moving-endpoint lemma, an additive phase calculus for nonlinear interactions and a volume count over finitely many chart classes. AI-assisted, unrefereed candidate. Several long analytic estimates have had AI-assisted checking only and need specialist refereeing. The Lean files formalise the category step, conditional on the analytic finite test, and Rational.lean checks some frozen-system algebra (scalar reduction, Schur positivity, Wronskian and determinant algebra); nothing else is formalised. The Lean files were not recompiled in this release (hashes match a recorded build log).",
+  "datePublished": "2026-12-12",
+  "version": "0.1.0-candidate",
+  "authors": [
+    "Anonymous"
+  ],
+  "status": "unrefereed-candidate",
+  "math": true,
+  "keywords": [
+    "Grad's conjecture",
+    "magnetohydrostatic equilibrium",
+    "nested flux surfaces",
+    "stellarator",
+    "rotational transform",
+    "Baire category",
+    "generic nonexistence",
+    "resonant surfaces",
+    "Kuratowski–Ulam"
+  ],
+  "repoUrl": "https://github.com/ipitchford/nested-equilibria-generic-walls",
+  "releaseUrl": "https://github.com/ipitchford/nested-equilibria-generic-walls/releases/tag/v0.1.0-candidate",
+  "pdfUrl": "https://github.com/ipitchford/nested-equilibria-generic-walls/releases/download/v0.1.0-candidate/nested-equilibria-generic-walls-0.1.0-candidate.pdf",
+  "doi": "10.5281/zenodo.25134660",
+  "conceptDoi": "10.5281/zenodo.25134659",
+  "zenodoUrl": "https://zenodo.org/records/25134660",
+  "citeText": "Anonymous (2026). Generic walls carry no smooth nested equilibrium: nonexistence of smooth nested magnetohydrostatic equilibria with fixed sheared profiles at a residual set of edge rotational transforms. Version 0.1.0-candidate. Evidence Press. https://doi.org/10.5281/zenodo.25134660",
+  "evidence": "An 80-page paper with written proofs, a claims table, a notation table, a proof map, a dependency table and the order of constants. Three scripts check in exact arithmetic the pairing identity (P2) with a wrong-sign control, the residue matrix of the moving-endpoint lemma (trace −1), the numerical margins of the proof, the residuals of the axisymmetric example of Section 4 and the F.3 algebra. They support the proofs and are not part of them. The release replay (CPython 3.12.11, one thread) ran the three scripts from a fresh extraction, also with assertions disabled, and reproduced every recorded output; the rebuilt paper matched; deliberately altered copies of a recorded value and of the residue matrix were rejected. GitHub CI on Linux reruns the scripts and checks the Lean file hashes against the recorded build log.",
+  "statusDetail": "Unrefereed AI-assisted research on Grad's question about smooth nested magnetohydrostatic equilibria, with written proofs and replayed exact checks. Internal checking was AI-assisted: several independent readings and an adversarial AI audit of the headline claims found no counterexample and no failing load-bearing step; every objection and its disposition is in REVIEW.md. Several long analytic estimates have had AI-assisted checking only and need specialist refereeing. The Lean files formalise the category step, conditional on the analytic finite test, and Rational.lean checks some frozen-system algebra (scalar reduction, Schur positivity, Wronskian and determinant algebra); nothing else is formalised. The Lean files were not recompiled in this release (hashes match a recorded build log). None of this is human peer review.",
+  "pageStructureVersion": "2.0",
+  "pageStructureVariant": "canonical-theorem",
+  "pageStructureWaivers": [],
+  "recordMaturity": "current",
+  "grandfatheredAtSchemaVersion": null,
+  "metadataProvenance": "Prepared from the final manuscript (80 pages, with the release DOI), its check scripts and recorded outputs, the claim-to-output binding and the frozen release archive. The versioned GitHub and Zenodo research archives were checked against the frozen release assets by full download on 12 December 2026.",
+  "keyResults": [
+    "Theorem 1 (proof): there is a dense G_δ set 𝒢 of irrationals such that for every edge value γ ∈ 𝒢 and all smooth (p, ι) with ι(0) = γ, p′(0) ≠ 0 and ι′(0) ≠ 0, a residual set of smooth walls near any smooth torus admits no smooth nested equilibrium collar (P1) with these profiles; collar width, angular chart, marking and field speed are unrestricted. 𝒢 may have measure zero.",
+    "Corollary 2 (proof, Kuratowski–Ulam): the admissible (profiles, wall) relation is meagre; for a residual set of walls, independent of the profiles, the admissible profile pairs form a meagre set.",
+    "Lemma 4 (proof; pairing identity and residue matrix checked exactly): moving the edge off a rational makes the exceptional resonant positions isolated off the poles.",
+    "Theorem 5 (proof): at a rational edge the linearized wall traces have infinite codimension.",
+    "Conditional: exclusion at a rational edge under the quantitative bound (R1) (Propositions 3 and 4) or a half-line condition (Conditional propositions 6 and 7); not hypotheses of Theorem 1.",
+    "Not established: any specified edge value (rational, Diophantine or explicit); meagreness of the union of exceptional walls over all profiles; profiles with p′(0) = 0 or ι′(0) = 0; islands, current sheets, stepped pressure or finite-regularity solutions; existence for generic data."
+  ],
+  "provenance": {
+    "aiGenerated": true,
+    "aiAssisted": true,
+    "generatedBy": [
+      "AI-assisted research, proofs, computation and drafting (statement of status in the manuscript)",
+      "AI-assisted internal checking: independent proof readings and an adversarial audit by a second AI system, dispositioned in REVIEW.md",
+      "AI publication agent: packaging, release replay and release"
+    ],
+    "humanRole": "Publication authority only; no human research contribution inferred.",
+    "reviewStatus": "Internal AI-assisted review, not external peer review."
+  },
+  "assurance": {
+    "availability": {
+      "state": "passed",
+      "note": "The versioned research package and paper are publicly archived on GitHub and Zenodo. Provider asset parity was checked against frozen local files by full download; availability does not establish correctness or peer review."
+    },
+    "internalReplay": {
+      "state": "passed",
+      "note": "Before release, the three exact scripts were run once from a fresh extraction on CPython 3.12.11 with one thread, also with Python assertions disabled; every output matched its recorded copy and the rebuilt paper matched. An altered recorded value and an altered residue matrix were rejected. GitHub CI on Linux reruns the three scripts and checks the Lean file hashes against the recorded build log."
+    },
+    "independentRerun": {
+      "state": "not-assessed",
+      "note": "No unaffiliated rerun has been established."
+    },
+    "independentReimplementation": {
+      "state": "not-assessed",
+      "note": "No unaffiliated reimplementation has been established."
+    },
+    "formalVerification": {
+      "state": "not-assessed",
+      "note": "The Lean files formalise the category step, conditional on the analytic finite test, and Rational.lean checks some frozen-system algebra (scalar reduction, Schur positivity, Wronskian and determinant algebra); nothing else is formalised. The Lean files were not recompiled in this release (hashes match a recorded build log). The analytic estimates are not formalised."
+    },
+    "specialistReview": {
+      "state": "not-assessed",
+      "note": "Several long analytic estimates have had AI-assisted checking only and need specialist refereeing. AI-assisted internal review and an AI adversarial audit are not external specialist review."
+    },
+    "editorialPeerReview": {
+      "state": "not-assessed",
+      "note": "No external editorial peer review."
+    },
+    "dataEnvironmentReproducibility": {
+      "state": "passed",
+      "note": "Python 3.12 with pinned SymPy 1.14.0 and mpmath 1.3.0, run through uv with one thread (README, ENVIRONMENT.txt); exact arithmetic, so outputs match except interpreter version lines. Local replay on macOS; CI on Linux. No external data. Lean build needs Lean 4.32.1 and a pinned mathlib commit and was not rerun. Not a locked container."
+    }
+  },
+  "relatedWorks": [
+    {
+      "citation": "Harold Grad, Toroidal Containment of a Plasma, The Physics of Fluids 10 (1967), 137–154.",
+      "url": "https://doi.org/10.1063/1.1761965"
+    },
+    {
+      "citation": "M. D. Kruskal and R. M. Kulsrud, Equilibrium of a Magnetically Confined Plasma in a Toroid, The Physics of Fluids 1 (1958), 265–274.",
+      "url": "https://doi.org/10.1063/1.1705884"
+    },
+    {
+      "citation": "William A. Newcomb, Magnetic Differential Equations, The Physics of Fluids 2 (1959), 362–365.",
+      "url": "https://doi.org/10.1063/1.1724405"
+    },
+    {
+      "citation": "Shigeo Hamada, Hydromagnetic equilibria and their proper coordinates, Nuclear Fusion 2 (1962), 23–37.",
+      "url": "https://doi.org/10.1088/0029-5515/2/1-2/005"
+    },
+    {
+      "citation": "Dietrich Lortz, Über die Existenz toroidaler magnetohydrostatischer Gleichgewichte ohne Rotationstransformation, Zeitschrift für angewandte Mathematik und Physik ZAMP 21 (1970), 196–211.",
+      "url": "https://doi.org/10.1007/BF01590644"
+    },
+    {
+      "citation": "D. Palumbo, Some considerations on closed configurations of magnetohydrostatic equilibrium, Il Nuovo Cimento B 53 (1968), 507–511.",
+      "url": "https://doi.org/10.1007/BF02710251"
+    },
+    {
+      "citation": "John R. Cary and M. Kotschenreuther, Pressure induced islands in three-dimensional toroidal plasma, The Physics of Fluids 28 (1985), 1392–1401.",
+      "url": "https://doi.org/10.1063/1.864973"
+    },
+    {
+      "citation": "A. Bhattacharjee, T. Hayashi, C. C. Hegna, N. Nakajima and T. Sato, Theory of pressure-induced islands and self-healing in three-dimensional toroidal magnetohydrodynamic equilibria, Physics of Plasmas 2 (1995), 883–888.",
+      "url": "https://doi.org/10.1063/1.871369"
+    },
+    {
+      "citation": "J. Loizu, S. Hudson, A. Bhattacharjee and P. Helander, Magnetic islands and singular currents at rational surfaces in three-dimensional magnetohydrodynamic equilibria, Physics of Plasmas 22 (2015), 022501.",
+      "url": "https://doi.org/10.1063/1.4906888"
+    },
+    {
+      "citation": "Per Helander, Theory of plasma confinement in non-axisymmetric magnetic fields, Reports on Progress in Physics 77 (2014), 087001.",
+      "url": "https://doi.org/10.1088/0034-4885/77/8/087001"
+    },
+    {
+      "citation": "Oscar P. Bruno and Peter Laurence, Existence of three-dimensional toroidal MHD equilibria with nonconstant pressure, Communications on Pure and Applied Mathematics 49 (1996), 717–764.",
+      "url": "https://doi.org/10.1002/(SICI)1097-0312(199607)49:7<717::AID-CPA3>3.0.CO;2-C"
+    },
+    {
+      "citation": "M. J. Hole, S. R. Hudson and R. L. Dewar, Stepped pressure profile equilibria in cylindrical plasmas via partial Taylor relaxation, Journal of Plasma Physics 72 (2006), 1167–1171.",
+      "url": "https://doi.org/10.1017/S0022377806005861"
+    },
+    {
+      "citation": "S. R. Hudson, R. L. Dewar, G. Dennis, M. J. Hole, M. McGann, G. von Nessi and S. Lazerson, Computation of multi-region relaxed magnetohydrodynamic equilibria, Physics of Plasmas 19 (2012), 112502.",
+      "url": "https://doi.org/10.1063/1.4765691"
+    },
+    {
+      "citation": "B. F. Kraus and S. R. Hudson, Theory and discretization of ideal magnetohydrodynamic equilibria with fractal pressure profiles, Physics of Plasmas 24 (2017), 092519.",
+      "url": "https://doi.org/10.1063/1.4986493"
+    },
+    {
+      "citation": "Alberto Enciso, Alejandro Luque and Daniel Peralta-Salas, MHD equilibria with nonconstant pressure in nondegenerate toroidal domains, Journal of the European Mathematical Society 27 (2025), 2251–2291; published online 2023 (Crossref issue date 28 December 2023).",
+      "url": "https://doi.org/10.4171/JEMS/1410"
+    },
+    {
+      "citation": "Alberto Enciso and Daniel Peralta-Salas, Beltrami Fields with a Nonconstant Proportionality Factor are Rare, Archive for Rational Mechanics and Analysis 220 (2016), 243–260.",
+      "url": "https://doi.org/10.1007/s00205-015-0931-5"
+    },
+    {
+      "citation": "Robert Cardona, Nathan Duignan and David Perrella, Asymmetry of MHD Equilibria for Generic Adapted Metrics, Archive for Rational Mechanics and Analysis 249 (2025), 1.",
+      "url": "https://doi.org/10.1007/s00205-024-02075-8"
+    },
+    {
+      "citation": "Peter Constantin, Theodore D. Drivas and Daniel Ginsberg, Flexibility and Rigidity in Steady Fluid Motion, Communications in Mathematical Physics 385 (2021), 521–563.",
+      "url": "https://doi.org/10.1007/s00220-021-04048-4"
+    },
+    {
+      "citation": "Peter Constantin, Theodore D. Drivas and Daniel Ginsberg, On quasisymmetric plasma equilibria sustained by small force, Journal of Plasma Physics 87 (2021), 905870111.",
+      "url": "https://doi.org/10.1017/S0022377820001610"
+    },
+    {
+      "citation": "David Pfefferlé, Lyle Noakes and Yao Zhou, Rigidity of MHD equilibria to smooth incompressible ideal motion near resonant surfaces, Plasma Physics and Controlled Fusion 62 (2020), 074004.",
+      "url": "https://doi.org/10.1088/1361-6587/ab8ca3"
+    },
+    {
+      "citation": "J. W. Burby, N. Kallinikos and R. S. MacKay, Some mathematics for quasi-symmetry, Journal of Mathematical Physics 61 (2020), 093503.",
+      "url": "https://doi.org/10.1063/1.5142487"
+    },
+    {
+      "citation": "J. W. Burby, N. Kallinikos, R. S. MacKay, D. Perrella and D. Pfefferlé, Characterization of admissible quasisymmetries, Journal of Plasma Physics 91 (2025), E33.",
+      "url": "https://doi.org/10.1017/S0022377824001478"
+    },
+    {
+      "citation": "Harold Weitzner, Ideal magnetohydrodynamic equilibrium in a non-symmetric topological torus, Physics of Plasmas 21 (2014), 022515.",
+      "url": "https://doi.org/10.1063/1.4867184"
+    },
+    {
+      "citation": "Harold Weitzner, Expansions of non-symmetric toroidal magnetohydrodynamic equilibria, Physics of Plasmas 23 (2016), 062512.",
+      "url": "https://doi.org/10.1063/1.4954048"
+    },
+    {
+      "citation": "P. R. Garabedian, Three-dimensional stellarator codes, Proceedings of the National Academy of Sciences 99 (2002), 10257–10259.",
+      "url": "https://doi.org/10.1073/pnas.162330399"
+    },
+    {
+      "citation": "Erin Jaquiery and Wrick Sengupta, Low-shear three-dimensional equilibria in a periodic cylinder, Journal of Plasma Physics 85 (2019), 905850115.",
+      "url": "https://doi.org/10.1017/S0022377819000126"
+    },
+    {
+      "citation": "S. P. Hirshman and J. C. Whitson, Steepest-descent moment method for three-dimensional magnetohydrodynamic equilibria, The Physics of Fluids 26 (1983), 3553–3568.",
+      "url": "https://doi.org/10.1063/1.864116"
+    },
+    {
+      "citation": "D. W. Dudt and E. Kolemen, DESC: A stellarator equilibrium solver, Physics of Plasmas 27 (2020), 102513.",
+      "url": "https://doi.org/10.1063/5.0020743"
+    },
+    {
+      "citation": "J. W. Burby, I. Cho and M. Ruth, Elasticized magnetohydrostatics, arXiv:2610.36241 (2026).",
+      "url": "https://doi.org/10.48550/arXiv.2610.36241"
+    }
+  ],
+  "operatingModel": {
+    "version": "1.0",
+    "workId": "ep-work:nested-equilibria-generic-walls",
+    "attemptIds": [
+      "ep-attempt:nested-equilibria-generic-walls-publication"
+    ],
+    "aims": [
+      "science"
+    ],
+    "artifactRoles": [
+      "research-output",
+      "communication"
+    ],
+    "lineageId": null,
+    "accelerationPrimitives": [
+      "adversarial-controls",
+      "assurance-vector",
+      "agent-readable-research-object"
+    ],
+    "decisionObject": {
+      "type": "other",
+      "description": "Establish in what precise generic sense smooth nested magnetohydrostatic equilibria with fixed sheared profiles fail to exist, and what remains open.",
+      "scope": "Smooth walls, profiles and nested collars with p′(0) ≠ 0 and ι′(0) ≠ 0, edge values in a residual set 𝒢; no specified edge value, no islands or current sheets, no numerical equilibria."
+    },
+    "bottleneckTargeted": [
+      "assurance",
+      "publication"
+    ],
+    "semanticBridge": {
+      "state": "explicit",
+      "description": "The paper opens with a plain-English abstract and introduction, a claims table, a notation table and a proof map, and ends with a plain-English summary and limitations; AI_INDEX.md maps each claim to its proof location and check.",
+      "remainingRisks": [
+        "Several long variable-coefficient estimates have AI-assisted checking only.",
+        "No specified edge value is decided; 𝒢 may have measure zero.",
+        "Only the conditional category step and some frozen-system algebra (Rational.lean) are formalised, and the Lean files were not recompiled for this release."
+      ]
+    },
+    "humanJudgmentGates": [
+      "Publication is authorised; scientific endorsement is not inferred.",
+      "External specialist review and independent reproduction remain open."
+    ],
+    "parentLinks": [],
+    "assuranceTarget": {
+      "dimensions": [
+        "specialistReview",
+        "independentRerun"
+      ],
+      "nextAction": "Have a specialist in magnetohydrostatics or resonant linear analysis referee Sections 8 and 9, in particular (J1), (J6)–(J8) at an offset, (P3a) for M ≫ N and the dyadic commutator (P10).",
+      "claimCeiling": "Written proofs and replayed exact checks; internal verification is not external assurance."
+    },
+    "impactClaims": [
+      {
+        "id": "nested-equilibria-generic-walls-no-impact",
+        "aim": "science",
+        "outcome": "An openly inspectable category nonexistence theorem for smooth nested equilibria with fixed sheared profiles.",
+        "setting": "AI-assisted research in mathematical plasma physics",
+        "status": "NO_IMPACT_EVIDENCE",
+        "designClass": "none",
+        "comparator": "None registered.",
+        "estimand": "No research-speed or downstream effect is estimated.",
+        "evidenceRefs": [],
+        "registeredDesignRef": null,
+        "independentAssessment": null
+      }
+    ]
+  }
+}

@@ -1,0 +1,274 @@
+{
+  "slug": "gaussian-interference-channel-capacity-low-interference",
+  "title": "Capacity of real Gaussian interference channels at low interference",
+  "subtitle": "An exact Z-channel corner slope and a high-power symmetric sum capacity",
+  "shortTitle": "Two links, one band: the exact boundary on explicit sets",
+  "oneLine": "Exact capacity regions of the real two-user Gaussian interference channel on explicit low-interference sets, the exact Z-channel slope at Costa's corner, and the exact symmetric sum capacity at high power for cross gain up to 1/23",
+  "abstract": "Two transmitter–receiver pairs that share a frequency band form an interference channel. For the Gaussian version the capacity region has been open for more than forty years outside a few special regimes. For the real two-user channel with unit noise and weak cross-links, this release proves matching converses on explicit parameter sets. Theorem 1 gives the whole capacity region on six rows in which the received interference is at most 1/20 of the noise at direct signal-to-noise ratios of at least 3 + 10c, up to 1/5 at ratios of at least 150; the boundary is formed by two Gaussian superposition curves in which only one user splits its message. Theorem 2 gives the Z-channel region on an explicit set where the received interference can be large provided the interfered user is strong enough, a restricted case of a conjecture of Nair and Zhao, and Corollary 3 the exact slope at Costa's corner point for every interferer power once the interfered user's power is above an explicit threshold. Theorem 4 gives, for the symmetric channel with cross gain 0 < g ≤ 1/23, a sum-rate bound valid at every power and attained exactly for P ≥ P0 = (1 − g³)/(g³(1 + g)); Theorem 5 a necessary power bound that matches P0 to leading order; Corollary 6 an unequal-power extension. All are sufficient conditions; the general weak-interference region remains open. AI-assisted, internally checked, not peer reviewed. The proofs are not formalised in a proof assistant. Several analytic regularity steps (limits and Gaussian-smoothing arguments) are written in compressed form and have had internal AI-assisted checking only.",
+  "datePublished": "2026-12-12",
+  "version": "0.1.0-candidate",
+  "authors": [
+    "Anonymous"
+  ],
+  "status": "unrefereed-candidate",
+  "math": true,
+  "keywords": [
+    "Gaussian interference channel",
+    "capacity region",
+    "Han–Kobayashi",
+    "Z channel",
+    "Costa corner point",
+    "sum capacity",
+    "entropy power",
+    "Fisher information",
+    "information theory"
+  ],
+  "repoUrl": "https://github.com/ipitchford/gaussian-interference-channel-capacity-low-interference",
+  "releaseUrl": "https://github.com/ipitchford/gaussian-interference-channel-capacity-low-interference/releases/tag/v0.1.0-candidate",
+  "pdfUrl": "https://github.com/ipitchford/gaussian-interference-channel-capacity-low-interference/releases/download/v0.1.0-candidate/gaussian-interference-channel-capacity-low-interference-0.1.0-candidate.pdf",
+  "doi": "10.5281/zenodo.25135672",
+  "conceptDoi": "10.5281/zenodo.25135671",
+  "zenodoUrl": "https://zenodo.org/records/25135672",
+  "citeText": "Anonymous (2026). Capacity of real Gaussian interference channels at low interference, an exact Z-channel corner slope, and a high-power symmetric sum capacity. Version 0.1.0-candidate. Evidence Press. https://doi.org/10.5281/zenodo.25135672",
+  "evidence": "A 26-page paper with written proofs, a claims table, a notation table and a plain-language summary. An independent exact checker (gic_checks.py) tests the hypotheses of Proposition 8 at 30,390 rational points across the six rows of Theorem 1, the uniform row tests, the closed-form test of Theorem 2 against a direct search, the six-step certificate of Theorem 10, the identities of Theorems 4-5 and Corollary 6, and every worked number. Rational certificates from the development of the paper cover the fixed comparisons, 1,027 reference channels, 19,950 boundary samples and 78 sum-face endpoints, with 70-digit decimal transcription checks. These support the proofs and are not part of them. The release replay (CPython 3.12.11, one thread) regenerated every data file, log and figure byte-identically from a fresh extraction; the checker passed with assertions disabled; the rebuilt paper had text identical to the shipped PDF; deliberately altered copies of a parameter row and of a certificate table were rejected. GitHub CI on Linux reruns the replay and compares the regenerated data and logs with the committed files.",
+  "statusDetail": "Unrefereed AI-assisted research on the capacity region of the two-user Gaussian interference channel, with written proofs and replayed exact checks. Internal checking was AI-assisted: the converse chain was re-derived step by step, five independent readings examined the paper and an adversarial AI audit targeted each headline claim chain; no failing step was found. Several analytic regularity steps (limits and Gaussian-smoothing arguments) are written in compressed form and have had internal AI-assisted checking only. The proofs are not formalised in a proof assistant. None of this is human peer review.",
+  "pageStructureVersion": "2.0",
+  "pageStructureVariant": "canonical-theorem",
+  "pageStructureWaivers": [],
+  "recordMaturity": "current",
+  "grandfatheredAtSchemaVersion": null,
+  "metadataProvenance": "Prepared from the final manuscript (26 pages, with the release DOI), its check scripts and recorded outputs, the claim-to-output binding and the frozen release archive. The versioned GitHub and Zenodo research archives were checked against the frozen release assets on 12 December 2026.",
+  "keyResults": [
+    "Theorem 1 (proof): for 0 < a, b < 1 and c = max(aQ, bp), on each of six rows (min(p, Q) ≥ 3 + 10c, 4, 5, 7, 20, 150 with c ≤ 1/20, 1/13, 1/10, 1/8, 1/6, 1/5) the capacity region is the downward closed convex hull of the single-split Gaussian superposition curve and its exchange.",
+    "Theorem 2 (proof): the Gaussian Z-channel capacity region on the explicit set p/(1 + aQ) ≥ 1 + max{k, √(1 + k) + 1/√(1 + k)}, k = a(1 + Q)/(1 − a); a restricted case of Nair–Zhao Conjecture 1.",
+    "Corollary 3 (proof): the slope at Costa's corner of the Z channel is −w(0), w(0) = 1 + (1 − a)(1 + p)/(ap), for every Q > 0 once p ≥ max{1/(1 − a), 1 + √(1 − a) + 1/√(1 − a)}.",
+    "Theorem 4 (proof; certificate checked exactly): for a = b = g ∈ (0, 1/23] and equal powers P, sum capacity ≤ C((1 + g)P) + ½ log2((1 + g)²/(4g)) at every power, with equality for P ≥ P0 = (1 − g³)/(g³(1 + g)).",
+    "Theorem 5 and Corollary 6 (proof; identities checked symbolically): a necessary power bound with g³P_hit → 1, the exact equality set within Gaussian Han–Kobayashi coding, and an unequal-power sum bound within an explicit gap.",
+    "Not established: the general weak-interference region; the full Nair–Zhao conjecture; necessity of any condition; the attainment set between the necessary bound and P0 for arbitrary codes; the complex channel."
+  ],
+  "provenance": {
+    "aiGenerated": true,
+    "aiAssisted": true,
+    "generatedBy": [
+      "AI-assisted research, proofs, computation and drafting (statement of status in the manuscript)",
+      "AI-assisted internal checking: independent readings and an adversarial audit by a second AI system",
+      "AI publication agent: packaging, release replay and release"
+    ],
+    "humanRole": "Publication authority only; no human research contribution inferred.",
+    "reviewStatus": "Internal AI-assisted review, not external peer review."
+  },
+  "assurance": {
+    "availability": {
+      "state": "passed",
+      "note": "The versioned research package and paper are publicly archived on GitHub and Zenodo. Provider asset parity was checked against frozen local files; availability does not establish correctness or peer review."
+    },
+    "internalReplay": {
+      "state": "passed",
+      "note": "Before release, code/replay.sh was run once from a fresh extraction on CPython 3.12.11 with one thread; every regenerated data file, log and figure was byte-identical to the shipped copy, the independent checker passed with assertions disabled, and the rebuilt paper had text identical to the shipped PDF. An altered parameter row and an altered certificate table were rejected. GitHub CI on Linux reruns the replay."
+    },
+    "independentRerun": {
+      "state": "not-assessed",
+      "note": "No unaffiliated rerun has been established."
+    },
+    "independentReimplementation": {
+      "state": "not-assessed",
+      "note": "No unaffiliated reimplementation has been established; gic_checks.py is an internal re-implementation of the finite checks."
+    },
+    "formalVerification": {
+      "state": "not-assessed",
+      "note": "The proofs are not formalised in a proof assistant."
+    },
+    "specialistReview": {
+      "state": "not-assessed",
+      "note": "Several analytic regularity steps (limits and Gaussian-smoothing arguments) are written in compressed form and have had internal AI-assisted checking only. AI-assisted internal review and an AI adversarial audit are not external specialist review."
+    },
+    "editorialPeerReview": {
+      "state": "not-assessed",
+      "note": "No external editorial peer review."
+    },
+    "dataEnvironmentReproducibility": {
+      "state": "passed",
+      "note": "CPython 3.12 through uv with one thread (README, ENVIRONMENT.txt); the certificates use exact rational and decimal arithmetic, so regenerated data and logs match byte for byte apart from interpreter lines. Local replay on macOS; CI on Linux with pinned package versions. No external data. Not a locked container."
+    }
+  },
+  "relatedWorks": [
+    {
+      "citation": "V. S. Annapureddy and V. V. Veeravalli. Gaussian interference networks: sum capacity in the low-interference regime and new outer bounds on the capacity region. IEEE Trans. Inf. Theory 55(7):3032–3050, 2009.",
+      "url": "https://doi.org/10.1109/TIT.2009.2021380"
+    },
+    {
+      "citation": "S. Beigi, S. Liu, C. Nair and M. Yazdanpanah. Some results on the scalar Gaussian interference channel. Proc. IEEE ISIT, 2199–2203, 2016.",
+      "url": "https://doi.org/10.1109/ISIT.2016.7541689"
+    },
+    {
+      "citation": "M. H. M. Costa. On the Gaussian interference channel. IEEE Trans. Inf. Theory 31(5):607–615, 1985.",
+      "url": "https://doi.org/10.1109/TIT.1985.1057085"
+    },
+    {
+      "citation": "M. H. M. Costa. Noisebergs in Z Gaussian interference channels. Information Theory and Applications Workshop (ITA), 2011.",
+      "url": "https://doi.org/10.1109/ITA.2011.5743565"
+    },
+    {
+      "citation": "M. H. M. Costa, A. Gohari, C. Nair and D. Ng. A proof of the noiseberg conjecture for the Gaussian Z-interference channel. Proc. IEEE ISIT, 1824–1829, 2023.",
+      "url": "https://doi.org/10.1109/ISIT54713.2023.10206730"
+    },
+    {
+      "citation": "M. H. M. Costa and C. Nair. Gaussian Z-interference channel: around the corner. Information Theory and Applications Workshop (ITA), 2016.",
+      "url": "https://doi.org/10.1109/ITA.2016.7888136"
+    },
+    {
+      "citation": "M. H. M. Costa, C. Nair and D. Ng. On the Gaussian Z-interference channel. Information Theory and Applications Workshop (ITA), 2017.",
+      "url": "https://doi.org/10.1109/ITA.2017.8023447"
+    },
+    {
+      "citation": "M. H. M. Costa, C. Nair and D. Ng. Critical points in the noiseberg achievable region of the Gaussian Z-interference channel. Entropy 26(11):898, 2024.",
+      "url": "https://doi.org/10.3390/e26110898"
+    },
+    {
+      "citation": "A. Dytso, D. Tuninetti and N. Devroye. Interference as noise: friend or foe? IEEE Trans. Inf. Theory 62(6):3561–3596, 2016.",
+      "url": "https://doi.org/10.1109/TIT.2016.2553098"
+    },
+    {
+      "citation": "R. H. Etkin, D. N. C. Tse and H. Wang. Gaussian interference channel capacity to within one bit. IEEE Trans. Inf. Theory 54(12):5534–5562, 2008.",
+      "url": "https://doi.org/10.1109/TIT.2008.2006447"
+    },
+    {
+      "citation": "A. Gohari and C. Nair. Outer bounds for multiuser settings: the auxiliary receiver approach. IEEE Trans. Inf. Theory 68(2):701–736, 2022.",
+      "url": "https://doi.org/10.1109/TIT.2021.3128136"
+    },
+    {
+      "citation": "A. Gohari, C. Nair and D. Ng. An information inequality motivated by the Gaussian Z-interference channel. Proc. IEEE ISIT, 2744–2749, 2021.",
+      "url": "https://doi.org/10.1109/ISIT45174.2021.9518133"
+    },
+    {
+      "citation": "T. S. Han and K. Kobayashi. A new achievable rate region for the interference channel. IEEE Trans. Inf. Theory 27(1):49–60, 1981.",
+      "url": "https://doi.org/10.1109/TIT.1981.1056307"
+    },
+    {
+      "citation": "A. K. Khandani. Capacity region of two-users weak Gaussian interference channel. arXiv:2011.12981, 2020.",
+      "url": "https://doi.org/10.48550/arXiv.2011.12981"
+    },
+    {
+      "citation": "A. K. Khandani. On the optimality of Gaussian code-books for signaling over a two-users weak Gaussian interference channel. arXiv:2501.14941 (version 14 consulted), 2025.",
+      "url": "https://doi.org/10.48550/arXiv.2501.14941"
+    },
+    {
+      "citation": "G. Kramer. Outer bounds on the capacity of Gaussian interference channels. IEEE Trans. Inf. Theory 50(3):581–586, 2004.",
+      "url": "https://doi.org/10.1109/TIT.2004.825249"
+    },
+    {
+      "citation": "J. Liu. Stability of the Gaussian stationary point in the Han–Kobayashi region for Z-interference channels. arXiv:2209.00163, 2022.",
+      "url": "https://doi.org/10.48550/arXiv.2209.00163"
+    },
+    {
+      "citation": "O. Mehanna, J. Marcos and N. Jindal. On achievable rates of the two-user symmetric Gaussian interference channel. Proc. 48th Allerton Conference, 1273–1279, 2010.",
+      "url": "https://doi.org/10.1109/ALLERTON.2010.5707060"
+    },
+    {
+      "citation": "A. S. Motahari and A. K. Khandani. Capacity bounds for the Gaussian interference channel. IEEE Trans. Inf. Theory 55(2):620–643, 2009.",
+      "url": "https://doi.org/10.1109/TIT.2008.2009807"
+    },
+    {
+      "citation": "C. Nair and D. Ng. Invariance of the Han–Kobayashi region with respect to temporally-correlated Gaussian inputs. IEEE Trans. Inf. Theory 65(3):1372–1374, 2019.",
+      "url": "https://doi.org/10.1109/TIT.2018.2837914"
+    },
+    {
+      "citation": "C. Nair, L. Xia and M. Yazdanpanah. Sub-optimality of Han–Kobayashi achievable region for interference channels. Proc. IEEE ISIT, 2416–2420, 2015.",
+      "url": "https://doi.org/10.1109/ISIT.2015.7282889"
+    },
+    {
+      "citation": "C. Nair and J. Zhao. Proof of a conjecture on the Gaussian signaling region for the Gaussian Z-interference channel. Proc. IEEE ISIT, 2025.",
+      "url": "https://doi.org/10.1109/ISIT63088.2025.11195382"
+    },
+    {
+      "citation": "C. Nair and J. Zhao. On the local optimality of Gaussian distributions for the Han–Kobayashi inner bound for the Gaussian Z-interference channel. Proc. IEEE ISIT, 2026.",
+      "url": "https://doi.org/10.1109/ISIT62367.2026.11653979"
+    },
+    {
+      "citation": "J. Nam. On the high-SNR capacity of the Gaussian interference channel and new capacity bounds. IEEE Trans. Inf. Theory 63(8):5266–5285, 2017.",
+      "url": "https://doi.org/10.1109/TIT.2017.2696964"
+    },
+    {
+      "citation": "Y. Polyanskiy and Y. Wu. Wasserstein continuity of entropy and outer bounds for interference channels. IEEE Trans. Inf. Theory 62(7):3992–4002, 2016.",
+      "url": "https://doi.org/10.1109/TIT.2016.2562630"
+    },
+    {
+      "citation": "H. Sato. The capacity of the Gaussian interference channel under strong interference. IEEE Trans. Inf. Theory 27(6):786–788, 1981.",
+      "url": "https://doi.org/10.1109/TIT.1981.1056416"
+    },
+    {
+      "citation": "X. Shang, G. Kramer and B. Chen. A new outer bound and the noisy-interference sum-rate capacity for Gaussian interference channels. IEEE Trans. Inf. Theory 55(2):689–699, 2009.",
+      "url": "https://doi.org/10.1109/TIT.2008.2009793"
+    },
+    {
+      "citation": "M. Vaezi and H. V. Poor. The capacity region of the one-sided Gaussian interference channel. arXiv:1509.02200 (withdrawn), 2015.",
+      "url": "https://doi.org/10.48550/arXiv.1509.02200"
+    }
+  ],
+  "operatingModel": {
+    "version": "1.0",
+    "workId": "ep-work:gaussian-interference-channel-capacity-low-interference",
+    "attemptIds": [
+      "ep-attempt:gaussian-interference-channel-capacity-low-interference-publication"
+    ],
+    "aims": [
+      "science"
+    ],
+    "artifactRoles": [
+      "research-output",
+      "communication"
+    ],
+    "lineageId": null,
+    "accelerationPrimitives": [
+      "adversarial-controls",
+      "assurance-vector",
+      "agent-readable-research-object"
+    ],
+    "decisionObject": {
+      "type": "other",
+      "description": "Determine exact parts of the capacity region of the real two-user Gaussian interference channel in the weak regime, and state what remains open.",
+      "scope": "Real channel, unit noise, explicit sufficient parameter sets; no claim about the general weak region, necessity of the conditions, or the complex channel."
+    },
+    "bottleneckTargeted": [
+      "assurance",
+      "publication"
+    ],
+    "semanticBridge": {
+      "state": "explicit",
+      "description": "The paper opens with a plain-language abstract and status note, a claims table and a notation table, and ends with a plain-language summary; AI_INDEX.md maps each claim to its proof location and check.",
+      "remainingRisks": [
+        "Several analytic regularity steps are compressed and have AI-assisted checking only.",
+        "The entropy inequalities have numerical searches only as computational evidence.",
+        "All results are sufficient conditions on explicit sets."
+      ]
+    },
+    "humanJudgmentGates": [
+      "Publication is authorised; scientific endorsement is not inferred.",
+      "External specialist review and independent reproduction remain open."
+    ],
+    "parentLinks": [],
+    "assuranceTarget": {
+      "dimensions": [
+        "specialistReview",
+        "independentRerun"
+      ],
+      "nextAction": "Have an information theorist referee Lemmas 1-3 and the regularity steps behind Theorems 7, 9 and 10.",
+      "claimCeiling": "Written proofs and replayed exact checks; internal verification is not external assurance."
+    },
+    "impactClaims": [
+      {
+        "id": "gaussian-interference-channel-capacity-low-interference-no-impact",
+        "aim": "science",
+        "outcome": "Openly inspectable exact capacity results for the weak Gaussian interference channel on explicit sets.",
+        "setting": "AI-assisted research in information theory",
+        "status": "NO_IMPACT_EVIDENCE",
+        "designClass": "none",
+        "comparator": "None registered.",
+        "estimand": "No research-speed or downstream effect is estimated.",
+        "evidenceRefs": [],
+        "registeredDesignRef": null,
+        "independentAssessment": null
+      }
+    ]
+  }
+}

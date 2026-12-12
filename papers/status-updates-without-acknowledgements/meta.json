@@ -1,0 +1,234 @@
+{
+  "slug": "status-updates-without-acknowledgements",
+  "title": "Status updates without acknowledgements",
+  "subtitle": "When mixing packet lengths pays, and by how much",
+  "shortTitle": "Stick with one packet length, or alternate?",
+  "oneLine": "Without delivery feedback, one exact test decides whether to repeat a packet length or alternate two; alternating can never cut average staleness by more than about 4.2%, and for five published code lengths it pays only in three narrow ranges of an exponential staleness penalty, by at most 2.11%",
+  "abstract": "A transmitter sends status updates back to back over a channel that loses some of them, choosing each time from a finite menu of code lengths, and receives no acknowledgements. Every policy is then an open-loop schedule. For average age of information and for an exponential age penalty with parameter α, this release proves an exact decision rule for two lengths: a single residual R decides, in both directions, whether repeating a length is optimal, and otherwise the evenly spaced (Sturmian) word at the optimal share is optimal over all open-loop schedules, randomised ones included. This answers the question of Wegener and Jorswieck: their conditions are necessary except on two boundary sets. For some real data the optimal schedule is aperiodic, and finite menus admit certified bounds. For average age, mixing can never save more than e^(−T)/9 ≈ 4.2153% for any menu, and at most 0.0369% if the shortest length fails at most 10% of the time; for the exponential penalty the sharp ceiling depends on the multiplier of a shortest length. Both ceilings are sharp. For the five published code lengths 325 to 425, repeating 350 minimises average age (ceiling 0.0991%), and under the exponential penalty mixing pays only in three narrow α-intervals, by at most 0.1311%, 0.9869% and 2.1080%; these results rest on five published simulated error rates. A local test for continuously tunable lengths, applied numerically to two smooth fits of those rates, finds that mixing does not help there; that part is fit dependent and not certified. A corollary for two sources sharing a link received less independent checking. AI-assisted, unrefereed candidate; not formalised; no external peer review or independent reproduction is claimed.",
+  "datePublished": "2026-12-12",
+  "version": "0.1.0-candidate",
+  "authors": [
+    "Anonymous"
+  ],
+  "status": "unrefereed-candidate",
+  "math": true,
+  "keywords": [
+    "age of information",
+    "status updates",
+    "open-loop scheduling",
+    "no feedback",
+    "blocklength",
+    "Sturmian words",
+    "balanced sequences",
+    "exponential age penalty",
+    "LDPC codes",
+    "ergodic optimisation"
+  ],
+  "repoUrl": "https://github.com/ipitchford/status-updates-without-acknowledgements",
+  "releaseUrl": "https://github.com/ipitchford/status-updates-without-acknowledgements/releases/tag/v0.1.0-candidate",
+  "pdfUrl": "https://github.com/ipitchford/status-updates-without-acknowledgements/releases/download/v0.1.0-candidate/status-updates-without-acknowledgements-0.1.0-candidate.pdf",
+  "doi": "10.5281/zenodo.25136092",
+  "conceptDoi": "10.5281/zenodo.25136091",
+  "zenodoUrl": "https://zenodo.org/records/25136092",
+  "citeText": "Anonymous (2026). Status updates without acknowledgements: when mixing packet lengths pays, and by how much. Version 0.1.0-candidate. Evidence Press. https://doi.org/10.5281/zenodo.25136092",
+  "evidence": "A 25-page paper with a plain-English summary, a claims table, written proofs, a section on using the results and four figures. A standard-library exact suite (run.py) produces rational certificates for the two-length test, 10,143 exact potential checks and 5,460 exact surrogate checks for the ceilings, Descartes sign certificates for the five-code transitions, rounding and sampling boxes, grid bounds, the 50/121 benchmark and seven calculator tests. Separately written scripts recompute every headline number with exact, 50-digit or interval arithmetic, compare about 300 random two-length menus with all words up to period 12, test 400 random menus against the mean-age ceiling, run adversarial searches and carry out the numerical continuous-menu analysis. The release replay (CPython 3.12.11, one thread) ran everything from a fresh extraction: regenerated data were byte-identical and all six independent outputs matched exactly; an altered recorded output and an altered ceiling value were rejected. GitHub CI on Linux reruns both layers and compares every output with the record.",
+  "statusDetail": "Unrefereed AI-assisted research on age-of-information scheduling without feedback, with written proofs and replayed checks. Internal checking was AI-assisted: five readings with different aims and a separate adversarial audit of the two-length theorem, both ceilings and the five-code certificates; every objection and its disposition is in REVIEW.md. The two-source corollary was checked less independently than the main results. These are not human peer review, and nothing is formalised in a proof assistant.",
+  "pageStructureVersion": "2.0",
+  "pageStructureVariant": "canonical-theorem",
+  "pageStructureWaivers": [],
+  "recordMaturity": "current",
+  "grandfatheredAtSchemaVersion": null,
+  "metadataProvenance": "Prepared from the final manuscript (25 pages, with the release DOI), its scripts and recorded outputs, the claim-to-output binding and the frozen release archive. The versioned GitHub and Zenodo research archives were checked against the frozen release assets by full download on 12 December 2026.",
+  "keyResults": [
+    "Theorem 1 (proof; exact certificates, about 300 random menus against all words up to period 12): for a stable anchor, repeating it is optimal over all open-loop schedules, randomised ones included, iff R ≥ 0; otherwise the evenly spaced mechanical word at the optimal share is optimal. The conditions of Wegener and Jorswieck are necessary except at R = 0 and at coincident fixed points (exact examples).",
+    "Theorems 2, 4 and 5 and Lemma 3 (proof; Lemma 3 and Theorem 5 import published theorems): with algebraic data an optimal finite period exists, while for some real data the optimum is aperiodic; finite menus admit certified two-sided bounds and optimal schedules exist.",
+    "Theorem 6 and Corollary 7 (proof; sharp): for average age with a shortest mode failing with probability at most e, the saving from mixing is at most G(e); G(0.1) = 3/8120 ≈ 0.0369%; over all menus the sharp supremum is e^(−T)/9 ≈ 4.2153%, where e^T = T + 5/3.",
+    "Theorem 8 (proof; sharp): for the exponential penalty with a shortest-mode multiplier at most B < 1, the sharp ceiling is Γ(B), equal to (1 − √(1 − B))²/2 for B ≤ 1/2; without a multiplier constraint the saving can approach 100%.",
+    "Theorem 9 (proof with exact sign certificates; on the five published simulated error rates): repeating 350 minimises average age, 51275/93, with ceiling 0.0991%; under the exponential penalty mixing is optimal only for α in (0.0030119741, 0.0032169427), (0.0084742366, 0.0088256398) and (0.0120415384, 0.0124568936), with peak savings 0.1310991%, 0.9869398% and 2.1079525%.",
+    "Proposition 10 (proof) and Section 13 (numerical, fit dependent): a local curvature test for continuously tunable lengths; on two smooth fits no two-length mix beats the best single length, grid bounds limit any gain to 0.0016% to 0.024%, and an intermediate length near 409 to 414 beats alternating 400 and 425 by about 11 to 12% at the third tie.",
+    "Benchmark and Corollary 11: for lengths 50 and 121 at α = 0.02, seven short transmissions per long one is globally optimal (20.63969% reduction); a two-source corollary has a written proof but was checked less independently.",
+    "Not established: anything with feedback, burst losses, queueing or waiting; certified dense-menu results; results from raw simulation counts rather than published rates; external review."
+  ],
+  "provenance": {
+    "aiGenerated": true,
+    "aiAssisted": true,
+    "generatedBy": [
+      "AI-assisted research, proofs, computation and drafting (statement of status in the manuscript)",
+      "AI-assisted internal checking: five readings with different aims and a separate adversarial audit, dispositioned in REVIEW.md",
+      "AI publication agent: packaging, release replay and release"
+    ],
+    "humanRole": "Publication authority only; no human research contribution inferred.",
+    "reviewStatus": "Internal AI-assisted review, not external peer review."
+  },
+  "assurance": {
+    "availability": {
+      "state": "passed",
+      "note": "The versioned research package and paper are publicly archived on GitHub and Zenodo. Provider asset parity was checked against frozen local files by full download; availability does not establish correctness or peer review."
+    },
+    "internalReplay": {
+      "state": "passed",
+      "note": "Before release, run.py and the six independent scripts were run once from a fresh extraction on CPython 3.12.11 with one thread; regenerated data were byte-identical, every independent output matched its recorded copy, the figures rendered identically and the rebuilt paper matched. An altered recorded output and an altered ceiling value were rejected. GitHub CI on Linux (ubuntu-24.04, CPython 3.12.11) reruns both layers; all 20 compared files matched exactly."
+    },
+    "independentRerun": {
+      "state": "not-assessed",
+      "note": "No unaffiliated rerun has been established."
+    },
+    "independentReimplementation": {
+      "state": "not-assessed",
+      "note": "No unaffiliated reimplementation has been established; headline numbers are recomputed by separately written code within the project."
+    },
+    "formalVerification": {
+      "state": "not-assessed",
+      "note": "Not formalised in a proof assistant; the scripts certify specific numbers and inequalities and do not replace the written proofs."
+    },
+    "specialistReview": {
+      "state": "not-assessed",
+      "note": "AI-assisted internal review and an AI-assisted adversarial audit are not external specialist review."
+    },
+    "editorialPeerReview": {
+      "state": "not-assessed",
+      "note": "No external editorial peer review."
+    },
+    "dataEnvironmentReproducibility": {
+      "state": "passed",
+      "note": "Exact suite: Python 3.11 or later, standard library only. Independent checks: Python 3.12 with mpmath 1.3.0, sympy 1.14.0 and numpy 2.5.5, run through uv with one thread (README, ENVIRONMENT.txt). Local replay on macOS; CI on Linux allows a declared last-digit tolerance for floating-point output, exact rationals must match. Inputs are the five published simulated error rates; no other external data. Not a locked container."
+    }
+  },
+  "relatedWorks": [
+    {
+      "citation": "Altman, E., Gaujal, B., & Hordijk, A. (2000). Balanced sequences and optimal routing. Journal of the ACM, 47(4), 752–775.",
+      "url": "https://doi.org/10.1145/347476.347482"
+    },
+    {
+      "citation": "Altman, E., Gaujal, B., & Hordijk, A. (2003). Discrete-event control of stochastic networks: Multimodularity and regularity (Lecture Notes in Mathematics, Vol. 1829). Springer.",
+      "url": "https://doi.org/10.1007/b93837"
+    },
+    {
+      "citation": "Arafa, A., Banawan, K., Seddik, K. G., & Poor, H. V. (2020). Timely estimation using coded quantized samples. In 2020 IEEE International Symposium on Information Theory (pp. 1812–1817).",
+      "url": "https://doi.org/10.1109/ISIT44484.2020.9174086"
+    },
+    {
+      "citation": "Bousch, T. (2000). Le poisson n'a pas d'arêtes. Annales de l'Institut Henri Poincaré (B) Probabilités et Statistiques, 36(4), 489–508.",
+      "url": "https://doi.org/10.1016/S0246-0203(00)00132-1"
+    },
+    {
+      "citation": "Bressaud, X., & Quas, A. (2007). Rate of approximation of minimizing measures. Nonlinearity, 20(4), 845–853.",
+      "url": "https://doi.org/10.1088/0951-7715/20/4/003"
+    },
+    {
+      "citation": "Bullett, S., & Sentenac, P. (1994). Ordered orbits of the shift, square roots, and the devil's staircase. Mathematical Proceedings of the Cambridge Philosophical Society, 115(3), 451–481.",
+      "url": "https://doi.org/10.1017/S0305004100072236"
+    },
+    {
+      "citation": "Ceran, E. T., Gündüz, D., & György, A. (2019). Average age of information with hybrid ARQ under a resource constraint. IEEE Transactions on Wireless Communications, 18(3), 1900–1913.",
+      "url": "https://doi.org/10.1109/TWC.2019.2899303"
+    },
+    {
+      "citation": "Clopper, C. J., & Pearson, E. S. (1934). The use of confidence or fiducial limits illustrated in the case of the binomial. Biometrika, 26(4), 404–413.",
+      "url": "https://doi.org/10.1093/biomet/26.4.404"
+    },
+    {
+      "citation": "Hajek, B. (1985). Extremal splittings of point processes. Mathematics of Operations Research, 10(4), 543–556.",
+      "url": "https://doi.org/10.1287/moor.10.4.543"
+    },
+    {
+      "citation": "Kaul, S., Yates, R., & Gruteser, M. (2012). Real-time status: How often should one update? In 2012 Proceedings IEEE INFOCOM (pp. 2731–2735).",
+      "url": "https://doi.org/10.1109/INFCOM.2012.6195689"
+    },
+    {
+      "citation": "Liyanaarachchi, S., Ulukus, S., & Akar, N. (2024). Minimizing the age of two heterogeneous sources with packet drops via cyclic schedulers. In 2024 58th Asilomar Conference on Signals, Systems, and Computers (pp. 1–5).",
+      "url": "https://doi.org/10.1109/IEEECONF60004.2024.10942797"
+    },
+    {
+      "citation": "Loxton, J. H., & van der Poorten, A. J. (1977). Arithmetic properties of certain functions in several variables III. Bulletin of the Australian Mathematical Society, 16(1), 15–47.",
+      "url": "https://doi.org/10.1017/S0004972700022978"
+    },
+    {
+      "citation": "Sun, Y., Uysal-Biyikoglu, E., Yates, R. D., Koksal, C. E., & Shroff, N. B. (2017). Update or wait: How to keep your data fresh. IEEE Transactions on Information Theory, 63(11), 7492–7508.",
+      "url": "https://doi.org/10.1109/TIT.2017.2735804"
+    },
+    {
+      "citation": "van Enter, A. C. D., Koivusalo, H., & Miękisz, J. (2020). Sturmian ground states in classical lattice-gas models. Journal of Statistical Physics, 178(3), 832–844.",
+      "url": "https://doi.org/10.1007/s10955-019-02464-4"
+    },
+    {
+      "citation": "Wegener, M., & Jorswieck, E. A. (2026). Open-loop transmission with discrete blocklengths: Characterization of AoI-optimal schedules [Preprint]. arXiv.",
+      "url": "https://doi.org/10.48550/arXiv.2608.02231"
+    },
+    {
+      "citation": "Yates, R. D., Najm, E., Soljanin, E., & Zhong, J. (2017). Timely updates over an erasure channel. In 2017 IEEE International Symposium on Information Theory (pp. 316–320).",
+      "url": "https://doi.org/10.1109/ISIT.2017.8006541"
+    },
+    {
+      "citation": "Yates, R. D., Sun, Y., Brown, D. R., III, Kaul, S. K., Modiano, E., & Ulukus, S. (2021). Age of information: An introduction and survey. IEEE Journal on Selected Areas in Communications, 39(5), 1183–1210.",
+      "url": "https://doi.org/10.1109/JSAC.2021.3065072"
+    }
+  ],
+  "operatingModel": {
+    "version": "1.0",
+    "workId": "ep-work:status-updates-without-acknowledgements",
+    "attemptIds": [
+      "ep-attempt:status-updates-without-acknowledgements-publication"
+    ],
+    "aims": [
+      "science"
+    ],
+    "artifactRoles": [
+      "research-output",
+      "communication"
+    ],
+    "lineageId": null,
+    "accelerationPrimitives": [
+      "adversarial-controls",
+      "assurance-vector",
+      "agent-readable-research-object"
+    ],
+    "decisionObject": {
+      "type": "other",
+      "description": "Decide whether a transmitter without delivery feedback should repeat one code length or alternate lengths, and bound what alternating can save.",
+      "scope": "Independent losses, back-to-back transmissions, a fresh update per transmission, no feedback; average age and an exponential age penalty; five published code lengths as a worked case."
+    },
+    "bottleneckTargeted": [
+      "assurance",
+      "publication"
+    ],
+    "semanticBridge": {
+      "state": "explicit",
+      "description": "The paper opens with a plain-English account and a claims table, has a section on using the results with a calculator, and lists limitations; AI_INDEX.md maps each claim to its proof location and check.",
+      "remainingRisks": [
+        "Feedback, burst losses and queueing are outside the model.",
+        "The five-code results rest on published simulated error rates without raw counts.",
+        "The continuous-menu analysis is numerical and depends on fitted curves.",
+        "The two-source corollary was checked less independently."
+      ]
+    },
+    "humanJudgmentGates": [
+      "Publication is authorised; scientific endorsement is not inferred.",
+      "External specialist review and independent reproduction remain open."
+    ],
+    "parentLinks": [],
+    "assuranceTarget": {
+      "dimensions": [
+        "specialistReview",
+        "independentRerun"
+      ],
+      "nextAction": "Have a specialist in age of information or balanced sequences check the identity behind Theorem 1 (Sections 4 and 5), the ceiling proofs of Theorems 6 and 8, and the two-source corollary.",
+      "claimCeiling": "Written proofs and replayed checks; internal verification is not external assurance."
+    },
+    "impactClaims": [
+      {
+        "id": "status-updates-without-acknowledgements-no-impact",
+        "aim": "science",
+        "outcome": "An openly inspectable decision rule and sharp gain ceilings for open-loop status updating with a menu of code lengths.",
+        "setting": "AI-assisted research in communication theory",
+        "status": "NO_IMPACT_EVIDENCE",
+        "designClass": "none",
+        "comparator": "None registered.",
+        "estimand": "No research-speed or downstream effect is estimated.",
+        "evidenceRefs": [],
+        "registeredDesignRef": null,
+        "independentAssessment": null
+      }
+    ]
+  }
+}

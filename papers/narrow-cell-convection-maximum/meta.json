@@ -1,0 +1,212 @@
+{
+  "slug": "narrow-cell-convection-maximum",
+  "title": "Maximum heat transport near onset in narrow no-slip Rayleigh–Bénard cells",
+  "subtitle": "The largest heat flux over all solutions in the narrow-cell limit, and exact rolls that attain it",
+  "shortTitle": "The best a narrow cell can do",
+  "oneLine": "In very narrow rigid-plate convection cells driven just past their own onset, the largest extra heat flux over every steady flow tends to a number fixed by one equation for the vertical profile, exact rolls reach it, and near onset no time-dependent flow does better",
+  "abstract": "Rayleigh–Bénard convection between rigid plates is confined to cells of horizontal period 2π/k, with one periodic direction or a square lattice, and driven just past the cell's own onset, R = k^4 + λk^2, at fixed finite Prandtl number. The onset is r_k = k^4 + 3π^2 k^2 + O(k), with an O(k) coefficient of about 63.6. Over all steady solutions, k^2(N_max − 1) tends to M(λ) = ∫Z^2 for the positive solution of −3Z″ + Z^3 = (λ + M)Z, Z(0) = Z(1) = 0, given in closed form by elliptic integrals, and exact two-dimensional rolls attain the limit. Along any path 0 < R − r_k = o(k^2), the supremum of N − 1 over all energy solutions is asymptotic to 2(R − r_k)/R. For 3π^2 < λ < 3π^2 + min{1/2, 4P^2/(P + 1)}, unsteady solutions with the energy inequality from almost every starting time have the same limit. The limiting equation has the same structure as the high-wavenumber analysis of Blennerhassett and Bassom and the mean-field models of Herring; the contribution is the rigorous maximisation over all competing solutions and the attainment by exact solutions. N − 1 tends to zero, the coefficients are asymptotic, nothing follows for cells of fixed width, and no numerical solution of the full equations is given (open). AI-assisted, unrefereed candidate; not formalised; no external peer review or independent reproduction is claimed.",
+  "datePublished": "2026-12-12",
+  "version": "0.1.0-candidate",
+  "authors": [
+    "Anonymous"
+  ],
+  "status": "unrefereed-candidate",
+  "math": true,
+  "keywords": [
+    "Rayleigh–Bénard convection",
+    "no-slip boundaries",
+    "maximal heat transport",
+    "high wavenumber",
+    "onset",
+    "nonlinear eigenvalue problem",
+    "elliptic functions",
+    "convection rolls"
+  ],
+  "repoUrl": "https://github.com/ipitchford/narrow-cell-convection-maximum",
+  "releaseUrl": "https://github.com/ipitchford/narrow-cell-convection-maximum/releases/tag/v0.1.0-candidate",
+  "pdfUrl": "https://github.com/ipitchford/narrow-cell-convection-maximum/releases/download/v0.1.0-candidate/narrow-cell-convection-maximum-0.1.0-candidate.pdf",
+  "doi": "10.5281/zenodo.25135947",
+  "conceptDoi": "10.5281/zenodo.25135946",
+  "zenodoUrl": "https://zenodo.org/records/25135947",
+  "citeText": "Anonymous (2026). Maximum heat transport near onset in narrow no-slip Rayleigh–Bénard cells. Version 0.1.0-candidate. Evidence Press. https://doi.org/10.5281/zenodo.25135947",
+  "evidence": "An 18-page paper with a plain-language opening, a claims table, a notation table, a figure, written proofs and a plain-English summary. Two scripts check particular steps: the no-slip onset curve from the exact characteristic-root determinant at 60 digits (reproducing k_c ≈ 3.1163, R_c ≈ 1707.76 and giving the O(k) coefficient, about 63.6), and M(λ) computed two independent ways, by the elliptic formula and by first-integral quadrature, agreeing to better than 1e-6 (M(4π^2) = 22.41002). The release replay (CPython 3.12.11, one thread) reproduced both outputs byte for byte from a fresh extraction; deliberately altered copies of a recorded value and of the elliptic formula were rejected. GitHub CI on Linux reruns both scripts and compares the outputs exactly.",
+  "statusDetail": "Unrefereed AI-assisted research on maximal heat transport in Rayleigh–Bénard convection, with written proofs and replayed checks. Internal checking was AI-assisted: domain and methodology reviews with separately written scripts, and an adversarial audit by a second AI system, which found both theorems supported as stated. These are not human peer review, and nothing is formalised in a proof assistant.",
+  "pageStructureVersion": "2.0",
+  "pageStructureVariant": "canonical-theorem",
+  "pageStructureWaivers": [],
+  "recordMaturity": "current",
+  "grandfatheredAtSchemaVersion": null,
+  "metadataProvenance": "Prepared from the final manuscript (18 pages, with the release DOI), its scripts and recorded outputs, the claim-to-output binding and the frozen release archive. The versioned GitHub and Zenodo research archives were checked against the frozen release assets on 12 December 2026.",
+  "keyResults": [
+    "Theorem 1 (proof): the onset of a cell of period 2π/k is r_k = k^4 + 3π^2 k^2 + O(k); over all steady solutions (one periodic direction or the square lattice), k^2(N_max − 1) → M(λ) at R = k^4 + λk^2, with M = ∫Z^2 for the positive solution of −3Z″ + Z^3 = (λ + M)Z, Z(0) = Z(1) = 0; exact two-dimensional rolls attain the limit.",
+    "Theorem 1 (proof): along any path 0 < R − r_k = o(k^2), the supremum of N − 1 over all energy solutions, steady or not, is asymptotic to 2(R − r_k)/R.",
+    "Theorem 3 (proof): for 3π^2 < λ < 3π^2 + min{1/2, 4P^2/(P + 1)}, unsteady solutions with the energy inequality from almost every starting time (automatic in two dimensions) have the same limit M(λ); M < 1.007 in this window.",
+    "Remark 2 and equation (8) (computation, multiprecision floating point): the O(k) onset coefficient is about 63.6, so convergence in k is slow; M(λ) in closed form by elliptic integrals, M(4π^2) = 22.41002, checked by independent quadrature.",
+    "Not established: anything about large heat transport or cells of fixed width (N − 1 → 0); hexagonal lattices; the unsteady maximum outside the window; a numerical solution of the full equations at large k (open); an exact correspondence with Blennerhassett–Bassom (same structure only)."
+  ],
+  "provenance": {
+    "aiGenerated": true,
+    "aiAssisted": true,
+    "generatedBy": [
+      "AI-assisted research, proofs, computation and drafting (statement of status in the manuscript)",
+      "AI-assisted internal checking: independent proof readings and an adversarial audit by a second AI system",
+      "AI publication agent: packaging, release replay and release"
+    ],
+    "humanRole": "Publication authority only; no human research contribution inferred.",
+    "reviewStatus": "Internal AI-assisted review, not external peer review."
+  },
+  "assurance": {
+    "availability": {
+      "state": "passed",
+      "note": "The versioned research package and paper are publicly archived on GitHub and Zenodo. Provider asset parity was checked against frozen local files; availability does not establish correctness or peer review."
+    },
+    "internalReplay": {
+      "state": "passed",
+      "note": "Before release, both README commands were run once from a fresh extraction on CPython 3.12.11 with one thread; both outputs and mass.csv were byte-identical to the record, mass.py printed ALL PASS, the figure matched apart from its timestamp and the rebuilt paper matched. An altered recorded value and an altered elliptic formula were rejected. GitHub CI on Linux (ubuntu-24.04, CPython 3.12.11) reruns both scripts."
+    },
+    "independentRerun": {
+      "state": "not-assessed",
+      "note": "No unaffiliated rerun has been established."
+    },
+    "independentReimplementation": {
+      "state": "not-assessed",
+      "note": "No unaffiliated reimplementation has been established; the scalar and asymptotic claims were recomputed by scripts written separately within the project."
+    },
+    "formalVerification": {
+      "state": "not-assessed",
+      "note": "Not formalised in a proof assistant; the scripts check particular steps and are not part of any proof."
+    },
+    "specialistReview": {
+      "state": "not-assessed",
+      "note": "AI-assisted internal review and an AI adversarial audit are not external specialist review."
+    },
+    "editorialPeerReview": {
+      "state": "not-assessed",
+      "note": "No external editorial peer review."
+    },
+    "dataEnvironmentReproducibility": {
+      "state": "passed",
+      "note": "Python 3.12 with mpmath 1.4.1, numpy 2.5.5 and matplotlib 3.11.2 at release, run through uv with one thread (README, ENVIRONMENT.txt). Local replay on macOS; CI on Linux compares both outputs exactly. No external data. Not a locked container."
+    }
+  },
+  "relatedWorks": [
+    {
+      "citation": "G. P. Chini and S. M. Cox. Large Rayleigh number thermal convection: heat flux predictions and strongly nonlinear solutions. Phys. Fluids 21 (2009), 083603.",
+      "url": "https://doi.org/10.1063/1.3210777"
+    },
+    {
+      "citation": "J. R. Herring. Investigation of problems in thermal convection. J. Atmos. Sci. 20 (1963), 325–338.",
+      "url": "https://doi.org/10.1175/1520-0469(1963)020<0325:IOPITC>2.0.CO;2"
+    },
+    {
+      "citation": "J. R. Herring. Investigation of problems in thermal convection: rigid boundaries. J. Atmos. Sci. 21 (1964), 277–290.",
+      "url": "https://doi.org/10.1175/1520-0469(1964)021<0277:IOPITC>2.0.CO;2"
+    },
+    {
+      "citation": "W. V. R. Malkus and G. Veronis. Finite amplitude cellular convection. J. Fluid Mech. 4 (1958), 225–260.",
+      "url": "https://doi.org/10.1017/S0022112058000410"
+    },
+    {
+      "citation": "A. C. Newell and J. A. Whitehead. Finite bandwidth, finite amplitude convection. J. Fluid Mech. 38 (1969), 279–303.",
+      "url": "https://doi.org/10.1017/S0022112069000176"
+    },
+    {
+      "citation": "L. A. Segel. Distant side-walls cause slow amplitude modulation of cellular convection. J. Fluid Mech. 38 (1969), 203–224.",
+      "url": "https://doi.org/10.1017/S0022112069000127"
+    },
+    {
+      "citation": "A. Schlüter, D. Lortz and F. Busse. On the stability of steady finite amplitude convection. J. Fluid Mech. 23 (1965), 129–144.",
+      "url": "https://doi.org/10.1017/S0022112065001271"
+    },
+    {
+      "citation": "P. J. Blennerhassett and A. P. Bassom. Nonlinear high-wavenumber Bénard convection. IMA J. Appl. Math. 52 (1994), 51–77.",
+      "url": "https://doi.org/10.1093/imamat/52.1.51"
+    },
+    {
+      "citation": "B. Wen, A. Takla, D. Goluskin and G. P. Chini. Steady Rayleigh–Bénard convection: strongly nonlinear high-wavenumber rolls. Preprint, arXiv:2212.05407v2.",
+      "url": "https://doi.org/10.48550/arXiv.2212.05407"
+    },
+    {
+      "citation": "B. Wen, D. Goluskin and C. R. Doering. Steady Rayleigh–Bénard convection between no-slip boundaries. J. Fluid Mech. 933 (2022), R4.",
+      "url": "https://doi.org/10.1017/jfm.2021.1042"
+    },
+    {
+      "citation": "Anonymous. Wall response and horizontal resolution in no-slip Rayleigh–Bénard convection: a finite-Prandtl heat-transport bound, a sharp logarithmic loss for bounded temperature snapshots, and two relaxations of momentum. Evidence Press, 2026.",
+      "url": "https://doi.org/10.5281/zenodo.25110764",
+      "pageOnly": true,
+      "pageOnlyReason": "Earlier Evidence Press release on the same equations at large R, linked for readers; it does not treat narrow cells and is not cited by the manuscript."
+    },
+    {
+      "citation": "Anonymous (2026). How far can boundary-layer arguments go at infinite Prandtl number? A matching double logarithm for convection between rigid plates. Version 0.1.0-candidate. Evidence Press. Companion release published alongside this one.",
+      "url": "https://doi.org/10.5281/zenodo.25135618",
+      "pageOnly": true,
+      "pageOnlyReason": "Sister release in the same Rayleigh–Bénard series, published alongside this one; linked from the page for readers, not cited by the frozen manuscript."
+    }
+  ],
+  "operatingModel": {
+    "version": "1.0",
+    "workId": "ep-work:narrow-cell-convection-maximum",
+    "attemptIds": [
+      "ep-attempt:narrow-cell-convection-maximum-publication"
+    ],
+    "aims": [
+      "science"
+    ],
+    "artifactRoles": [
+      "research-output",
+      "communication"
+    ],
+    "lineageId": null,
+    "accelerationPrimitives": [
+      "adversarial-controls",
+      "assurance-vector",
+      "agent-readable-research-object"
+    ],
+    "decisionObject": {
+      "type": "other",
+      "description": "Determine the largest heat flux over all solutions in narrow rigid convection cells just past onset, and whether exact solutions attain it.",
+      "scope": "Rigid isothermal plates; period 2π/k in one direction or on the square lattice; fixed finite Prandtl number; R = k^4 + λk^2, k → ∞. Weak transport only."
+    },
+    "bottleneckTargeted": [
+      "assurance",
+      "publication"
+    ],
+    "semanticBridge": {
+      "state": "explicit",
+      "description": "The paper opens with a plain-language account, a claims table and a notation table, states what is new and what is classical, and lists limitations; AI_INDEX.md maps each claim to its proof location and check.",
+      "remainingRisks": [
+        "The coefficients are asymptotic and convergence in k is slow.",
+        "No numerical solution of the full equations confirms the rate of approach.",
+        "Proofs have been checked by AI-assisted reading only."
+      ]
+    },
+    "humanJudgmentGates": [
+      "Publication is authorised; scientific endorsement is not inferred.",
+      "External specialist review and independent reproduction remain open."
+    ],
+    "parentLinks": [],
+    "assuranceTarget": {
+      "dimensions": [
+        "specialistReview",
+        "independentRerun"
+      ],
+      "nextAction": "Have a specialist in convection analysis check the class-wide upper bound of Section 3.3 and the time-dependent argument of Sections 4-8, and compute narrow no-slip rolls numerically at increasing k.",
+      "claimCeiling": "Written proofs and replayed checks; internal verification is not external assurance."
+    },
+    "impactClaims": [
+      {
+        "id": "narrow-cell-convection-maximum-no-impact",
+        "aim": "science",
+        "outcome": "An openly inspectable exact maximal heat flux, with attainment, for narrow rigid convection cells near onset.",
+        "setting": "AI-assisted research in mathematical fluid dynamics",
+        "status": "NO_IMPACT_EVIDENCE",
+        "designClass": "none",
+        "comparator": "None registered.",
+        "estimand": "No research-speed or downstream effect is estimated.",
+        "evidenceRefs": [],
+        "registeredDesignRef": null,
+        "independentAssessment": null
+      }
+    ]
+  }
+}

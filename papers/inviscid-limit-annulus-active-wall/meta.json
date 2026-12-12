@@ -1,0 +1,304 @@
+{
+  "slug": "inviscid-limit-annulus-active-wall",
+  "title": "Inviscid limits at the wall of an annulus",
+  "subtitle": "Rotating eddies under no slip, and delayed failure at an active wall",
+  "shortTitle": "When does a thin fluid forget its walls?",
+  "oneLine": "In a planar annulus, swirling flows carrying very flat rotating eddies have the expected inviscid limit with no-slip walls even when eddies touch a wall, while a wall that pushes the fluid with a saturating tangential force lets the limit hold exactly until a computable delay and then fail",
+  "abstract": "The inviscid limit asks whether Navier–Stokes solutions approach the Euler solution with the same data as the viscosity ν tends to zero. With solid walls this is open in general. This release treats two exactly analysable cases in a planar annulus. With stationary no-slip walls, a smooth swirl carrying circular eddies that ride on bands of rigid rotation converges uniformly in L² on every fixed time interval, even when eddies touch a wall and the Euler flow slides along it, provided the eddies are extremely flat at their edges; the leading coefficients of the velocity error, the total dissipation and the dissipation in Kato's strip of width cν are computed, and one flatness rate A > 64V_w²T²/π suffices on [0, T]. If instead the outer wall exerts a tangential traction F(v) that feeds energy into the fluid, with slope a at rest and high-speed power P, a nonnegative compactly supported swirl at distance d from that wall converges up to the time d/a and fails afterwards: the squared velocity error and the dissipation tend to 2πK(T − d/a)₊ and 2πG(T − d/a)₊ with K/2 + G = P, while strips of width cν receive no dissipation. The delay persists with rotating eddies and under perturbations smaller than e^(−σ/ν), σ > ad, and specially prepared perturbations of size about e^(−ad/ν) remove it. For signed swirls under F(s) = as/(1 + s²) the possible delays form a closed interval [d/a, Θ]; one fixed datum realises every delay in [d/a, ∞], and every interval occurs. Neither part settles the general no-slip problem; the active wall is an idealised, massless device that supplies power. AI-assisted, unrefereed candidate; not formalised; no external peer review or independent reproduction is claimed.",
+  "datePublished": "2026-12-12",
+  "version": "0.1.0-candidate",
+  "authors": [
+    "Anonymous"
+  ],
+  "status": "unrefereed-candidate",
+  "math": true,
+  "keywords": [
+    "vanishing viscosity",
+    "inviscid limit",
+    "Navier–Stokes equations",
+    "Euler equations",
+    "boundary layers",
+    "Kato criterion",
+    "annulus",
+    "swirl",
+    "Navier slip",
+    "Robin boundary condition",
+    "nonlinear boundary condition"
+  ],
+  "repoUrl": "https://github.com/ipitchford/inviscid-limit-annulus-active-wall",
+  "releaseUrl": "https://github.com/ipitchford/inviscid-limit-annulus-active-wall/releases/tag/v0.1.0-candidate",
+  "pdfUrl": "https://github.com/ipitchford/inviscid-limit-annulus-active-wall/releases/download/v0.1.0-candidate/inviscid-limit-annulus-active-wall-0.1.0-candidate.pdf",
+  "doi": "10.5281/zenodo.25134155",
+  "conceptDoi": "10.5281/zenodo.25134154",
+  "zenodoUrl": "https://zenodo.org/records/25134155",
+  "citeText": "Anonymous (2026). Inviscid limits at the wall of an annulus: rotating eddies under no slip, and delayed failure at an active wall. Version 0.1.0-candidate. Evidence Press. https://doi.org/10.5281/zenodo.25134155",
+  "evidence": "A 38-page paper with a plain-English summary, a claims table, a notation table, two figures and written proofs. Independent scripts check the heat-layer constants of Theorem N exactly, the profile constants K = 0.753549519719539… and G = 0.623225240140231… (P = 1) from two different formulas, the ring exponents 17/4 > 9/4 and the exponent balance of Corollary N′, and 47 further symbolic residuals and exact rational checks; a fourth script produces the numerical illustration of the delay. They support the proofs and are not part of them. The release replay (CPython 3.12.11, one thread) ran all five scripts from a fresh extraction and reproduced every recorded output; regenerated data and figures were byte-identical; deliberately altered copies of a recorded output and of the Corollary N′ threshold were rejected. GitHub CI on Linux reruns the five scripts.",
+  "statusDetail": "Unrefereed AI-assisted research on the inviscid limit of the Navier–Stokes equations, with written proofs and replayed checks. Internal checking was AI-assisted: the proofs were read line by line under five review briefs and audited adversarially by a second AI system, which found no load-bearing gap; every objection and its disposition is in REVIEW.md. Several standard steps are written in compressed form. These are not human peer review, and nothing is formalised in a proof assistant.",
+  "pageStructureVersion": "2.0",
+  "pageStructureVariant": "canonical-theorem",
+  "pageStructureWaivers": [],
+  "recordMaturity": "current",
+  "grandfatheredAtSchemaVersion": null,
+  "metadataProvenance": "Prepared from the final manuscript (38 pages, with the release DOI), its check scripts and recorded outputs, the claim-to-output binding and the frozen release archive. The versioned GitHub and Zenodo research archives were checked against the frozen release assets by full download on 12 December 2026.",
+  "keyResults": [
+    "Theorem N (proof; constants checked exactly): with no slip on both circles, a smooth swirl plus circular eddies on bands of rigid rotation, with |W_j| + |∇W_j| ≤ C_A e^(−A/ℓ²) at distance ℓ from each eddy edge for every A, converges uniformly in L² on [0, T], even when eddies touch a wall; sup‖u^ν − u^E‖² = 2πH·2(2 − √2)√(νT)/√π + o(√ν), total dissipation 2πH√(2νT/π) + o(√ν), and dissipation in the cν strip 2cHν log(1/ν) + O(ν).",
+    "Corollary N′ (proof): one rate A > 64V_w²T²/π suffices on [0, T], where V_w is the largest wall speed of the background swirl. Corollary N7 treats zero wall speed.",
+    "Theorem W (proof; K and G computed two ways): with an outer traction F(v), F′(0) = a > 0 and vF(v) → P > 0, a nonnegative compactly supported swirl with gap d converges up to d/a and fails afterwards; the squared error and the dissipation tend to 2πK(T − d/a)₊ and 2πG(T − d/a)₊ with K/2 + G = P (K ≈ 0.7535, G ≈ 0.6232 for P = 1); the cν-strip dissipation tends to zero.",
+    "Theorems P and S (proof): the delay transfers to rotating eddies with clearance g > d and is stable under perturbations of size e^(−σ/ν), σ > ad; specially prepared signed perturbations of logarithmic size −ad suppress the failure.",
+    "Theorems D, E and F (proof; F existential): for F(s) = as/(1 + s²) and signed swirls, the delays form a closed interval [d/a, Θ]; one fixed datum realises every delay in [d/a, ∞]; every interval [d/a, Θ] occurs. The weak limit is always the same smooth Euler flow.",
+    "Not established: convergence or failure for general smooth data with stationary no-slip walls; convergence with wall inertia (heuristic only); a Kato-type criterion for the active law; extension beyond the rational law in Theorems P to F; a formula for Θ."
+  ],
+  "provenance": {
+    "aiGenerated": true,
+    "aiAssisted": true,
+    "generatedBy": [
+      "AI-assisted research, proofs, computation and drafting (statement of status in the manuscript)",
+      "AI-assisted internal checking: line-by-line proof reading and an adversarial audit by a second AI system, dispositioned in REVIEW.md",
+      "AI publication agent: packaging, release replay and release"
+    ],
+    "humanRole": "Publication authority only; no human research contribution inferred.",
+    "reviewStatus": "Internal AI-assisted review, not external peer review."
+  },
+  "assurance": {
+    "availability": {
+      "state": "passed",
+      "note": "The versioned research package and paper are publicly archived on GitHub and Zenodo. Provider asset parity was checked against frozen local files by full download; availability does not establish correctness or peer review."
+    },
+    "internalReplay": {
+      "state": "passed",
+      "note": "Before release, the five README commands were run once from a fresh extraction on CPython 3.12.11 with one thread; every output matched its recorded copy, regenerated data and figures were byte-identical and the rebuilt paper matched. An altered recorded output and an altered Corollary N′ threshold were rejected. GitHub CI on Linux (ubuntu-24.04, CPython 3.12.11) reruns the five scripts and matched the record."
+    },
+    "independentRerun": {
+      "state": "not-assessed",
+      "note": "No unaffiliated rerun has been established."
+    },
+    "independentReimplementation": {
+      "state": "not-assessed",
+      "note": "No unaffiliated reimplementation has been established; the constants K and G are computed two ways within the project."
+    },
+    "formalVerification": {
+      "state": "not-assessed",
+      "note": "Not formalised in a proof assistant; the scripts check identities and constants and are not part of any proof."
+    },
+    "specialistReview": {
+      "state": "not-assessed",
+      "note": "AI-assisted internal review and an AI adversarial audit are not external specialist review."
+    },
+    "editorialPeerReview": {
+      "state": "not-assessed",
+      "note": "No external editorial peer review."
+    },
+    "dataEnvironmentReproducibility": {
+      "state": "passed",
+      "note": "Python 3.12 with pinned sympy 1.14.0, mpmath 1.3.0, numpy 2.3.5, scipy 1.16.3 and matplotlib 3.10.7, run through uv with one thread (README, ENVIRONMENT.txt). Local replay on macOS; CI on Linux allows a declared last-digit tolerance for the simulation output. No external data. Not a locked container."
+    }
+  },
+  "relatedWorks": [
+    {
+      "citation": "G. Acosta, J. Fernández Bonder and J. D. Rossi, Stable manifold approximation for the heat equation with nonlinear boundary condition, J. Dynam. Differential Equations 12 (2000), 557–578.",
+      "url": "https://doi.org/10.1023/A:1026411611516"
+    },
+    {
+      "citation": "D. Albritton, M. Colombo and G. Mescolini, Vanishing viscosity non-unique solutions to the forced 2D Euler equations, arXiv:2507.19257 (2025).",
+      "url": "https://doi.org/10.48550/arXiv.2507.19257"
+    },
+    {
+      "citation": "C. Bardos, T. T. Nguyen, T. T. Nguyen and E. S. Titi, The inviscid limit for the 2D Navier–Stokes equations in bounded domains, Kinet. Relat. Models 15 (2022).",
+      "url": "https://doi.org/10.3934/krm.2022004"
+    },
+    {
+      "citation": "M. van den Berg and P. Gilkey, Heat content asymptotics with inhomogeneous Neumann and Dirichlet boundary conditions, Potential Anal. 14 (2001), 269–274.",
+      "url": "https://doi.org/10.1023/A:1011200305247"
+    },
+    {
+      "citation": "J. L. Bona and J. Wu, The zero-viscosity limit of the 2D Navier–Stokes equations, Stud. Appl. Math. 109 (2002), 265–278.",
+      "url": "https://doi.org/10.1111/1467-9590.t01-1-00223"
+    },
+    {
+      "citation": "P. Constantin, I. Kukavica and V. Vicol, On the inviscid limit of the Navier–Stokes equations, Proc. Amer. Math. Soc. 143 (2015), 3075–3090.",
+      "url": "https://doi.org/10.1090/S0002-9939-2015-12638-X"
+    },
+    {
+      "citation": "T. D. Drivas and H. Q. Nguyen, Remarks on the emergence of weak Euler solutions in the vanishing viscosity limit, J. Nonlinear Sci. 29 (2019), 709–721 (online 2018).",
+      "url": "https://doi.org/10.1007/s00332-018-9500-z"
+    },
+    {
+      "citation": "A. Enciso, A. J. Fernández and D. Ruiz, Uniformly rotating Euler flows with compactly supported velocity, arXiv:2511.12293 (2025).",
+      "url": "https://doi.org/10.48550/arXiv.2511.12293"
+    },
+    {
+      "citation": "D. Gérard-Varet and E. Dormy, On the ill-posedness of the Prandtl equation, J. Amer. Math. Soc. 23 (2010), 591–609 (online 2009).",
+      "url": "https://doi.org/10.1090/S0894-0347-09-00652-3"
+    },
+    {
+      "citation": "F. Gesztesy and B. Simon, On local Borg–Marchenko uniqueness results, Comm. Math. Phys. 211 (2000), 273–287. Lemma 2.5 (cited from arXiv:math/9910089).",
+      "url": "https://doi.org/10.1007/s002200050812"
+    },
+    {
+      "citation": "G.-M. Gie, J. P. Kelliher, M. C. Lopes Filho, A. L. Mazzucato and H. J. Nussenzveig Lopes, The vanishing viscosity limit for some symmetric flows, Ann. Inst. H. Poincaré C Anal. Non Linéaire 36 (2019), 1237–1280.",
+      "url": "https://doi.org/10.1016/j.anihpc.2018.11.006"
+    },
+    {
+      "citation": "M.-H. Giga, Y. Giga, T. Ohtsuka and N. Umeda, On behavior of signs for the heat equation and a diffusion method for data separation, Commun. Pure Appl. Anal. 12 (2013), 2277–2296.",
+      "url": "https://doi.org/10.3934/cpaa.2013.12.2277"
+    },
+    {
+      "citation": "E. Grenier, On the nonlinear instability of Euler and Prandtl equations, Comm. Pure Appl. Math. 53 (2000), 1067–1091.",
+      "url": "https://doi.org/10.1002/1097-0312(200009)53:9<1067::AID-CPA1>3.0.CO;2-Q"
+    },
+    {
+      "citation": "Z. Hou, L. Li and Q. Wang, Stability and bifurcation of Navier–Stokes equations in an annular domain with mixed boundary conditions, arXiv:2508.07694 (2025).",
+      "url": "https://doi.org/10.48550/arXiv.2508.07694"
+    },
+    {
+      "citation": "J. Huang, C. Wang, J. Yue and Z. Zhang, The interaction between rough vortex patch and boundary layer, arXiv:2412.03198 (2024).",
+      "url": "https://doi.org/10.48550/arXiv.2412.03198"
+    },
+    {
+      "citation": "D. Iftimie and G. Planas, Inviscid limits for the Navier–Stokes equations with Navier friction boundary conditions, Nonlinearity 19 (2006), 899–918.",
+      "url": "https://doi.org/10.1088/0951-7715/19/4/007"
+    },
+    {
+      "citation": "D. Iftimie and F. Sueur, Viscous boundary layers for the Navier–Stokes equations with the Navier slip conditions, Arch. Ration. Mech. Anal. 199 (2011), 145–175 (online 2010).",
+      "url": "https://doi.org/10.1007/s00205-010-0320-z"
+    },
+    {
+      "citation": "T. Kato, Remarks on zero viscosity limit for nonstationary Navier–Stokes flows with boundary, in Seminar on Nonlinear Partial Differential Equations, Math. Sci. Res. Inst. Publ. 2, Springer, New York (1984), 85–98.",
+      "url": "https://doi.org/10.1007/978-1-4612-1110-5_6"
+    },
+    {
+      "citation": "J. P. Kelliher, Navier–Stokes equations with Navier boundary conditions for a bounded domain in the plane, SIAM J. Math. Anal. 38 (2006), 210–232.",
+      "url": "https://doi.org/10.1137/040612336"
+    },
+    {
+      "citation": "J. P. Kelliher, On Kato's conditions for vanishing viscosity, Indiana Univ. Math. J. 56 (2007), 1711–1721.",
+      "url": "https://doi.org/10.1512/iumj.2007.56.3080"
+    },
+    {
+      "citation": "J. P. Kelliher, Vanishing viscosity and the accumulation of vorticity on the boundary, Commun. Math. Sci. 6 (2008), 869–880.",
+      "url": "https://doi.org/10.4310/CMS.2008.v6.n4.a4"
+    },
+    {
+      "citation": "J. P. Kelliher, On the vanishing viscosity limit in a disk, Math. Ann. 343 (2009), 701–726 (online 2008).",
+      "url": "https://doi.org/10.1007/s00208-008-0287-3"
+    },
+    {
+      "citation": "J. P. Kelliher, Observations on the vanishing viscosity limit, Trans. Amer. Math. Soc. 369 (2017), 2003–2027 (online 2016). Section numbers cited from arXiv:1409.7716.",
+      "url": "https://doi.org/10.1090/tran/6700"
+    },
+    {
+      "citation": "I. Kukavica, V. Vicol and F. Wang, The inviscid limit for the Navier–Stokes equations with data analytic only near the boundary, Arch. Ration. Mech. Anal. 237 (2020), 779–827.",
+      "url": "https://doi.org/10.1007/s00205-020-01517-3"
+    },
+    {
+      "citation": "M. C. Lopes Filho, A. L. Mazzucato and H. J. Nussenzveig Lopes, Vanishing viscosity limit for incompressible flow inside a rotating circle, Phys. D 237 (2008), 1324–1333.",
+      "url": "https://doi.org/10.1016/j.physd.2008.03.009"
+    },
+    {
+      "citation": "M. C. Lopes Filho, A. L. Mazzucato, H. J. Nussenzveig Lopes and M. Taylor, Vanishing viscosity limits and boundary layers for circularly symmetric 2D flows, Bull. Braz. Math. Soc. 39 (2008), 471–513. Section numbers cited from arXiv:0709.2056.",
+      "url": "https://doi.org/10.1007/s00574-008-0001-9"
+    },
+    {
+      "citation": "M. C. Lopes Filho, H. J. Nussenzveig Lopes and Y. Zheng, Convergence of the vanishing viscosity approximation for superpositions of confined eddies, Comm. Math. Phys. 201 (1999), 291–304.",
+      "url": "https://doi.org/10.1007/s002200050556"
+    },
+    {
+      "citation": "Y. Maekawa, On the inviscid limit problem of the vorticity equations for viscous incompressible flows in the half-plane, Comm. Pure Appl. Math. 67 (2014), 1045–1128.",
+      "url": "https://doi.org/10.1002/cpa.21516"
+    },
+    {
+      "citation": "S. Matsui, Example of zero viscosity limit for two dimensional nonstationary Navier–Stokes flows with boundary, Japan J. Indust. Appl. Math. 11 (1994), 155–170.",
+      "url": "https://doi.org/10.1007/BF03167219"
+    },
+    {
+      "citation": "M. Paddick, Stability and instability of Navier boundary layers, Differential Integral Equations 27 (2014), 893–930.",
+      "url": "https://doi.org/10.57262/die/1404230050"
+    },
+    {
+      "citation": "L. Quarisa and J. L. Rodrigo, Instability of boundary layers with the Navier boundary condition, J. Math. Fluid Mech. 24 (2022), article 91.",
+      "url": "https://doi.org/10.1007/s00021-022-00714-2"
+    },
+    {
+      "citation": "M. Sammartino and R. E. Caflisch, Zero viscosity limit for analytic solutions of the Navier–Stokes equation on a half-space. II. Construction of the Navier–Stokes solution, Comm. Math. Phys. 192 (1998), 463–491.",
+      "url": "https://doi.org/10.1007/s002200050305"
+    },
+    {
+      "citation": "B. Simon, A new approach to inverse spectral theory, I. Fundamental formalism, Ann. of Math. 150 (1999), 1029–1057.",
+      "url": "https://doi.org/10.2307/121061"
+    },
+    {
+      "citation": "R. Temam, Navier–Stokes Equations: Theory and Numerical Analysis, AMS Chelsea Publishing, Providence (2001).",
+      "url": "https://doi.org/10.1090/chel/343"
+    },
+    {
+      "citation": "X. Wang, A Kato type theorem on zero viscosity limit of Navier–Stokes flows, Indiana Univ. Math. J. 50 (2001), 223–241.",
+      "url": "https://doi.org/10.1512/iumj.2001.50.2098"
+    }
+  ],
+  "operatingModel": {
+    "version": "1.0",
+    "workId": "ep-work:inviscid-limit-annulus-active-wall",
+    "attemptIds": [
+      "ep-attempt:inviscid-limit-annulus-active-wall-publication"
+    ],
+    "aims": [
+      "science"
+    ],
+    "artifactRoles": [
+      "research-output",
+      "communication"
+    ],
+    "lineageId": null,
+    "accelerationPrimitives": [
+      "adversarial-controls",
+      "assurance-vector",
+      "agent-readable-research-object"
+    ],
+    "decisionObject": {
+      "type": "other",
+      "description": "Show exactly when the inviscid limit holds or fails in two analysable annulus settings, and what the failure depends on.",
+      "scope": "Planar annulus; swirl plus rigidly rotating eddies with no-slip walls; an active outer wall with a saturating traction law; signed swirls under the rational law. No statement about general no-slip data."
+    },
+    "bottleneckTargeted": [
+      "assurance",
+      "publication"
+    ],
+    "semanticBridge": {
+      "state": "explicit",
+      "description": "The paper opens with a plain-English account, a claims table and a notation table, states what is new and what is not, and lists limitations and open questions; AI_INDEX.md maps each claim to its proof location and check.",
+      "remainingRisks": [
+        "The general no-slip problem is untouched.",
+        "The active wall is an idealised massless device; wall inertia is expected to restore convergence.",
+        "Proofs have been checked by AI-assisted reading only, and some standard steps are compressed."
+      ]
+    },
+    "humanJudgmentGates": [
+      "Publication is authorised; scientific endorsement is not inferred.",
+      "External specialist review and independent reproduction remain open."
+    ],
+    "parentLinks": [],
+    "assuranceTarget": {
+      "dimensions": [
+        "specialistReview",
+        "independentRerun"
+      ],
+      "nextAction": "Have a specialist in the vanishing-viscosity limit check the contact estimate of Theorem N (Sections N3 and N4), the onset and profile arguments of Theorem W, and the selection arguments of Theorems D to F.",
+      "claimCeiling": "Written proofs and replayed checks; internal verification is not external assurance."
+    },
+    "impactClaims": [
+      {
+        "id": "inviscid-limit-annulus-active-wall-no-impact",
+        "aim": "science",
+        "outcome": "An openly inspectable pair of exactly analysable cases of the inviscid limit with walls, one convergent and one with delayed failure.",
+        "setting": "AI-assisted research in mathematical fluid mechanics",
+        "status": "NO_IMPACT_EVIDENCE",
+        "designClass": "none",
+        "comparator": "None registered.",
+        "estimand": "No research-speed or downstream effect is estimated.",
+        "evidenceRefs": [],
+        "registeredDesignRef": null,
+        "independentAssessment": null
+      }
+    ]
+  }
+}

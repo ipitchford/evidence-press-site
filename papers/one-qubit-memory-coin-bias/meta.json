@@ -1,0 +1,262 @@
+{
+  "slug": "one-qubit-memory-coin-bias",
+  "title": "One qubit of memory for estimating a coin's bias",
+  "subtitle": "A quadratic gain, its noise threshold, and sharp classical constants",
+  "shortTitle": "One bit becomes a qubit",
+  "oneLine": "A clock-free device that estimates a coin's bias with D memory states has worst-case error of order 1/D; making one binary component a qubit, at the same total dimension, gives order 1/D², optimal for any quantum memory, and a retuned design keeps a certified advantage at every memory size while dephasing stays below about 1e-4 per toss",
+  "abstract": "A device watches independent tosses of a coin with unknown bias p and keeps a running estimate in a memory of fixed dimension D, applying the same rule at every step and with no clock. With D classical states the best worst-case long-run mean squared error is of order 1/D (Leighton and Rivest); its leading constant is 1/(6D), and π²/(64D) under a uniform prior. If one binary component of the memory is a coherent qubit, so that the total Hilbert-space dimension is still D, the error falls to order 1/D², and no quantum memory of dimension D can do better than 1/(12D²). At D = 256 an explicit qubit-plus-counter design is guaranteed to have at least 63.1% less worst-case error than every classical machine with 256 states. One fixed device attains order 1/D² + 1/t after every number t of tosses, while any fixed classical machine averaged over a positive fraction of a time window has error at least of order 1/D + 1/T. Under unobserved dephasing with probability ν per toss every estimator has error at least of order ν/D, and with re-preparation of the qubit on transfers between bounded groups of labels the optimal order is 1/D² + √ν/D. A retuned counter keeps a provable advantage over every classical machine of the same dimension for all sufficiently large D whenever ν ≤ 9 × 10⁻⁵, while a counter tuned for noiseless operation loses its guarantee once ν exceeds about 0.46 D^(−3/2). Memory is counted by Hilbert-space dimension: the qubit acts as one continuous quantity that a classical device storing one exact complex number could imitate, so the comparison is with finite classical memory, not with analogue memory. AI-assisted, unrefereed candidate; not formalised; no external peer review or independent reproduction is claimed.",
+  "datePublished": "2026-12-12",
+  "version": "0.1.0-candidate",
+  "authors": [
+    "Anonymous"
+  ],
+  "status": "unrefereed-candidate",
+  "math": true,
+  "keywords": [
+    "finite-memory estimation",
+    "Bernoulli bias",
+    "quantum memory",
+    "qubit",
+    "Markov chain",
+    "Leighton-Rivest",
+    "dephasing",
+    "noise threshold",
+    "sharp constants",
+    "Hilbert-space dimension"
+  ],
+  "repoUrl": "https://github.com/ipitchford/one-qubit-memory-coin-bias",
+  "releaseUrl": "https://github.com/ipitchford/one-qubit-memory-coin-bias/releases/tag/v0.1.0-candidate",
+  "pdfUrl": "https://github.com/ipitchford/one-qubit-memory-coin-bias/releases/download/v0.1.0-candidate/one-qubit-memory-coin-bias-0.1.0-candidate.pdf",
+  "doi": "10.5281/zenodo.25136304",
+  "conceptDoi": "10.5281/zenodo.25136303",
+  "zenodoUrl": "https://zenodo.org/records/25136304",
+  "citeText": "Anonymous (2026). One qubit of memory for estimating a coin's bias: a quadratic gain, its noise threshold, and sharp classical constants. Version 0.1.0-candidate. Evidence Press. https://doi.org/10.5281/zenodo.25136304",
+  "evidence": "A 30-page paper with a plain-language overview, a claims table, a notation table, two figures, written proofs, a plain-English summary and a limitations list. Independent scripts derive the counter's drift symbolically with and without dephasing, verify the drift identity, check the exact stationary law in 84 rational cases against the proved bounds, and solve the full Bloch-vector stationary equations against the counter chain in 90 cases and, for the retuned counter, 108 cases (largest difference below 1e-10, no bound violated); earlier programs check the window bound on 745 transition tables and the multiscale constructions on 1,188 promotion cases and 10,404 probe identities. They support the proofs and are not part of them. The release replay (CPython 3.12.11, assertions on, one thread) ran the four scripts from a fresh extraction and reproduced every recorded output byte for byte; an altered recorded output and an altered constant were rejected. GitHub CI on Linux reruns the four scripts and matched the record exactly.",
+  "statusDetail": "Unrefereed AI-assisted research on finite-memory estimation with quantum memory, with written proofs and replayed checks. Internal checking was AI-assisted: a five-perspective review and adversarial proof audits by a second AI system in two rounds reported no critical or major defect, and the points raised were fixed. These are not human peer review, and nothing is formalised in a proof assistant.",
+  "pageStructureVersion": "2.0",
+  "pageStructureVariant": "canonical-theorem",
+  "pageStructureWaivers": [],
+  "recordMaturity": "current",
+  "grandfatheredAtSchemaVersion": null,
+  "metadataProvenance": "Prepared from the final manuscript (30 pages, with the release DOI), its check scripts and recorded outputs, the claim-to-output binding and the frozen release archive. The versioned GitHub and Zenodo research archives were checked against the frozen release assets on 12 December 2026.",
+  "keyResults": [
+    "Theorem 1 (proof; exact checks): classical optimum between max{1/(9D+3), 1/(√(6(D−1))+3)²} and 1/(4(D−1)); every quantum memory of dimension D has error at least 1/(12D²); one-qubit counters with D = 2(K+1) achieve 49/(10K²) and 161/(48K²). At D = 256 the guaranteed worst-case error is at least 63.1% lower than every classical 256-state machine.",
+    "Theorem 2 (proof; astronomically large constants): one fixed device attains O(1/D² + 1/t) after every number t of tosses.",
+    "Proposition 3 and Theorem 3 (proof): classical constants D·R → 1/6 (worst case) and π²/64 (uniform prior); any fixed classical machine averaged over a positive fraction of [T, 2T) has error of order at least 1/D + 1/T.",
+    "Propositions 1 and 2 (proof; thresholds by bisection of closed-form bounds): under every-tick dephasing ν the noiseless tuning keeps a certified advantage only for ν below about 0.456 D^(−3/2); the retuned counter keeps it for all sufficiently large D whenever ν ≤ 9 × 10⁻⁵.",
+    "Proposition 4 and Theorems 4 and 5 (proof): every estimator with a dephasing qubit has error at least 1/(12 + 24(6D+1)/ν); with re-preparation on transfers between bounded groups the optimal order is D⁻² + √ν/D, and D⁻² + √ν/D + T⁻¹ on time windows.",
+    "Scope (Remark 1): memory is counted by Hilbert-space dimension; a classical device storing one exact complex number could imitate the qubit counter, so the comparison is with finite classical memory, not analogue memory.",
+    "Not established: the exact finite-D optimum; the optimal classical error at one isolated readout time; the optimal order under dephasing for unrestricted coherent transport (ν/D versus √ν/D); any physical implementation or cost of coherence."
+  ],
+  "provenance": {
+    "aiGenerated": true,
+    "aiAssisted": true,
+    "generatedBy": [
+      "AI-assisted research, proofs, computation and drafting (statement of status in the manuscript)",
+      "AI-assisted internal checking: a five-perspective review and adversarial proof audits by a second AI system in two rounds",
+      "AI publication agent: packaging, release replay and release"
+    ],
+    "humanRole": "Publication authority only; no human research contribution inferred.",
+    "reviewStatus": "Internal AI-assisted review, not external peer review."
+  },
+  "assurance": {
+    "availability": {
+      "state": "passed",
+      "note": "The versioned research package and paper are publicly archived on GitHub and Zenodo. Provider asset parity was checked against frozen local files; availability does not establish correctness or peer review."
+    },
+    "internalReplay": {
+      "state": "passed",
+      "note": "Before release, the four README commands were run once from a fresh extraction on CPython 3.12.11 with assertions on and one thread; every regenerated output was byte-identical to the record and the rebuilt paper matched. An altered recorded output and an altered constant were rejected. GitHub CI on Linux (ubuntu-24.04, CPython 3.12.11) reruns the four scripts and matched the record exactly."
+    },
+    "independentRerun": {
+      "state": "not-assessed",
+      "note": "No unaffiliated rerun has been established."
+    },
+    "independentReimplementation": {
+      "state": "not-assessed",
+      "note": "No unaffiliated reimplementation has been established; the full Bloch-vector solves check the reduced chain within the project."
+    },
+    "formalVerification": {
+      "state": "not-assessed",
+      "note": "Not formalised in a proof assistant; the scripts check identities and finite cases and are not part of any proof."
+    },
+    "specialistReview": {
+      "state": "not-assessed",
+      "note": "AI-assisted internal review and AI adversarial audits are not external specialist review."
+    },
+    "editorialPeerReview": {
+      "state": "not-assessed",
+      "note": "No external editorial peer review."
+    },
+    "dataEnvironmentReproducibility": {
+      "state": "passed",
+      "note": "Python 3.12 with pinned numpy 2.3.5, scipy 1.17.0, sympy 1.14.0, mpmath 1.3.0 and matplotlib 3.10.7, run through uv with one thread and assertions enabled (README, ENVIRONMENT.txt). Local replay on macOS; CI on Linux with a declared last-digit tolerance that was not needed. No external data. Not a locked container."
+    }
+  },
+  "relatedWorks": [
+    {
+      "citation": "Berg, T., Ordentlich, O., & Shayevitz, O. (2021). Deterministic finite-memory bias estimation. Proceedings of Machine Learning Research, 134, 566–585.",
+      "url": "https://proceedings.mlr.press/v134/berg21a.html"
+    },
+    {
+      "citation": "Berg, T., Ordentlich, O., & Shayevitz, O. (2024). Statistical inference with limited memory: A survey. IEEE Journal on Selected Areas in Information Theory, 5, 623–644.",
+      "url": "https://doi.org/10.1109/JSAIT.2024.3481296"
+    },
+    {
+      "citation": "Berg, T., Ordentlich, O., & Shayevitz, O. (2025). Memory complexity of estimating entropy and mutual information. IEEE Transactions on Information Theory, 71(5), 3334–3349. Lemma numbering follows arXiv:2406.06312v3.",
+      "url": "https://doi.org/10.1109/TIT.2025.3547871"
+    },
+    {
+      "citation": "Cover, T. M. (1969). Hypothesis testing with finite statistics. The Annals of Mathematical Statistics, 40(3), 828–835.",
+      "url": "https://doi.org/10.1214/aoms/1177697590"
+    },
+    {
+      "citation": "Cover, T. M., Freedman, M. A., & Hellman, M. E. (1976). Optimal finite memory learning algorithms for the finite sample problem. Information and Control, 30(1), 49–85.",
+      "url": "https://doi.org/10.1016/S0019-9958(76)90456-3"
+    },
+    {
+      "citation": "Hellman, M. E. (1974). Finite-memory algorithms for estimating the mean of a Gaussian distribution. IEEE Transactions on Information Theory, 20(3), 382–384.",
+      "url": "https://doi.org/10.1109/TIT.1974.1055229"
+    },
+    {
+      "citation": "Hellman, M. E., & Cover, T. M. (1970). Learning with finite memory. The Annals of Mathematical Statistics, 41(3), 765–782.",
+      "url": "https://doi.org/10.1214/aoms/1177696958"
+    },
+    {
+      "citation": "Hellman, M. E., & Cover, T. M. (1971). On memory saved by randomization. The Annals of Mathematical Statistics, 42(3), 1075–1078.",
+      "url": "https://doi.org/10.1214/aoms/1177693334"
+    },
+    {
+      "citation": "Anantharam, V., & Tsoucas, P. (1989). A proof of the Markov chain tree theorem. Statistics & Probability Letters, 8(2), 189–192.",
+      "url": "https://doi.org/10.1016/0167-7152(89)90016-3"
+    },
+    {
+      "citation": "Kontorovich, L. (2012). Statistical estimation with bounded memory. Statistics and Computing, 22(5), 1155–1164.",
+      "url": "https://doi.org/10.1007/s11222-011-9293-5"
+    },
+    {
+      "citation": "Leighton, F. T., & Rivest, R. L. (1986). Estimating a probability using finite memory. IEEE Transactions on Information Theory, 32(6), 733–742.",
+      "url": "https://doi.org/10.1109/TIT.1986.1057250"
+    },
+    {
+      "citation": "Samaniego, F. J. (1973). Estimating a binomial parameter with finite memory. IEEE Transactions on Information Theory, 19(5), 636–643.",
+      "url": "https://doi.org/10.1109/TIT.1973.1055081"
+    },
+    {
+      "citation": "Wagner, T. J. (1972). Estimation of the mean with time-varying finite memory. IEEE Transactions on Information Theory, 18(4), 523–525.",
+      "url": "https://doi.org/10.1109/TIT.1972.1054853"
+    },
+    {
+      "citation": "Wu, Z., Wang, Z., & Deng, M. (2026). The cost of working memory in streaming mean estimation [Preprint]. arXiv:2610.39540.",
+      "url": "https://doi.org/10.48550/arXiv.2610.39540"
+    },
+    {
+      "citation": "Aaronson, S., & Drucker, A. (2011). Advice coins for classical and quantum computation. In Automata, Languages and Programming (ICALP 2011), Lecture Notes in Computer Science 6755, 61–72. Full version arXiv:1101.5355.",
+      "url": "https://doi.org/10.1007/978-3-642-22006-7_6"
+    },
+    {
+      "citation": "Aaronson, S., & Watrous, J. (2009). Closed timelike curves make quantum and classical computing equivalent. Proceedings of the Royal Society A, 465(2102), 631–647.",
+      "url": "https://doi.org/10.1098/rspa.2008.0350"
+    },
+    {
+      "citation": "Ambainis, A., & Freivalds, R. 1-way quantum finite automata: strengths, weaknesses and generalizations. In Proceedings of the 39th Annual Symposium on Foundations of Computer Science, 332–341.",
+      "url": "https://doi.org/10.1109/SFCS.1998.743469"
+    },
+    {
+      "citation": "Chen, J., Gupta, A., Yang, C., Neufeld, A., Thompson, J., Elliott, T. J., & Gu, M. (2026). Quantum-enhanced inference of conditional future probabilities with reduced memory cost. Quantum Science and Technology, 11(4), 045082.",
+      "url": "https://doi.org/10.1088/2058-9565/aeae6d"
+    },
+    {
+      "citation": "Galvão, E. F., & Hardy, L. (2003). Substituting a qubit for an arbitrarily large number of classical bits. Physical Review Letters, 90(8), 087902.",
+      "url": "https://doi.org/10.1103/PhysRevLett.90.087902"
+    },
+    {
+      "citation": "Gu, M., Wiesner, K., Rieper, E., & Vedral, V. (2012). Quantum mechanics can reduce the complexity of classical models. Nature Communications, 3, 762.",
+      "url": "https://doi.org/10.1038/ncomms1761"
+    },
+    {
+      "citation": "Kindler, G., & O'Donnell, R. (2017). Quantum automata cannot detect biased coins, even in the limit. In 44th International Colloquium on Automata, Languages, and Programming (ICALP 2017), LIPIcs 80, Article 15.",
+      "url": "https://doi.org/10.4230/LIPIcs.ICALP.2017.15"
+    },
+    {
+      "citation": "Kondacs, A., & Watrous, J. On the power of quantum finite state automata. In Proceedings of the 38th Annual Symposium on Foundations of Computer Science, 66–75.",
+      "url": "https://doi.org/10.1109/SFCS.1997.646094"
+    },
+    {
+      "citation": "Le Gall, F. (2009). Exponential separation of quantum and classical online space complexity. Theory of Computing Systems, 45(2), 188–202.",
+      "url": "https://doi.org/10.1007/s00224-007-9097-3"
+    },
+    {
+      "citation": "Anonymous (2026). Parity through a Deutsch loop: how the size of a returning register trades against input queries. Version 0.1.0-candidate. Evidence Press. Companion release published alongside this one.",
+      "url": "https://doi.org/10.5281/zenodo.25136353",
+      "pageOnly": true,
+      "pageOnlyReason": "Companion release on finite quantum memory, published alongside this one; linked from the page for readers, not cited by the frozen manuscript."
+    }
+  ],
+  "operatingModel": {
+    "version": "1.0",
+    "workId": "ep-work:one-qubit-memory-coin-bias",
+    "attemptIds": [
+      "ep-attempt:one-qubit-memory-coin-bias-publication"
+    ],
+    "aims": [
+      "science"
+    ],
+    "artifactRoles": [
+      "research-output",
+      "communication"
+    ],
+    "lineageId": null,
+    "accelerationPrimitives": [
+      "adversarial-controls",
+      "assurance-vector",
+      "agent-readable-research-object"
+    ],
+    "decisionObject": {
+      "type": "other",
+      "description": "Compare classical and one-qubit memory for clock-free estimation of a coin's bias, with sharp orders, constants and certified noise thresholds.",
+      "scope": "Clock-free, time-homogeneous machines; Bernoulli samples; memory counted by Hilbert-space dimension; unobserved complete dephasing. No physical implementation."
+    },
+    "bottleneckTargeted": [
+      "assurance",
+      "publication"
+    ],
+    "semanticBridge": {
+      "state": "explicit",
+      "description": "The paper opens with a plain-language overview, a claims table and a notation table, states what is new and what is not claimed, and closes with a plain-English summary and limitations; AI_INDEX.md maps each claim to its proof location and check.",
+      "remainingRisks": [
+        "The comparison counts Hilbert-space dimension; against analogue memory there is no separation.",
+        "Theorems 2 and 5 have astronomically large constants.",
+        "Proofs have been checked by AI-assisted reading and computation only."
+      ]
+    },
+    "humanJudgmentGates": [
+      "Publication is authorised; scientific endorsement is not inferred.",
+      "External specialist review and independent reproduction remain open."
+    ],
+    "parentLinks": [],
+    "assuranceTarget": {
+      "dimensions": [
+        "specialistReview",
+        "independentRerun"
+      ],
+      "nextAction": "Have a specialist in finite-memory statistics and quantum information check the two lower bounds of Section 3, the constants of Section 6, the window bound of Section 7 and the dephasing theory of Sections 8 to 10.",
+      "claimCeiling": "Written proofs and replayed checks; internal verification is not external assurance."
+    },
+    "impactClaims": [
+      {
+        "id": "one-qubit-memory-coin-bias-no-impact",
+        "aim": "science",
+        "outcome": "An openly inspectable comparison of classical and one-qubit memory for estimating a coin's bias, with certified noise thresholds.",
+        "setting": "AI-assisted research in statistics and quantum information",
+        "status": "NO_IMPACT_EVIDENCE",
+        "designClass": "none",
+        "comparator": "None registered.",
+        "estimand": "No research-speed or downstream effect is estimated.",
+        "evidenceRefs": [],
+        "registeredDesignRef": null,
+        "independentAssessment": null
+      }
+    ]
+  }
+}

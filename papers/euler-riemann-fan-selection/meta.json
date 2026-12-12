@@ -1,0 +1,323 @@
+{
+  "slug": "euler-riemann-fan-selection",
+  "title": "Selecting the planar Riemann fan for isentropic Euler",
+  "subtitle": "A density trace test, a vorticity test and the limits of scalar energy",
+  "shortTitle": "Which checks pick the textbook gas flow out of infinitely many?",
+  "oneLine": "Three field tests, added to the energy inequality, pick out the classical Riemann fan for multidimensional isentropic Euler within a stated class; without the vorticity test, convex integration gives infinitely many solutions. The core is a one-dimensional uniqueness theorem that needs only a density trace condition",
+  "abstract": "Bounded weak solutions of the compressible isentropic Euler equations are not determined by their initial data: for planar Riemann data containing a shock, convex integration produces infinitely many solutions that satisfy the energy inequality. This release shows that three tests on the fields single out the classical self-similar fan for every planar Riemann datum with positive side densities, in two and three dimensions and for every polytropic pressure law: the density depends only on time and the normal coordinate; the density has mean one-sided traces along Lipschitz curves and an upper bound where they agree; and the vorticity is invariant under transverse translations (in three dimensions, a weaker mixed test suffices). The selected solution depends continuously on the data under common bounds, and two examples show the bounds are needed. The engine is a one-dimensional uniqueness theorem for the Riemann fan under the density trace condition alone, without bounded variation or self-similarity and with vacuum allowed in the competitor. The trace condition can be replaced by local positivity and extra entropy inequalities, with a sharp square-root bound; a rough three-dimensional shear shows that scalar energy cannot replace the directional test; and one-sided vacuum data need no test. The wild solutions are excluded by the vorticity test, not by any energy criterion. This is uniqueness within a stated class, not among all admissible solutions, and no derivation of the tests from viscosity is claimed. AI-assisted, unrefereed candidate; no external peer review, formalisation or independent reproduction is claimed.",
+  "datePublished": "2026-12-12",
+  "version": "0.1.0-candidate",
+  "authors": [
+    "Anonymous"
+  ],
+  "status": "unrefereed-candidate",
+  "math": true,
+  "keywords": [
+    "compressible Euler equations",
+    "isentropic gas dynamics",
+    "Riemann problem",
+    "uniqueness",
+    "weak solutions",
+    "convex integration",
+    "admissibility criteria",
+    "relative energy",
+    "strong traces",
+    "vorticity",
+    "shear flows",
+    "hyperbolic conservation laws"
+  ],
+  "repoUrl": "https://github.com/ipitchford/euler-riemann-fan-selection",
+  "releaseUrl": "https://github.com/ipitchford/euler-riemann-fan-selection/releases/tag/v0.1.0-candidate",
+  "pdfUrl": "https://github.com/ipitchford/euler-riemann-fan-selection/releases/download/v0.1.0-candidate/euler-riemann-fan-selection-0.1.0-candidate.pdf",
+  "doi": "10.5281/zenodo.25134624",
+  "conceptDoi": "10.5281/zenodo.25134623",
+  "zenodoUrl": "https://zenodo.org/records/25134624",
+  "citeText": "Anonymous (2026). Selecting the planar Riemann fan for isentropic Euler: a density trace test, a vorticity test and the limits of scalar energy. Version 0.1.0-candidate. Evidence Press. https://doi.org/10.5281/zenodo.25134624",
+  "evidence": "A 43-page paper with a plain-English summary, a claims table, a notation table, a comparison table with earlier uniqueness results, a necessity map and written proofs. Seven exact check scripts (SymPy and Python fractions, sampled 50-digit evaluations where stated) verify the algebraic identities, sign checks and finite constructions; they do not replace the proofs. The release replay (CPython 3.12.11, one thread) ran every script from a fresh copy and reproduced all recorded outputs; an altered copy of a recorded output was rejected. GitHub CI on Linux reruns the checks.",
+  "statusDetail": "Unrefereed AI-assisted research in the analysis of partial differential equations, with written proofs and exact symbolic checks. Internal checking was AI-assisted: five review reports from different perspectives and independent adversarial audits of each main theorem, with every objection and its resolution in REVIEW.md. These are AI-assisted checks, not human peer review; the proofs are not formalised.",
+  "pageStructureVersion": "2.0",
+  "pageStructureVariant": "canonical-theorem",
+  "pageStructureWaivers": [],
+  "recordMaturity": "current",
+  "grandfatheredAtSchemaVersion": null,
+  "metadataProvenance": "Prepared from the final manuscript (43 pages, with the release DOI), its scripts and recorded outputs, the claim-to-output binding and the frozen release archive. The versioned GitHub and Zenodo research archives were checked against the frozen release assets on 12 December 2026.",
+  "keyResults": [
+    "Theorem 1 (proof): within the class S (energy inequality, planar density, density trace condition D, vorticity test V or the 3D test T) there is exactly one bounded solution for planar Riemann data with positive side densities, positive fan snapshots and certain rough transverse shears; it is the classical fan, continuous in the data under common bounds.",
+    "Theorem 2 (proof): in one dimension the Riemann fan is the only bounded entropy solution satisfying D on exterior graphs; no bounded variation or self-similarity is assumed, and the competitor may contain vacuum.",
+    "Theorem 3 and Proposition 1 (proof): D can be replaced by local positivity and extra entropy inequalities, with a sharp square-root bound for one-sided excess of the Riemann invariants.",
+    "Theorem 4 (proof): in three dimensions scalar transverse energy, even with equality, cannot replace the directional test; a rough shear has infinitely many solutions.",
+    "Theorem 5 (proof; no novelty claimed): one-sided vacuum Riemann data have a unique bounded admissible solution with no extra test.",
+    "Not established: uniqueness among all admissible solutions (false); a derivation of the tests from viscosity; stability outside the class; whether planar density or the upper clause of D is needed."
+  ],
+  "provenance": {
+    "aiGenerated": true,
+    "aiAssisted": true,
+    "generatedBy": [
+      "AI-assisted research, proofs, computation and drafting (statement on AI assistance in the manuscript)",
+      "AI-assisted internal checking: five review reports and adversarial theorem audits, dispositioned in REVIEW.md",
+      "Claude Code: publication packaging, release replay and release"
+    ],
+    "humanRole": "Publication authority only; no human research contribution inferred.",
+    "reviewStatus": "Internal AI-assisted review, not external peer review."
+  },
+  "assurance": {
+    "availability": {
+      "state": "passed",
+      "note": "The versioned research package and paper are publicly archived on GitHub and Zenodo. Provider asset parity was checked against frozen local files; availability does not establish correctness or peer review."
+    },
+    "internalReplay": {
+      "state": "passed",
+      "note": "Before release, code/replay.py, code/independent_checks.py and code/figure_fan.py were run from a fresh copy (CPython 3.12.11, one thread); every output matched the recorded logs, and an altered copy of a recorded output was rejected, and check.py refused to run under -O. Most scripts refuse -O; small-shocks.py and figure_fan.py do not, so the checks must be run without -O. GitHub CI on Linux reruns the checks."
+    },
+    "independentRerun": {
+      "state": "not-assessed",
+      "note": "No unaffiliated rerun has been established."
+    },
+    "independentReimplementation": {
+      "state": "not-assessed",
+      "note": "No unaffiliated reimplementation has been established."
+    },
+    "formalVerification": {
+      "state": "not-assessed",
+      "note": "No proof-assistant formalisation of these results."
+    },
+    "specialistReview": {
+      "state": "not-assessed",
+      "note": "AI-assisted internal review and AI-assisted audits are not external specialist review."
+    },
+    "editorialPeerReview": {
+      "state": "not-assessed",
+      "note": "No external editorial peer review."
+    },
+    "dataEnvironmentReproducibility": {
+      "state": "passed",
+      "note": "Python 3.12 with SymPy 1.14.0 and mpmath 1.3.0 (Matplotlib 3.9.2 for the figure); no data, randomness or numerical solver. Local replay on macOS; CI on Linux. Not a locked container."
+    }
+  },
+  "relatedWorks": [
+    {
+      "citation": "Al Baba, Klingenberg, Kreml, Mácha and Markfelder (2020). Nonuniqueness of Admissible Weak Solution to the Riemann Problem for the Full Euler System in Two Dimensions. SIAM Journal on Mathematical Analysis 52, 1729–1760.",
+      "url": "https://doi.org/10.1137/18M1190872"
+    },
+    {
+      "citation": "Bardos, Titi and Wiedemann (2012). The vanishing viscosity as a selection principle for the Euler equations: the case of 3D shear flow. Comptes Rendus. Mathématique 350, 757–760.",
+      "url": "https://doi.org/10.1016/j.crma.2012.09.005"
+    },
+    {
+      "citation": "Bardos and Titi (2010). Loss of smoothness and energy conserving rough weak solutions for the 3d Euler equations. Discrete and Continuous Dynamical Systems - Series S 3, 185–197.",
+      "url": "https://doi.org/10.3934/dcdss.2010.3.185"
+    },
+    {
+      "citation": "Březina, Chiodaroli and Kreml (2017). On contact discontinuities in multi-dimensional isentropic Euler equations. arXiv preprint.",
+      "url": "https://doi.org/10.48550/arXiv.1707.00473"
+    },
+    {
+      "citation": "Chiodaroli and Kreml (2014). On the Energy Dissipation Rate of Solutions to the Compressible Isentropic Euler System. Archive for Rational Mechanics and Analysis 214, 1019–1049.",
+      "url": "https://doi.org/10.1007/s00205-014-0771-8"
+    },
+    {
+      "citation": "Chiodaroli, De Lellis and Kreml (2014). Global Ill-Posedness of the Isentropic System of Gas Dynamics. Communications on Pure and Applied Mathematics 68, 1157–1190.",
+      "url": "https://doi.org/10.1002/cpa.21537"
+    },
+    {
+      "citation": "De Lellis and Székelyhidi (2009). The Euler equations as a differential inclusion. Annals of Mathematics 170, 1417–1436.",
+      "url": "https://doi.org/10.4007/annals.2009.170.1417"
+    },
+    {
+      "citation": "De Lellis and Székelyhidi (2008). On Admissibility Criteria for Weak Solutions of the Euler Equations. Archive for Rational Mechanics and Analysis 195, 225–260.",
+      "url": "https://doi.org/10.1007/s00205-008-0201-x"
+    },
+    {
+      "citation": "Elling and Roberts (2012). Steady and Self-Similar Inviscid Flow. SIAM Journal on Mathematical Analysis 44, 2344–2371.",
+      "url": "https://doi.org/10.1137/110829465"
+    },
+    {
+      "citation": "Feireisl and Kreml (2015). Uniqueness of rarefaction waves in multidimensional compressible Euler system. Journal of Hyperbolic Differential Equations 12, 489–499.",
+      "url": "https://doi.org/10.1142/S0219891615500149"
+    },
+    {
+      "citation": "Feireisl, Kreml and Vasseur (2015). Stability of the Isentropic Riemann Solutions of the Full Multidimensional Euler System. SIAM Journal on Mathematical Analysis 47, 2416–2425.",
+      "url": "https://doi.org/10.1137/140999827"
+    },
+    {
+      "citation": "Feireisl, Jüngel and Lukáčová-Medviďová (2026). Maximal Dissipation and Well-Posedness of the Euler System of Gas Dynamics. Archive for Rational Mechanics and Analysis 250, 53.",
+      "url": "https://doi.org/10.1007/s00205-026-02205-4"
+    },
+    {
+      "citation": "Chen, Cheng, Vasseur and Wang (2026). Uniqueness and stability of planar shock wave to 2D compressible Euler equations in the vanishing viscosity limit of compressible Navier–Stokes equations. arXiv preprint.",
+      "url": "https://doi.org/10.48550/arXiv.2610.10341"
+    },
+    {
+      "citation": "Chen, Krupa and Vasseur (2022). Uniqueness and Weak-BV Stability for 2×2 Conservation Laws. Archive for Rational Mechanics and Analysis 246, 299–332.",
+      "url": "https://doi.org/10.1007/s00205-022-01813-0"
+    },
+    {
+      "citation": "Chen (2005). Euler Equations and Related Hyperbolic Conservation Laws. Handbook of Differential Equations: Evolutionary Equations 2, 1–104.",
+      "url": "https://doi.org/10.1016/S1874-5717(06)80004-6"
+    },
+    {
+      "citation": "Chen and Chen (2007). Stability of rarefaction waves and vacuum states for the multidimensional Euler equations. Journal of Hyperbolic Differential Equations 4, 105–122.",
+      "url": "https://doi.org/10.1142/S0219891607001070"
+    },
+    {
+      "citation": "Chen and Frid (2000). Uniqueness and asymptotic stability of Riemann solutions for the compressible Euler equations. Transactions of the American Mathematical Society 353, 1103–1117.",
+      "url": "https://doi.org/10.1090/S0002-9947-00-02660-X"
+    },
+    {
+      "citation": "Chen, Frid and Li (2002). Uniqueness and Stability of Riemann Solutions with Large Oscillation in Gas Dynamics. Communications in Mathematical Physics 228, 201–217.",
+      "url": "https://doi.org/10.1007/s002200200615"
+    },
+    {
+      "citation": "Dafermos (1973). The entropy rate admissibility criterion for solutions of hyperbolic conservation laws. Journal of Differential Equations 14, 202–212.",
+      "url": "https://doi.org/10.1016/0022-0396(73)90043-0"
+    },
+    {
+      "citation": "DiPerna (1979). Uniqueness of solutions to hyperbolic conservation laws. Indiana University Mathematics Journal 28, 137–188.",
+      "url": "https://doi.org/10.1512/iumj.1979.28.28011",
+      "registryTitleAbsent": true,
+      "registryTitleAbsentReason": "Crossref record for this DOI has an empty title field (checked 12 December 2026); author, journal, volume 28(1) and first page 137 match the citation."
+    },
+    {
+      "citation": "DiPerna and Majda (1987). Oscillations and concentrations in weak solutions of the incompressible fluid equations. Communications in Mathematical Physics 108, 667–689.",
+      "url": "https://doi.org/10.1007/BF01214424"
+    },
+    {
+      "citation": "Golding (2023). Unconditional Regularity and Trace Results for the Isentropic Euler Equations with γ = 3. SIAM Journal on Mathematical Analysis 55, 5751–5781.",
+      "url": "https://doi.org/10.1137/23M1554667"
+    },
+    {
+      "citation": "Golse and Perthame (2013). Optimal regularizing effect for scalar conservation laws. Revista Matemática Iberoamericana 29, 1477–1504.",
+      "url": "https://doi.org/10.4171/RMI/765"
+    },
+    {
+      "citation": "Horimoto (2026). Non-uniqueness of admissible weak solutions to the two-dimensional barotropic compressible Euler system with contact discontinuities. arXiv preprint.",
+      "url": "https://doi.org/10.48550/arXiv.2603.23921"
+    },
+    {
+      "citation": "Kang and Vasseur (2016). Criteria on Contractions for Entropic Discontinuities of Systems of Conservation Laws. Archive for Rational Mechanics and Analysis 222, 343–391.",
+      "url": "https://doi.org/10.1007/s00205-016-1003-1"
+    },
+    {
+      "citation": "Klingenberg, Kreml, Mácha and Markfelder (2020). Shocks make the Riemann problem for the full Euler system in multiple space dimensions ill-posed. Nonlinearity 33, 6517–6540.",
+      "url": "https://doi.org/10.1088/1361-6544/aba3b2"
+    },
+    {
+      "citation": "Krupa and Székelyhidi (2025). Contact Discontinuities for 2-D Isentropic Euler are Unique in 1-D but Wildly Non-unique Otherwise. Communications in Mathematical Physics 406, 109.",
+      "url": "https://doi.org/10.1007/s00220-025-05278-6"
+    },
+    {
+      "citation": "Krupa (2021). Finite time stability for the Riemann problem with extremal shocks for a large class of hyperbolic systems. Journal of Differential Equations 273, 122–171.",
+      "url": "https://doi.org/10.1016/j.jde.2020.11.048"
+    },
+    {
+      "citation": "Leger and Vasseur (2011). Relative Entropy and the Stability of Shocks and Contact Discontinuities for Systems of Conservation Laws with non-BV Perturbations. Archive for Rational Mechanics and Analysis 201, 271–302.",
+      "url": "https://doi.org/10.1007/s00205-011-0431-1"
+    },
+    {
+      "citation": "Lions, Perthame and Tadmor (1994). Kinetic formulation of the isentropic gas dynamics and p-systems. Communications in Mathematical Physics 163, 415–431.",
+      "url": "https://doi.org/10.1007/BF02102014"
+    },
+    {
+      "citation": "Markfelder and Klingenberg (2017). The Riemann Problem for the Multidimensional Isentropic System of Gas Dynamics is Ill-Posed if It Contains a Shock. Archive for Rational Mechanics and Analysis 227, 967–994.",
+      "url": "https://doi.org/10.1007/s00205-017-1179-z"
+    },
+    {
+      "citation": "Markfelder and Pellhammer (2026). Failure of the Least Action Admissibility Principle in the Context of the Compressible Euler Equations. SIAM Journal on Mathematical Analysis 58, 3585–3598.",
+      "url": "https://doi.org/10.1137/25M173421X"
+    },
+    {
+      "citation": "Markfelder and Pellhammer (2026). The Local Least Action Criterion Fails as a Selection Criterion for Weak Solutions of the Compressible Euler Equations. Journal of Mathematical Fluid Mechanics 28, 71.",
+      "url": "https://doi.org/10.1007/s00021-026-01051-4"
+    },
+    {
+      "citation": "Markfelder (2024). A new convex integration approach for the compressible Euler equations and failure of the local maximal dissipation criterion. Nonlinearity 37, 115022.",
+      "url": "https://doi.org/10.1088/1361-6544/ad81c8"
+    },
+    {
+      "citation": "Panov (2008). Generalized Solutions of the Cauchy Problem for a Transport Equation with Discontinuous Coefficients. Instability in Models Connected with Fluid Flows II, 23–84.",
+      "url": "https://doi.org/10.1007/978-0-387-75219-8_2"
+    },
+    {
+      "citation": "Székelyhidi (2011). Weak solutions to the incompressible Euler equations with vortex sheet initial data. Comptes Rendus. Mathématique 349, 1063–1066.",
+      "url": "https://doi.org/10.1016/j.crma.2011.09.009"
+    },
+    {
+      "citation": "Talamini (2026). Strong traces for solutions of 2×2 nonlinear hyperbolic systems. arXiv preprint.",
+      "url": "https://doi.org/10.48550/arXiv.2606.23497"
+    },
+    {
+      "citation": "Tione (2026). Rigidity of shear flows of the Euler equations in the plane. arXiv preprint.",
+      "url": "https://doi.org/10.48550/arXiv.2603.03153"
+    },
+    {
+      "citation": "Vasseur (2001). Strong Traces for Solutions of Multidimensional Scalar Conservation Laws. Archive for Rational Mechanics and Analysis 160, 181–193.",
+      "url": "https://doi.org/10.1007/s002050100157"
+    }
+  ],
+  "operatingModel": {
+    "version": "1.0",
+    "workId": "ep-work:euler-riemann-fan-selection",
+    "attemptIds": [
+      "ep-attempt:euler-riemann-fan-selection-publication"
+    ],
+    "aims": [
+      "science"
+    ],
+    "artifactRoles": [
+      "research-output",
+      "communication"
+    ],
+    "lineageId": null,
+    "accelerationPrimitives": [
+      "adversarial-controls",
+      "assurance-vector",
+      "agent-readable-research-object"
+    ],
+    "decisionObject": {
+      "type": "other",
+      "description": "Decide which checkable field properties, added to the energy inequality, force a bounded solution of multidimensional isentropic Euler with Riemann data to be the classical fan, and which ingredients are needed.",
+      "scope": "Planar Riemann data with nonnegative side densities, positive fan snapshots and certain rough transverse shears in two and three dimensions; uniqueness within the class S only."
+    },
+    "bottleneckTargeted": [
+      "assurance",
+      "publication"
+    ],
+    "semanticBridge": {
+      "state": "explicit",
+      "description": "The plain-English summary and introduction explain the non-uniqueness problem before the results; a claims table separates proved statements from checked identities; Section 9 compares with earlier uniqueness results; Table 4 maps which ingredients are needed; AI_INDEX.md maps each claim to its proof or check.",
+      "remainingRisks": [
+        "The tests are strong and not derived from viscosity.",
+        "The proofs have been checked by AI-assisted reading only.",
+        "Necessity of planar density and of the upper clause of D is open."
+      ]
+    },
+    "humanJudgmentGates": [
+      "Publication is authorised; scientific endorsement is not inferred.",
+      "External specialist review and independent reproduction remain open."
+    ],
+    "parentLinks": [],
+    "assuranceTarget": {
+      "dimensions": [
+        "specialistReview",
+        "formalVerification"
+      ],
+      "nextAction": "Have a specialist in hyperbolic conservation laws check the shock comparison of Section 5 (Theorem 2) and the reduction of Section 2.",
+      "claimCeiling": "Written proofs and exact checks of identities; internal verification is not external assurance."
+    },
+    "impactClaims": [
+      {
+        "id": "euler-riemann-fan-selection-no-impact",
+        "aim": "science",
+        "outcome": "An openly inspectable selection theorem for the multidimensional Riemann problem, with its limits and a necessity map.",
+        "setting": "AI-assisted research in the analysis of partial differential equations",
+        "status": "NO_IMPACT_EVIDENCE",
+        "designClass": "none",
+        "comparator": "None registered.",
+        "estimand": "No research-speed or downstream effect is estimated.",
+        "evidenceRefs": [],
+        "registeredDesignRef": null,
+        "independentAssessment": null
+      }
+    ]
+  }
+}
