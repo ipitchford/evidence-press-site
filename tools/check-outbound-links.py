@@ -180,13 +180,24 @@ def load_successors(path):
     return {entry['retired']: entry for entry in document.get('successors', [])}
 
 
+class ReleaseCitations:
+    """What the build can replace with a successor: each release's problem link, its
+    reference links, and a Markdown link to the address in its page text."""
+
+    def __init__(self, addresses, texts):
+        self.addresses, self.texts = set(addresses), list(texts)
+
+    def __contains__(self, address):
+        return address in self.addresses or any('](%s)' % address in text for text in self.texts)
+
+
 def release_record_addresses(site_root):
-    """Addresses the build can replace: each release's problem link and reference links.
+    """The release records' citations, as build.js reads them for data/LINK_SUCCESSORS.json.
     None when the release records are not beside this tool."""
     papers = Path(site_root) / 'papers'
     if not papers.is_dir():
         return None
-    cited = set()
+    cited, texts = set(), []
     for record in sorted(papers.glob('*/meta.json')):
         try:
             meta = json.loads(record.read_text(encoding='utf-8'))
@@ -198,7 +209,11 @@ def release_record_addresses(site_root):
         for work in meta.get('relatedWorks') or []:
             if isinstance(work, dict) and work.get('url'):
                 cited.add(work['url'])
-    return cited
+        try:
+            texts.append(record.with_name('body.md').read_text(encoding='utf-8'))
+        except OSError:
+            pass
+    return ReleaseCitations(cited, texts)
 
 
 # ------------------------------------------------------------ classification
@@ -749,8 +764,9 @@ def suggest_successors(dead, successors, cited, timeout, today, sleep=time.sleep
         if cited is None:
             out('  release records not found beside this tool: confirm that a release cites this address before adding the entry')
         elif address not in cited:
-            out('  no release record cites this address as its problem link or a reference link, so')
-            out('  data/LINK_SUCCESSORS.json does not apply (the build stops on an uncited entry).')
+            out('  no release cites this address as its problem link, a reference link or a link in')
+            out('  its page text, so data/LINK_SUCCESSORS.json does not apply (the build stops on an')
+            out('  uncited entry).')
             out('  Repair the link where the page is written; the archived copy is %s' % entry['current'])
             continue
         out('  proposed entry for data/LINK_SUCCESSORS.json (open the capture and read it first):')

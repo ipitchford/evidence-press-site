@@ -307,6 +307,23 @@ with tempfile.TemporaryDirectory() as folder:
     records, calls = rate_limited([1, 1, 0, 1, 1, 0])
     expect(sum(1 for record in records.values() if record['reason'] == checker.NOT_ASKED), 0, 'an answer in between starts the count again')
 
+# What the build can replace with a successor: a release's problem link, its reference
+# links and a Markdown link in its page text.
+with tempfile.TemporaryDirectory() as folder:
+    release = Path(folder) / 'papers' / 'a-release'
+    release.mkdir(parents=True)
+    (release / 'meta.json').write_text(json.dumps({
+        'problem': {'url': 'https://problems.example/7'},
+        'relatedWorks': [{'citation': 'A paper', 'url': 'https://papers.example/a.pdf'}, {'citation': 'No address'}]}), encoding='utf-8')
+    (release / 'body.md').write_text('See [the data](https://data.example/table_(1).html) and https://bare.example/x.\n', encoding='utf-8')
+    cited = checker.release_record_addresses(folder)
+    for address, wanted in [
+        ('https://problems.example/7', True), ('https://papers.example/a.pdf', True),
+        ('https://data.example/table_(1).html', True), ('https://bare.example/x', False), ('https://elsewhere.example/', False),
+    ]:
+        expect(address in cited, wanted, 'a release cites %s' % address)
+    expect(checker.release_record_addresses(Path(folder) / 'absent'), None, 'no release records beside the tool')
+
 # What an archived capture's bytes are.
 pdf = b'%PDF-1.4\n' + b'x' * 600 + b'\n%%EOF\n'
 expect(checker.describe_capture('https://a.example/p.pdf', 'application/pdf', pdf)['problems'], [], 'a whole PDF')
