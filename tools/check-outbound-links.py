@@ -470,6 +470,16 @@ class Pace:
         self.ready = self.clock() + self.delay
 
 
+def after_rate_limit(result, address, attempt, pace):
+    """Told to slow down (429): wait as asked, within reason, ask once more and keep
+    a longer gap for the rest of this host's links."""
+    pace.delay = min(max(pace.delay * 2, 4.0), 20.0)
+    pace.wait(min(result.get('retryAfter') or 30.0, 90.0))
+    result = attempt(address)
+    pace.done()
+    return result
+
+
 def check_link(address, attempt, pace, confirm_wait=8.0):
     """Ask until the answer is settled; returns (class, reason, attempts)."""
     attempts = []
@@ -479,13 +489,8 @@ def check_link(address, attempt, pace, confirm_wait=8.0):
         result = attempt(address)
         pace.done()
         if result.get('status') == 429 and not waited_for_429:
-            # Told to slow down: wait as asked (within reason), ask once more and
-            # keep a longer gap for the rest of this host's links.
             waited_for_429 = True
-            pace.delay = min(max(pace.delay * 2, 4.0), 20.0)
-            pace.wait(min(result.get('retryAfter') or 30.0, 90.0))
-            result = attempt(address)
-            pace.done()
+            result = after_rate_limit(result, address, attempt, pace)
         attempts.append(result)
         if not needs_another_attempt(attempts):
             return settle(attempts) + (attempts,)
@@ -494,25 +499,35 @@ def check_link(address, attempt, pace, confirm_wait=8.0):
 def recheck_dead(records, found_at, ask, options, sleep=time.sleep, clock=time.monotonic):
     """Ask each link found dead once more, at least options.recheck_wait seconds after
     it was found. It stays dead only if this answer is dead too; otherwise it takes
-    the class of this answer. Returns how many links were asked."""
-    paces = {}
+    the class of this answer. A host that answers 429 is treated as in the first
+    pass: waited for, and left alone after three such links running, whose remaining
+    links then stay unconfirmed. Returns how many links were asked."""
+    paces, refusals, asked = {}, collections.Counter(), 0
     for address in sorted(found_at, key=found_at.get):
+        key, record = rate_key(address), records[address]
+        if refusals[key] >= RATE_LIMIT_PATIENCE:
+            record['class'], record['reason'] = UNVERIFIED, record['reason'] + '-unconfirmed'
+            continue
         pause = found_at[address] + options.recheck_wait - clock()
         if pause > 0:
             sleep(pause)
-        key = rate_key(address)
         pace = paces.setdefault(key, Pace(options.host_delays.get(key, options.delay), sleep, clock))
         pace.wait()
         try:
-            klass, reason = classify_attempt(ask(address))
+            result = ask(address)
+            pace.done()
+            if result.get('status') == 429:
+                result = after_rate_limit(result, address, ask, pace)
         except Exception as error:  # as in the first pass, one odd address must not lose the run
-            klass, reason = UNVERIFIED, 'checker-error-' + type(error).__name__
-        pace.done()
-        record = records[address]
+            result = {'error': 'checker-error-' + type(error).__name__}
+            pace.done()
+        refusals[key] = refusals[key] + 1 if result.get('status') == 429 else 0
+        klass, reason = classify_attempt(result)
         record['attempts'] = record.get('attempts', [record['reason']]) + [reason]
         record['askedAgainAfter'] = round(clock() - found_at[address])
         record['class'], record['reason'] = klass, reason
-    return len(found_at)
+        asked += 1
+    return asked
 
 
 def check_all(links, successors, options, progress=None, sleep=time.sleep, clock=time.monotonic, note=None):

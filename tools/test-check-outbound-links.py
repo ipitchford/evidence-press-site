@@ -197,6 +197,25 @@ asked, sleeps, records = recheck({'https://a.example/1': 5000.0, 'https://a.exam
 expect(sleeps, [2.0], 'two links on one host keep the host gap')
 expect([records[address]['class'] for address in sorted(records)[:2]], [DEAD, BLOCKED], 'a refusal at the last attempt is a refusal')
 
+# A host that answers 429 at the last attempt is waited for as it asks, and left
+# alone after three such links running; what was not asked stays unconfirmed.
+busy = {'https://c.example/%d' % index: 5000.0 for index in range(5)}
+calls = []
+
+
+class Refusing(dict):
+    def __getitem__(self, address):
+        calls.append(address)
+        return {'status': 429, 'retryAfter': 90.0}
+
+
+asked, sleeps, records = recheck(busy, Refusing(), NoWait)
+expect((asked, len(calls)), (3, 6), 'three links are asked, each twice; the other two are not asked')
+expect(sleeps[:2], [92.0, 4.0], 'the host gap plus the wait the host asked for, then a wider gap before its next link')
+expect([(records[address]['class'], records[address]['reason']) for address in sorted(busy)],
+       [(BLOCKED, 'http-429')] * 3 + [(UNVERIFIED, 'http-404-unconfirmed')] * 2, 'refused, then unconfirmed')
+expect('askedAgainAfter' in records['https://c.example/4'], False, 'a link that was not asked again does not say it was')
+
 # doi.org links go to the handle system; everything else is asked directly.
 for address, wanted in [
     ('https://doi.org/10.5281/zenodo.1234567', '10.5281/zenodo.1234567'),
