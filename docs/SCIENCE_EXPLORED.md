@@ -29,3 +29,13 @@ Press channel) to appear on the atlas. The home page's "New here?" section, belo
 consent-first player: nothing contacts YouTube until the reader chooses to load it, and the watch link, privacy note and
 synthetic-voice note sit beside it. The section also carries a `VideoObject`. Its details are the `FILM` constant in the
 archive's `build.py`. Only `index.html` changed in the built atlas.
+
+## Search and sharing metadata (12 December 2026)
+
+Until this change the atlas's pages had no meta description, no Open Graph or Twitter tags and no structured data. The
+authoring project's new `seo.py`, called from `page()` in `build.py`, writes all three for every page, with a `WebPage`
+record and a `BreadcrumbList`. A lecture's description is the provider's own note where one exists; a short note is
+preceded by the lecture, course and provider. A course's description gives its provider, term and number of catalogue
+entries. Where a lecture or course shares its name with another page, the document title gains the course, position
+or term; headings on the page keep the original name. The rebuilt atlas passed `verify.py`, and a comparison with the
+previous edition found every page body and every other file unchanged.

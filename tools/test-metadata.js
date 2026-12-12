@@ -70,6 +70,29 @@ check('release catalogue uses a content-addressed shared stylesheet filename',
 check('Atlas uses a content-addressed page stylesheet filename',
   fs.existsSync(path.join(DIST, 'assets', `atlas-${atlasCssVersion}.css`)) &&
   atlasHtml.includes(`/assets/atlas-${atlasCssVersion}.css`));
+/* Search and sharing surface: real icon files, a summary card on every index page,
+   crawl rules for query-string views, and no error page offered to crawlers. */
+{
+  const sitemapXml = fs.readFileSync(path.join(DIST, 'sitemap.xml'), 'utf8');
+  const robotsTxt = fs.readFileSync(path.join(DIST, 'robots.txt'), 'utf8');
+  const headersFile = fs.readFileSync(path.join(DIST, '_headers'), 'utf8');
+  check('icon files exist and every index page links them',
+    ['favicon.ico', 'assets/favicon.svg', 'assets/apple-touch-icon.png', 'assets/icon-512.png'].every(f => fs.existsSync(path.join(DIST, f))) &&
+    [homeHtml, catalogueHtml, atlasHtml].every(h => h.includes('<link rel="icon" href="/favicon.ico"') &&
+      h.includes('<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">') && !/rel="icon" href="data:/.test(h)));
+  check('index pages carry exactly one Open Graph title and one Twitter card',
+    [homeHtml, catalogueHtml, atlasHtml, fs.readFileSync(path.join(DIST, 'articles', 'index.html'), 'utf8')]
+      .every(h => (h.match(/property="og:title"/g) || []).length === 1 && (h.match(/name="twitter:card"/g) || []).length === 1));
+  check('publisher record names the logo file', /"logo": \{\s*"@type": "ImageObject",\s*"url": "https:\/\/[^"]+\/assets\/icon-512\.png"/.test(homeHtml));
+  check('robots.txt keeps crawlers off query-string views and names the sitemap',
+    ['/atlas/?', '/minds-explored/corrections/?', '/minds-explored/search/?', '/science-explored/search/?']
+      .every(prefix => robotsTxt.split('\n').filter(line => line === `Disallow: ${prefix}`).length >= 1) &&
+    !/^Disallow: \/\s*$/m.test(robotsTxt) && /^Sitemap: https:\/\/\S+\/sitemap\.xml$/m.test(robotsTxt));
+  check('sitemap lists no error page and no query-string address', !/<loc>[^<]*(?:\/404\/|\?)[^<]*<\/loc>/.test(sitemapXml));
+  check('only the deployment host is marked noindex in _headers',
+    /^https:\/\/evidence-press\.pages\.dev\/\*\n  X-Robots-Tag: noindex$/m.test(headersFile) &&
+    !/^\/\*\n(?:  .*\n)*?  X-Robots-Tag:/m.test(headersFile));
+}
 const homeCssAsset = homeHtml.match(/href="\/assets\/(home-[a-f0-9]{10}\.css)"/)?.[1];
 check('homepage stylesheet is fingerprinted and available', homeCssAsset && fs.existsSync(path.join(DIST, 'assets', homeCssAsset)));
 for (const slug of ['connected-history', 'why-minds-break', 'think-again']) {

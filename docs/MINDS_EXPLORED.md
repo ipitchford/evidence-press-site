@@ -72,3 +72,14 @@ note and synthetic-voice note sit beside it. The section also carries a `VideoOb
 Its details are the `FILM` constant in the authoring copy's `scripts/build.mjs`; the
 updated source is in `tools/minds-explored-source.zip`, and a clean `npm ci` build of that
 archive reproduced the imported atlas apart from its build timestamp.
+
+## Search and sharing metadata (12 December 2026)
+
+`layout()` in the authoring copy's `scripts/build.mjs` now adds an Open Graph site name, a Twitter summary card and a
+`WebPage` record with a `BreadcrumbList` to every page. A lecture or course that shares its name with another page gains
+its course or provider in the document title; headings keep the original name. A course without a description of its own
+is described by its title, its number of catalogued videos and its provider, in place of one sentence shared by 118
+course pages. The "Page not found" page is marked `noindex` and left out of the sitemap, and `scripts/check-build.mjs`
+now reports a `noindex` page found in the sitemap. The application tests number 60. A clean `npm ci` build of the updated
+`tools/minds-explored-source.zip` reproduced the imported atlas apart from its build timestamp; apart from the dated
+line on the About page, page bodies are unchanged.
