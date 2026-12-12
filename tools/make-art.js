@@ -2837,6 +2837,19 @@ palette['finite-normal-observation-windows'] = normalObservationArt.colors;
 for (const slug of requested) {
   if (!art[slug]) throw new Error(`Unknown art slug: ${slug}`);
 }
+// House banner layout since 28 September 2026 (docs/ART_DIRECTION.md): a headline, short
+// plain-English text, a caveat and a labelled diagram. These covers predate it or are the
+// deliberate image-led motifs; any other release banner without text is refused (owner, 12 Dec 2026).
+const LEGACY_TEXT_FREE = new Set([
+  'assurance', 'biased-transposition-profile-counterexample', 'bilateral-deficiency-regular-dim',
+  'catenary-placement-classification', 'cooper-spencer-temporal-unimodality',
+  'degree-difference-affine-slices', 'erdos-848-all-n', 'fano-plane-spectrum',
+  'gk-shared-phosphatase-connectedness', 'irreducible-pushforwards-quartic-transitions', 'medal-bronze',
+  'medal-gold', 'medal-platinum', 'medal-silver', 'medal-teal', 'median-radius-obstructions', 'productivity',
+  'quartic-inverse-coefficients', 'reducible-incidence-divisors', 'sharp-bilagrangian-smoothness',
+  'tcell-exactly-five', 'two-class-transposition-profiles', 'unlinked-gamma-regression', 'vr2-k4-equals-20',
+  'wishart-reachable-noise'
+]);
 for (const [slug, fn] of Object.entries(art)) {
   if (requested.size && !requested.has(slug)) continue;
   const [a, b] = palette[slug];
@@ -3007,6 +3020,9 @@ for (const [slug, fn] of Object.entries(art)) {
   if (slug === 'ptolemaic-negative-type') {
     svg = withDescription(svg, ptolemaicArt.description);
     writeSvg(path.join(OUT, slug + '-witness.svg'), ptolemaicArt.witness());
+  }
+  if (!/<text[\s>]/.test(svg) && !LEGACY_TEXT_FREE.has(slug)) {
+    throw new Error(`${slug}: banner has no headline, text or labels; use the house layout in docs/ART_DIRECTION.md`);
   }
   writeSvg(path.join(OUT, slug + '.svg'), svg);
   if (slug === 'decision-geometry') {
