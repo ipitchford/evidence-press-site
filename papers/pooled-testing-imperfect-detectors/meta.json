@@ -1,0 +1,243 @@
+{
+  "slug": "pooled-testing-imperfect-detectors",
+  "title": "How many pooled tests does an imperfect detector need?",
+  "subtitle": "One batch is enough in order, feedback cannot beat it, and calibration is what costs",
+  "shortTitle": "One steep stretch of the curve sets the test count",
+  "oneLine": "For pooled testing with any monotone detector response, one local square-root modulus fixes the order of the number of tests; one batch attains it, feedback cannot beat it, and calibration is what costs",
+  "abstract": "Pooled testing identifies the few positive samples among many by testing groups of samples together. Real detectors are imperfect: a pool may need several positives before it reacts, and readings can be wrong. In the model of Cheng, Jaggi and Zhou a pool holding k positives reads positive with probability f(k) for any nondecreasing response f. This paper, which merges two independent drafts, shows that one number read from the curve, a local modulus M of √f and √(1 − f) over a short window of counts, fixes the order of the number of tests at d log n / M² for d positives among n items when positives are polynomially sparse and the error is fixed. A single batch of random pools with item-by-item decisions attains this order, which proves Conjecture 1 of Cheng, Jaggi and Zhou whenever d/n stays below one (Theorem 1, Corollary 3); no adaptive strategy with data-dependent stopping beats it by more than a constant (Theorem 7). Without knowing f or d, two batches reach the same order and otherwise abstain (Theorems 10–11); an unknown switching count of a threshold detector costs one batch a factor of order √d, recovered in part by small preliminary batches (Theorem 12); Theorems 14–16 treat an uncertain count and partial detection. On the published benchmark (1,250 items, 125 positives, f(k) = min(k/25, 1), error 1%) any fixed budget needs at least 3,578 tests even with feedback, and one batch with exhaustive decoding is certified to suffice with 19,457. The theorems are orders of growth with very large proof constants (about 1.95 × 10¹⁰ in Theorem 10); they do not give laboratory budgets, which the paper computes case by case in certified tables (Section 8). AI-assisted, internally checked, not peer reviewed. The proofs are not formalised in a proof assistant.",
+  "datePublished": "2026-12-12",
+  "version": "0.1.0-candidate",
+  "authors": [
+    "Anonymous"
+  ],
+  "status": "unrefereed-candidate",
+  "math": true,
+  "keywords": [
+    "group testing",
+    "pooled testing",
+    "threshold group testing",
+    "noisy group testing",
+    "adaptive testing",
+    "information theory",
+    "experimental design",
+    "Fano inequality",
+    "Cheng–Jaggi–Zhou conjecture",
+    "partial detection"
+  ],
+  "repoUrl": "https://github.com/ipitchford/pooled-testing-imperfect-detectors",
+  "releaseUrl": "https://github.com/ipitchford/pooled-testing-imperfect-detectors/releases/tag/v0.1.0-candidate",
+  "pdfUrl": "https://github.com/ipitchford/pooled-testing-imperfect-detectors/releases/download/v0.1.0-candidate/pooled-testing-imperfect-detectors-0.1.0-candidate.pdf",
+  "doi": "10.5281/zenodo.25136640",
+  "conceptDoi": "10.5281/zenodo.25136639",
+  "zenodoUrl": "https://zenodo.org/records/25136640",
+  "citeText": "Anonymous (2026). How many pooled tests does an imperfect detector need? One batch is enough in order, feedback cannot beat it, and calibration is what costs. Version 0.1.0-candidate. Evidence Press. https://doi.org/10.5281/zenodo.25136640",
+  "evidence": "A 31-page paper with written proofs, a plain-language summary and a table of claims. Exact and interval checks: the comparison theorem on 8,846 small cases and the window-kernel lemma through d = 60 in rational arithmetic (exact_audit.py); a separately written re-derivation that imports no other program, covering Theorem 1 on 3,728 cases, the kernel lemma on all 57,160 admissible windows with d ≤ 120 and every benchmark integer (independent_check.py); certificates for 3,578, for 19,457 and its failure at 19,456, and for every number of Table 3; exact enumeration of stopped histories for the adaptive converse in four small experiments. A fast-decoder simulation at 19,457 tests failed in 6 of 2,000 held-out trials (simultaneous 95% upper limit 0.71%), for one curve and one design point; its settings were fixed in a dated local record that is not an external preregistration. These checks support the proofs and are not part of them. The calibration results (Theorems 12 and 14–16) have no computational check and rest on the proofs alone. The release replay (python -B verify.py, CPython 3.12.11, one thread, from a fresh extraction) reproduced every stored output byte for byte, refused to run with assertions disabled, rebuilt the paper, and rejected two deliberately altered copies. The optional --full mode, which recompiles the C++ decoders and regenerates the 15,000 simulation trials, was not rerun for this release; the default replay recomputes every stored simulation summary from the stored per-trial files. GitHub CI on Linux reruns the default replay.",
+  "statusDetail": "Unrefereed AI-assisted research on pooled testing with imperfect detectors, with written proofs and replayed exact checks. Internal checking was AI-assisted: every proof was read line by line in five independent reviewing passes and each of the five groups of headline results received a separate adversarial audit; none was broken, and the corrections they produced (for example an edge-length constant in the proof of Theorem 16 and the abstention rule of Theorem 10) are incorporated. The theorems are orders of growth with very large proof constants (about 1.95 × 10¹⁰ in Theorem 10); they do not give laboratory budgets, which the paper computes case by case in certified tables (Section 8). The calibration results (Theorems 12 and 14–16) have no computational check and rest on the proofs alone. The proofs are not formalised in a proof assistant. None of this is human peer review.",
+  "pageStructureVersion": "2.0",
+  "pageStructureVariant": "canonical-theorem",
+  "pageStructureWaivers": [],
+  "recordMaturity": "current",
+  "grandfatheredAtSchemaVersion": null,
+  "metadataProvenance": "Prepared from the final manuscript (31 pages, with the release DOI), its check programs and stored outputs, the claim-to-output binding and the frozen release archive. The versioned GitHub and Zenodo research archives were checked against the frozen release assets on 12 December 2026.",
+  "keyResults": [
+    "Theorem 1 (proof; exact checks on small cases): for every nondecreasing nonconstant response, CJZ's quantities satisfy R ≤ 32M² and c⋆²M² ≤ S ≤ R/(1 − d/n + (d/n)R), with c⋆ = 1/(e√(2π)) and M the local square-root modulus.",
+    "Corollary 3 (proof): Conjecture 1 of Cheng, Jaggi and Zhou holds whenever d/n stays bounded away from one; for f(k) = k/d and d = n − 1 the literal dense extension fails.",
+    "Theorem 7 (proof; transcript audit on four small experiments): every adaptive strategy with data-dependent stopping needs order d log n / M² tests, so one batch is optimal up to a constant.",
+    "Proposition 8 and Section 8.1 (certificates): on the benchmark n = 1,250, d = 125, f(k) = min(k/25, 1), ε = 0.01, every strategy needs on average at least 3,577.38 tests (fixed budget ≥ 3,578); one batch with exhaustive likelihood decoding at q = 0.191 suffices with 19,457 and the certificate fails at 19,456.",
+    "Theorems 10–16 (proof; the procedures of Theorems 10–11 are implemented and exercised in the package, while Theorems 12 and 14–16 rest on the proofs alone): two-batch procedures without knowledge of f or d that abstain below a sufficient budget; a √d single-batch loss for an unknown switching count and how preliminary batches recover it; uncertain counts and partial detection.",
+    "Not established: leading constants; the fully dense regime; dilution by pool size, item-specific responses, correlated errors or reuse limits; any efficient decoder with a guarantee at the joint budget; any physical assay."
+  ],
+  "provenance": {
+    "aiGenerated": true,
+    "aiAssisted": true,
+    "generatedBy": [
+      "AI-assisted research, proofs, computation and drafting from two independently drafted papers that were merged (statement of status in the manuscript)",
+      "AI-assisted internal checking: five independent line-by-line reviewing passes and separate adversarial audits of each headline group",
+      "AI publication agent: packaging, release replay and release"
+    ],
+    "humanRole": "Publication authority only; no human research contribution inferred.",
+    "reviewStatus": "Internal AI-assisted review, not external peer review."
+  },
+  "assurance": {
+    "availability": {
+      "state": "passed",
+      "note": "The versioned research package and paper are publicly archived on GitHub and Zenodo. Provider asset parity was checked against frozen local files; availability does not establish correctness or peer review."
+    },
+    "internalReplay": {
+      "state": "passed",
+      "note": "Before release, python -B verify.py was run once from a fresh extraction on CPython 3.12.11 with one thread (142 s): every evidence program reproduced its stored output byte for byte, the driver refused to run with assertions disabled, and the rebuilt paper matched. Asking joint.py to certify 19,456 tests failed, and a stored feedback bound altered to 3,577 was caught. The optional --full mode, which recompiles the C++ decoders and regenerates the 15,000 simulation trials, was not rerun for this release; the default replay recomputes every stored simulation summary from the stored per-trial files. GitHub CI on Linux reruns the default replay."
+    },
+    "independentRerun": {
+      "state": "not-assessed",
+      "note": "No unaffiliated rerun has been established."
+    },
+    "independentReimplementation": {
+      "state": "not-assessed",
+      "note": "No unaffiliated reimplementation has been established; independent_check.py is an internal, separately written re-derivation of the finite checks."
+    },
+    "formalVerification": {
+      "state": "not-assessed",
+      "note": "The proofs are not formalised in a proof assistant."
+    },
+    "specialistReview": {
+      "state": "not-assessed",
+      "note": "The calibration results (Theorems 12 and 14–16) have no computational check and rest on the proofs alone. AI-assisted internal readings and adversarial audits are not external specialist review."
+    },
+    "editorialPeerReview": {
+      "state": "not-assessed",
+      "note": "No external editorial peer review."
+    },
+    "dataEnvironmentReproducibility": {
+      "state": "passed",
+      "note": "CPython 3.12 through uv with pinned numpy, scipy, matplotlib and mpmath and one thread (README, ENVIRONMENT.txt); the certificates use exact rational or interval arithmetic and stored outputs are compared byte for byte. Local replay on macOS; CI on Linux. Peak memory of the replay about 670 MB. No external data. Not a locked container."
+    }
+  },
+  "relatedWorks": [
+    {
+      "citation": "H. Abasi, A. Z. Abdi and N. H. Bshouty (2014). Learning Boolean halfspaces with small weights from membership queries. In Algorithmic Learning Theory, LNCS 8776, 96–110. Journal version: Theoretical Computer Science 650 (2016), 45–56.",
+      "url": "https://doi.org/10.1007/978-3-319-11662-4_8"
+    },
+    {
+      "citation": "S. Agrawal, A. Ram and A. Ramdas (2025). On stopping times of power-one sequential tests: tight lower and upper bounds. arXiv:2504.19952.",
+      "url": "https://doi.org/10.48550/arXiv.2504.19952"
+    },
+    {
+      "citation": "M. Aldridge (2012). Adaptive group testing as channel coding with feedback. In Proc. IEEE International Symposium on Information Theory. Cited from the arXiv version 1203.5927, whose appendix contains the steps discussed in Section 4.",
+      "url": "https://doi.org/10.1109/ISIT.2012.6283596"
+    },
+    {
+      "citation": "M. Aldridge, O. Johnson and J. Scarlett (2019). Group testing: an information theory perspective. Foundations and Trends in Communications and Information Theory 15(3–4), 196–392.",
+      "url": "https://doi.org/10.1561/0100000099"
+    },
+    {
+      "citation": "N. H. Bshouty and C. A. Haddad-Zaknoon (2026). On detecting some defective items in group testing. Journal of Combinatorial Optimization. Preprint arXiv:2307.04822.",
+      "url": "https://doi.org/10.1007/s10878-026-01394-8"
+    },
+    {
+      "citation": "C. L. Chan, S. Cai, M. Bakshi, S. Jaggi and V. Saligrama (2013). Stochastic threshold group testing. In Proc. IEEE Information Theory Workshop. Extended version: Near-optimal stochastic threshold group testing, arXiv:1304.6027.",
+      "url": "https://doi.org/10.1109/ITW.2013.6691242"
+    },
+    {
+      "citation": "H.-B. Chen and H.-L. Fu (2009). Nonadaptive algorithms for threshold group testing. Discrete Applied Mathematics 157(7), 1581–1585.",
+      "url": "https://doi.org/10.1016/j.dam.2008.06.003"
+    },
+    {
+      "citation": "X. Cheng, S. Jaggi and Q. Zhou (2023). Generalized group testing. IEEE Transactions on Information Theory 69(3), 1413–1451.",
+      "url": "https://doi.org/10.1109/TIT.2022.3218174"
+    },
+    {
+      "citation": "A. Coja-Oghlan, O. Gebhard, M. Hahn-Klimroth and P. Loick (2021). Optimal group testing. Combinatorics, Probability and Computing 30(6), 811–848.",
+      "url": "https://doi.org/10.1017/S096354832100002X"
+    },
+    {
+      "citation": "A. Coja-Oghlan, R. van der Hofstad, L. Krieg, N. Müller, C. Riddlesden and O. Scheftelowitsch (2026). Algorithms for threshold group testing. arXiv:2606.27127.",
+      "url": "https://doi.org/10.48550/arXiv.2606.27127"
+    },
+    {
+      "citation": "P. Damaschke (2006). Threshold group testing. In General Theory of Information Transfer and Combinatorics, LNCS 4123, 707–718.",
+      "url": "https://doi.org/10.1007/11889342_45"
+    },
+    {
+      "citation": "R. Dorfman (1943). The detection of defective members of large populations. Annals of Mathematical Statistics 14(4), 436–440.",
+      "url": "https://doi.org/10.1214/aoms/1177731363"
+    },
+    {
+      "citation": "T. Hegedűs and P. Indyk (1997). On learning disjunctions of zero-one threshold functions with queries. In Algorithmic Learning Theory, LNCS 1316, 446–460.",
+      "url": "https://doi.org/10.1007/3-540-63577-7_60"
+    },
+    {
+      "citation": "W. Hoeffding (1963). Probability inequalities for sums of bounded random variables. Journal of the American Statistical Association 58(301), 13–30.",
+      "url": "https://doi.org/10.1080/01621459.1963.10500830"
+    },
+    {
+      "citation": "R. van der Hofstad, N. Müller and C. Riddlesden (2026). An information-theoretic analysis of threshold group testing. arXiv:2606.11353.",
+      "url": "https://doi.org/10.48550/arXiv.2606.11353"
+    },
+    {
+      "citation": "W. Huleihel, O. Elishco and M. Médard (2019). Blind group testing. IEEE Transactions on Information Theory 65(8), 5050–5063.",
+      "url": "https://doi.org/10.1109/TIT.2019.2906607"
+    },
+    {
+      "citation": "O. Johnson (2017). Strong converses for group testing from finite blocklength results. IEEE Transactions on Information Theory 63(9).",
+      "url": "https://doi.org/10.1109/TIT.2017.2697358"
+    },
+    {
+      "citation": "J. Scarlett (2019). Noisy adaptive group testing: bounds and algorithms. IEEE Transactions on Information Theory 65(6), 3646–3661.",
+      "url": "https://doi.org/10.1109/TIT.2018.2883604"
+    },
+    {
+      "citation": "J. Scarlett and V. Cevher (2018). Near-optimal noisy group testing via separate decoding of items. IEEE Journal of Selected Topics in Signal Processing 12(5), 902–915.",
+      "url": "https://doi.org/10.1109/JSTSP.2018.2844818"
+    },
+    {
+      "citation": "T.-K. Tran, D. McMorrow and J. Scarlett (2026). Group testing with selectable thresholds. arXiv:2607.14448.",
+      "url": "https://doi.org/10.48550/arXiv.2607.14448"
+    }
+  ],
+  "operatingModel": {
+    "version": "1.0",
+    "workId": "ep-work:pooled-testing-imperfect-detectors",
+    "attemptIds": [
+      "ep-attempt:pooled-testing-imperfect-detectors-publication"
+    ],
+    "aims": [
+      "science"
+    ],
+    "artifactRoles": [
+      "research-output",
+      "communication"
+    ],
+    "lineageId": null,
+    "accelerationPrimitives": [
+      "adversarial-controls",
+      "assurance-vector",
+      "agent-readable-research-object"
+    ],
+    "decisionObject": {
+      "type": "other",
+      "description": "Determine the order of the number of tests for pooled testing with an arbitrary monotone detector response, whether feedback helps, and what calibration costs; give certified budgets for a published benchmark.",
+      "scope": "Count-only responses, independent readings, unlimited reuse, polynomially sparse positives and fixed error; orders of growth with large constants. No claim about leading constants, the fully dense regime, dilution by pool size or physical assays."
+    },
+    "bottleneckTargeted": [
+      "assurance",
+      "publication"
+    ],
+    "semanticBridge": {
+      "state": "explicit",
+      "description": "The paper opens with a plain-language summary and a claims table and gives a step-by-step design rule; AI_INDEX.md maps each claim to its proof location and check.",
+      "remainingRisks": [
+        "Proof constants are very large; theorems give orders, not budgets.",
+        "The calibration results have no computational check.",
+        "The decoder simulation covers one curve and one design point."
+      ]
+    },
+    "humanJudgmentGates": [
+      "Publication is authorised; scientific endorsement is not inferred.",
+      "External specialist review and independent reproduction remain open."
+    ],
+    "parentLinks": [],
+    "assuranceTarget": {
+      "dimensions": [
+        "specialistReview",
+        "independentRerun"
+      ],
+      "nextAction": "Have a group-testing specialist referee Theorem 1, the adaptive converse (Theorem 7) and the calibration results (Theorems 12, 14–16).",
+      "claimCeiling": "Written proofs and replayed exact checks; internal verification is not external assurance."
+    },
+    "impactClaims": [
+      {
+        "id": "pooled-testing-imperfect-detectors-no-impact",
+        "aim": "science",
+        "outcome": "Openly inspectable order-of-growth results and certified benchmark budgets for pooled testing with imperfect detectors.",
+        "setting": "AI-assisted research in group testing and information theory",
+        "status": "NO_IMPACT_EVIDENCE",
+        "designClass": "none",
+        "comparator": "None registered.",
+        "estimand": "No research-speed or downstream effect is estimated.",
+        "evidenceRefs": [],
+        "registeredDesignRef": null,
+        "independentAssessment": null
+      }
+    ]
+  }
+}

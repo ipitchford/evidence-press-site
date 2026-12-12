@@ -240,6 +240,96 @@ const SPECS = {
     sub: 'Convection between rigid plates: a finite-Prandtl heat-transport bound with sharper logarithms, and the exact logarithmic loss when the temperature is known only to be bounded. The exponent 1/2 at fixed Prandtl number is not improved.',
     tag: 'UNREFEREED CANDIDATE', hero: require('./rayleigh-benard-wall-art').thumbnailHero()
   },
+  'epidemic-onset-not-sharp': {
+    palette: 'auto', kicker: ['RESEARCH RELEASE · 12 DECEMBER 2026', "PROBABILITY · NETWORK EPIDEMICS"],
+    head: ["One shared recovery clock", "<em>tips a network both ways</em>"], headSize: 46,
+    sub: "Aldous asked whether every contact network has a sharp epidemic threshold. On four-regular networks the answer is no: at the same infection rate an outbreak can stay small or reach about 43% of people. With at most three contacts each, onset is sharp.",
+    tag: 'UNREFEREED CANDIDATE', hero: require('./epidemic-onset-art').thumbnailHero()
+  },
+  'inviscid-limit-annulus-active-wall': {
+    palette: 'auto', kicker: ['RESEARCH RELEASE · 12 DECEMBER 2026', "FLUID DYNAMICS · INVISCID LIMIT"],
+    head: ["When does a thin fluid", "<em>forget its walls?</em>"], headSize: 48,
+    sub: "Swirling flow in an annulus with no-slip walls has the expected inviscid limit even when flat eddies touch a wall; a wall that pushes the fluid lets the limit hold exactly until a computable delay, and then fail.",
+    tag: 'UNREFEREED CANDIDATE', hero: require('./inviscid-limit-annulus-active-wall-art').thumbnailHero()
+  },
+  'euler-riemann-fan-selection': {
+    palette: 'auto', kicker: ['RESEARCH RELEASE · 12 DECEMBER 2026', "PDE · COMPRESSIBLE GAS DYNAMICS"],
+    head: ["Which checks pick the", "<em>textbook gas flow?</em>"], headSize: 46,
+    sub: "Three field tests added to the energy inequality pick out the classical Riemann fan for isentropic Euler within a stated class; without the vorticity test, convex integration gives infinitely many solutions.",
+    tag: 'UNREFEREED CANDIDATE', hero: require('./euler-fan-art').thumbnailHero()
+  },
+  'nested-equilibria-generic-walls': {
+    palette: 'auto', kicker: ['RESEARCH RELEASE · 12 DECEMBER 2026', "PLASMA PHYSICS · MAGNETIC EQUILIBRIA"],
+    head: ["Fix the profiles first:", "<em>almost every wall says no</em>"], headSize: 46,
+    sub: "For a residual set of edge rotational transforms, fixed smooth pressure and sheared transform profiles are realised by a smooth nested equilibrium only on a meagre set of smooth walls.",
+    tag: 'UNREFEREED CANDIDATE', hero: require('./nested-equilibria-generic-walls-art').thumbnailHero()
+  },
+  'desc-stellarator-certificate': {
+    palette: 'auto', kicker: ['RESEARCH RELEASE · 12 DECEMBER 2026', "PLASMA PHYSICS · COMPUTER-ASSISTED PROOF"],
+    head: ["Sixty-five micrometres", "<em>from an exact equilibrium</em>"], headSize: 46,
+    sub: "For one archived DESC stellarator solution, interval arithmetic shows the computed volume lies within 65 µm and 0.18 mT of a known exact equilibrium; keeping every computed surface exactly forces a field-free core.",
+    tag: 'UNREFEREED CANDIDATE', hero: require('./desc-stellarator-certificate-art').thumbnailHero()
+  },
+  'infinite-prandtl-double-logarithm': {
+    palette: 'auto', kicker: ['RESEARCH RELEASE · 12 DECEMBER 2026', "FLUID DYNAMICS · CONVECTION BOUNDS"],
+    head: ["Half the logarithm,", "<em>and no further</em>"], headSize: 48,
+    sub: "At infinite Prandtl number, heat transport between rigid plates is bounded by R¹ᐟ³(log log R)¹ᐟ⁶, and fields obeying every ingredient of the proof reach that order.",
+    tag: 'UNREFEREED CANDIDATE', hero: require('./infinite-prandtl-double-logarithm-art').thumbnailHero()
+  },
+  'gaussian-interference-channel-capacity-low-interference': {
+    palette: 'auto', kicker: ['RESEARCH RELEASE · 12 DECEMBER 2026', "INFORMATION THEORY · INTERFERENCE CHANNEL"],
+    head: ["Two links, one band:", "<em>the exact boundary</em>"], headSize: 48,
+    sub: "Exact capacity regions of the two-user Gaussian interference channel on explicit low-interference sets, the exact Z-channel slope at Costa’s corner, and the exact symmetric sum capacity at high power for cross gain up to 1/23.",
+    tag: 'UNREFEREED CANDIDATE', hero: require('./gaussian-interference-channel-capacity-low-interference-art').thumbnailHero()
+  },
+  'narrow-cell-convection-maximum': {
+    palette: 'auto', kicker: ['RESEARCH RELEASE · 12 DECEMBER 2026', "FLUID DYNAMICS · CONVECTION NEAR ONSET"],
+    head: ["The best a narrow cell", "<em>can do</em>"], headSize: 48,
+    sub: "In very narrow rigid-plate convection cells driven just past onset, the largest extra heat flux over steady flows tends to a number fixed by one profile equation; exact rolls reach it.",
+    tag: 'UNREFEREED CANDIDATE', hero: require('./narrow-cell-convection-maximum-art').thumbnailHero()
+  },
+  'status-updates-without-acknowledgements': {
+    palette: 'auto', kicker: ['RESEARCH RELEASE · 12 DECEMBER 2026', "NETWORKING · AGE OF INFORMATION"],
+    head: ["Stick with one length,", "<em>or alternate?</em>"], headSize: 48,
+    sub: "Without delivery feedback, one exact test decides whether to repeat a packet length or alternate two; alternating never cuts average staleness by more than about 4.2%.",
+    tag: 'UNREFEREED CANDIDATE', hero: require('./status-updates-without-acknowledgements-art').thumbnailHero()
+  },
+  'sharp-mediation-common-population': {
+    palette: 'auto', kicker: ['RESEARCH RELEASE · 12 DECEMBER 2026', "STATISTICS · CAUSAL MEDIATION"],
+    head: ["One population, two arms:", "<em>tighter bounds for mediation</em>"], headSize: 44,
+    sub: "Sharp risk-ratio sensitivity bounds for natural direct and indirect effects that keep one hidden population for both arms, with an exact test of when the classical bound is already sharp.",
+    tag: 'UNREFEREED CANDIDATE', hero: require('./sharp-mediation-common-population-art').thumbnailHero()
+  },
+  'one-qubit-memory-coin-bias': {
+    palette: 'auto', kicker: ['RESEARCH RELEASE · 12 DECEMBER 2026', "QUANTUM INFORMATION · ESTIMATION"],
+    head: ["One bit becomes a qubit:", "<em>the error falls with the square</em>"], headSize: 44,
+    sub: "A clock-free device estimating a coin’s bias with D memory states has worst-case error of order 1/D; making one binary component a qubit gives order 1/D², optimal for any quantum memory.",
+    tag: 'UNREFEREED CANDIDATE', hero: require('./one-qubit-memory-coin-bias-art').thumbnailHero()
+  },
+  'deutsch-ctc-parity-quadratic-queries': {
+    palette: 'auto', kicker: ['RESEARCH RELEASE · 12 DECEMBER 2026', "QUANTUM COMPUTING · CLOSED TIMELIKE CURVES"],
+    head: ["How much must each pass", "<em>of a time loop read?</em>"], headSize: 46,
+    sub: "In Deutsch’s theoretical model of a closed timelike curve, parity of n bits needs about n/D reads per pass with a D-state classical register but only about n/D² with a D-dimensional quantum register.",
+    tag: 'UNREFEREED CANDIDATE', hero: require('./deutsch-loop-art').thumbnailHero()
+  },
+  'adaptive-choice-bounded-range-privacy': {
+    palette: 'auto', kicker: ['RESEARCH RELEASE · 12 DECEMBER 2026', "DIFFERENTIAL PRIVACY · COMPOSITION"],
+    head: ["Feedback costs one query;", "<em>the accountant costs a quarter</em>"], headSize: 44,
+    sub: "For bounded-range mechanisms such as the exponential mechanism, adaptive and predetermined worst cases converge, but the extra privacy loss grows like (log n)/9 calls; sharp one-call accounting recovers far more.",
+    tag: 'UNREFEREED CANDIDATE', hero: require('./adaptive-choice-bounded-range-privacy-art').thumbnailHero()
+  },
+  'pooled-testing-imperfect-detectors': {
+    palette: 'auto', kicker: ['RESEARCH RELEASE · 12 DECEMBER 2026', "STATISTICS · GROUP TESTING"],
+    head: ["One steep stretch of the curve", "<em>sets the test count</em>"], headSize: 44,
+    sub: "For pooled testing with any monotone detector response, one local square-root modulus fixes the order of the number of tests; one batch attains it, feedback cannot beat it, and calibration is what costs.",
+    tag: 'UNREFEREED CANDIDATE', hero: require('./pooled-testing-imperfect-detectors-art').thumbnailHero()
+  },
+  'w-matching-optimal-reserves': {
+    palette: 'auto', kicker: ['RESEARCH RELEASE · 12 DECEMBER 2026', "OPERATIONS RESEARCH · MATCHING QUEUES"],
+    head: ["Serve the loyal first,", "<em>then hold a fixed reserve</em>"], headSize: 46,
+    sub: "A proof of the Cadas–Doncel–Bušić conjecture: serving dedicated customers first and then holding two fixed reserves is optimal in the W matching model, with an exact test for any reserve pair.",
+    tag: 'UNREFEREED CANDIDATE', hero: require('./w-matching-reserves-art').thumbnailHero()
+  },
   'when-discoveries-come-in-groups': {
     palette: 'auto', kicker: ['RESEARCH RELEASE · 11 DECEMBER 2026', 'PROBABILITY · UNSEEN SPECIES'],
     head: ['How many new kinds', '<em>will the next survey find?</em>'], headSize: 44,

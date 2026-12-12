@@ -1,0 +1,247 @@
+{
+  "slug": "adaptive-choice-bounded-range-privacy",
+  "title": "The cost of adaptive choice in bounded-range differential privacy",
+  "subtitle": "Feedback costs a logarithm in ε; one-call convolution of worst cases costs far more",
+  "shortTitle": "Feedback costs one query; the accountant costs a quarter",
+  "oneLine": "For bounded-range mechanisms such as the exponential mechanism, the adaptive and predetermined worst cases converge in δ, but the extra ε at fixed δ grows like a(h) log n, about (log n)/9 calls; a certified 938 against 939 calls at range 0.1 and (8, 10⁻⁶), while convolving sharp one-call profiles certifies only 706",
+  "abstract": "An analyst who runs n private selections, such as exponential mechanisms, can fix every choice in advance or choose each one after seeing the earlier answers. Dong, Durfee and Rogers showed that feedback can weaken the best possible privacy guarantee and conjectured that the difference disappears as n grows. For mechanisms whose privacy loss lies in an interval of common width h (bounded range), this paper proves a uniform expansion of the two optimal privacy profiles. Read as δ compared at fixed ε, the conjecture holds: for fixed h the largest difference in δ is of order (log n)/√n. Read as extra ε at fixed δ ∈ (0, 1), the gap does not vanish: it grows like a(h) log n with a(h) = h²/72 + O(h⁴), and vanishes again when h shrinks like n^(−1/2). In budget terms feedback costs (a/μ) log N + O(1) calls, where N is the call limit, μ is the largest expected loss per call and a/μ = 1/9 + O(h²). Composing sharp profiles of separate blocks of calls, as privacy-loss-distribution software does, allows a different worst case at every threshold; at fixed h this error vanishes exactly when the block length grows faster than √n log n. Certified computations at h = 0.1 and (ε, δ) = (8, 10⁻⁶) give limits of 938 adaptive calls and 939 predetermined calls, against 706 when the sharp one-call profile is convolved. High-precision, uncertified evaluations of standard accountants give 238 (pure differential privacy) and 727 to 843 (concentrated and Rényi accounting). A calculator returns certified call limits for other settings. AI-assisted, internally checked, not peer reviewed. The proofs are not formalised in a proof assistant. All constants in the O(·) terms are existential; the asymptotic laws describe trends, not certificates.",
+  "datePublished": "2026-12-12",
+  "version": "0.1.0-candidate",
+  "authors": [
+    "Anonymous"
+  ],
+  "status": "unrefereed-candidate",
+  "math": true,
+  "keywords": [
+    "differential privacy",
+    "exponential mechanism",
+    "bounded range",
+    "adaptive composition",
+    "privacy accounting",
+    "privacy loss distribution",
+    "Bellman recursion",
+    "Edgeworth expansion",
+    "certified computation",
+    "Rényi differential privacy"
+  ],
+  "repoUrl": "https://github.com/ipitchford/adaptive-choice-bounded-range-privacy",
+  "releaseUrl": "https://github.com/ipitchford/adaptive-choice-bounded-range-privacy/releases/tag/v0.1.0-candidate",
+  "pdfUrl": "https://github.com/ipitchford/adaptive-choice-bounded-range-privacy/releases/download/v0.1.0-candidate/adaptive-choice-bounded-range-privacy-0.1.0-candidate.pdf",
+  "doi": "10.5281/zenodo.25136479",
+  "conceptDoi": "10.5281/zenodo.25136478",
+  "zenodoUrl": "https://zenodo.org/records/25136479",
+  "citeText": "Anonymous (2026). The cost of adaptive choice in bounded-range differential privacy. Version 0.1.0-candidate. Evidence Press. https://doi.org/10.5281/zenodo.25136479",
+  "evidence": "A 24-page paper with written proofs, a claims table, a notation table, a figure and a plain-English summary. Certified programs with directed rounding and explicit error bounds (C++ with GMP rationals for the adaptive optimum; directed decimal arithmetic for the predetermined and convolution profiles; integer arithmetic for the block ratios) produce the finite tables, the six integer capacity decisions and a practitioner calculator, under the arithmetic assumptions of Appendix A. A separate floating-point reimplementation, written without reference to the certified code, agrees with the certified adaptive budgets to within 2 × 10⁻⁸, the predetermined budgets to all printed digits and the convolution budgets to within 10⁻⁷ (uncertified). The release replay (CPython 3.12.11, one thread) reproduced every certified output exactly from a fresh extraction, the calculator returned 939 and 938, and the rebuilt paper matched; deliberately altered copies (939 adaptive calls, one digit of a budget, one entry of the block table) were rejected. GitHub CI on Linux reruns the certified commands and compares their outputs with the recorded logs. The certified scripts must be run with assertions enabled: run.py and global_gap.py refuse python -O, while the other scripts then skip their checks.",
+  "statusDetail": "Unrefereed AI-assisted research on adaptive composition in differential privacy, with written proofs and replayed certified computations. Internal checking was AI-assisted: five readings from different perspectives and a three-part adversarial AI audit reconstructed the constants and key lemmas and found no mathematical error, and a separate internal reimplementation checked the numbers. All constants in the O(·) terms are existential; the asymptotic laws describe trends, not certificates. The standard-accountant comparisons (pure DP, zCDP, Rényi) and the internal reimplementation are uncertified high-precision evaluations; the rule of thumb N_A ≈ N_B − (a/μ) log N_B is empirical. The proofs are not formalised in a proof assistant. None of this is human peer review.",
+  "pageStructureVersion": "2.0",
+  "pageStructureVariant": "canonical-theorem",
+  "pageStructureWaivers": [],
+  "recordMaturity": "current",
+  "grandfatheredAtSchemaVersion": null,
+  "metadataProvenance": "Prepared from the final manuscript (24 pages, with the release DOI), its programs and recorded outputs, the claim-to-output binding and the frozen release archive. The versioned GitHub and Zenodo research archives were checked against the frozen release assets on 12 December 2026.",
+  "keyResults": [
+    "Theorem 2.1 (proof): a uniform expansion of the optimal adaptive and predetermined privacy profiles for n calls of common range h; the largest δ gap is bγ log n/√(2πn) + O(b/√n), so the Dong–Durfee–Rogers conjecture holds in δ at fixed ε.",
+    "Corollary 2.2 (proof): at fixed δ ∈ (0, 1) the extra ε needed for adaptive choice is a(h) log n + O(b²{1 + (log n)/B}), with a(h) = h²/72 + O(h⁴); it vanishes again when h shrinks like n^(−1/2).",
+    "Corollary 2.3 (proof): feedback costs (a/μ) log N_B + O(1) calls, with a/μ = 1/9 + O(h²); the O(1) constant is existential.",
+    "Section 4 (proof; ratios enclosed by integer arithmetic): convolving sharp k-call block profiles loses accuracy unless k/(√n log n) → ∞; for one-call blocks the excess in ε grows like nh²/24.",
+    "Section 5 (certified computation): at h = 0.1 and (ε, δ) = (8, 10⁻⁶), 938 adaptive calls, 939 predetermined and 706 with one-call convolution; certified extra ε at h = 1 for 25 ≤ n ≤ 800. Standard accountants give 238, 727, 841 and 843 calls (uncertified).",
+    "Not established: explicit O(·) constants; heterogeneous or adaptively chosen ranges, horizons or budgets; mixed pipelines with Gaussian steps; other mechanism classes; any harm estimate for a deployed system."
+  ],
+  "provenance": {
+    "aiGenerated": true,
+    "aiAssisted": true,
+    "generatedBy": [
+      "AI-assisted research, proofs, computation and drafting (statement of status in the manuscript)",
+      "AI-assisted internal checking: five-perspective readings, an adversarial audit by a second AI system and an independent reimplementation",
+      "AI publication agent: packaging, release replay and release"
+    ],
+    "humanRole": "Publication authority only; no human research contribution inferred.",
+    "reviewStatus": "Internal AI-assisted review, not external peer review."
+  },
+  "assurance": {
+    "availability": {
+      "state": "passed",
+      "note": "The versioned research package and paper are publicly archived on GitHub and Zenodo. Provider asset parity was checked against frozen local files; availability does not establish correctness or peer review."
+    },
+    "internalReplay": {
+      "state": "passed",
+      "note": "Before release, the six certified commands, the calculator and the accountants were run once from a fresh extraction on CPython 3.12.11 with one thread; every certified output was identical to the recorded logs, the calculator returned 939 and 938, and the rebuilt paper matched. Three deliberately altered copies were rejected. GitHub CI on Linux reruns the certified commands."
+    },
+    "independentRerun": {
+      "state": "not-assessed",
+      "note": "No unaffiliated rerun has been established."
+    },
+    "independentReimplementation": {
+      "state": "not-assessed",
+      "note": "No unaffiliated reimplementation has been established; independent_check.py is an internal, uncertified floating-point reimplementation."
+    },
+    "formalVerification": {
+      "state": "not-assessed",
+      "note": "The proofs are not formalised in a proof assistant."
+    },
+    "specialistReview": {
+      "state": "not-assessed",
+      "note": "AI-assisted internal review and an AI adversarial audit are not external specialist review."
+    },
+    "editorialPeerReview": {
+      "state": "not-assessed",
+      "note": "No external editorial peer review."
+    },
+    "dataEnvironmentReproducibility": {
+      "state": "passed",
+      "note": "CPython 3.12 through uv with one thread, a C++20 compiler and GMP (README, ENVIRONMENT.txt). Certified outputs matched byte for byte on macOS; on Linux they match apart from a diagnostic count of fallback evaluations, which CI ignores. Certified numbers rest on IEEE binary64 behaviour without fused multiply–add contraction, which cannot be checked at run time. No external data. Not a locked container."
+    }
+  },
+  "relatedWorks": [
+    {
+      "citation": "Bun, M., & Steinke, T. (2016). Concentrated differential privacy: Simplifications, extensions, and lower bounds. In Theory of Cryptography (TCC 2016-B), Lecture Notes in Computer Science 9985, 635–658.",
+      "url": "https://doi.org/10.1007/978-3-662-53641-4_24"
+    },
+    {
+      "citation": "Canonne, C. L., Kamath, G., & Steinke, T. (2020). The discrete Gaussian for differential privacy. arXiv. Also in Advances in Neural Information Processing Systems 33.",
+      "url": "https://doi.org/10.48550/arXiv.2004.00010"
+    },
+    {
+      "citation": "Cesar, M., & Rogers, R. (2020). Bounding, concentrating, and truncating: Unifying privacy loss composition for data analytics. arXiv. Also in Proceedings of Machine Learning Research 132 (2021), 421–457.",
+      "url": "https://doi.org/10.48550/arXiv.2004.07223"
+    },
+    {
+      "citation": "Dong, J., Durfee, D., & Rogers, R. (2019). Optimal differential privacy composition for exponential mechanisms and the cost of adaptivity (full version, v2 of 24 June 2020). arXiv.",
+      "url": "https://doi.org/10.48550/arXiv.1909.13830"
+    },
+    {
+      "citation": "Dong, J., Roth, A., & Su, W. J. (2022). Gaussian differential privacy. Journal of the Royal Statistical Society Series B, 84(1), 3–37.",
+      "url": "https://doi.org/10.1111/rssb.12454"
+    },
+    {
+      "citation": "Durfee, D., & Rogers, R. (2019). Practical differentially private top-k selection with pay-what-you-get composition. arXiv. Also in Advances in Neural Information Processing Systems 32.",
+      "url": "https://doi.org/10.48550/arXiv.1905.04273"
+    },
+    {
+      "citation": "Anonymous (2026). Asymptotic worst cases and finite certificates for shuffled Gaussian mechanisms with adaptive queries. Evidence Press.",
+      "url": "https://doi.org/10.5281/zenodo.25102316"
+    },
+    {
+      "citation": "Fang, X., Peng, S., Shao, Q.-M., & Song, Y. (2019). Limit theorems with rate of convergence under sublinear expectations. Bernoulli, 25(4A), 2564–2596.",
+      "url": "https://doi.org/10.3150/18-BEJ1063"
+    },
+    {
+      "citation": "Ganev, G., Doroshenko, V., Ganesh, A., Gomez, J. F., McKenna, R., & Kulynych, B. (2026). Tight end-to-end accounting for differentially private synthetic data. arXiv.",
+      "url": "https://doi.org/10.48550/arXiv.2610.17249"
+    },
+    {
+      "citation": "Harrison, C., & Manurangsi, P. (2026). Exact zCDP characterizations for fundamental differentially private mechanisms. In 7th Symposium on Foundations of Responsible Computing (FORC 2026), LIPIcs 368, 3:1–3:18.",
+      "url": "https://doi.org/10.4230/LIPIcs.FORC.2026.3"
+    },
+    {
+      "citation": "Hayashi, M. (2009). Discrimination of two channels by adaptive methods and its application to quantum system. IEEE Transactions on Information Theory, 55(8), 3807–3820.",
+      "url": "https://doi.org/10.1109/TIT.2009.2023726"
+    },
+    {
+      "citation": "Kairouz, P., Oh, S., & Viswanath, P. (2017). The composition theorem for differential privacy. IEEE Transactions on Information Theory, 63(6), 4037–4049.",
+      "url": "https://doi.org/10.1109/TIT.2017.2685505"
+    },
+    {
+      "citation": "Lebeda, C. J., Regehr, M., Kamath, G., & Steinke, T. (2025). Avoiding pitfalls for privacy accounting of subsampled mechanisms under composition. In 2025 IEEE Conference on Secure and Trustworthy Machine Learning (SaTML).",
+      "url": "https://doi.org/10.1109/SaTML64287.2025.00060"
+    },
+    {
+      "citation": "McSherry, F., & Talwar, K. (2007). Mechanism design via differential privacy. In 48th Annual IEEE Symposium on Foundations of Computer Science (FOCS), 94–103.",
+      "url": "https://doi.org/10.1109/FOCS.2007.66"
+    },
+    {
+      "citation": "Meiser, S., & Mohammadi, E. (2018). Tight on budget? Tight bounds for r-fold approximate differential privacy. In Proceedings of the 2018 ACM SIGSAC Conference on Computer and Communications Security, 247–264.",
+      "url": "https://doi.org/10.1145/3243734.3243765"
+    },
+    {
+      "citation": "Mironov, I. (2017). Rényi differential privacy. In 2017 IEEE 30th Computer Security Foundations Symposium (CSF), 263–275.",
+      "url": "https://doi.org/10.1109/CSF.2017.11"
+    },
+    {
+      "citation": "Murtagh, J., & Vadhan, S. (2015). The complexity of computing the optimal composition of differential privacy. In Theory of Cryptography (TCC 2016-A), Lecture Notes in Computer Science 9562, 157–175.",
+      "url": "https://doi.org/10.1007/978-3-662-49096-9_7"
+    },
+    {
+      "citation": "Rogers, R., Subramaniam, S., Peng, S., Durfee, D., Lee, S., Kancha, S. K., Sahay, S., & Ahammad, P. (2021). LinkedIn's Audience Engagements API: A privacy preserving data analytics system at scale. Journal of Privacy and Confidentiality, 11(3).",
+      "url": "https://doi.org/10.29012/jpc.782"
+    },
+    {
+      "citation": "Sommer, D. M., Meiser, S., & Mohammadi, E. (2019). Privacy loss classes: The central limit theorem in differential privacy. Proceedings on Privacy Enhancing Technologies, 2019(2), 245–269.",
+      "url": "https://doi.org/10.2478/popets-2019-0029"
+    },
+    {
+      "citation": "Tran, L., Koskela, A., Räisä, O., & Honkela, A. (2026). f-Differential privacy filters: Validity and approximate solutions. arXiv.",
+      "url": "https://doi.org/10.48550/arXiv.2602.06756"
+    },
+    {
+      "citation": "Zhu, Y., Dong, J., & Wang, Y.-X. (2021). Optimal accounting of differential privacy via characteristic function. arXiv. Also in Proceedings of Machine Learning Research 151 (2022), 4782–4817.",
+      "url": "https://doi.org/10.48550/arXiv.2106.08567"
+    }
+  ],
+  "operatingModel": {
+    "version": "1.0",
+    "workId": "ep-work:adaptive-choice-bounded-range-privacy",
+    "attemptIds": [
+      "ep-attempt:adaptive-choice-bounded-range-privacy-publication"
+    ],
+    "aims": [
+      "science"
+    ],
+    "artifactRoles": [
+      "research-output",
+      "communication"
+    ],
+    "lineageId": null,
+    "accelerationPrimitives": [
+      "adversarial-controls",
+      "assurance-vector",
+      "agent-readable-research-object"
+    ],
+    "decisionObject": {
+      "type": "other",
+      "description": "Determine what adaptive choice costs for bounded-range differential privacy, in δ and in ε, and how much is lost by convolving worst-case profiles.",
+      "scope": "Homogeneous model: common public range, fixed horizon, fresh randomness; no claim for heterogeneous or adaptively chosen ranges, horizons or budgets, or other mechanism classes."
+    },
+    "bottleneckTargeted": [
+      "assurance",
+      "publication"
+    ],
+    "semanticBridge": {
+      "state": "explicit",
+      "description": "The paper opens with a plain-English section and a claims table, and has a notation table; AI_INDEX.md maps each claim to its proof location and check; a calculator returns certified call limits for practitioners.",
+      "remainingRisks": [
+        "O(·) constants are existential.",
+        "The standard-accountant comparisons are uncertified.",
+        "Certified numbers rest on stated arithmetic assumptions."
+      ]
+    },
+    "humanJudgmentGates": [
+      "Publication is authorised; scientific endorsement is not inferred.",
+      "External specialist review and independent reproduction remain open."
+    ],
+    "parentLinks": [],
+    "assuranceTarget": {
+      "dimensions": [
+        "specialistReview",
+        "independentRerun"
+      ],
+      "nextAction": "Have a privacy-accounting specialist referee the proof of Theorem 2.1 and the block estimates of Section 4.",
+      "claimCeiling": "Written proofs and replayed certified computations; internal verification is not external assurance."
+    },
+    "impactClaims": [
+      {
+        "id": "adaptive-choice-bounded-range-privacy-no-impact",
+        "aim": "science",
+        "outcome": "Openly inspectable answer to the Dong–Durfee–Rogers conjecture and certified accounting limits for bounded-range mechanisms.",
+        "setting": "AI-assisted research in differential privacy",
+        "status": "NO_IMPACT_EVIDENCE",
+        "designClass": "none",
+        "comparator": "None registered.",
+        "estimand": "No research-speed or downstream effect is estimated.",
+        "evidenceRefs": [],
+        "registeredDesignRef": null,
+        "independentAssessment": null
+      }
+    ]
+  }
+}

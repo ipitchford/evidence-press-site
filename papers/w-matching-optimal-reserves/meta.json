@@ -1,0 +1,229 @@
+{
+  "slug": "w-matching-optimal-reserves",
+  "title": "When should flexible supply be held back?",
+  "subtitle": "Optimal reserves in the W matching model",
+  "shortTitle": "Optimal reserves in the W matching model",
+  "oneLine": "A proof of the Cadas-Doncel-Bušić conjecture that serving dedicated customers first and then holding two fixed reserves is optimal in the W matching model, with an exact test for any reserve pair, a computer-assisted optimum for their high-cost example and the waiting trade-off that reserves impose on flexible customers",
+  "abstract": "In a W matching system two kinds of supply each serve their own dedicated customers, and both can serve a third, flexible kind of customer. A manager holding compatible stock can match a flexible customer now or keep the stock back for a dedicated customer who has not yet arrived. Cadas, Doncel and Bušić conjectured that when dedicated customers are at least as costly to keep waiting as flexible ones, the best policy first makes every dedicated match and then releases stock to flexible customers only above two fixed reserve levels. The paper proves this conjecture for discounted and long-run average linear holding costs, against all policies, including history-dependent and randomised ones. The proof gives a necessary and sufficient test of any proposed pair of reserves that uses two numbers from a 2x2 linear system and applies for every ordering of strictly positive prices. When the test fails, no policy that always serves dedicated customers first is optimal; the paper gives a finite but very large reduction for that case and certifies the exact optimum of the original authors' high-cost example by an exact computer-assisted check. A second rule they reported is, in the paper's reading of its brief published description, within 0.081% of that optimum in their accounting (1.27% of the costs that policy can influence), while the best rule with dedicated priority is 13.44% worse. The paper also gives the stationary law of the queues for any reserves and asymmetric arrivals and, for the symmetric model, the optimal reserve in closed form together with the complete trade-off between the mean waits of dedicated and flexible customers: when flexible customers are rare, cost-optimal reserves make them wait on the order of 1/ε² slots. A practical section quantifies a rule of thumb, the cost of a misestimated flexible share and the cost of equalising mean waits. All results concern one stylised model with known arrival rates. AI-assisted, unrefereed candidate; no external peer review or independent reproduction is claimed, and no priority claim is made.",
+  "datePublished": "2026-12-12",
+  "version": "0.1.0-candidate",
+  "authors": [
+    "Anonymous"
+  ],
+  "status": "unrefereed-candidate",
+  "math": true,
+  "keywords": [
+    "dynamic bipartite matching",
+    "W model",
+    "matching queues",
+    "threshold policies",
+    "protection levels",
+    "inventory rationing",
+    "Markov decision processes",
+    "average cost",
+    "stationary distribution",
+    "flexible demand"
+  ],
+  "repoUrl": "https://github.com/ipitchford/w-matching-optimal-reserves",
+  "releaseUrl": "https://github.com/ipitchford/w-matching-optimal-reserves/releases/tag/v0.1.0-candidate",
+  "pdfUrl": "https://github.com/ipitchford/w-matching-optimal-reserves/releases/download/v0.1.0-candidate/w-matching-optimal-reserves-0.1.0-candidate.pdf",
+  "doi": "10.5281/zenodo.25136914",
+  "conceptDoi": "10.5281/zenodo.25136913",
+  "zenodoUrl": "https://zenodo.org/records/25136914",
+  "citeText": "Anonymous (2026). When should flexible supply be held back? Optimal reserves in the W matching model. Version 0.1.0-candidate. Evidence Press. https://doi.org/10.5281/zenodo.25136914",
+  "evidence": "A 23-page paper with a plain-language opening, a claims table, a notation table, figures and written proofs. The exact test was compared with finite-horizon dynamic programming over all raw actions (2,895,800 action evaluations) and with separately written policy iteration on 40 random instances. The certificate of Proposition 7 is checked in exact rational arithmetic on 210,463 states, rechecked by a separate program on 3,713,875 states, and the optimum 33.97758161 was reproduced by the separately written policy iteration; the stationary law was checked against 21,762 balance equations. The release replay (CPython 3.12.11, Node.js, one job) ran reproduce.py once from a fresh copy and matched all nine transcripts byte for byte; an altered copy of a recorded exact value was rejected by the transcript comparison and by the integrity check. The separately written numba checks were not re-run at release. The scripts do not refuse python -O (their assert checks are then skipped), so they must be run with assertions enabled, as reproduce.py does. GitHub CI on Linux reruns reproduce.py and the negative control.",
+  "statusDetail": "Unrefereed AI-assisted research in stochastic control and queueing, with written proofs and exact computations. Internal checking was AI-assisted: separately written code, exact rational arithmetic, five separate readings of an earlier draft and an adversarial reading of each main proof by a second AI system, with objections resolved in the revised manuscript (REVIEW.md). This is not human peer review; nothing is formalised in a proof assistant; Proposition 7 and the price interval after it are computer-assisted; the comparison with the published alternative rests on the paper's reading of a brief published description.",
+  "pageStructureVersion": "2.0",
+  "pageStructureVariant": "canonical-theorem",
+  "pageStructureWaivers": [],
+  "recordMaturity": "current",
+  "grandfatheredAtSchemaVersion": null,
+  "metadataProvenance": "Prepared from the final manuscript (23 pages, with the release DOI), its programs and recorded outputs, the claim-to-evidence binding and the frozen release archive. The versioned GitHub and Zenodo research archives were checked against the frozen release assets on 12 December 2026.",
+  "keyResults": [
+    "Theorem 1 (proof): a reserve pair is optimal from every state, among all admissible policies, if and only if the two numbers u_i from a 2x2 linear system satisfy 0 <= u_i <= a_i; the long-run residual cost is a_1 t_1 + a_2 t_2 + u_1 + u_2. Valid for every order of positive prices.",
+    "Proposition 2 and Corollary 3 (proof): all optimal pairs come from a unique real solution of two scalar equations; when dedicated customers cost at least as much to keep waiting (d_i >= f), a solution exists, which proves the Cadas-Doncel-Bušić two-reserve conjecture for discounted and average cost.",
+    "Proposition 5 and Theorem 6 (proof): if the system has no solution, no dedicated-first policy is optimal; a computable finite reduction exists for any strictly positive prices (impractically large).",
+    "Proposition 7 (computer-assisted proof): for the high-cost example of Cadas et al. an explicit policy with reserves of 11 to 15 is average-cost optimal, residual cost 33.97758161 against 118.14231353 for the best dedicated-first pair (542.22758161 against 626.39231353 pre-decision); the certificate holds exactly for 989.55137387 <= s_2 <= 1027.72582316.",
+    "Section 5.2 (exact evaluation; our reading of a brief published description): the published alternative rule costs 34.41476124, within 0.081% of the optimum pre-decision and 1.27% of residual cost.",
+    "Theorem 8 (proof): the stationary law of the queues for any finite reserves and asymmetric arrivals, computable in O((1+K)^2) operations.",
+    "Corollary 9 and Theorem 10 (proof): in the symmetric model the optimal common reserve is floor(arsinh(1/(2c)) / log((1+ε)/(1-ε))), and every point of the dedicated-flexible waiting trade-off is attained by mixing two adjacent reserves; at ε = 0.04 and c = 0.5 the optimal reserve 11 cuts the mean dedicated wait from 13 to 8.945 slots while flexible customers wait 121.169 slots.",
+    "Not established: results with abandonment, non-linear costs or unknown arrival rates; a practical algorithm for the optimum outside the conjectured regime beyond the one certified instance; networks with more than two supplies."
+  ],
+  "provenance": {
+    "aiGenerated": true,
+    "aiAssisted": true,
+    "generatedBy": [
+      "AI-assisted research, proofs, computation and drafting (statement of status in the manuscript)",
+      "AI-assisted internal checking: separately written exact computation, five separate readings and an adversarial reading of each main proof",
+      "AI publication agent: packaging, release replay and release"
+    ],
+    "humanRole": "Publication authority only; no human research contribution inferred.",
+    "reviewStatus": "Internal AI-assisted review, not external peer review."
+  },
+  "assurance": {
+    "availability": {
+      "state": "passed",
+      "note": "The versioned research package and paper are publicly archived on GitHub and Zenodo. Provider asset parity was checked against frozen local files; availability does not establish correctness or peer review."
+    },
+    "internalReplay": {
+      "state": "passed",
+      "note": "Before release, reproduce.py was run once from a fresh copy (CPython 3.12.11, Node.js, one job) and matched all nine recorded transcripts and both regenerated tables; an altered copy of a recorded exact value was rejected by the transcript comparison and by the integrity check. The scripts do not refuse python -O, so readers must keep assertions enabled; reproduce.py starts each script without -O. The separately written numba checks were not re-run at release. GitHub CI on Linux reruns reproduce.py and the negative control."
+    },
+    "independentRerun": {
+      "state": "not-assessed",
+      "note": "No unaffiliated rerun has been established."
+    },
+    "independentReimplementation": {
+      "state": "not-assessed",
+      "note": "No unaffiliated reimplementation has been established; the separately written check programs were written within the project, not by an unaffiliated party."
+    },
+    "formalVerification": {
+      "state": "not-assessed",
+      "note": "No part of the work has been formalised in a proof assistant."
+    },
+    "specialistReview": {
+      "state": "not-assessed",
+      "note": "AI-assisted internal review and adversarial reading are not external specialist review."
+    },
+    "editorialPeerReview": {
+      "state": "not-assessed",
+      "note": "No external editorial peer review."
+    },
+    "dataEnvironmentReproducibility": {
+      "state": "passed",
+      "note": "Python 3.10 or later, standard library only, and Node.js 18 or later for the calculator check; the independent checks need numpy, scipy and numba. No external data. Local replay used CPython 3.12.11 on macOS; CI runs on Linux. Not a locked container."
+    }
+  },
+  "relatedWorks": [
+    {
+      "citation": "Adan, I., & Weiss, G. (2012). Exact FCFS matching rates for two infinite multitype sequences. Operations Research, 60(2), 475–489.",
+      "url": "https://doi.org/10.1287/opre.1110.1027"
+    },
+    {
+      "citation": "Bao, L., Liu, Z., Yu, Y., & Zhang, W. (2018). On the decomposition property for a dynamic inventory rationing problem with multiple demand classes and backorder. European Journal of Operational Research, 265(1), 99–106.",
+      "url": "https://doi.org/10.1016/j.ejor.2017.07.021"
+    },
+    {
+      "citation": "Bušić, A., Gupta, V., & Mairesse, J. (2013). Stability of the bipartite matching model. Advances in Applied Probability, 45(2), 351–378.",
+      "url": "https://doi.org/10.1239/aap/1370870122"
+    },
+    {
+      "citation": "Bušić, A., & Meyn, S. (2015). Approximate optimality with bounded regret in dynamic matching models. ACM SIGMETRICS Performance Evaluation Review, 43(2), 75–77. (The Crossref record of this DOI spells the first author's surname \"Buýić\".)",
+      "url": "https://doi.org/10.1145/2825236.2825265"
+    },
+    {
+      "citation": "Cadas, A., Bušić, A., & Doncel, J. (2019). Optimal control of dynamic bipartite matching models. In Proceedings of the 12th EAI International Conference on Performance Evaluation Methodologies and Tools (pp. 39–46).",
+      "url": "https://doi.org/10.1145/3306309.3306317"
+    },
+    {
+      "citation": "Cadas, A., Bušić, A., & Doncel, J. (2018). Optimal control of dynamic bipartite matching models. arXiv:1810.08541 (version 2, 2020; open version of Cadas, Doncel and Bušić (2022), whose section numbers are used here).",
+      "url": "https://doi.org/10.48550/arXiv.1810.08541"
+    },
+    {
+      "citation": "Cadas, A., Doncel, J., & Bušić, A. (2022). Analysis of an optimal policy in dynamic bipartite matching models. Performance Evaluation, 154, 102286.",
+      "url": "https://doi.org/10.1016/j.peva.2022.102286"
+    },
+    {
+      "citation": "Gurvich, I., & Ward, A. (2014). On the dynamic control of matching queues. Stochastic Systems, 4(2), 479–523.",
+      "url": "https://doi.org/10.1287/13-SSY097"
+    },
+    {
+      "citation": "Hoeffding, W. (1963). Probability inequalities for sums of bounded random variables. Journal of the American Statistical Association, 58(301), 13–30.",
+      "url": "https://doi.org/10.1080/01621459.1963.10500830"
+    },
+    {
+      "citation": "Jonckheere, M., Moyal, P., Ramírez, C., & Soprano-Loto, N. (2023). Generalized max-weight policies in stochastic matching. Stochastic Systems, 13(1), 40–58.",
+      "url": "https://doi.org/10.1287/stsy.2022.0098"
+    },
+    {
+      "citation": "Kerimov, S., Ashlagi, I., & Gurvich, I. (2024). Dynamic matching: Characterizing and achieving constant regret. Management Science, 70(5), 2799–2822.",
+      "url": "https://doi.org/10.1287/mnsc.2021.01215"
+    },
+    {
+      "citation": "Little, J. D. C. (1961). A proof for the queuing formula: L = λW. Operations Research, 9(3), 383–387.",
+      "url": "https://doi.org/10.1287/opre.9.3.383"
+    },
+    {
+      "citation": "Moyal, P., Bušić, A., & Mairesse, J. (2021). A product form for the general stochastic matching model. Journal of Applied Probability, 58(2), 449–468.",
+      "url": "https://doi.org/10.1017/jpr.2020.100"
+    },
+    {
+      "citation": "Sagastabeitia, G., Anton, E., & Doncel, J. (2026). On the performance of matching models with threshold-based policies. Queueing Systems, 110(4), Article 46 (section, proposition and figure numbers cited here follow the open version, HAL hal-05399976v1).",
+      "url": "https://doi.org/10.1007/s11134-026-10004-7"
+    },
+    {
+      "citation": "Topkis, D. M. (1968). Optimal ordering and rationing policies in a nonstationary dynamic inventory model with n demand classes. Management Science, 15(3), 160–176.",
+      "url": "https://doi.org/10.1287/mnsc.15.3.160"
+    },
+    {
+      "citation": "Veinott, A. F. (1965). Optimal policy in a dynamic, single product, nonstationary inventory model with several demand classes. Operations Research, 13(5), 761–778.",
+      "url": "https://doi.org/10.1287/opre.13.5.761"
+    }
+  ],
+  "operatingModel": {
+    "version": "1.0",
+    "workId": "ep-work:w-matching-optimal-reserves",
+    "attemptIds": [
+      "ep-attempt:w-matching-optimal-reserves-publication"
+    ],
+    "aims": [
+      "science"
+    ],
+    "artifactRoles": [
+      "research-output",
+      "communication"
+    ],
+    "lineageId": null,
+    "accelerationPrimitives": [
+      "adversarial-controls",
+      "assurance-vector",
+      "agent-readable-research-object"
+    ],
+    "decisionObject": {
+      "type": "other",
+      "description": "Decide whether dedicated priority with two fixed reserves is optimal in the W matching model (Cadas, Doncel and Bušić, 2022), give an exact test for any reserve pair, and quantify who waits under optimal reserves.",
+      "scope": "One customer and one supply unit per slot (or balanced batches), no abandonment, linear holding costs and a known arrival law; discounted and long-run average cost; no field data."
+    },
+    "bottleneckTargeted": [
+      "assurance",
+      "publication"
+    ],
+    "semanticBridge": {
+      "state": "explicit",
+      "description": "The paper opens with a plain-language account, a claims table and a notation table, and ends with limitations and a plain-English summary; AI_INDEX.md maps each claim to its proof or check.",
+      "remainingRisks": [
+        "The forced-excess argument uses one shared class and no abandonment.",
+        "Proposition 7 is computer-assisted and specific to one instance.",
+        "The comparison with the published alternative rests on the paper's reading of a brief description."
+      ]
+    },
+    "humanJudgmentGates": [
+      "Publication is authorised; scientific endorsement is not inferred.",
+      "External specialist review and independent reproduction remain open."
+    ],
+    "parentLinks": [],
+    "assuranceTarget": {
+      "dimensions": [
+        "specialistReview",
+        "independentRerun"
+      ],
+      "nextAction": "Have a specialist in Markov decision processes and matching queues check the proof of Theorem 1 and the certificate of Proposition 7, and rerun reproduce.py and the independent checks on another machine.",
+      "claimCeiling": "Written proofs and replayed exact computations; internal verification is not external assurance."
+    },
+    "impactClaims": [
+      {
+        "id": "w-matching-optimal-reserves-no-impact",
+        "aim": "science",
+        "outcome": "An openly inspectable proof of the W-model two-reserve conjecture, with an exact test and the waiting trade-off for designers of allocation rules.",
+        "setting": "AI-assisted research in stochastic control and queueing",
+        "status": "NO_IMPACT_EVIDENCE",
+        "designClass": "none",
+        "comparator": "None registered.",
+        "estimand": "No research-speed or downstream effect is estimated.",
+        "evidenceRefs": [],
+        "registeredDesignRef": null,
+        "independentAssessment": null
+      }
+    ]
+  }
+}

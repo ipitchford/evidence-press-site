@@ -1,0 +1,246 @@
+{
+  "slug": "sharp-mediation-common-population",
+  "title": "Sharp sensitivity bounds for causal mediation",
+  "subtitle": "When both arms share one latent population",
+  "shortTitle": "One population, two arms: tighter bounds for mediation",
+  "oneLine": "Sharp risk-ratio sensitivity bounds for natural direct and indirect effects that keep one hidden population for both randomised arms, with an exact test of when the classical bound is already sharp and an exact analysis of the mediational E-value",
+  "abstract": "Mediation analysis asks how much of a treatment effect runs through an intermediate variable, and an unmeasured factor that affects both the mediator and the outcome can distort the answer. In a randomised trial that factor has one distribution in both arms, but the published risk-ratio sensitivity bounds for natural direct and indirect effects (Ding and VanderWeele 2016; Sjölander and Waernbaum 2024) optimise each mediator level separately and can use incompatible distributions. This release gives the sharp bounds that respect a single distribution under the same caps, in O(K) operations for a mediator with K levels, with at most one level needing a correction; this answers the tightness question posed by Sjölander and Waernbaum. A corollary gives an exact test of when the classical Ding–VanderWeele lower bound is already sharp; for a binary mediator it almost never is. For the mediational E-value approximation of Smith and VanderWeele (2019) the release gives its exact fixed-table range, worst-case bias, a sharp prevalence criterion and exact thresholds when only an effect ratio is reported, plus survival, general-mediator and transition-cap extensions. With published counts from a school smoking-prevention study, at caps of 2 the published upper bound (23.4%) admits a zero direct effect and the sharp bound (21.3%) excludes it. All empirical statements concern identification at the reported proportions: they are not confidence intervals, quantify no sampling error and include no cluster inference. The school example uses published aggregate counts only. AI-assisted, internally checked, not peer reviewed. The proofs are not formalised in a proof assistant.",
+  "datePublished": "2026-12-12",
+  "version": "0.1.0-candidate",
+  "authors": [
+    "Anonymous"
+  ],
+  "status": "unrefereed-candidate",
+  "math": true,
+  "keywords": [
+    "causal mediation",
+    "natural direct effect",
+    "natural indirect effect",
+    "sensitivity analysis",
+    "unmeasured confounding",
+    "mediational E-value",
+    "sharp bounds",
+    "partial identification",
+    "randomised trials"
+  ],
+  "repoUrl": "https://github.com/ipitchford/sharp-mediation-common-population",
+  "releaseUrl": "https://github.com/ipitchford/sharp-mediation-common-population/releases/tag/v0.1.0-candidate",
+  "pdfUrl": "https://github.com/ipitchford/sharp-mediation-common-population/releases/download/v0.1.0-candidate/sharp-mediation-common-population-0.1.0-candidate.pdf",
+  "doi": "10.5281/zenodo.25136227",
+  "conceptDoi": "10.5281/zenodo.25136226",
+  "zenodoUrl": "https://zenodo.org/records/25136227",
+  "citeText": "Anonymous (2026). Sharp sensitivity bounds for causal mediation when both arms share one latent population. Version 0.1.0-candidate. Evidence Press. https://doi.org/10.5281/zenodo.25136227",
+  "evidence": "A 24-page paper with written proofs, a plain-language summary, a claims table, a notation table, practical guidance and limitations. Exact rational code computes every endpoint and threshold; verify.py regenerates the eight result files byte for byte, and its full mode adds a vertex enumeration with linear programmes, the calculator arithmetic in Node.js and scripted interface events. An independent linear-programming oracle written from the model definition reproduces the school endpoints to 1e-9 and never exceeds the formula on 160 random tables; Corollary 3 is checked exactly on 3000 random tables. The release replay (one thread, fresh extraction) reproduced all recorded outputs and the paper; altered copies of a published count and of the Corollary 3 condition were rejected. GitHub CI on Linux reruns the quick and full replay. An offline calculator (mediation-calculator.html) runs locally with no network access.",
+  "statusDetail": "Unrefereed AI-assisted research on sensitivity analysis for causal mediation, with written proofs and replayed exact checks. Internal checking was AI-assisted: five independent readings and two adversarial AI audits of the proofs found no counterexample or proof gap. Several compactness and continuity steps are brief and have had internal AI-assisted checking only. The proofs are not formalised in a proof assistant. All empirical statements concern identification at the reported proportions: they are not confidence intervals, quantify no sampling error and include no cluster inference. The school example uses published aggregate counts only. None of this is human peer review.",
+  "pageStructureVersion": "2.0",
+  "pageStructureVariant": "canonical-theorem",
+  "pageStructureWaivers": [],
+  "recordMaturity": "current",
+  "grandfatheredAtSchemaVersion": null,
+  "metadataProvenance": "Prepared from the final manuscript (24 pages, with the release DOI), its check scripts and recorded outputs, the claim-to-output binding and the frozen release archive. The versioned GitHub and Zenodo research archives were checked against the frozen release assets on 12 December 2026.",
+  "keyResults": [
+    "Theorem 2 (proof; exact code; independent LP oracle): with one law of the hidden factor for both randomised arms and caps D, H, G, the identified set of the cross-world risk is an explicit interval computed in O(K) operations; at most one mediator level needs a correction (Lemma 1). The bounds of Sjölander and Waernbaum (2024) are not sharp at given data.",
+    "Corollary 3 (proof; 3000 exact random tables): the classical lower bound θ_obs/B(D,G) is sharp if and only if b_i + (1 − 2d)a_i ≤ T for every level with b_i ≥ d a_i; for a binary mediator only on a knife edge.",
+    "Theorem 4, Proposition 5, Theorem 6, Corollary 7 (proofs; interval and Bernstein certificates): exact range, worst-case bias, sharp prevalence criterion and ratio-only thresholds for the one-event mediational E-value model.",
+    "Theorem 8, Proposition 9, Theorems 10 and 11 (proofs; exact code): simultaneous survival limits, dominated-kernel mediators, transition caps and joint caps.",
+    "School example (exact arithmetic on published aggregate counts): at G = H = 2 the published upper limit 0.234209 admits a zero direct effect (control risk 0.223720) and the sharp upper limit 473/5441 + 20/159 = 0.212719 excludes it; two strictly positive witness populations reproduce every cell, one with no direct and one with no indirect effect. Identification only; not a finding about the programme.",
+    "Not established: sampling error or cluster inference; plausibility of caps; treatment-induced mediator-outcome confounding; priority beyond the listed statements."
+  ],
+  "provenance": {
+    "aiGenerated": true,
+    "aiAssisted": true,
+    "generatedBy": [
+      "AI-assisted research, proofs, computation and drafting (statement of status in the manuscript)",
+      "AI-assisted internal checking: independent readings and adversarial audits by a second AI system",
+      "AI publication agent: packaging, release replay and release"
+    ],
+    "humanRole": "Publication authority only; no human research contribution inferred.",
+    "reviewStatus": "Internal AI-assisted review, not external peer review."
+  },
+  "assurance": {
+    "availability": {
+      "state": "passed",
+      "note": "The versioned research package and paper are publicly archived on GitHub and Zenodo. Provider asset parity was checked against frozen local files; availability does not establish correctness or peer review."
+    },
+    "internalReplay": {
+      "state": "passed",
+      "note": "Before release, verify.py (quick and full) and the four independent scripts were run once from a fresh extraction with one thread (NumPy 2.3.5, SciPy 1.17.0 on CPython 3.12.11); all eight result files regenerated byte for byte, the recorded outputs were reproduced and the rebuilt paper matched. An altered published count and an altered Corollary 3 condition were rejected. GitHub CI on Linux reruns the quick and full replay. Packaging faults: verify.py must run with assertions enabled, because under python -O it skips its comparison of the result files yet still reports that they matched; figure.py fails under python -I. The archived deposit is immutable; the fix will come in a follow-up release."
+    },
+    "independentRerun": {
+      "state": "not-assessed",
+      "note": "No unaffiliated rerun has been established."
+    },
+    "independentReimplementation": {
+      "state": "not-assessed",
+      "note": "No unaffiliated reimplementation has been established; the linear-programming oracle in independent/ is an internal re-implementation written from the model definition."
+    },
+    "formalVerification": {
+      "state": "not-assessed",
+      "note": "The proofs are not formalised in a proof assistant."
+    },
+    "specialistReview": {
+      "state": "not-assessed",
+      "note": "Several compactness and continuity steps are brief and have had internal AI-assisted checking only. AI-assisted internal review and AI adversarial audits are not external specialist review."
+    },
+    "editorialPeerReview": {
+      "state": "not-assessed",
+      "note": "No external editorial peer review."
+    },
+    "dataEnvironmentReproducibility": {
+      "state": "passed",
+      "note": "Python through uv with one thread (README, ENVIRONMENT.txt); exact rational arithmetic for all reported values, so result files match byte for byte; floating-point diagnostics compared with a declared tolerance in CI. Local replay on macOS; CI on Linux with pinned package versions. Data are published aggregate counts only. Not a locked container."
+    }
+  },
+  "relatedWorks": [
+    {
+      "citation": "Ding, P., & VanderWeele, T. J. (2016). Sharp sensitivity bounds for mediation under unmeasured mediator–outcome confounding. Biometrika, 103(2), 483–490.",
+      "url": "https://doi.org/10.1093/biomet/asw012"
+    },
+    {
+      "citation": "Sjölander, A., & Waernbaum, I. (2024). Improved sensitivity bounds for mediation under unmeasured mediator–outcome confounding. Journal of Causal Inference, 12(1), 20230070.",
+      "url": "https://doi.org/10.1515/jci-2023-0070"
+    },
+    {
+      "citation": "Smith, L. H., & VanderWeele, T. J. (2019). Mediational E-values: Approximate sensitivity analysis for unmeasured mediator–outcome confounding. Epidemiology, 30(6), 835–837.",
+      "url": "https://doi.org/10.1097/EDE.0000000000001064"
+    },
+    {
+      "citation": "Lee, H., Cashin, A. G., Lamb, S. E., et al. (2021). A guideline for reporting mediation analyses of randomized trials and observational studies: The AGReMA statement. JAMA, 326(11), 1045–1056.",
+      "url": "https://doi.org/10.1001/jama.2021.14075"
+    },
+    {
+      "citation": "Rijnhart, J. J. M., Valente, M. J., Smyth, H. L., & MacKinnon, D. P. (2023). Statistical mediation analysis for models with a binary mediator and a binary outcome: The differences between causal and traditional mediation analysis. Prevention Science, 24(3), 408–418.",
+      "url": "https://doi.org/10.1007/s11121-021-01308-6"
+    },
+    {
+      "citation": "Ding, P., & VanderWeele, T. J. (2016). Sensitivity analysis without assumptions. Epidemiology, 27(3), 368–377.",
+      "url": "https://doi.org/10.1097/EDE.0000000000000457"
+    },
+    {
+      "citation": "Cai, Z., Kuroki, M., Pearl, J., & Tian, J. (2008). Bounds on direct effects in the presence of confounded intermediate variables. Biometrics, 64(3), 695–701.",
+      "url": "https://doi.org/10.1111/j.1541-0420.2007.00949.x"
+    },
+    {
+      "citation": "Lipid Research Clinics Program. (1984). The Lipid Research Clinics Coronary Primary Prevention Trial results. I. Reduction in incidence of coronary heart disease. JAMA, 251(3), 351–364.",
+      "url": "https://doi.org/10.1001/jama.1984.03340270029025"
+    },
+    {
+      "citation": "Oberg, A. S., VanderWeele, T. J., Almqvist, C., & Hernandez-Diaz, S. (2018). Pregnancy complications following fertility treatment—disentangling the role of multiple gestation. International Journal of Epidemiology, 47(4), 1333–1342.",
+      "url": "https://doi.org/10.1093/ije/dyy103"
+    },
+    {
+      "citation": "Sjölander, A. (2020). A note on a sensitivity analysis for unmeasured confounding, and the related E-value. Journal of Causal Inference, 8(1), 229–248.",
+      "url": "https://doi.org/10.1515/jci-2020-0012"
+    },
+    {
+      "citation": "Robins, J. M., & Greenland, S. (1992). Identifiability and exchangeability for direct and indirect effects. Epidemiology, 3(2), 143–155.",
+      "url": "https://doi.org/10.1097/00001648-199203000-00013"
+    },
+    {
+      "citation": "VanderWeele, T. J. (2010). Bias formulas for sensitivity analysis for direct and indirect effects. Epidemiology, 21(4), 540–551.",
+      "url": "https://doi.org/10.1097/EDE.0b013e3181df191c"
+    },
+    {
+      "citation": "Imai, K., Keele, L., & Yamamoto, T. (2010). Identification, inference and sensitivity analysis for causal mediation effects. Statistical Science, 25(1), 51–71.",
+      "url": "https://doi.org/10.1214/10-STS321"
+    },
+    {
+      "citation": "Dorn, J., & Guo, K. (2023). Sharp sensitivity analysis for inverse propensity weighting via quantile balancing. Journal of the American Statistical Association, 118(544), 2645–2657.",
+      "url": "https://doi.org/10.1080/01621459.2022.2069572"
+    },
+    {
+      "citation": "Sjölander, A. (2009). Bounds on natural direct effects in the presence of confounded intermediate variables. Statistics in Medicine, 28(4), 558–571.",
+      "url": "https://doi.org/10.1002/sim.3493"
+    },
+    {
+      "citation": "Kaufman, S., Kaufman, J. S., & MacLehose, R. F. (2009). Analytic bounds on causal risk differences in directed acyclic graphs involving three observed binary variables. Journal of Statistical Planning and Inference, 139(10), 3473–3487.",
+      "url": "https://doi.org/10.1016/j.jspi.2009.03.024"
+    },
+    {
+      "citation": "Miles, C. H., Kanki, P., Meloni, S., & Tchetgen Tchetgen, E. J. (2017). On partial identification of the natural indirect effect. Journal of Causal Inference, 5(2), 20160004.",
+      "url": "https://doi.org/10.1515/jci-2016-0004"
+    },
+    {
+      "citation": "Tchetgen Tchetgen, E. J., & Shpitser, I. (2012). Semiparametric theory for causal mediation analysis: Efficiency bounds, multiple robustness and sensitivity analysis. Annals of Statistics, 40(3), 1816–1845.",
+      "url": "https://doi.org/10.1214/12-AOS990"
+    },
+    {
+      "citation": "Gale, D. (1957). A theorem on flows in networks. Pacific Journal of Mathematics, 7(2), 1073–1082.",
+      "url": "https://doi.org/10.2140/pjm.1957.7.1073"
+    },
+    {
+      "citation": "Lee, W.-C. (2011). Bounding the bias of unmeasured factors with confounding and effect-modifying potentials. Statistics in Medicine, 30(9), 1007–1017.",
+      "url": "https://doi.org/10.1002/sim.4151"
+    },
+    {
+      "citation": "VanderWeele, T. J., & Ding, P. (2017). Sensitivity analysis in observational research: Introducing the E-value. Annals of Internal Medicine, 167(4), 268–274.",
+      "url": "https://doi.org/10.7326/M16-2607"
+    }
+  ],
+  "operatingModel": {
+    "version": "1.0",
+    "workId": "ep-work:sharp-mediation-common-population",
+    "attemptIds": [
+      "ep-attempt:sharp-mediation-common-population-publication"
+    ],
+    "aims": [
+      "science"
+    ],
+    "artifactRoles": [
+      "research-output",
+      "communication"
+    ],
+    "lineageId": null,
+    "accelerationPrimitives": [
+      "adversarial-controls",
+      "assurance-vector",
+      "agent-readable-research-object"
+    ],
+    "decisionObject": {
+      "type": "other",
+      "description": "Give the sharp risk-ratio sensitivity bounds for natural direct and indirect effects when both randomised arms share one latent population, and state what the mediational E-value approximation guarantees.",
+      "scope": "Randomised binary treatment, finite (or dominated-kernel) mediator, binary outcome or survival, baseline confounding only; identification, not inference."
+    },
+    "bottleneckTargeted": [
+      "assurance",
+      "publication"
+    ],
+    "semanticBridge": {
+      "state": "explicit",
+      "description": "The paper opens with a plain-language summary, status box, claims table and notation table, and ends with practical guidance, limitations and a plain-English summary; AI_INDEX.md maps each claim to its proof and check; an offline calculator reproduces the worked examples.",
+      "remainingRisks": [
+        "Several compactness and continuity steps are brief and have AI-assisted checking only.",
+        "Random-table checks are evidence, not proofs.",
+        "The school example is identification at reported proportions, without sampling error or cluster inference."
+      ]
+    },
+    "humanJudgmentGates": [
+      "Publication is authorised; scientific endorsement is not inferred.",
+      "External specialist review and independent reproduction remain open."
+    ],
+    "parentLinks": [],
+    "assuranceTarget": {
+      "dimensions": [
+        "specialistReview",
+        "independentRerun"
+      ],
+      "nextAction": "Have a causal-inference methodologist referee the construction and proof of Theorem 2 and Corollary 3.",
+      "claimCeiling": "Written proofs and replayed exact checks; internal verification is not external assurance."
+    },
+    "impactClaims": [
+      {
+        "id": "sharp-mediation-common-population-no-impact",
+        "aim": "science",
+        "outcome": "Openly inspectable sharp sensitivity bounds for causal mediation with an offline calculator.",
+        "setting": "AI-assisted research in causal inference",
+        "status": "NO_IMPACT_EVIDENCE",
+        "designClass": "none",
+        "comparator": "None registered.",
+        "estimand": "No research-speed or downstream effect is estimated.",
+        "evidenceRefs": [],
+        "registeredDesignRef": null,
+        "independentAssessment": null
+      }
+    ]
+  }
+}

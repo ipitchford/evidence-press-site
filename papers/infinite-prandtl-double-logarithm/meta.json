@@ -1,0 +1,225 @@
+{
+  "slug": "infinite-prandtl-double-logarithm",
+  "title": "How far can boundary-layer arguments go at infinite Prandtl number?",
+  "subtitle": "A matching double logarithm for convection between rigid plates",
+  "shortTitle": "Half the logarithm, and no further",
+  "oneLine": "At infinite Prandtl number, heat transport between rigid plates is bounded by R^(1/3)(log log R)^(1/6), halving the exponent of the double logarithm, and fields obeying every ingredient of the proof reach that order, so the R^(1/3) law needs finer information from the heat equation",
+  "abstract": "In Rayleigh–Bénard convection at infinite Prandtl number between rigid plates, the long-time Nusselt number N at Rayleigh number R is proved to satisfy N ≲ R^(1/3)(1 + log log(eR))^(1/6) for smooth global solutions. This lowers the exponent of the double logarithm in the bound of Otto and Seis (2011) from 1/3 to 1/6, with an asymptotic prefactor below 0.241. The proof uses only the instantaneous Stokes relation, the range 0 ≤ T ≤ 1, the height-averaged heat balance and the dissipation identity. Stationary fields satisfying exactly these constraints, and the heat equation tested at all horizontal frequencies up to a fixed fraction of R^(1/4), attain the order R^(1/3)(log log R)^(1/6), so the double logarithm is the limit of every argument that uses only this information. The same order holds for P ≥ R/(1 + log R)^b (conditional on global smoothness in three dimensions) and for steady solutions with unit periods when P ≥ R^(2/3)/(1 + log R)^b. A conditional criterion states which signed long-wave flux would have to be controlled to reach R^(1/3), and explicit ceilings on N/R^(1/3) (about 0.71 to 0.76 for R from 10^6 to 10^100) are computed in 50-digit floating point, not interval arithmetic. The exponent 1/3 itself is neither proved nor refuted, and at fixed finite Prandtl number the exponent question remains open. The bounds stated by Chanillo and Malchiodi and by Seis are neither proved nor refuted. Follows the Evidence Press release doi:10.5281/zenodo.25110764. AI-assisted, unrefereed candidate; not formalised; no external peer review or independent reproduction is claimed.",
+  "datePublished": "2026-12-12",
+  "version": "0.1.0-candidate",
+  "authors": [
+    "Anonymous"
+  ],
+  "status": "unrefereed-candidate",
+  "math": true,
+  "keywords": [
+    "Rayleigh–Bénard convection",
+    "infinite Prandtl number",
+    "Nusselt number bounds",
+    "no-slip boundaries",
+    "double logarithm",
+    "background field",
+    "Stokes flow",
+    "heat transport"
+  ],
+  "repoUrl": "https://github.com/ipitchford/infinite-prandtl-double-logarithm",
+  "releaseUrl": "https://github.com/ipitchford/infinite-prandtl-double-logarithm/releases/tag/v0.1.0-candidate",
+  "pdfUrl": "https://github.com/ipitchford/infinite-prandtl-double-logarithm/releases/download/v0.1.0-candidate/infinite-prandtl-double-logarithm-0.1.0-candidate.pdf",
+  "doi": "10.5281/zenodo.25135618",
+  "conceptDoi": "10.5281/zenodo.25135617",
+  "zenodoUrl": "https://zenodo.org/records/25135618",
+  "citeText": "Anonymous (2026). How far can boundary-layer arguments go at infinite Prandtl number? A matching double logarithm for convection between rigid plates. Version 0.1.0-candidate. Evidence Press. https://doi.org/10.5281/zenodo.25135618",
+  "evidence": "A 26-page paper with a plain-language opening, a claims table, a notation table, two figures, written proofs and a plain-English summary. Independent scripts check the trace identity in exact rational arithmetic, the half-line kernel comparisons and the constants behind Theorem 1's prefactor (c0² = 3/32, 0.218, 0.24086 < 0.241) at 40 digits, the long-wave identity symbolically, and the ceilings of Table 4 in 50-digit floating point. They support the proofs and are not part of them. The release replay (CPython 3.12.11, one thread) ran all four scripts from a fresh extraction: both check scripts printed ALL PASS (they judge by printed verdict, not exit status), the regenerated ceiling table was byte-identical and the figures matched apart from their timestamp; deliberately altered copies of a recorded ceiling and of the prefactor check were rejected. GitHub CI on Linux reruns the scripts.",
+  "statusDetail": "Unrefereed AI-assisted research on rigorous heat-transport bounds for Rayleigh–Bénard convection, with written proofs and replayed checks. Internal checking was AI-assisted: the proofs were read independently under three briefs and Theorems 1, 8 and 9 were audited adversarially by a second AI system, which found no error. These are not human peer review, and nothing is formalised in a proof assistant.",
+  "pageStructureVersion": "2.0",
+  "pageStructureVariant": "canonical-theorem",
+  "pageStructureWaivers": [],
+  "recordMaturity": "current",
+  "grandfatheredAtSchemaVersion": null,
+  "metadataProvenance": "Prepared from the final manuscript (26 pages, with the release DOI), its check scripts and recorded outputs, the claim-to-output binding and the frozen release archive. The versioned GitHub and Zenodo research archives were checked against the frozen release assets on 12 December 2026.",
+  "keyResults": [
+    "Theorem 1 (proof; constants checked by script): for smooth global solutions at P = ∞ between rigid isothermal plates, N ≲ R^(1/3)(1 + log log(eR))^(1/6), uniformly in the periods, with limsup N/(R^(1/3)(log log R)^(1/6)) ≤ (3/5)(5c0²/112)^(1/6) < 0.241, c0 = √(3/32); the constant is asymptotic.",
+    "Theorem 4 (proof): under Stokes slaving, 0 ≤ T ≤ 1, the horizontally averaged heat equation, the exact dissipation identities and the heat equation tested at horizontal frequencies up to τR^(1/4), sup N ≍ R^(1/3)(log log R)^(1/6); the double logarithm is the exact limit of this information, not of the full equations.",
+    "Theorems 8 and 9 (proof): the same order for P ≥ R/(1 + log R)^b (smooth global solutions; conditional in three dimensions) and for steady solutions with unit periods when P ≥ R^(2/3)/(1 + log R)^b. Proposition 3: the weighted form can change sign at finite P.",
+    "Theorem 10 (proof): control of a weighted, time-averaged downward flux carried by long horizontal waves would give N ≲ R^(1/3).",
+    "Table 4 (computation, 50-digit floating point, not interval arithmetic): explicit ceilings on N/R^(1/3), 0.707 at R = 10^6 rising to 0.763 at 10^100.",
+    "Not established: any bound of order R^(1/3); the exponent at fixed finite Prandtl number; any solution of the full equations above R^(1/3); the final bounds stated by Chanillo–Malchiodi and by Seis (neither proved nor refuted)."
+  ],
+  "provenance": {
+    "aiGenerated": true,
+    "aiAssisted": true,
+    "generatedBy": [
+      "AI-assisted research, proofs, computation and drafting (statement of status in the manuscript)",
+      "AI-assisted internal checking: independent proof readings and an adversarial audit by a second AI system",
+      "AI publication agent: packaging, release replay and release"
+    ],
+    "humanRole": "Publication authority only; no human research contribution inferred.",
+    "reviewStatus": "Internal AI-assisted review, not external peer review."
+  },
+  "assurance": {
+    "availability": {
+      "state": "passed",
+      "note": "The versioned research package and paper are publicly archived on GitHub and Zenodo. Provider asset parity was checked against frozen local files; availability does not establish correctness or peer review."
+    },
+    "internalReplay": {
+      "state": "passed",
+      "note": "Before release, the four README commands were run once from a fresh extraction on CPython 3.12.11 with one thread; both check scripts printed ALL PASS, the regenerated ceiling table was byte-identical, the figures matched apart from their timestamp and the text of the rebuilt paper matched the shipped PDF. An altered recorded ceiling and an altered prefactor check were rejected. GitHub CI on Linux (ubuntu-24.04, CPython 3.12.11) reruns the scripts."
+    },
+    "independentRerun": {
+      "state": "not-assessed",
+      "note": "No unaffiliated rerun has been established."
+    },
+    "independentReimplementation": {
+      "state": "not-assessed",
+      "note": "No unaffiliated reimplementation has been established; the kernel facts were rechecked by scripts written independently of the original ones within the project."
+    },
+    "formalVerification": {
+      "state": "not-assessed",
+      "note": "Not formalised in a proof assistant; the scripts check identities and constants and are not part of any proof."
+    },
+    "specialistReview": {
+      "state": "not-assessed",
+      "note": "AI-assisted internal review and an AI adversarial audit are not external specialist review."
+    },
+    "editorialPeerReview": {
+      "state": "not-assessed",
+      "note": "No external editorial peer review."
+    },
+    "dataEnvironmentReproducibility": {
+      "state": "passed",
+      "note": "Python 3.12 with sympy 1.14.0, mpmath 1.3.0, numpy 2.5.5 and matplotlib 3.11.2 at release, run through uv with one thread (README, ENVIRONMENT.txt). Local replay on macOS; CI on Linux compares the ceiling table exactly. No external data. Not a locked container."
+    }
+  },
+  "relatedWorks": [
+    {
+      "citation": "F. H. Busse. On Howard's upper bound for heat transport by turbulent convection. J. Fluid Mech. 37 (1969), 457–477.",
+      "url": "https://doi.org/10.1017/S0022112069000668"
+    },
+    {
+      "citation": "S. Chanillo and A. Malchiodi. Sharp bounds on the Nusselt number in Rayleigh–Bénard convection and a bilinear estimate by Coifman–Meyer. Invent. Math. 240 (2025), 633–660.",
+      "url": "https://doi.org/10.1007/s00222-025-01326-z"
+    },
+    {
+      "citation": "A. Choffrut, C. Nobili and F. Otto. Upper bounds on Nusselt number at finite Prandtl number. J. Differential Equations 260 (2016), 3860–3880.",
+      "url": "https://doi.org/10.1016/j.jde.2015.10.051"
+    },
+    {
+      "citation": "P. Constantin and C. R. Doering. Heat transfer in convective turbulence. Nonlinearity 9 (1996), 1049–1060.",
+      "url": "https://doi.org/10.1088/0951-7715/9/4/013"
+    },
+    {
+      "citation": "P. Constantin and C. R. Doering. Infinite Prandtl number convection. J. Stat. Phys. 94 (1999), 159–172.",
+      "url": "https://doi.org/10.1023/A:1004511312885"
+    },
+    {
+      "citation": "C. R. Doering, F. Otto and M. G. Reznikoff. Bounds on vertical heat transport for infinite-Prandtl-number Rayleigh–Bénard convection. J. Fluid Mech. 560 (2006), 229–241.",
+      "url": "https://doi.org/10.1017/S0022112006000097"
+    },
+    {
+      "citation": "Anonymous. Wall response and horizontal resolution in no-slip Rayleigh–Bénard convection: A finite-Prandtl heat-transport bound, a sharp logarithmic loss for bounded temperature snapshots, and two relaxations of momentum. Evidence Press, version 0.1.0-candidate, 12 December 2026.",
+      "url": "https://doi.org/10.5281/zenodo.25110764"
+    },
+    {
+      "citation": "L. N. Howard. Heat transport by turbulent convection. J. Fluid Mech. 17 (1963), 405–432.",
+      "url": "https://doi.org/10.1017/S0022112063001427"
+    },
+    {
+      "citation": "G. R. Ierley, R. R. Kerswell and S. C. Plasting. Infinite-Prandtl-number convection. Part 2. A singular limit of upper bound theory. J. Fluid Mech. 560 (2006), 159–227.",
+      "url": "https://doi.org/10.1017/S0022112006000450"
+    },
+    {
+      "citation": "R. R. Kerswell. New results in the variational approach to turbulent Boussinesq convection. Phys. Fluids 13 (2001), 192–209.",
+      "url": "https://doi.org/10.1063/1.1327295"
+    },
+    {
+      "citation": "R. H. Kraichnan. Turbulent thermal convection at arbitrary Prandtl number. Phys. Fluids 5 (1962), 1374–1389.",
+      "url": "https://doi.org/10.1063/1.1706533"
+    },
+    {
+      "citation": "W. V. R. Malkus. The heat transport and spectrum of thermal turbulence. Proc. R. Soc. Lond. A 225 (1954), 196–212.",
+      "url": "https://doi.org/10.1098/rspa.1954.0197"
+    },
+    {
+      "citation": "C. Nobili and F. Otto. Limitations of the background field method applied to Rayleigh–Bénard convection. J. Math. Phys. 58 (2017), 093102.",
+      "url": "https://doi.org/10.1063/1.5002559"
+    },
+    {
+      "citation": "F. Otto and C. Seis. Rayleigh–Bénard convection: improved bounds on the Nusselt number. J. Math. Phys. 52 (2011), 083702.",
+      "url": "https://doi.org/10.1063/1.3623417"
+    },
+    {
+      "citation": "C. Seis. Infinite Prandtl number convection with Navier-slip boundary conditions. Comm. Math. Phys. 407 (2026).",
+      "url": "https://doi.org/10.1007/s00220-026-05637-x"
+    },
+    {
+      "citation": "X. Wang. Asymptotic behavior of the global attractors to the Boussinesq system for Rayleigh–Bénard convection at large Prandtl number. Comm. Pure Appl. Math. 60 (2007), 1293–1318.",
+      "url": "https://doi.org/10.1002/cpa.20170"
+    }
+  ],
+  "operatingModel": {
+    "version": "1.0",
+    "workId": "ep-work:infinite-prandtl-double-logarithm",
+    "attemptIds": [
+      "ep-attempt:infinite-prandtl-double-logarithm-publication"
+    ],
+    "aims": [
+      "science"
+    ],
+    "artifactRoles": [
+      "research-output",
+      "communication"
+    ],
+    "lineageId": null,
+    "accelerationPrimitives": [
+      "adversarial-controls",
+      "assurance-vector",
+      "agent-readable-research-object"
+    ],
+    "decisionObject": {
+      "type": "other",
+      "description": "Show how far boundary-layer arguments go towards the R^(1/3) law at infinite Prandtl number, and which information a proof of that law must add.",
+      "scope": "Rigid isothermal plates, horizontally periodic; infinite Prandtl number, and large finite Prandtl number in stated ranges. No statement at fixed finite Prandtl number."
+    },
+    "bottleneckTargeted": [
+      "assurance",
+      "publication"
+    ],
+    "semanticBridge": {
+      "state": "explicit",
+      "description": "The paper opens with a plain-language account, a claims table and a notation table, states what is new and what is not, and lists limitations and open questions; AI_INDEX.md maps each claim to its proof location and check.",
+      "remainingRisks": [
+        "The R^(1/3) law is not proved.",
+        "The matching construction limits a class of arguments, not the equations, and is asymptotic.",
+        "Proofs have been checked by AI-assisted reading only."
+      ]
+    },
+    "humanJudgmentGates": [
+      "Publication is authorised; scientific endorsement is not inferred.",
+      "External specialist review and independent reproduction remain open."
+    ],
+    "parentLinks": [],
+    "assuranceTarget": {
+      "dimensions": [
+        "specialistReview",
+        "independentRerun"
+      ],
+      "nextAction": "Have a specialist in rigorous convection bounds check the trace estimate and mean-square summation of Section 3 and the construction of Section 4.",
+      "claimCeiling": "Written proofs and replayed checks; internal verification is not external assurance."
+    },
+    "impactClaims": [
+      {
+        "id": "infinite-prandtl-double-logarithm-no-impact",
+        "aim": "science",
+        "outcome": "An openly inspectable sharpened infinite-Prandtl Nusselt bound with a matching construction for its ingredients.",
+        "setting": "AI-assisted research in mathematical fluid dynamics",
+        "status": "NO_IMPACT_EVIDENCE",
+        "designClass": "none",
+        "comparator": "None registered.",
+        "estimand": "No research-speed or downstream effect is estimated.",
+        "evidenceRefs": [],
+        "registeredDesignRef": null,
+        "independentAssessment": null
+      }
+    ]
+  }
+}

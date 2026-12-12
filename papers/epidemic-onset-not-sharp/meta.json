@@ -1,0 +1,258 @@
+{
+  "slug": "epidemic-onset-not-sharp",
+  "title": "When epidemic onset is not sharp",
+  "subtitle": "A four-regular counterexample to Aldous's SIR conjecture, a degree-three boundary in the Markov model, and finite tests for network models",
+  "shortTitle": "When epidemic onset is not sharp",
+  "oneLine": "Aldous's 2017 conjecture that every contact network has a deterministic SIR epidemic threshold fails, even after a quantifier loophole is closed: on four-regular graphs with identical people, an interval of infection rates gives a small or a large outbreak, each with fixed probability; degree three rules this out in the same model, and the paper adds finite tests for network modellers",
+  "abstract": "Aldous (2017) conjectured that in a very general susceptible-infectious-recovered (SIR) model on arbitrary networks, a slowly growing number of randomly placed initial cases forces a deterministic location for the transition from small to large outbreaks. The printed statement already fails for a reason of quantifier order: different subsequences of networks can have different onsets. The substantive result is that failure persists after that loophole is closed. On deterministic connected four-regular graphs with identical people, equal symmetric contact rates and exponential infectious periods, the fraction ever infected has a non-degenerate two-point limit throughout a fixed open interval of the infection rate, along every subsequence. At equal contact and recovery rates the limiting fractions are 0 and 0.42705, with probabilities 0.60256 and 0.39744. The mechanism is that one person's recovery clock is shared by all of that person's contacts, which makes travel across a small undirected graph more likely in one direction; repetition amplifies the difference to population scale. In the same homogeneous Markov model, maximum degree three rules out such a mixed regime, so four is the smallest degree that permits it. The paper shows the same quantifier issue in the full-sequence statement of an earlier bond-percolation result of Aldous (2016), gives an exact criterion for when a single onset sequence exists, and proves that many disjoint routes across large cuts restore a deterministic onset. For finite networks it gives the exact number of transmissibility moments that determine outbreak moments, a two-contact sign test for peaked infectiousness and a two-moment bracket for the mean outbreak size, applied to 2,146 published networks and 316 recorded household contact networks without any infection data. The construction is an existence proof at astronomical size, not a model of any population. AI-assisted, unrefereed candidate; no external peer review or independent reproduction is claimed.",
+  "datePublished": "2026-12-12",
+  "version": "0.1.0-candidate",
+  "authors": [
+    "Anonymous"
+  ],
+  "status": "unrefereed-candidate",
+  "math": true,
+  "keywords": [
+    "SIR epidemic",
+    "epidemic threshold",
+    "network epidemics",
+    "directed percolation",
+    "Aldous conjecture",
+    "counterexample",
+    "configuration model",
+    "random regular graphs",
+    "transmissibility heterogeneity",
+    "final size",
+    "site-bond percolation",
+    "household contact data"
+  ],
+  "repoUrl": "https://github.com/ipitchford/epidemic-onset-not-sharp",
+  "releaseUrl": "https://github.com/ipitchford/epidemic-onset-not-sharp/releases/tag/v0.1.0-candidate",
+  "pdfUrl": "https://github.com/ipitchford/epidemic-onset-not-sharp/releases/download/v0.1.0-candidate/epidemic-onset-not-sharp-0.1.0-candidate.pdf",
+  "doi": "10.5281/zenodo.25133920",
+  "conceptDoi": "10.5281/zenodo.25133919",
+  "zenodoUrl": "https://zenodo.org/records/25133920",
+  "citeText": "Anonymous (2026). When epidemic onset is not sharp: A four-regular counterexample to Aldous's SIR conjecture, a degree-three boundary in the Markov model, and finite tests for network models. Version 0.1.0-candidate. Evidence Press. https://doi.org/10.5281/zenodo.25133920",
+  "evidence": "A 31-page paper with a plain-English summary, a claims table, a notation table, three figures and written proofs. The exact values behind the counterexample are computed in rational arithmetic and re-derived by a separately written exploration algorithm; the moment requirement was checked exhaustively on all 1,099 labelled graphs with at most five vertices, the two-moment bracket on all 29 household topologies and the sign test on a 40-setting grid with interval certificates. The release replay (CPython 3.12.11, one thread) ran the default and full replays (the latter from three SHA-256-pinned public sources) and the three independent checks from a fresh copy, all matching their recorded outputs; altered copies of a recorded exact value and of the household data were rejected. A C++ corpus audit was not re-run. GitHub CI on Linux reruns the default replay and the three independent checks.",
+  "statusDetail": "Unrefereed AI-assisted research in probability and network epidemiology, with written proofs and exact computations. Internal checking was AI-assisted: independent exact computation, a multi-perspective review and an adversarial mathematical audit, with objections resolved in the revised manuscript. This is not human peer review; nothing is formalised in a proof assistant; the block-communication lemma is written in condensed form; the degree-three result covers the homogeneous exponential model only.",
+  "pageStructureVersion": "2.0",
+  "pageStructureVariant": "canonical-theorem",
+  "pageStructureWaivers": [],
+  "recordMaturity": "current",
+  "grandfatheredAtSchemaVersion": null,
+  "metadataProvenance": "Prepared from the final manuscript (31 pages, with the release DOI), its programs and recorded outputs, the claim-to-evidence binding and the frozen release archive. The versioned GitHub and Zenodo research archives were checked against the frozen release assets on 12 December 2026.",
+  "keyResults": [
+    "Proposition 1 (proof): Aldous's Conjecture 1 (2017) as printed fails for a reason of quantifier order; the onset can drift between subsequences of networks.",
+    "Theorem 2 (proof; exact connector values checked by two independent algorithms): on deterministic four-regular graphs with identical people and exponential infectious periods, for rates in an interval with 0.99987 < r_L < 0.99988 and 1.00012 < r_R < 1.00013 and every k = o(log n) seeds, the fraction infected tends in law to 0 or 0.42705 (at r = 1) with probabilities 0.60256 and 0.39744; the subsequence form of the conjecture also fails.",
+    "Theorem 4 (proof): in the same homogeneous exponential model, maximum degree three rules out a persistent mixed regime, so four is the smallest degree that permits one.",
+    "Proposition 6, Theorems 7 and 8, Corollary 9 (proof): the full-sequence statement of Aldous (2016) fails under its stated reading; an exact criterion decides when one onset sequence exists; many disjoint routes across large cuts restore a deterministic onset for tree and cactus local limits.",
+    "Theorem 10, Corollary 11, Theorem 12 (proof; exhaustive and interval checks): the exact number D_j of transmissibility moments that determine outbreak moments on a finite graph (only the mean on forests, two moments on cacti), a two-moment bracket for the mean outbreak size and a two-contact sign test for peaked infectiousness.",
+    "Sections 10-11 (computation; no infection data): the sign test settles 55,878 of 85,840 comparisons on 2,146 published networks; on 316 Belgian household networks the bracket is 2.82921 <= 2.87504 <= 3.12647 people per household and 207 pairs in 36 households show directional reach.",
+    "Not established: any statement about realistic contact networks; the degree-three boundary with heterogeneous periods or rates; the behaviour for seed counts between log n and the number of communities."
+  ],
+  "provenance": {
+    "aiGenerated": true,
+    "aiAssisted": true,
+    "generatedBy": [
+      "AI-assisted research, proofs, computation and drafting (statement of status in the manuscript)",
+      "AI-assisted internal checking: independent exact computation, a multi-perspective review and an adversarial mathematical audit",
+      "AI publication agent: packaging, release replay and release"
+    ],
+    "humanRole": "Publication authority only; no human research contribution inferred.",
+    "reviewStatus": "Internal AI-assisted review, not external peer review."
+  },
+  "assurance": {
+    "availability": {
+      "state": "passed",
+      "note": "The versioned research package and paper are publicly archived on GitHub and Zenodo. Provider asset parity was checked against frozen local files; availability does not establish correctness or peer review."
+    },
+    "internalReplay": {
+      "state": "passed",
+      "note": "Before release, the default and full replays of supplement/verify.py and the three independent checks were run once from a fresh copy (CPython 3.12.11, one thread) and matched their recorded outputs; altered copies of a recorded exact value and of the household data were rejected; verify.py and queue_check.py refuse to run under -O, while independent-checks/grid/check.py has no such guard and must be run without -O. The C++ corpus audit was not re-run. GitHub CI on Linux reruns the default replay and the three independent checks."
+    },
+    "independentRerun": {
+      "state": "not-assessed",
+      "note": "No unaffiliated rerun has been established."
+    },
+    "independentReimplementation": {
+      "state": "not-assessed",
+      "note": "No unaffiliated reimplementation has been established; the separately written check programs were written within the project, not by an unaffiliated party."
+    },
+    "formalVerification": {
+      "state": "not-assessed",
+      "note": "No part of the work has been formalised in a proof assistant."
+    },
+    "specialistReview": {
+      "state": "not-assessed",
+      "note": "AI-assisted internal review and adversarial audit are not external specialist review."
+    },
+    "editorialPeerReview": {
+      "state": "not-assessed",
+      "note": "No external editorial peer review."
+    },
+    "dataEnvironmentReproducibility": {
+      "state": "passed",
+      "note": "Python 3.10 or later, standard library only. The full replay reads three public source files pinned by SHA-256 (household contact diaries and the Burchard et al. replication package), which are not redistributed. Local replay used CPython 3.12.11 on macOS; CI runs on Linux. Not a locked container."
+    }
+  },
+  "relatedWorks": [
+    {
+      "citation": "D. Aldous (2016). The incipient giant component in bond percolation on general finite weighted graphs. Electronic Communications in Probability 21, paper 68, 1–9.",
+      "url": "https://doi.org/10.1214/16-ECP21"
+    },
+    {
+      "citation": "D. Aldous. The SI and SIR epidemics on general networks. Probability and Mathematical Statistics 37(2) (2017), 229–234; published online 2018.",
+      "url": "https://doi.org/10.19195/0208-4147.37.2.2"
+    },
+    {
+      "citation": "Y. Alimohammadi, C. Borgs and A. Saberi (2023). Locality of random digraphs on expanders. Annals of Probability 51, 1249–1297.",
+      "url": "https://doi.org/10.1214/22-AOP1618"
+    },
+    {
+      "citation": "Y. Alimohammadi, C. Borgs, R. van der Hofstad and A. Saberi (2026). Epidemic forecasting on networks: bridging local samples with global outcomes. Operations Research 74, 3057–3076.",
+      "url": "https://doi.org/10.1287/opre.2023.0524"
+    },
+    {
+      "citation": "F. Ball and L. Critcher (2026). Multitype SIR epidemics among a population partitioned into households with proportionate global mixing. Journal of Mathematical Biology 92, 77.",
+      "url": "https://doi.org/10.1007/s00285-026-02359-5"
+    },
+    {
+      "citation": "J. Burchard, C. L. Nunn, B. W. Rogers, L. Do, D. Pasquale and J. W. Moody (2026). How transmission probability is distributed over the infectious period affects mean epidemic size in networks with cycles. PNAS Nexus 5, pgag400.",
+      "url": "https://doi.org/10.1093/pnasnexus/pgag400"
+    },
+    {
+      "citation": "C. Fransson and P. Trapman (2019). SIR epidemics and vaccination on random graphs with clustering. Journal of Mathematical Biology 78, 2369–2398.",
+      "url": "https://doi.org/10.1007/s00285-019-01347-2"
+    },
+    {
+      "citation": "N. Goeyvaerts, E. Santermans, G. Potter, A. Torneri, K. Van Kerckhove, L. Willem, M. Aerts, P. Beutels and N. Hens (2018). Household members do not contact each other at random: implications for infectious disease modelling. Proceedings of the Royal Society B 285, 20182201.",
+      "url": "https://doi.org/10.1098/rspb.2018.2201"
+    },
+    {
+      "citation": "T. Hiraoka and J. Saramäki (2026). Disentangling epidemics and percolation. arXiv:2610.03573.",
+      "url": "https://arxiv.org/abs/2610.03573"
+    },
+    {
+      "citation": "S. Janson, M. Luczak and P. Windridge (2014). Law of large numbers for the SIR epidemic on a random graph with given degrees. Random Structures & Algorithms 45, 726–763.",
+      "url": "https://doi.org/10.1002/rsa.20575"
+    },
+    {
+      "citation": "E. Kenah and J. M. Robins (2007). Network-based analysis of stochastic SIR epidemic models with random and proportionate mixing. Journal of Theoretical Biology 249, 706–722.",
+      "url": "https://doi.org/10.1016/j.jtbi.2007.09.011"
+    },
+    {
+      "citation": "E. Kenah and J. M. Robins (2007). Second look at the spread of epidemics on networks. Physical Review E 76, 036113.",
+      "url": "https://doi.org/10.1103/PhysRevE.76.036113"
+    },
+    {
+      "citation": "P. N. Krivitsky (2025). ergm.multi, R package version 0.3.0, The Statnet Project; Goeyvaerts networks curated by P. Coletti. Data file read at a pinned revision listed in the supplement.",
+      "url": "https://cran.r-project.org/package=ergm.multi"
+    },
+    {
+      "citation": "K. Kuulasmaa (1982). The spatial general epidemic and locally dependent random graphs. Journal of Applied Probability 19, 745–758.",
+      "url": "https://doi.org/10.2307/3213827"
+    },
+    {
+      "citation": "K. McCulloch, M. G. Roberts and C. R. Laing (2016). Exact analytical expressions for the final epidemic size of an SIR model on small networks. ANZIAM Journal 57, 429–444.",
+      "url": "https://doi.org/10.1017/S1446181116000043"
+    },
+    {
+      "citation": "R. Meester and P. Trapman (2010). Bounding basic characteristics of spatial epidemics with a new percolation model. arXiv:0812.4353v2.",
+      "url": "https://arxiv.org/abs/0812.4353v2"
+    },
+    {
+      "citation": "J. C. Miller (2007). Epidemic size and probability in populations with heterogeneous infectivity and susceptibility. Physical Review E 76, 010101.",
+      "url": "https://doi.org/10.1103/PhysRevE.76.010101"
+    },
+    {
+      "citation": "J. C. Miller (2008). Bounding the size and probability of epidemics on networks. Journal of Applied Probability 45, 498–512.",
+      "url": "https://doi.org/10.1239/jap/1214950363"
+    },
+    {
+      "citation": "J. C. Miller (2019). Distribution of outbreak sizes for SIR disease in finite populations. arXiv:1907.05138.",
+      "url": "https://arxiv.org/abs/1907.05138"
+    },
+    {
+      "citation": "M. E. J. Newman (2002). Spread of epidemic disease on networks. Physical Review E 66, 016128.",
+      "url": "https://doi.org/10.1103/PhysRevE.66.016128"
+    },
+    {
+      "citation": "L. Russo (1982). An approximate zero-one law. Zeitschrift für Wahrscheinlichkeitstheorie und verwandte Gebiete 61, 129–139.",
+      "url": "https://doi.org/10.1007/BF00537230"
+    },
+    {
+      "citation": "P. Trapman (2007). On analytical approaches to epidemics on networks. Theoretical Population Biology 71, 160–173.",
+      "url": "https://doi.org/10.1016/j.tpb.2006.11.002"
+    },
+    {
+      "citation": "R. R. Wilkinson and K. J. Sharkey (2018). Impact of the infectious period on epidemics. Physical Review E 97, 052403.",
+      "url": "https://doi.org/10.1103/PhysRevE.97.052403"
+    }
+  ],
+  "operatingModel": {
+    "version": "1.0",
+    "workId": "ep-work:epidemic-onset-not-sharp",
+    "attemptIds": [
+      "ep-attempt:epidemic-onset-not-sharp-publication"
+    ],
+    "aims": [
+      "science"
+    ],
+    "artifactRoles": [
+      "research-output",
+      "communication"
+    ],
+    "lineageId": null,
+    "accelerationPrimitives": [
+      "adversarial-controls",
+      "assurance-vector",
+      "agent-readable-research-object"
+    ],
+    "decisionObject": {
+      "type": "other",
+      "description": "Decide whether every contact network has a deterministic SIR epidemic onset (Aldous 2017, Conjecture 1), and give computable tests for which features of infectiousness matter on finite networks.",
+      "scope": "Asymptotic statements for the homogeneous Markov SIR model on four-regular and maximum-degree-three graphs, large-cut graphs with tree or cactus local limits, and exact finite-network results with a common transmissibility law; no realistic networks and no infection data."
+    },
+    "bottleneckTargeted": [
+      "assurance",
+      "publication"
+    ],
+    "semanticBridge": {
+      "state": "explicit",
+      "description": "The paper opens with the question, what is new and what is not claimed, a claims table and a notation table, and ends with limitations and a plain-English summary; AI_INDEX.md maps each claim to its proof or check.",
+      "remainingRisks": [
+        "The counterexample graphs are non-explicit, astronomically large and finely tuned.",
+        "The block-communication lemma is written in condensed form and not formalised.",
+        "The degree-three boundary covers the homogeneous exponential model only."
+      ]
+    },
+    "humanJudgmentGates": [
+      "Publication is authorised; scientific endorsement is not inferred.",
+      "External specialist review and independent reproduction remain open."
+    ],
+    "parentLinks": [],
+    "assuranceTarget": {
+      "dimensions": [
+        "specialistReview",
+        "independentRerun"
+      ],
+      "nextAction": "Have a specialist in random graphs and epidemics check Lemma 3 (block communication) and the proof of Theorem 4, and rerun the supplement and independent checks on another machine.",
+      "claimCeiling": "Written proofs and replayed exact computations; internal verification is not external assurance."
+    },
+    "impactClaims": [
+      {
+        "id": "epidemic-onset-not-sharp-no-impact",
+        "aim": "science",
+        "outcome": "An openly inspectable answer to Aldous's epidemic-onset conjecture, with its boundary and finite tests for network modellers.",
+        "setting": "AI-assisted research in probability and network epidemiology",
+        "status": "NO_IMPACT_EVIDENCE",
+        "designClass": "none",
+        "comparator": "None registered.",
+        "estimand": "No research-speed or downstream effect is estimated.",
+        "evidenceRefs": [],
+        "registeredDesignRef": null,
+        "independentAssessment": null
+      }
+    ]
+  }
+}

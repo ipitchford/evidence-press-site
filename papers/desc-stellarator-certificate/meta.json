@@ -1,0 +1,295 @@
+{
+  "slug": "desc-stellarator-certificate",
+  "title": "How close is a stellarator computation to an exact equilibrium?",
+  "subtitle": "A rigorous error certificate for a three-dimensional DESC benchmark, and why its exact computed surfaces cannot carry an active magnetic core",
+  "shortTitle": "Sixty-five micrometres from exact",
+  "oneLine": "For one archived DESC stellarator solution, interval arithmetic shows that the whole computed volume lies within 65 µm and 0.18 mT of a known exact MHD equilibrium; keeping every computed surface exactly, however, forces a field-free core, even though the surfaces miss the relevant axis identity by at most 0.25%",
+  "abstract": "Stellarator equilibria are computed by codes such as DESC, which assume nested flux surfaces and drive a force residual towards zero; a small residual alone does not show that an exact equilibrium lies nearby. For one archived DESC solution of Landreman's sheared analytic benchmark, whose exact solution is known, the stored coefficients are read as exact numbers and compared with the exact equilibrium in exact rational and interval arithmetic. The whole computed solid torus, including the magnetic axis, is matched surface by surface to the exact solution with positions within 65 micrometres, magnetic field within 0.18 mT and rotational transform within 1.21 × 10⁻⁴; worst-case budgets cover perturbed inputs. Separately, an axis identity valid for any equilibrium on prescribed nested tori, and an exact rational determinant, show that if every computed interior surface is kept exactly, any smooth equilibrium on them has zero field on a tube about the axis; the same holds on an open dense set of prescribed foliations. This obstruction is a near miss: the computed surfaces miss the identity by at most 0.25% of its largest term, against about 10⁻¹² on the exact surfaces, and the determinant's sign is certified under changes of 10⁻⁶ m in the local shape coefficients, but with this method not under changes of 10⁻⁵ m. One file at one resolution; DESC's own quadrature is not bounded. AI-assisted, unrefereed candidate; Lean covers supporting lemmas only and was not recompiled in this release; no external peer review or independent reproduction is claimed.",
+  "datePublished": "2026-12-12",
+  "version": "0.1.0-candidate",
+  "authors": [
+    "Anonymous"
+  ],
+  "status": "unrefereed-candidate",
+  "math": true,
+  "keywords": [
+    "stellarator",
+    "magnetohydrodynamic equilibrium",
+    "DESC",
+    "flux surfaces",
+    "computer-assisted proof",
+    "interval arithmetic",
+    "code verification",
+    "magnetic axis",
+    "near-axis expansion",
+    "Grad conjecture"
+  ],
+  "repoUrl": "https://github.com/ipitchford/desc-stellarator-certificate",
+  "releaseUrl": "https://github.com/ipitchford/desc-stellarator-certificate/releases/tag/v0.1.0-candidate",
+  "pdfUrl": "https://github.com/ipitchford/desc-stellarator-certificate/releases/download/v0.1.0-candidate/desc-stellarator-certificate-0.1.0-candidate.pdf",
+  "doi": "10.5281/zenodo.25135159",
+  "conceptDoi": "10.5281/zenodo.25135158",
+  "zenodoUrl": "https://zenodo.org/records/25135159",
+  "citeText": "Anonymous (2026). How close is a stellarator computation to an exact equilibrium? A rigorous error certificate for a three-dimensional DESC benchmark, and why its exact computed surfaces cannot carry an active magnetic core. Version 0.1.0-candidate. Evidence Press. https://doi.org/10.5281/zenodo.25135159",
+  "evidence": "A 21-page paper with a plain-English introduction, a claims table, notation and physical-parameter tables, three figures and written proofs. The finite parts of the proofs are exact rational or outward-rounded interval computations: the witness identity, the interval enclosures over a full tensor grid behind Theorem 3, the exact-solution profiles, the perturbation budgets and two independent enclosures of the axis determinant. Two floating-point programs, one written from the definitions with no shared code, give a positive control of the axis identity on the exact solution (about 10⁻¹²) and the compatibility diagnostic of Section 10. The release replay (CPython 3.14.7, one thread) reran every proof computation from a fresh extraction; all eight proof outputs and both floating-point logs were byte-identical; deliberately altered copies of a recorded output and of a Theorem 3 bound were rejected. GitHub CI on Linux, pinned to CPython 3.14.7, reruns the proof replay and the floating-point checks. code/perturb.py does not refuse python -O, under which its four precondition assertions would be skipped; the replay runs without -O.",
+  "statusDetail": "Unrefereed AI-assisted research with computer-assisted proofs and replayed certificates. Internal checking was AI-assisted: replay of the proof computations, an independent reimplementation of the axis functions with a positive control, sampling of the six discrepancy quantities and an adversarial audit of both main theorems, which found no fatal error. Lean covers supporting lemmas only and was not recompiled in this release. These are not human peer review.",
+  "pageStructureVersion": "2.0",
+  "pageStructureVariant": "canonical-theorem",
+  "pageStructureWaivers": [],
+  "recordMaturity": "current",
+  "grandfatheredAtSchemaVersion": null,
+  "metadataProvenance": "Prepared from the final manuscript (21 pages, with the release DOI), its programs and recorded outputs, the paper's claims table and AI_INDEX.md and the frozen release archive.",
+  "keyResults": [
+    "Theorem 3 (computer-assisted proof): the continuum reconstruction of the whole DESC solid torus, including the axis, is matched surface by surface to the exact solution with |Δx| < 65 µm, |ΔB| < 0.18 mT and |Δι| < 1.21 × 10⁻⁴; same-point field 0.09 mT and pressure 0.49 Pa. Stored profiles match the exact ones within 10⁻⁵ Pa, 10⁻¹² Wb and 10⁻⁵ A (a check of the benchmark set-up, not the solve).",
+    "Theorem 8 (proof given Theorem 3): explicit worst-case budgets for perturbed geometry, flux, current and pressure; an exact rescaling matching total flux and both endpoint pressures; a direct coil-field estimate.",
+    "Proposition 9 and Lemma 11 (proof): on prescribed nested tori the angular equations have a unique solution smooth through the axis, and every equilibrium satisfies the axis identity (AX); positive control on the exact solution about 10⁻¹² relative.",
+    "Theorem 12 and Corollary 14 (proof with exact rational determinant, 10¹⁵D in (−3898239143035, −3898239143034)): no smooth equilibrium with field not identically zero near the axis lies on the exact computed tori; the same holds on an open dense set of prescribed foliations. The sign of the determinant is certified under 10⁻⁶ m changes of each local Taylor coefficient (interval arithmetic), not at 10⁻⁵ m.",
+    "Section 10 (floating point, not a proof): the computed surfaces miss (AX) by at most 0.25% of its largest term; normalized smallest singular value 2.8 × 10⁻⁴, condition number about 7.1 × 10³.",
+    "Not established: existence for a prescribed wall with free interior surfaces; DESC's quadrature; other files, resolutions or convergence; islands, stability, transport, free-boundary or coil response."
+  ],
+  "provenance": {
+    "aiGenerated": true,
+    "aiAssisted": true,
+    "generatedBy": [
+      "AI-assisted research, proofs, computation and drafting (statement of status in the manuscript)",
+      "AI-assisted internal checking: replay, independent reimplementation with a positive control, and an adversarial audit by a second AI system",
+      "AI publication agent: packaging, release replay and release"
+    ],
+    "humanRole": "Publication authority only; no human research contribution inferred.",
+    "reviewStatus": "Internal AI-assisted review, not external peer review."
+  },
+  "assurance": {
+    "availability": {
+      "state": "passed",
+      "note": "The versioned research package and paper are publicly archived on GitHub and Zenodo. Provider asset parity was checked against frozen local files; availability does not establish correctness or peer review."
+    },
+    "internalReplay": {
+      "state": "passed",
+      "note": "Before release, code/replay.sh was run once from a fresh extraction on CPython 3.14.7 with one thread; every arithmetic test passed, all eight proof outputs and both floating-point logs were byte-identical, and the rebuilt paper matched. An altered recorded output and an altered Theorem 3 bound were rejected. GitHub CI on Linux (CPython 3.14.7) reruns the proof replay. code/perturb.py does not refuse python -O (four assertions would be skipped); run it without -O."
+    },
+    "independentRerun": {
+      "state": "not-assessed",
+      "note": "No unaffiliated rerun has been established."
+    },
+    "independentReimplementation": {
+      "state": "not-assessed",
+      "note": "No unaffiliated reimplementation; within the project the axis functions were reimplemented from the definitions with no shared code, and the determinant was enclosed by two different programs."
+    },
+    "formalVerification": {
+      "state": "not-assessed",
+      "note": "Lean covers supporting lemmas only (sampling lemma with Bernstein assumed, field-error triangle inequality, final linear-algebra and Grönwall step) and was not recompiled in this release; the axis identity, the angular existence result, the witness and all numerical bounds are not formalised."
+    },
+    "specialistReview": {
+      "state": "not-assessed",
+      "note": "AI-assisted internal review and an AI adversarial audit are not external specialist review."
+    },
+    "editorialPeerReview": {
+      "state": "not-assessed",
+      "note": "No external editorial peer review."
+    },
+    "dataEnvironmentReproducibility": {
+      "state": "passed",
+      "note": "Python 3.14 with pinned python-flint 0.9.0, sympy 1.14.0, mpmath 1.3.0, numpy 2.5.5 and matplotlib 3.11.2; a C++20 compiler with 128-bit integers. One DESC file, shipped as a bit-exact text export under its upstream MIT licence. Local replay on macOS; CI on Linux, pinned to CPython 3.14.7, compares proof outputs exactly and floating-point logs within a declared last-digit tolerance. Not a locked container."
+    }
+  },
+  "relatedWorks": [
+    {
+      "citation": "O. P. Bruno and P. Laurence, Existence of three-dimensional toroidal MHD equilibria with nonconstant pressure, Comm. Pure Appl. Math. 49 (1996) 717–764.",
+      "url": "https://doi.org/10.1002/(SICI)1097-0312(199607)49:7<717::AID-CPA3>3.0.CO;2-C"
+    },
+    {
+      "citation": "J. W. Burby, N. Kallinikos and R. S. MacKay, Generalized Grad–Shafranov equation for non-axisymmetric MHD equilibria, Phys. Plasmas 27 (2020) 102504.",
+      "url": "https://doi.org/10.1063/5.0015420"
+    },
+    {
+      "citation": "R. Cardona, N. Duignan and D. Perrella, Asymmetry of MHD equilibria for generic adapted metrics, Arch. Ration. Mech. Anal. 249 (2024).",
+      "url": "https://doi.org/10.1007/s00205-024-02075-8"
+    },
+    {
+      "citation": "R. Conlin, D. W. Dudt, D. Panici and E. Kolemen, The DESC stellarator code suite. Part 2. Perturbation and continuation methods, J. Plasma Phys. 89 (2023) 955890305.",
+      "url": "https://doi.org/10.1017/S0022377823000399"
+    },
+    {
+      "citation": "P. Constantin, T. D. Drivas and D. Ginsberg, Flexibility and rigidity in steady fluid motion, Comm. Math. Phys. 385 (2021) 521–563.",
+      "url": "https://doi.org/10.1007/s00220-021-04048-4"
+    },
+    {
+      "citation": "P. Constantin, T. D. Drivas and D. Ginsberg, On quasisymmetric plasma equilibria sustained by small force, J. Plasma Phys. 87 (2021) 905870111.",
+      "url": "https://doi.org/10.1017/S0022377820001610"
+    },
+    {
+      "citation": "R. L. Dewar and S. R. Hudson, Stellarator symmetry, Physica D 112 (1998) 275–280.",
+      "url": "https://doi.org/10.1016/S0167-2789(97)00216-9"
+    },
+    {
+      "citation": "D. W. Dudt and E. Kolemen, DESC: A stellarator equilibrium solver, Phys. Plasmas 27 (2020) 102513.",
+      "url": "https://doi.org/10.1063/5.0020743"
+    },
+    {
+      "citation": "D. W. Dudt, R. Conlin, D. Panici and E. Kolemen, The DESC stellarator code suite Part 3: Quasi-symmetry optimization, J. Plasma Phys. 89 (2023) 955890201.",
+      "url": "https://doi.org/10.1017/S0022377823000235"
+    },
+    {
+      "citation": "A. Enciso, A. Luque and D. Peralta-Salas, MHD equilibria with nonconstant pressure in nondegenerate toroidal domains, J. Eur. Math. Soc. (2023).",
+      "url": "https://doi.org/10.4171/JEMS/1410"
+    },
+    {
+      "citation": "D. A. Garren and A. H. Boozer, Magnetic field strength of toroidal plasma equilibria, Phys. Fluids B 3 (1991) 2805–2821.",
+      "url": "https://doi.org/10.1063/1.859915"
+    },
+    {
+      "citation": "D. A. Garren and A. H. Boozer, Existence of quasihelically symmetric stellarators, Phys. Fluids B 3 (1991) 2822–2834.",
+      "url": "https://doi.org/10.1063/1.859916"
+    },
+    {
+      "citation": "J. Gómez-Serrano, Computer-assisted proofs in PDE: a survey, SeMA J. 76 (2019) 459–484.",
+      "url": "https://doi.org/10.1007/s40324-019-00186-x"
+    },
+    {
+      "citation": "H. Grad, Toroidal containment of a plasma, Phys. Fluids 10 (1967) 137–154.",
+      "url": "https://doi.org/10.1063/1.1761965"
+    },
+    {
+      "citation": "P. Helander, Theory of plasma confinement in non-axisymmetric magnetic fields, Rep. Prog. Phys. 77 (2014) 087001.",
+      "url": "https://doi.org/10.1088/0034-4885/77/8/087001"
+    },
+    {
+      "citation": "S. P. Hirshman and J. C. Whitson, Steepest-descent moment method for three-dimensional magnetohydrodynamic equilibria, Phys. Fluids 26 (1983) 3553–3568.",
+      "url": "https://doi.org/10.1063/1.864116"
+    },
+    {
+      "citation": "S. P. Hirshman, W. I. van Rij and P. Merkel, Three-dimensional free boundary calculations using a spectral Green's function method, Comput. Phys. Commun. 43 (1986) 143–155.",
+      "url": "https://doi.org/10.1016/0010-4655(86)90058-5"
+    },
+    {
+      "citation": "S. R. Hudson, R. L. Dewar, G. Dennis, M. J. Hole, M. McGann, G. von Nessi and S. Lazerson, Computation of multi-region relaxed magnetohydrodynamic equilibria, Phys. Plasmas 19 (2012) 112502.",
+      "url": "https://doi.org/10.1063/1.4765691"
+    },
+    {
+      "citation": "O. Issan, J. Citrin, M. Landreman and B. Tracey, Analytic non-axisymmetric 3D MHD equilibria without stellarator symmetry, arXiv:2610.07304v2 (2026), Appendix B.",
+      "url": "https://doi.org/10.48550/arXiv.2610.07304"
+    },
+    {
+      "citation": "M. D. Kruskal and R. M. Kulsrud, Equilibrium of a magnetically confined plasma in a toroid, Phys. Fluids 1 (1958) 265–274.",
+      "url": "https://doi.org/10.1063/1.1705884"
+    },
+    {
+      "citation": "M. Landreman and W. Sengupta, Direct construction of optimized stellarator shapes. Part 1. Theory in cylindrical coordinates, J. Plasma Phys. 84 (2018) 905840616.",
+      "url": "https://doi.org/10.1017/S0022377818001289"
+    },
+    {
+      "citation": "M. Landreman and W. Sengupta, Constructing stellarators with quasisymmetry to high order, J. Plasma Phys. 85 (2019) 815850601.",
+      "url": "https://doi.org/10.1017/S0022377819000783"
+    },
+    {
+      "citation": "M. Landreman, Analytic toroidal 3D MHD equilibria and steady Euler flows with invariant surfaces, arXiv:2609.26742v2 (2026), §3 and Fig. 2.",
+      "url": "https://doi.org/10.48550/arXiv.2609.26742"
+    },
+    {
+      "citation": "D. Lortz, Über die Existenz toroidaler magnetohydrostatischer Gleichgewichte ohne Rotationstransformation, Z. Angew. Math. Phys. 21 (1970) 196–211.",
+      "url": "https://doi.org/10.1007/BF01590644"
+    },
+    {
+      "citation": "D. Lortz and J. Nührenberg, Equilibrium and stability of a three-dimensional toroidal MHD configuration near its magnetic axis, Z. Naturforsch. A 31 (1976) 1277–1288.",
+      "url": "https://doi.org/10.1515/zna-1976-1102"
+    },
+    {
+      "citation": "C. Mercier, Equilibrium and stability of a toroidal magnetohydrodynamic system in the neighbourhood of a magnetic axis, Nucl. Fusion 4 (1964) 213–226.",
+      "url": "https://doi.org/10.1088/0029-5515/4/3/008"
+    },
+    {
+      "citation": "D. Panici, R. Conlin, D. W. Dudt, K. Unalmis and E. Kolemen, The DESC stellarator code suite. Part 1. Quick and accurate equilibria computations, J. Plasma Phys. 89 (2023) 955890303.",
+      "url": "https://doi.org/10.1017/S0022377823000272"
+    },
+    {
+      "citation": "D. Panici, E. Rodríguez, R. Conlin, D. W. Dudt and E. Kolemen, Extending near-axis equilibria in DESC, J. Plasma Phys. 91 (2025).",
+      "url": "https://doi.org/10.1017/S0022377825100901"
+    },
+    {
+      "citation": "E. Rodríguez and A. Bhattacharjee, Solving the problem of overdetermination of quasisymmetric equilibrium solutions by near-axis expansions. I. Generalized force balance, Phys. Plasmas 28 (2021) 012508.",
+      "url": "https://doi.org/10.1063/5.0027574"
+    },
+    {
+      "citation": "N. Sato and K. Abe, Admissible invariant-torus foliations for steady Euler flows, arXiv:2608.11547v1 (2026), Theorems 1.7–1.9.",
+      "url": "https://doi.org/10.48550/arXiv.2608.11547"
+    },
+    {
+      "citation": "W. Sengupta, E. Rodríguez, R. Jorge, M. Landreman and A. Bhattacharjee, Stellarator equilibrium axis-expansion to all orders in distance from the axis for arbitrary plasma beta, J. Plasma Phys. 90 (2024) 905900407.",
+      "url": "https://doi.org/10.1017/S002237782400076X"
+    },
+    {
+      "citation": "H. Weitzner, Ideal magnetohydrodynamic equilibrium in a non-symmetric topological torus, Phys. Plasmas 21 (2014) 022515.",
+      "url": "https://doi.org/10.1063/1.4867184"
+    },
+    {
+      "citation": "A. Zygmund, Trigonometric Series, 3rd ed., Cambridge University Press (2003).",
+      "url": "https://doi.org/10.1017/CBO9781316036587"
+    }
+  ],
+  "operatingModel": {
+    "version": "1.0",
+    "workId": "ep-work:desc-stellarator-certificate",
+    "attemptIds": [
+      "ep-attempt:desc-stellarator-certificate-publication"
+    ],
+    "aims": [
+      "science"
+    ],
+    "artifactRoles": [
+      "research-output",
+      "communication"
+    ],
+    "lineageId": null,
+    "accelerationPrimitives": [
+      "adversarial-controls",
+      "assurance-vector",
+      "agent-readable-research-object"
+    ],
+    "decisionObject": {
+      "type": "other",
+      "description": "Give a rigorous error bar for one DESC stellarator computation against a known exact equilibrium, and decide whether its exact computed surfaces can carry an equilibrium with an active core.",
+      "scope": "One archived DESC file at one resolution, continuum reconstruction; no statement about other files, DESC quadrature, stability or existence for a prescribed wall."
+    },
+    "bottleneckTargeted": [
+      "assurance",
+      "publication"
+    ],
+    "semanticBridge": {
+      "state": "explicit",
+      "description": "The paper opens with a plain-English account, a claims table, notation and physical-parameter tables, states what is new and what is not, and lists limitations; AI_INDEX.md maps each claim to its program and recorded output.",
+      "remainingRisks": [
+        "One file at one resolution; DESC quadrature not bounded.",
+        "The field-free-core obstruction is a near miss (0.25% relative defect; 10⁻⁶ m robustness).",
+        "Proofs have been checked by AI-assisted reading and replay only; Lean covers supporting lemmas only."
+      ]
+    },
+    "humanJudgmentGates": [
+      "Publication is authorised; scientific endorsement is not inferred.",
+      "External specialist review and independent reproduction remain open."
+    ],
+    "parentLinks": [],
+    "assuranceTarget": {
+      "dimensions": [
+        "specialistReview",
+        "independentRerun"
+      ],
+      "nextAction": "Have a stellarator-equilibrium specialist check the continuum reconstruction against DESC, the axis identity (Lemma 11) and the flat-field argument (Lemma 13), and rerun code/replay.sh independently.",
+      "claimCeiling": "Computer-assisted proofs and replayed certificates; internal verification is not external assurance."
+    },
+    "impactClaims": [
+      {
+        "id": "desc-stellarator-certificate-no-impact",
+        "aim": "science",
+        "outcome": "An openly inspectable rigorous error certificate for a three-dimensional DESC benchmark, with an exact near-axis obstruction and a reusable diagnostic.",
+        "setting": "AI-assisted research in plasma equilibrium computation",
+        "status": "NO_IMPACT_EVIDENCE",
+        "designClass": "none",
+        "comparator": "None registered.",
+        "estimand": "No research-speed or downstream effect is estimated.",
+        "evidenceRefs": [],
+        "registeredDesignRef": null,
+        "independentAssessment": null
+      }
+    ]
+  }
+}
