@@ -91,9 +91,51 @@ check('Atlas uses a content-addressed page stylesheet filename',
   check('llms.txt has no site address with punctuation attached',
     !/(?:^|[\s(])https:\/\/evidencepress\.org\/[^\s<>()]*[;,](?:\s|$)/m.test(fs.readFileSync(path.join(DIST, 'llms.txt'), 'utf8')));
   check('sitemap lists no error page and no query-string address', !/<loc>[^<]*(?:\/404\/|\?)[^<]*<\/loc>/.test(sitemapXml));
-  check('only the deployment host is marked noindex in _headers',
-    /^https:\/\/evidence-press\.pages\.dev\/\*\n  X-Robots-Tag: noindex$/m.test(headersFile) &&
-    !/^\/\*\n(?:  .*\n)*?  X-Robots-Tag:/m.test(headersFile));
+  /* Response-header rules: a noindex header on a page silently removes it from search, so the
+     complete list of rules that carry one is pinned here. Pages are never on it. */
+  const headerRules = new Map(headersFile.trim().split(/\n\n+/).map(block => { const [pattern, ...lines] = block.split('\n'); return [pattern, lines.map(l => l.trim())]; }));
+  const robotsRules = [...headerRules].filter(([, lines]) => lines.some(l => /^X-Robots-Tag:/i.test(l))).map(([pattern]) => pattern).sort();
+  check('only the deployment host, companion files and the InterPsych package are marked noindex in _headers',
+    JSON.stringify(robotsRules) === JSON.stringify(['/articles/*/article.json', '/articles/*/index.md', '/assets/interpsych/*',
+      '/releases/*/cite.bib', '/releases/*/index.md', '/releases/*/linkset.json', '/releases/*/paper.json', '/releases/*/ro-crate-metadata.json',
+      'https://evidence-press.pages.dev/*'].sort()) &&
+    headerRules.get('https://evidence-press.pages.dev/*').join('|') === 'X-Robots-Tag: noindex');
+  check('the InterPsych page is offered to search engines consistently',
+    sitemapXml.includes('<loc>https://evidencepress.org/interpsych/</loc>') && headerRules.has('/interpsych/*') &&
+    !/noindex/.test(fs.readFileSync(path.join(DIST, 'interpsych', 'index.html'), 'utf8')));
+  {
+    const successors = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'LINK_SUCCESSORS.json'), 'utf8')).successors;
+    const releasePages = fs.readdirSync(path.join(DIST, 'releases'), { withFileTypes: true }).filter(entry => entry.isDirectory())
+      .map(entry => fs.readFileSync(path.join(DIST, 'releases', entry.name, 'index.html'), 'utf8')).join('\n');
+    const attr = value => value.replace(/&/g, '&amp;');
+    check('retired reference addresses link their recorded successors', successors.length >= 16 &&
+      successors.every(entry => /^https:\/\//.test(entry.current) && /^\d{4}-\d\d-\d\d$/.test(entry.checked) &&
+        !releasePages.includes(`href="${attr(entry.retired)}"`) && releasePages.includes(`href="${attr(entry.current)}"`)));
+  }
+  check('the Bing ownership file names the configured code',
+    /^<\?xml version="1\.0"\?>\n<users>\n\t<user>[0-9A-F]{32}<\/user>\n<\/users>\n$/.test(fs.readFileSync(path.join(DIST, 'BingSiteAuth.xml'), 'utf8')));
+  check('every response asks browsers to keep to HTTPS', headerRules.get('/*').includes('Strict-Transport-Security: max-age=31536000'));
+  /* Sitemap dates: the home page and every learning-atlas page carry a real calendar date. */
+  const sitemapEntries = [...sitemapXml.matchAll(/<url><loc>([^<]+)<\/loc>(?:<lastmod>([^<]+)<\/lastmod>)?<\/url>/g)].map(m => ({ loc: m[1], lastmod: m[2] }));
+  const atlasEntries = sitemapEntries.filter(e => /^https:\/\/evidencepress\.org\/(?:minds|science)-explored\//.test(e.loc));
+  check('sitemap dates the home page and every learning-atlas page',
+    atlasEntries.length > 9000 && atlasEntries.every(e => /^20\d\d-\d\d-\d\d$/.test(e.lastmod || '')) &&
+    /^20\d\d-\d\d-\d\d/.test(sitemapEntries.find(e => e.loc === 'https://evidencepress.org/')?.lastmod || '') &&
+    sitemapEntries.filter(e => !e.lastmod).length < 40);
+  /* Share image: a page without its own art shows the site card; a release keeps its own. */
+  const siteCard = 'https://evidencepress.org/assets/og/site.png';
+  const cardFile = fs.readFileSync(path.join(DIST, 'assets', 'og', 'site.png'));
+  const ogImages = h => [...h.matchAll(/<meta property="og:image" content="([^"]+)">/g)].map(m => m[1]);
+  const aRelease = fs.readFileSync(path.join(DIST, 'releases', fs.readdirSync(path.join(DIST, 'releases'), { withFileTypes: true })
+    .filter(d => d.isDirectory()).map(d => d.name).sort()[0], 'index.html'), 'utf8');
+  check('the site share card is a 1200 by 630 PNG', cardFile.readUInt32BE(16) === 1200 && cardFile.readUInt32BE(20) === 630);
+  check('index pages show the site share card as a large summary card',
+    [homeHtml, catalogueHtml, atlasHtml].every(h => JSON.stringify(ogImages(h)) === JSON.stringify([siteCard]) &&
+      h.includes('<meta name="twitter:card" content="summary_large_image">') && h.includes(`<meta name="twitter:image" content="${siteCard}">`)));
+  check('a page that sets its own tags but has no image also shows the site card',
+    (h => JSON.stringify(ogImages(h)) === JSON.stringify([siteCard]) && h.includes('<meta name="twitter:card" content="summary_large_image">') &&
+      h.includes(`<meta name="twitter:image" content="${siteCard}">`) && !h.includes('content="summary">'))(fs.readFileSync(path.join(DIST, 'about', 'index.html'), 'utf8')));
+  check('a release page keeps its own share image', ogImages(aRelease).length === 1 && ogImages(aRelease)[0] !== siteCard);
 }
 const homeCssAsset = homeHtml.match(/href="\/assets\/(home-[a-f0-9]{10}\.css)"/)?.[1];
 check('homepage stylesheet is fingerprinted and available', homeCssAsset && fs.existsSync(path.join(DIST, 'assets', homeCssAsset)));
