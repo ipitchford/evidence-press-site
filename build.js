@@ -834,6 +834,16 @@ function head({ title, description, canonical, jsonld, metaExtra = '', math = fa
   // Header, current-position marks and breadcrumbs come from tools/site-nav.js,
   // keyed by the page's own path.
   const pagePath = canonical.startsWith(BASE) ? canonical.slice(BASE.length) || '/' : '/';
+  // Sharing tags. A page that supplies none of its own gets a plain summary card from its
+  // title and description, so every page previews sensibly when its link is shared.
+  const suffix = ` · ${CONFIG.siteName}`;
+  const shareTitle = title.endsWith(suffix) && title.length > suffix.length ? title.slice(0, -suffix.length) : title;
+  const shareDefaults = [
+    ...(/property="og:title"/.test(metaExtra) ? [] : [['property', 'og:type', 'website'], ['property', 'og:site_name', CONFIG.siteName],
+      ['property', 'og:title', shareTitle], ['property', 'og:description', description], ['property', 'og:url', canonical]]),
+    ...(/name="twitter:card"/.test(metaExtra) ? [] : [['name', 'twitter:card', /property="og:image"/.test(metaExtra) ? 'summary_large_image' : 'summary'],
+      ['name', 'twitter:title', shareTitle], ['name', 'twitter:description', description]])
+  ].map(([attr, key, value]) => `<meta ${attr}="${key}" content="${escAttr(value)}">\n`).join('');
   return `<!DOCTYPE html>
 <html lang="${CONFIG.language}">
 <head>
@@ -848,9 +858,11 @@ function head({ title, description, canonical, jsonld, metaExtra = '', math = fa
 <link rel="alternate" type="application/feed+json" title="${escAttr(CONFIG.siteName)}" href="${BASE}/feed.json">
 <link rel="alternate" type="application/rss+xml" title="${escAttr(CONFIG.siteName)} articles" href="${BASE}/articles/feed.xml">
 <link rel="alternate" type="application/feed+json" title="${escAttr(CONFIG.siteName)} articles" href="${BASE}/articles/feed.json">
-${extraLinks}<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%23134e4a'/%3E%3Ctext x='50' y='66' font-size='46' text-anchor='middle' fill='%23fbbf24' font-family='Georgia'%3EE%CF%81%3C/text%3E%3C/svg%3E">
+${extraLinks}<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/${stylesheet}">
-${metaExtra}${math ? `<link rel="stylesheet" href="/assets/katex/katex.min.css">
+${shareDefaults}${metaExtra}${math ? `<link rel="stylesheet" href="/assets/katex/katex.min.css">
 <script defer src="/assets/katex/katex.min.js"></script>
 <script defer src="/assets/katex/contrib/auto-render.min.js"></script>
 <script defer src="/assets/js/math.js?v=${MATH_JS_V}"></script>
@@ -892,6 +904,7 @@ function websiteNode() {
     inLanguage: CONFIG.language,
     publisher: {
       '@type': 'Organization', '@id': `${BASE}/#org`, name: CONFIG.publisher, url: `${BASE}/`,
+      logo: { '@type': 'ImageObject', url: `${BASE}/assets/icon-512.png`, width: 512, height: 512 },
       ...(CONFIG.sameAs && CONFIG.sameAs.length ? { sameAs: CONFIG.sameAs } : {})
     }
   };
@@ -2902,13 +2915,21 @@ ${urls.map(u => `  <url><loc>${u.loc}</loc>${u.lastmod ? `<lastmod>${u.lastmod}<
 </urlset>
 `);
   const bots = ['GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-User', 'Claude-SearchBot', 'Google-Extended', 'PerplexityBot', 'Perplexity-User', 'CCBot', 'Amazonbot', 'Applebot-Extended', 'meta-externalagent', 'Bytespider', 'DuckAssistBot', 'cohere-ai'];
+  /* Query-string views of a page that has its own address: an Atlas node, a pre-filled
+     search, the correction form opened for one lecture. Each already names the plain page
+     as canonical. Asking crawlers not to fetch them keeps crawling on pages that can be
+     listed; several thousand such addresses were otherwise crawled for nothing. */
+  const views = ['/atlas/?', '/minds-explored/corrections/?', '/minds-explored/search/?', '/science-explored/search/?']
+    .map(prefix => `Disallow: ${prefix}`).join('\n');
   write('robots.txt', `# ${CONFIG.siteName} — all crawlers and AI agents are welcome.
 # Machine-readable index: ${BASE}/llms.txt  ·  Full data: ${BASE}/api/papers.json
+# The Disallow lines cover only query-string views of pages that are open at their plain address.
 
 User-agent: *
 Allow: /
+${views}
 
-${bots.map(b => `User-agent: ${b}\nAllow: /`).join('\n\n')}
+${bots.map(b => `User-agent: ${b}\nAllow: /\n${views}`).join('\n\n')}
 
 Sitemap: ${BASE}/sitemap.xml
 `);
@@ -2969,7 +2990,12 @@ function llms() {
     `- [Productivity Protocols](${BASE}/productivity/): six working habits for getting more done with AI, each with a starter prompt; an Evidence Press case study (${BASE}/productivity/case-study/); a two-week self-test and open results ledger (${BASE}/productivity/measure/, ${BASE}/assets/productivity/results.json). Effects on people's working time are not yet measured. Registry: ${BASE}/protocols/ (machine-readable index: ${BASE}/protocols/api/protocols.json)`,
     `- [For AI agents](${BASE}/ai/): metadata conventions and suggested uses (verification, formalisation, follow-up research)`
   ];
-  write('llms.txt', lines.join('\n') + '\n');
+  /* One of this site's addresses followed directly by ';' or ',' is read by plain-text
+     crawlers with the punctuation attached, and then reported as a missing page. Markdown
+     autolink brackets end the address unambiguously. */
+  const own = BASE.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const delimited = lines.map(line => line.replace(new RegExp(`(^|[\\s(])(${own}/[^\\s<>()]*?)(?=[;,](?:\\s|$))`, 'g'), '$1<$2>'));
+  write('llms.txt', delimited.join('\n') + '\n');
 
   const full = [`# ${CONFIG.siteName} — full text`, '',
     ...papers.flatMap(p => [
@@ -3664,6 +3690,9 @@ if (!PAGE_FIX) fs.cpSync(path.join(ROOT, 'assets'), path.join(DIST, 'assets'), {
   mode: fs.constants.COPYFILE_FICLONE,
   filter: src => !JUNK.test(path.basename(src))
 });
+/* /favicon.ico at the root, where browsers and crawlers ask for it unprompted. The page
+   head also links /assets/favicon.svg; both are the same mark. */
+if (!PAGE_FIX) fs.copyFileSync(path.join(ROOT, 'assets', 'favicon.ico'), path.join(DIST, 'favicon.ico'));
 /* Cloudflare's custom-domain cache may ignore query strings for static assets.
    Emit fingerprinted CSS filenames so each stylesheet revision has a distinct
    cache key while preserving the stable source-named copies above. */
@@ -3737,6 +3766,9 @@ if (!PAGE_FIX) write('_headers', `/*
   Content-Security-Policy: ${BASELINE_CSP}
   Permissions-Policy: ${PERMISSIONS_POLICY}
   Link: <${BASE}/llms.txt>; rel="alternate"; type="text/markdown"
+
+https://evidence-press.pages.dev/*
+  X-Robots-Tag: noindex
 
 /assets/*
   Cache-Control: public, max-age=604800

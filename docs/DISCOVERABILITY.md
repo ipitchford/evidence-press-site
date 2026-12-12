@@ -72,6 +72,20 @@ Do not bulk-submit or let an agent represent an unreviewed candidate as an accep
 
 Evidence Press emits standard article and reference metadata, indexable HTML, stable canonical URLs, and direct PDF links. Indexing and citation-alert behavior remain decisions of external crawlers. A successful build or Zenodo update is not evidence of Google Scholar inclusion. Hosting each PDF in the same release directory remains a possible future compatibility improvement; external repository PDF URLs are currently retained.
 
+## Search and sharing surface (12 December 2026)
+
+These parts of the build serve general search engines and link previews. None of them changes a release's content or assurance status.
+
+- **Icons.** `assets/favicon.svg` is the site mark; `assets/favicon.ico`, `icon-192.png`, `icon-512.png` and `apple-touch-icon.png` are renderings of the same mark. The build copies `favicon.ico` to the site root and `head()` links the files. An icon given only as a `data:` address works in a browser tab but cannot be fetched by a search engine.
+- **Summary cards.** `head()` adds Open Graph and Twitter summary tags, from the page's title and description, to any page that supplies none of its own. Release, article and book pages keep the richer tags they already set.
+- **Publisher logo.** The `Organization` record in every page's JSON-LD names `assets/icon-512.png`.
+- **Crawl rules.** `robots.txt` asks crawlers not to fetch four query-string views (`/atlas/?`, `/minds-explored/corrections/?`, `/minds-explored/search/?`, `/science-explored/search/?`). Each is the same page as its plain address and already names that address as canonical. No page that can be listed is excluded.
+- **Deployment host.** `_headers` marks `evidence-press.pages.dev` as `noindex`, so that only the canonical host is listed. The rule is scoped to that host by its absolute address.
+- **`llms.txt`.** One of the site's own addresses followed directly by `;` or `,` is written as a Markdown autolink (`<https://…>`). Plain-text crawlers otherwise read the punctuation as part of the address and report a missing page.
+- **Learning atlases.** Science Explored and Minds Explored write their own descriptions, summary cards and `WebPage`/`BreadcrumbList` records; see `SCIENCE_EXPLORED.md` and `MINDS_EXPLORED.md`.
+
+`tools/test-metadata.js` checks each of these on the built site. Whether and when a search engine lists a page remains that search engine's decision.
+
 ## Validation
 
 Run the ordinary release gates plus:
