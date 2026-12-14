@@ -1627,6 +1627,55 @@
   "w-matching-optimal-reserves": {
    "classification": "Research use",
    "application": "Designers of allocation rules for two compatible resources with a shared flexible group (for example rare-skill staff or compatible stock) can use the exact test and the closed-form symmetric reserve to check a proposed pair of reserves and to see how much waiting it shifts onto flexible customers. Results hold for a stylised model with known arrival rates and no abandonment; no field data are used. This remains an unrefereed candidate."
+  },
+  "input-queued-switch-uniform-traffic-scaling": {
+   "classification": "Research use",
+   "application": "Researchers in queueing theory and switch scheduling can use this proof that, under evenly spread traffic, a crossbar switch can in principle keep its backlog within a constant factor of what separate private lines would hold, together with its min-cut method for paying for missed service. Switch and router architects can take it as structural guidance that batch schedulers which tolerate a few misses and clean up with a lightly loaded queue are sound under balanced traffic. The proof's constant is about 10⁷–10⁸, the best rule is only shown to exist, and nothing is proved about MaxWeight or uneven traffic. This remains an unrefereed candidate."
+  },
+  "one-vote-guidance-certificates": {
+   "classification": "Research use",
+   "application": "Machine-learning practitioners with scarce labelled data, and teams that must state an error guarantee for a trained classifier, can use this proof and recipe to let some records steer training through one short answer each and still certify the final model's error, for any data distribution. Learning theorists can use its high-probability and finite-population bounds for one-answer-per-record training. The guarantee holds only when each record is touched once through a question fixed in advance, and in the paper's own matched test an ordinary untouched holdout gave tighter bounds. This remains an unrefereed candidate."
+  },
+  "one-threshold-random-arrival-variance": {
+   "classification": "Research use",
+   "label": "Posted prices and fixed hiring bars",
+   "application": "Designers of posted prices, reserve prices and fixed acceptance scores can read off how much of the best offer one bar set in advance is guaranteed to secure when offers arrive in random order and the best offer is fairly predictable, and which bar achieves it: for example 86.80% when the best offer varies by about 10% of its typical size, against 63.2% with no such information. Researchers on prophet inequalities can use the exact curve, its hardest instances and its finite-horizon behaviour. The guarantee assumes independent offers with known laws and concerns the value of the accepted offer, not revenue, and its gain over the best earlier bound is under one percentage point. This remains an unrefereed candidate."
+  },
+  "finite-bidding-ski-rental-rate": {
+   "classification": "Research use",
+   "application": "Researchers in online algorithms can use this proof that, with n options, the best deterministic worst-case ratio for online bidding and multislope ski rental falls short of 4 by an amount of order n^(−2/3), with explicit constants for every n, as a basis for sharper constants or related finite-menu questions. Engineers weighing rent-or-buy, lease-or-buy or power-down policies can use its recipe to compute a certified guarantee and purchase schedule for a concrete menu, and its bounds to see how close to 4 the worst menus can push. The statements are worst case and deterministic, the exact constants remain open, and typical menus usually do much better. This remains an unrefereed candidate."
+  },
+  "mixtures-of-real-data-and-earlier-estimates": {
+   "classification": "Research use",
+   "application": "Teams that curate training data containing outputs of earlier models, and researchers studying model collapse, can use the rule of thumb to estimate how much fresh data each generation needs and what provenance labels are worth: an unlabelled batch with f fresh examples among n is worth about f²/n real observations, a labelled one about f. The guarantees are for a fixed categorical source with known mixing proportions and large constants, so they are a guide to orders of magnitude, not a prediction for neural generators. This remains an unrefereed candidate."
+  },
+  "sharp-free-order-prophet": {
+   "classification": "Research use",
+   "label": "Sequential selling and selection",
+   "application": "A seller who approaches buyers one at a time, or an employer making on-the-spot offers, can choose the order of approach and a take-it-or-leave-it price or bar for each, and is then sure of at least 74.54% of the expected best offer, or 80% with two buyers; the included tools compute such orders and certify their value exactly. Researchers on prophet inequalities can use the sharp constant, the scheduling lemma behind it and the first-order finite-horizon correction. The guarantee assumes independent offers with known distributions, is a share of an average payoff rather than a chance of picking the best, and rests in part on a computer-assisted step. This remains an unrefereed candidate."
+  },
+  "sticky-channel-run-cap": {
+   "classification": "Research use",
+   "label": "DNA storage coding limits",
+   "application": "Researchers designing codes for DNA data storage, where runs of one letter are sometimes read as longer than they were, can look up how much data per written letter such a channel can carry when long runs are forbidden, and which run lengths a best code should use; for four letters, capping runs at three costs under one per cent of capacity in the model. Coding theorists can use the exact capped capacities and the certified values that replace a published shortcut formula, which is an upper bound. The main limit is the model itself: it ignores deletions, merged runs and errors that depend on run length, and no real storage system is claimed to follow it. This remains an unrefereed candidate."
+  },
+  "hidden-base-rate-forecast-combination": {
+   "classification": "Research use",
+   "application": "People who combine two probability forecasts, such as analysts pooling two expert or model estimates, can use a simple formula of the product of the odds that has the best possible worst-case guarantee when the shared base rate is unknown, and forecasting platforms can see which summaries of many forecasts are worth storing. The guarantee assumes calibrated sources with independent evidence; on one set of real human forecasts the plain average did slightly better on average. This remains an unrefereed candidate."
+  },
+  "prophet-secretary-upper-bound": {
+   "classification": "Research use",
+   "label": "Limits of random-order selling",
+   "application": "Designers of posted prices, auctions and on-the-spot selection rules can use it to see how much any rule can promise when offers arrive in random order: never 72.2637% of the expected best offer, whatever the distributions. When one offer is safe and every other offer is individually a long shot, a simple rank-based rule with two time-varying cutoffs is sure of at least 72.263%, close to the limit. Researchers can use the schedule test, the transfer to finite markets and the hierarchy of simplified models as tools for the open general constant, which this work does not determine. This remains an unrefereed candidate."
+  },
+  "sticky-channel-finite-length": {
+   "classification": "Research use",
+   "label": "Coding for DNA storage and timing channels",
+   "application": "Coding theorists and storage engineers working with channels that can lengthen runs of repeated letters, as in models of DNA storage and timing errors, can estimate how long a block must be to come close to capacity at a fixed error rate, and see where a simple error-free code that uses only odd run lengths is already within a constant factor of the best. Information theorists can use the exact constant for exotic memoryless channels. The main limit is that everything concerns idealised models with unquantified constants, and the block lengths come from the normal approximation; no real storage system is claimed to follow the models. This remains an unrefereed candidate."
+  },
+  "gaussian-interference-two-curve-threshold": {
+   "classification": "Research use",
+   "application": "Information theorists and designers of coding schemes for two radio links that share a band can use the result as an exact benchmark: it says precisely when a simple family of Gaussian codes is already optimal, so that no better code of any kind exists, and when power switching between phases does better. Outer bounds and new converse methods can be tested against its explicit ranges and its certified map from 10 to 70 dB. The main limit is that the threshold is exact only for small cross gains and the rate differences involved are minute, so it is a reference point rather than a design rule. This remains an unrefereed candidate."
   }
  }
 }

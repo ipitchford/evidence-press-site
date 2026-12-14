@@ -1,0 +1,242 @@
+{
+ "slug": "hidden-base-rate-forecast-combination",
+ "title": "Combining forecasts when the base rate is hidden",
+ "subtitle": "An exact rule for two experts, a proof of the average-prior conjecture, and what large panels must keep",
+ "shortTitle": "Combining forecasts with a hidden base rate",
+ "oneLine": "With a hidden common base rate, the rule F = r(r+3)/(r²+6r+1) of the product of two reported odds attains the best possible worst-case regret K ≈ 0.02254 for any two conditionally independent Bayesian forecasters; the average-prior conjecture of Arieli, Babichenko and Smorodinsky (2018) is proved with a computer-assisted certificate; and for n forecasters the attainable gain over forecasting 50% vanishes like (log n)/n",
+ "abstract": "Two forecasters each give a probability for the same yes/no event. They started from the same base rate, which the person combining their forecasts does not know, and their private evidence is independent once the outcome is fixed. Arieli, Babichenko and Smorodinsky (2018) proved that no combining rule can guarantee an expected squared distance below K = (5√5 − 11)/8 ≈ 0.02254 from the forecast of someone who sees all the evidence, and conjectured that Bayes' rule with the base rate replaced by the average report attains K for identically informed forecasters. This paper shows that K is the exact answer even for unequally informed forecasters: with r the product of the two reported odds, the rule F = r(r+3)/(r²+6r+1) attains it, by a hand proof with short exact algebra checked by computer, and no rule affine in the log-odds can. It proves the conjecture, for identical forecasters and whenever both lean the same way on average in the rarer state; that proof is computer-assisted, rests on exact certificates each implemented twice, and is not formally verified. It gives the first-order cost of rounded reports and of weak dependence. For n forecasters the minimax regret is 1/4 − Mₙ/n + O(n^(−3/2) log⁵ n) with Mₙ = 2 log n − log log n + 2 + log(π/256) + o(1), so the gain over always forecasting 50% vanishes like (log n)/n; keeping only the average report or only the sum of log-odds loses part of it, while two averages keep all of it. All results assume Bayesian, truthful reports and a common prior and are worst-case guarantees. An exploratory reanalysis of a laboratory experiment found that the plain average did slightly better than F on people's real forecasts.",
+ "datePublished": "2026-12-14",
+ "version": "0.1.0-candidate",
+ "authors": [
+  "Anonymous"
+ ],
+ "status": "unrefereed-candidate",
+ "math": true,
+ "keywords": [
+  "forecast aggregation",
+  "robust aggregation",
+  "minimax regret",
+  "Bayesian experts",
+  "base rate",
+  "average-prior rule",
+  "computer-assisted proof",
+  "wisdom of crowds",
+  "log-odds pooling"
+ ],
+ "repoUrl": "https://github.com/ipitchford/hidden-base-rate-forecast-combination",
+ "releaseUrl": "https://github.com/ipitchford/hidden-base-rate-forecast-combination/releases/tag/v0.1.0-candidate",
+ "pdfUrl": "https://github.com/ipitchford/hidden-base-rate-forecast-combination/releases/download/v0.1.0-candidate/hidden-base-rate-forecast-combination-0.1.0-candidate.pdf",
+ "doi": "10.5281/zenodo.25212704",
+ "conceptDoi": "10.5281/zenodo.25212703",
+ "zenodoUrl": "https://zenodo.org/records/25212704",
+ "citeText": "Anonymous (2026). Combining forecasts when the base rate is hidden: an exact rule for two experts, a proof of the average-prior conjecture, and what large panels must keep. Version 0.1.0-candidate. Evidence Press. https://doi.org/10.5281/zenodo.25212704",
+ "evidence": "A 45-page paper with a plain-language opening, a claims-and-status table, a notation table, figures, written proofs and a plain-English summary. Theorem 2 has two independent written proofs whose finite algebra is replayed in exact arithmetic. The certificate of Theorem 6 covers 179 boxes with 320 positive-definite Hessian matrices and was reimplemented separately (357 boxes); a second, differently constructed certificate (320 boxes and 2016 matrices) has an independent implementation (770 boxes). Proposition 8 is certified on 449 boxes. Finite many-forecaster bounds are checked by rational interval arithmetic. Numerical searches for counterexamples to Theorems 2 and 6 found no excess over K. One runner, code/run_all.py, regenerates and compares every recorded output; before release it was replayed once from a fresh copy of the frozen archive (22 scripts, all checks passed), with rejected negative controls, and GitHub CI on Linux reruns its quick mode.",
+ "statusDetail": "Unrefereed AI-assisted research in decision theory and forecast aggregation, with written proofs and exact computer certificates. Internal checking was AI-assisted: exact computation, separate internal reviews and an attempt to find counterexamples to the main theorems. This is not human peer review, and nothing is formalised in a proof assistant. Theorem 6 (the proof of the 2018 conjecture) and Proposition 8 are computer-assisted. The three-forecaster value is a numerical bracket, not a theorem. The human-data section is exploratory, and its participant-level figures depend on a third-party data file that is not redistributed. Rerun on the pinned public file, they reproduce.",
+ "pageStructureVersion": "2.0",
+ "pageStructureVariant": "canonical-theorem",
+ "pageStructureWaivers": [],
+ "recordMaturity": "current",
+ "grandfatheredAtSchemaVersion": null,
+ "metadataProvenance": "Prepared from the final manuscript (45 pages, with the release DOI), its programs and recorded outputs, the claim-to-evidence binding and the frozen release archive. The versioned GitHub and Zenodo research archives were checked against the frozen release assets on 14 December 2026.",
+ "keyResults": [
+  "Theorem 2 (proof): for two conditionally independent Bayesian forecasters with a hidden common prior, identical or unequally informed, the minimax regret is exactly K = (5√5 − 11)/8 ≈ 0.02254, attained by F = r(r+3)/(r²+6r+1) of the product of odds r; the worst prior is (3 − √5)/4 ≈ 0.19098. Reports of 60% and 80% give 54/73 ≈ 74.0%.",
+  "Propositions 4 and 5 (proof): every minimax rule for unequal forecasters returns 1/2 on an explicit set of report pairs; no fixed log-odds exponent is minimax; every rule affine in the log-odds, even with random coefficients, has worst regret above 0.0225984.",
+  "Theorem 6 (computer-assisted proof): the average-prior rule attains K for identical forecasters and whenever both lean the same way on average in the rarer state, proving Conjecture 3 of Arieli, Babichenko and Smorodinsky (2018); two certificates, each implemented twice; not formally verified.",
+  "Proposition 8 (computer-assisted proof): for unequal forecasters the average-prior rule has worst regret 0.0259923583, so F reduces the worst case by about 13.3%.",
+  "Theorems 9 and 10 (proof, first order): the cost of reports rounded to a grid, and of weak conditional dependence, which erodes the guarantee in proportion to the square root of the dependence.",
+  "Theorem 11 (proof, asymptotic): for n forecasters the minimax regret is 1/4 − Mₙ/n + O(n^(−3/2) log⁵ n), with Mₙ = 2 log n − log log n + 2 + log(π/256) + o(1); certified finite bounds for n = 3 to 10,000; and Rₙ > 0.0227 > K for every n ≥ 3.",
+  "Theorems 12, 13 and 15 and Proposition 16 (proof): keeping only the sum of log-odds or only the mean report loses part of the attainable gain, by exact leading amounts; by contrast, the averages of 2Xᵢ − 1 and of its cube keep all of it to leading order (Theorem 11).",
+  "Section 6.1 (numerical, not a proof): for three forecasters a simple product-of-odds rule has worst regret about 0.0451, against the certified lower bound 0.0231.",
+  "Section 8 (exploratory): on 29,889 laboratory designs with Bayesian reports F has the smallest maximum regret among the rules compared; on participants' own reports the plain average had lower mean regret than F by 0.001944.",
+  "Not established: the exact minimax value for any fixed n ≥ 3; guarantees for miscalibrated, strategic or copying forecasters or for partly shared evidence beyond first order; performance on real forecasting questions."
+ ],
+ "provenance": {
+  "aiGenerated": true,
+  "aiAssisted": true,
+  "generatedBy": [
+   "AI-assisted research, proofs, computation and drafting (statement of status in the manuscript)",
+   "AI-assisted internal checking: exact computation, separately implemented certificates, internal reviews and a search for counterexamples to the main theorems",
+   "AI publication agent: packaging, release replay and release"
+  ],
+  "humanRole": "Publication authority only; no human research contribution inferred.",
+  "reviewStatus": "Internal AI-assisted review, not external peer review."
+ },
+ "assurance": {
+  "availability": {
+   "state": "passed",
+   "note": "The versioned research package and paper are publicly archived on GitHub and Zenodo. Provider asset parity was checked against frozen local files; availability does not establish correctness or peer review."
+  },
+  "internalReplay": {
+   "state": "passed",
+   "note": "Before release, code/run_all.py was run once from a fresh copy of the frozen archive (CPython 3.12.11 with pinned numpy, scipy, sympy, mpmath and matplotlib; one thread): SHA256SUMS matched, all 22 scripts passed and every recorded log matched, in 141 seconds with a peak of about 0.64 GB. An altered recorded value was rejected by the output comparison, an altered file by the digest check, and python -O runs were refused. GitHub CI on Linux reruns the quick mode and the same controls. The release replay does not cover the participant-level human-data figures, because they need a third-party data file that is not redistributed; after release, those scripts were rerun on the pinned public data file and all reported values were reproduced."
+  },
+  "independentRerun": {
+   "state": "not-assessed",
+   "note": "No unaffiliated rerun has been established."
+  },
+  "independentReimplementation": {
+   "state": "not-assessed",
+   "note": "No unaffiliated reimplementation has been established; the second implementations of the certificates were written within the project, not by an unaffiliated party."
+  },
+  "formalVerification": {
+   "state": "not-assessed",
+   "note": "No part of the work has been formalised in a proof assistant; Theorem 6 and Proposition 8 are computer-assisted proofs checked by exact computation."
+  },
+  "specialistReview": {
+   "state": "not-assessed",
+   "note": "AI-assisted internal review is not external specialist review."
+  },
+  "editorialPeerReview": {
+   "state": "not-assessed",
+   "note": "No external editorial peer review."
+  },
+  "dataEnvironmentReproducibility": {
+   "state": "passed",
+   "note": "Python 3.12 with the pinned packages in code/requirements.txt; the runner verifies digests and compares all outputs. Local replay used CPython 3.12.11 on macOS; CI runs on Linux. Not a locked container. The participant-level reanalysis needs a third-party public data file that is not redistributed and is not downloaded by the runner. Rerun on that pinned file after release, the participant-level scripts reproduced all reported values."
+  }
+ },
+ "relatedWorks": [
+  {
+   "citation": "Arieli, I., Babichenko, Y., & Smorodinsky, R. (2018). Robust forecast aggregation. Proceedings of the National Academy of Sciences, 115(52), E12135–E12143.",
+   "url": "https://doi.org/10.1073/pnas.1813934115"
+  },
+  {
+   "citation": "Arieli, I., Babichenko, Y., Talgam-Cohen, I., & Zabarnyi, K. (2023). Universally robust information aggregation for binary decisions. In Proceedings of the 24th ACM Conference on Economics and Computation.",
+   "url": "https://doi.org/10.1145/3580507.3597710"
+  },
+  {
+   "citation": "Baron, J., Mellers, B. A., Tetlock, P. E., Stone, E., & Ungar, L. H. (2014). Two reasons to make aggregated probability forecasts more extreme. Decision Analysis, 11(2), 133–145.",
+   "url": "https://doi.org/10.1287/deca.2014.0293"
+  },
+  {
+   "citation": "Bordley, R. F. (1982). A multiplicative formula for aggregating probability assessments. Management Science, 28(10), 1137–1148.",
+   "url": "https://doi.org/10.1287/mnsc.28.10.1137"
+  },
+  {
+   "citation": "De Oliveira, H., Ishii, Y., & Lin, X. Robust aggregation of correlated information. The Review of Economic Studies, advance article.",
+   "url": "https://doi.org/10.1093/restud/rdag117"
+  },
+  {
+   "citation": "Dietrich, F. (2010). Bayesian group belief. Social Choice and Welfare, 35(4), 595–626.",
+   "url": "https://doi.org/10.1007/s00355-010-0453-x"
+  },
+  {
+   "citation": "Evidence Press (Anonymous). (2026). Learning to aggregate Bayesian forecasts: optimal sample complexity under bounded dependence. Zenodo.",
+   "url": "https://doi.org/10.5281/zenodo.24532624"
+  },
+  {
+   "citation": "Evidence Press (Anonymous). (2026). Fixed-weight pooling of calibrated binary forecasts: a tail-index threshold. Zenodo.",
+   "url": "https://doi.org/10.5281/zenodo.24723255"
+  },
+  {
+   "citation": "Genest, C., & Zidek, J. V. (1986). Combining probability distributions: A critique and an annotated bibliography. Statistical Science, 1(1), 114–135.",
+   "url": "https://doi.org/10.1214/ss/1177013825"
+  },
+  {
+   "citation": "Guo, Y., Hartline, J. D., Huang, Z., Kong, Y., Shah, A., & Yu, F.-Y. (2025). Algorithmic robust forecast aggregation. In Proceedings of the 26th ACM Conference on Economics and Computation. Numerical results in arXiv:2401.17743.",
+   "url": "https://doi.org/10.1145/3736252.3742674"
+  },
+  {
+   "citation": "Levy, G., & Razin, R. (2022). Combining forecasts in the presence of ambiguity over correlation structures. Journal of Economic Theory, 199, 105075.",
+   "url": "https://doi.org/10.1016/j.jet.2020.105075"
+  },
+  {
+   "citation": "Neyman, E., & Roughgarden, T. (2022). Are you smarter than a random expert? The robust aggregation of substitutable signals. In Proceedings of the 23rd ACM Conference on Economics and Computation.",
+   "url": "https://doi.org/10.1145/3490486.3538243"
+  },
+  {
+   "citation": "Neyman, E., & Roughgarden, T. (2023). From proper scoring rules to max-min optimal forecast aggregation. Operations Research.",
+   "url": "https://doi.org/10.1287/opre.2022.2414"
+  },
+  {
+   "citation": "Nussbaum, M., & Szkoła, A. (2009). The Chernoff lower bound for symmetric quantum hypothesis testing. The Annals of Statistics, 37(2), 1040–1057.",
+   "url": "https://doi.org/10.1214/08-AOS593"
+  },
+  {
+   "citation": "Palley, A. B., & Soll, J. B. (2019). Extracting the wisdom of crowds when information is shared. Management Science, 65(5), 2291–2309.",
+   "url": "https://doi.org/10.1287/mnsc.2018.3047"
+  },
+  {
+   "citation": "Peker, C., & Wilkening, T. (2025). Robust recalibration of aggregate probability forecasts using meta-beliefs. International Journal of Forecasting, 41(2), 613–630.",
+   "url": "https://doi.org/10.1016/j.ijforecast.2024.09.005"
+  },
+  {
+   "citation": "Ranjan, R., & Gneiting, T. (2010). Combining probability forecasts. Journal of the Royal Statistical Society: Series B, 72(1), 71–91.",
+   "url": "https://doi.org/10.1111/j.1467-9868.2009.00726.x"
+  },
+  {
+   "citation": "Salazar, D. S. P. (2023). Bound for the moment generating function from the detailed fluctuation theorem. Physical Review E, 107(6), L062103.",
+   "url": "https://doi.org/10.1103/PhysRevE.107.L062103"
+  },
+  {
+   "citation": "Satopää, V. A., Baron, J., Foster, D. P., Mellers, B. A., Tetlock, P. E., & Ungar, L. H. (2014). Combining multiple probability predictions using a simple logit model. International Journal of Forecasting, 30(2), 344–356.",
+   "url": "https://doi.org/10.1016/j.ijforecast.2013.09.009"
+  }
+ ],
+ "operatingModel": {
+  "version": "1.0",
+  "workId": "ep-work:hidden-base-rate-forecast-combination",
+  "attemptIds": [
+   "ep-attempt:hidden-base-rate-forecast-combination-publication"
+  ],
+  "aims": [
+   "science"
+  ],
+  "artifactRoles": [
+   "research-output",
+   "communication"
+  ],
+  "lineageId": null,
+  "accelerationPrimitives": [
+   "adversarial-controls",
+   "assurance-vector",
+   "agent-readable-research-object"
+  ],
+  "decisionObject": {
+   "type": "other",
+   "description": "Decide how to combine two (or n) probability forecasts when the forecasters share a base rate the combiner does not know: the exact best worst-case guarantee, rules that attain it, and what summaries large panels must keep.",
+   "scope": "Bayesian, truthful forecasters with a common prior and evidence that is conditionally independent given a binary outcome; worst-case expected squared distance from the full-information forecast; one exploratory laboratory data set."
+  },
+  "bottleneckTargeted": [
+   "assurance",
+   "publication"
+  ],
+  "semanticBridge": {
+   "state": "explicit",
+   "description": "The paper opens with a plain-language account, a claims-and-status table and a notation table, and ends with practical guidance, a plain-English summary and limitations; AI_INDEX.md maps each claim to its proof or check.",
+   "remainingRisks": [
+    "Theorem 6 and Proposition 8 are computer-assisted and not formalised.",
+    "The guarantees assume Bayesian reports, a common prior and conditionally independent evidence.",
+    "The human-data reanalysis is exploratory and does not reproduce all published means of its source."
+   ]
+  },
+  "humanJudgmentGates": [
+   "Publication is authorised; scientific endorsement is not inferred.",
+   "External specialist review and independent reproduction remain open."
+  ],
+  "parentLinks": [],
+  "assuranceTarget": {
+   "dimensions": [
+    "specialistReview",
+    "formalVerification"
+   ],
+   "nextAction": "Have a specialist in robust forecast aggregation check the proof of Theorem 2 and the certificates of Theorem 6 and Proposition 8, and formalise the box-and-Hessian certificate argument.",
+   "claimCeiling": "Written proofs and replayed exact certificates; internal verification is not external assurance."
+  },
+  "impactClaims": [
+   {
+    "id": "hidden-base-rate-forecast-combination-no-impact",
+    "aim": "science",
+    "outcome": "An openly inspectable exact answer to two-expert robust forecast aggregation and a proof of the average-prior conjecture, with replayable certificates.",
+    "setting": "AI-assisted research in decision theory and forecast aggregation",
+    "status": "NO_IMPACT_EVIDENCE",
+    "designClass": "none",
+    "comparator": "None registered.",
+    "estimand": "No research-speed or downstream effect is estimated.",
+    "evidenceRefs": [],
+    "registeredDesignRef": null,
+    "independentAssessment": null
+   }
+  ]
+ }
+}

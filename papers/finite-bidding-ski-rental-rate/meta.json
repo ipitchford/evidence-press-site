@@ -1,0 +1,229 @@
+{
+  "slug": "finite-bidding-ski-rental-rate",
+  "title": "How fast do finite online bidding and multislope ski rental approach ratio four?",
+  "subtitle": "A proof of the two rate conjectures of Meng (2026), with explicit constants",
+  "shortTitle": "Four is the wall: the n^(−2/3) approach",
+  "oneLine": "With n purchase options or n thresholds, the best deterministic worst-case ratio falls short of 4 by an amount of order n^(−2/3), with explicit constants for every n",
+  "abstract": "Rent-or-buy decisions under an unknown horizon, and doubling strategies that escalate a bid until it suffices, are judged by their competitive ratio: the worst factor by which the cost exceeds that of a planner with hindsight. With unlimited choice no deterministic strategy beats 4. T. Meng (arXiv:2612.13287, December 2026) asked how fast the worst case approaches 4 with only n options, for online bidding with n known thresholds and for multislope ski rental with n purchase options, and conjectured order n^(−2/3). This release proves both conjectures for every n: the gap is at least (1/3)n^(−2/3) for bidding and (1/5)n^(−2/3) for rental for all n ≥ 1 (Corollary 5, from the explicit bound of Theorem 4), with larger constants for larger n, and with Meng's upper bound it is of order n^(−2/3) (Corollary 6). Asymptotically, n^(2/3) times the gap has liminf at least 4.233 (bidding) and 2.035 (rental) and limsup at most 10.668 and 6.720 (Theorem 7), improving the constant 12.70 that Meng's bound gives. The lower bound comes from a crossing count on a logarithmic price axis; the upper bound from an explicit price list with uneven logarithmic spacing. The level game, recurrence and transfer to ski rental are Meng's, restated with proofs. The optimal constants are open, and so is whether n^(2/3) times the gap converges. Bidding values for n ≥ 8 in Table 6 are search lower bounds; the figure of 0.0461 for rental at 601 options is quoted from Meng's table, not computed here. Worst-case statements for deterministic strategies only; randomised strategies and options that appear over time are outside scope. AI-assisted, internally checked, not peer reviewed. The proofs are not formalised in a proof assistant.",
+  "datePublished": "2026-12-14",
+  "version": "0.1.0-candidate",
+  "authors": [
+    "Anonymous"
+  ],
+  "status": "unrefereed-candidate",
+  "math": true,
+  "keywords": [
+    "online algorithms",
+    "competitive analysis",
+    "ski rental",
+    "multislope ski rental",
+    "online bidding",
+    "doubling strategies",
+    "rent-or-buy",
+    "worst-case guarantees"
+  ],
+  "repoUrl": "https://github.com/ipitchford/finite-bidding-ski-rental-rate",
+  "releaseUrl": "https://github.com/ipitchford/finite-bidding-ski-rental-rate/releases/tag/v0.1.0-candidate",
+  "pdfUrl": "https://github.com/ipitchford/finite-bidding-ski-rental-rate/releases/download/v0.1.0-candidate/finite-bidding-ski-rental-rate-0.1.0-candidate.pdf",
+  "doi": "10.5281/zenodo.25213734",
+  "conceptDoi": "10.5281/zenodo.25213731",
+  "zenodoUrl": "https://zenodo.org/records/25213734",
+  "citeText": "Anonymous (2026). How fast do finite online bidding and multislope ski rental approach ratio four? Version 0.1.0-candidate. Evidence Press. https://doi.org/10.5281/zenodo.25213734",
+  "evidence": "A 16-page paper with written proofs, a plain-English summary and a table of claims and their status. Certified numbers (scripts in exact rational or 120-bit interval arithmetic; floating point only proposes candidates): the earliest-predecessor recurrence against all-predecessor minimisation on 10,120 exhaustive and 3,000 random cases per model; Theorem 4 bounds for 28 values of n from 1 to 10^9 and the clean constants of Corollary 5; hard price lists of up to 134,053 prices whose failure at 4 − ε is checked in exact rational arithmetic; Meng's reported small-n exact values confirmed from below within 3 × 10^(−9); a worked example. The scripts certify numbers; they are not the proofs. The release replay (CPython 3.12.11, one thread, from a fresh extraction) reproduced every stored results file byte for byte, every script refused to run with assertions disabled, the paper rebuilt, and three deliberately altered copies were rejected. GitHub CI on Linux reruns the same command.",
+  "statusDetail": "Unrefereed AI-assisted research on online bidding and multislope ski rental, with written proofs and replayed exact and interval-arithmetic checks of every finite numerical statement. The proofs were checked internally by line-by-line readings and a separate adversarial proof audit; objections and responses are in REVIEW.md. The optimal constants are open, and so is whether n^(2/3) times the gap converges. Bidding values for n ≥ 8 in Table 6 are search lower bounds; the figure of 0.0461 for rental at 601 options is quoted from Meng's table, not computed here. The proofs are not formalised in a proof assistant. None of this is human peer review.",
+  "pageStructureVersion": "2.0",
+  "pageStructureVariant": "canonical-theorem",
+  "pageStructureWaivers": [],
+  "recordMaturity": "current",
+  "grandfatheredAtSchemaVersion": null,
+  "metadataProvenance": "Prepared from the final manuscript (16 pages, with the release DOI), its scripts and stored outputs, the claim-to-output binding and the frozen release archive. The versioned GitHub and Zenodo research archives were checked against the frozen release assets on 14 December 2026.",
+  "keyResults": [
+    "Theorem 4 and Corollary 5 (proof; numbers certified in interval arithmetic): 4 − OB_n ≥ (1/3)n^(−2/3) and 4 − v_{n+1} ≥ (1/5)n^(−2/3) for every n ≥ 1; larger constants for larger n (bidding 1/2, 1, 3/2, 2 from n = 10, 100, 10^4, 10^6; rental 3/10, 1/2, 4/5, 1).",
+    "Corollary 6 (proof, upper side from Meng 2026): both gaps are Θ(n^(−2/3)) for every n, the two rate conjectures of Meng (2026, Section 7).",
+    "Theorem 7 (proof): liminf n^(2/3)·gap ≥ 4.233 (bidding), 2.035 (rental); limsup ≤ 10.668 (bidding), 6.720 (rental), against 12.70 from Meng's bound.",
+    "Tables 4–6 (certified): e.g. n = 1000 gives bidding gap ≥ 0.0199547 and rental gap ≥ 0.0100469; hard lists at ε = 1/256 fail with 134,053 (bidding) and 62,788 (rental) prices.",
+    "Section 8 (computed by script): a recipe turning a menu into a purchase schedule; worked example with guarantee (3+√3)/2 ≈ 2.366025 and realised worst ratio ≈ 1.679743.",
+    "Not established: the optimal constants; convergence of n^(2/3)·gap; exact bidding values for n ≥ 8; anything about randomised strategies."
+  ],
+  "provenance": {
+    "aiGenerated": true,
+    "aiAssisted": true,
+    "generatedBy": [
+      "AI-assisted research, proofs, computation and drafting (statement of status in the manuscript)",
+      "AI-assisted internal checking: line-by-line readings, adversarial proof audit, exact computation",
+      "AI publication agent: packaging, release replay and release"
+    ],
+    "humanRole": "Publication authority only; no human research contribution inferred.",
+    "reviewStatus": "Internal AI-assisted review, not external peer review."
+  },
+  "assurance": {
+    "availability": {
+      "state": "passed",
+      "note": "The versioned research package and paper are publicly archived on GitHub and Zenodo. Provider asset parity was checked against frozen local files; availability does not establish correctness or peer review."
+    },
+    "internalReplay": {
+      "state": "passed",
+      "note": "Before release the README command was run once from a fresh extraction on CPython 3.12.11 with one thread (about 2 minutes): all five stored results files were reproduced byte for byte, the figure was redrawn, all eight scripts refused to run with assertions disabled, and the rebuilt paper matched. Three altered copies (a false clean constant 2/5, a margin demanded below the exact small-n values, a changed stored digit) were rejected. GitHub CI on Linux reruns the same command."
+    },
+    "independentRerun": {
+      "state": "not-assessed",
+      "note": "No unaffiliated rerun has been established."
+    },
+    "independentReimplementation": {
+      "state": "not-assessed",
+      "note": "No unaffiliated reimplementation has been established."
+    },
+    "formalVerification": {
+      "state": "not-assessed",
+      "note": "The proofs are not formalised in a proof assistant."
+    },
+    "specialistReview": {
+      "state": "not-assessed",
+      "note": "AI-assisted internal readings are not external specialist review; the tail estimates in the appendix are the most technical part."
+    },
+    "editorialPeerReview": {
+      "state": "not-assessed",
+      "note": "No external editorial peer review."
+    },
+    "dataEnvironmentReproducibility": {
+      "state": "passed",
+      "note": "CPython 3.12 through uv with pinned mpmath 1.3.0 (and Matplotlib 3.10.0 for the figure) and one thread (README, ENVIRONMENT.txt); exact rational and interval arithmetic; stored outputs compared byte for byte. Local replay on macOS; CI on Linux. Peak memory about 130 MB. No external data. Not a locked container."
+    }
+  },
+  "relatedWorks": [
+    {
+      "citation": "S. Angelopoulos, M. Bienkowski, C. Dürr and B. Simon. Contract scheduling with distributional and multiple advice. In Proc. 33rd International Joint Conference on Artificial Intelligence (IJCAI), 3652–3660, 2024.",
+      "url": "https://doi.org/10.24963/ijcai.2024/404"
+    },
+    {
+      "citation": "J. Augustine, S. Irani and C. Swamy. Optimal power-down strategies. SIAM Journal on Computing 37(5):1499–1516, 2008.",
+      "url": "https://doi.org/10.1137/05063787X"
+    },
+    {
+      "citation": "Y. Azar, Y. Bartal, E. Feuerstein, A. Fiat, S. Leonardi and A. Rosén. On capital investment. Algorithmica 25(1):22–36, 1999.",
+      "url": "https://doi.org/10.1007/PL00009281"
+    },
+    {
+      "citation": "Y. Bejerano, I. Cidon and J. Naor. Dynamic session management for static and mobile users: a competitive on-line algorithmic approach. In Proc. 4th International Workshop on Discrete Algorithms and Methods for Mobile Computing and Communications (DIAL-M), 65–74, 2000.",
+      "url": "https://doi.org/10.1145/345848.345864"
+    },
+    {
+      "citation": "P. Bose, J.-L. De Carufel and S. Durocher. Searching on a line: a complete characterization of the optimal solution. Theoretical Computer Science 569:24–42, 2015.",
+      "url": "https://doi.org/10.1016/j.tcs.2014.12.007"
+    },
+    {
+      "citation": "M. Chrobak, C. Kenyon, J. Noga and N. E. Young. Incremental medians via online bidding. Algorithmica 50(4):455–478, 2008.",
+      "url": "https://doi.org/10.1007/s00453-007-9005-x"
+    },
+    {
+      "citation": "P. Damaschke. Nearly optimal strategies for special cases of on-line capital investment. Theoretical Computer Science 302(1–3):35–44, 2003.",
+      "url": "https://doi.org/10.1016/S0304-3975(02)00727-2"
+    },
+    {
+      "citation": "H. Fujiwara, Y. Konno and T. Fujito. Analysis of lower bounds for the multislope ski-rental problem. IEICE Transactions on Fundamentals of Electronics, Communications and Computer Sciences E97.A(6):1200–1205, 2014.",
+      "url": "https://doi.org/10.1587/transfun.E97.A.1200"
+    },
+    {
+      "citation": "H. Fujiwara, T. Kitano and T. Fujito. On the best possible competitive ratio for the multislope ski-rental problem. Journal of Combinatorial Optimization 31(2):463–490, 2016.",
+      "url": "https://doi.org/10.1007/s10878-014-9762-9"
+    },
+    {
+      "citation": "H. Fujiwara, K. Shibusawa, K. Yamamoto and H. Yamamoto. Bounds for the multislope ski-rental problem. IEICE Transactions on Information and Systems E103.D(3):481–488, 2020.",
+      "url": "https://doi.org/10.1587/transinf.2019FCP0001"
+    },
+    {
+      "citation": "C. Hipke, C. Icking, R. Klein and E. Langetepe. How to find a point on a line within a fixed distance. Discrete Applied Mathematics 93(1):67–73, 1999.",
+      "url": "https://doi.org/10.1016/S0166-218X(99)00009-8"
+    },
+    {
+      "citation": "S. Irani, S. Shukla and R. Gupta. Online strategies for dynamic power management in systems with multiple power-saving states. ACM Transactions on Embedded Computing Systems 2(3):325–346, 2003.",
+      "url": "https://doi.org/10.1145/860176.860180"
+    },
+    {
+      "citation": "A. R. Karlin, M. S. Manasse, L. Rudolph and D. D. Sleator. Competitive snoopy caching. Algorithmica 3(1–4):79–119, 1988.",
+      "url": "https://doi.org/10.1007/BF01762111"
+    },
+    {
+      "citation": "A. López-Ortiz and S. Schuierer. The ultimate strategy to search on m rays? Theoretical Computer Science 261(2):267–295, 2001.",
+      "url": "https://doi.org/10.1016/S0304-3975(00)00144-4"
+    },
+    {
+      "citation": "Z. Lotker, B. Patt-Shamir and D. Rawitz. Rent, lease or buy: randomized algorithms for multislope ski rental. In Proc. 25th Symposium on Theoretical Aspects of Computer Science (STACS), LIPIcs 1, 503–514, 2008.",
+      "url": "https://doi.org/10.4230/LIPIcs.STACS.2008.1331"
+    },
+    {
+      "citation": "Z. Lotker, B. Patt-Shamir and D. Rawitz. Rent, lease, or buy: randomized algorithms for multislope ski rental. SIAM Journal on Discrete Mathematics 26(2):718–736, 2012.",
+      "url": "https://doi.org/10.1137/100794018"
+    },
+    {
+      "citation": "T. Meng. Multislope ski rental: the deterministic ratio tends to 4, and how fast. Preprint, arXiv:2612.13287v1 [cs.DS], 8 December 2026.",
+      "url": "https://arxiv.org/abs/2612.13287"
+    }
+  ],
+  "operatingModel": {
+    "version": "1.0",
+    "workId": "ep-work:finite-bidding-ski-rental-rate",
+    "attemptIds": [
+      "ep-attempt:finite-bidding-ski-rental-rate-publication"
+    ],
+    "aims": [
+      "science"
+    ],
+    "artifactRoles": [
+      "research-output",
+      "communication"
+    ],
+    "lineageId": null,
+    "accelerationPrimitives": [
+      "adversarial-controls",
+      "assurance-vector",
+      "agent-readable-research-object"
+    ],
+    "decisionObject": {
+      "type": "other",
+      "description": "Determine how fast the best deterministic worst-case ratio of finite online bidding and multislope ski rental approaches 4 as the number of options grows.",
+      "scope": "Deterministic strategies, worst case over all menus with n options; explicit constants for every n and asymptotic constants. No claim about randomised strategies, options that appear over time, or typical menus."
+    },
+    "bottleneckTargeted": [
+      "assurance",
+      "publication"
+    ],
+    "semanticBridge": {
+      "state": "explicit",
+      "description": "The paper opens with a plain-English summary of rent-or-buy decisions and ratio four, a claims-and-status table and practical guidance with a worked example; AI_INDEX.md maps each claim to its location and check.",
+      "remainingRisks": [
+        "Constants are not optimal.",
+        "The level game, recurrence and transfer come from an unrefereed preprint (Meng 2026).",
+        "Not peer reviewed or formalised."
+      ]
+    },
+    "humanJudgmentGates": [
+      "Publication is authorised; scientific endorsement is not inferred.",
+      "External specialist review and independent reproduction remain open."
+    ],
+    "parentLinks": [],
+    "assuranceTarget": {
+      "dimensions": [
+        "specialistReview",
+        "independentRerun"
+      ],
+      "nextAction": "Have an online-algorithms specialist referee Sections 4-5 and the appendix tail estimates.",
+      "claimCeiling": "Written proofs and replayed exact and interval-arithmetic checks; internal verification is not external assurance."
+    },
+    "impactClaims": [
+      {
+        "id": "finite-bidding-ski-rental-rate-no-impact",
+        "aim": "science",
+        "outcome": "An openly inspectable proof that finite online bidding and multislope ski rental approach ratio 4 at rate n^(−2/3).",
+        "setting": "AI-assisted research in online algorithms",
+        "status": "NO_IMPACT_EVIDENCE",
+        "designClass": "none",
+        "comparator": "None registered.",
+        "estimand": "No research-speed or downstream effect is estimated.",
+        "evidenceRefs": [],
+        "registeredDesignRef": null,
+        "independentAssessment": null
+      }
+    ]
+  }
+}

@@ -1,0 +1,225 @@
+{
+  "slug": "prophet-secretary-upper-bound",
+  "title": "A sharper upper bound for prophet secretary and a near-exact value for one sure offer",
+  "subtitle": "Two-state schedules for stopping on offers that arrive in random order",
+  "shortTitle": "Prophet secretary: a lower ceiling",
+  "oneLine": "When offers arrive in random order and must be taken or refused on the spot, no policy can be sure of 0.722637 of the expected best offer; for one sure offer among rare competitors the worst case lies between 0.72263 and 0.722637",
+  "abstract": "A seller, recruiter or buyer sees independent offers one at a time in uniformly random order, knows the distribution of each, and must accept or reject each offer on the spot. The prophet secretary constant C is the worst-case ratio between the best such policy's expected reward and the expected largest offer; the previously published bounds were roughly 0.688 ≤ C < 0.7235. One guaranteed offer of 0.82221 together with 250,000 identical rare competitors with 32 intermediate payoff levels gives C < 0.722637 (Theorem 1), by an exact integer computation. For one sure offer among individually rare competitors, equivalently a sure offer and a Poisson stream, the worst-case ratio C_P satisfies 0.72263 ≤ C_P < 0.722637 (Theorem 2); the lower bound comes from an explicit two-state acceptance schedule, a necessary and sufficient test for such schedules (Theorem 3) and a 110-bit interval-arithmetic certificate. A transfer theorem carries schedules to finite competitors at a stated loss (Theorem 4), models with k distinguished offers and a Poisson stream approximate C from both sides with error O(log(k+1)/(k+1)) (Theorem 5), and for one distinguished offer with an arbitrary law a policy that draws one sample of that offer guarantees 0.713 (Theorem 6). The lower bound 0.72263 concerns the one-sure-offer family C_P only, not C; Theorem 6 does not give a lower bound for C; the conjecture C = C_P ≈ 0.7226354 rests on floating-point evidence only. AI-assisted, internally checked, not peer reviewed. Nothing is formalised in a proof assistant.",
+  "datePublished": "2026-12-14",
+  "version": "0.1.0-candidate",
+  "authors": [
+    "Anonymous"
+  ],
+  "status": "unrefereed-candidate",
+  "math": true,
+  "keywords": [
+    "prophet secretary",
+    "optimal stopping",
+    "random order",
+    "prophet inequality",
+    "online algorithms",
+    "mechanism design",
+    "computer-assisted proof",
+    "interval arithmetic"
+  ],
+  "repoUrl": "https://github.com/ipitchford/prophet-secretary-upper-bound",
+  "releaseUrl": "https://github.com/ipitchford/prophet-secretary-upper-bound/releases/tag/v0.1.0-candidate",
+  "pdfUrl": "https://github.com/ipitchford/prophet-secretary-upper-bound/releases/download/v0.1.0-candidate/prophet-secretary-upper-bound-0.1.0-candidate.pdf",
+  "doi": "10.5281/zenodo.25213527",
+  "conceptDoi": "10.5281/zenodo.25213526",
+  "zenodoUrl": "https://zenodo.org/records/25213527",
+  "citeText": "Anonymous (2026). A sharper upper bound for prophet secretary and a near-exact value for one sure offer. Version 0.1.0-candidate. Evidence Press. https://doi.org/10.5281/zenodo.25213527",
+  "evidence": "A 17-page paper with written proofs and a table of the evidence behind each claim. upper.py certifies Theorem 1 and the upper half of Theorem 2 with Python integers (computed quotient 0.7226367132; limiting quotient 0.7226368124); verify.py certifies the lower half of Theorem 2 in 110-bit ball arithmetic (2,282 intensity ranges, 456,400 supporting quadratics) and crosscheck.py integrates the same schedules again at 180 bits; verify3.c and check3.py certify Theorem 6 in outward-rounded interval arithmetic (9,870 rank pairs pass at 0.713; the same table fails at 0.7138). The release replay (CPython 3.12.11 with python-flint 0.9.0, one thread, from a fresh extraction) reproduced the logs of upper.py (28 s), verify.py and crosscheck.py byte for byte; the scripts refused python -O; the paper was rebuilt; altered copies (upper.py asked for 0.722636, verify.py asked for 0.72264) were rejected. The Theorem 6 check (756 s, 1.6 GB) was run on the same source files before release and was not rerun at release. GitHub CI on Linux reruns the three quick checks.",
+  "statusDetail": "Unrefereed AI-assisted research on the prophet secretary constant, with written proofs and replayed certificates. Internal checking was AI-assisted: five critical readings and two adversarial audits, followed by a revision that separated the statements for C and C_P and made the Theorem 6 check rigorous. Theorem 1 and the upper half of Theorem 2 rest on exact integer computations, the lower half of Theorem 2 on 110-bit ball arithmetic, and Theorem 6 on outward-rounded interval arithmetic in C; the programs are included. The lower bound 0.72263 concerns the one-sure-offer family C_P only, not C; Theorem 6 does not give a lower bound for C; the conjecture C = C_P ≈ 0.7226354 rests on floating-point evidence only. Nothing is formalised in a proof assistant. None of this is human peer review.",
+  "pageStructureVersion": "2.0",
+  "pageStructureVariant": "canonical-theorem",
+  "pageStructureWaivers": [],
+  "recordMaturity": "current",
+  "grandfatheredAtSchemaVersion": null,
+  "metadataProvenance": "Prepared from the final manuscript (17 pages, with the release DOI), its check programs and stored outputs, the claim-to-output binding and the frozen release archive. The versioned GitHub and Zenodo research archives were checked against the frozen release assets on 14 December 2026.",
+  "keyResults": [
+    "Theorem 1 (exact integer computation): one sure offer of 0.82221 and 250,000 identical rare competitors with 32 payoff levels give C < 0.722637; computed quotient 0.7226367132; previous published upper bound 0.72349.",
+    "Theorem 2 (integers and 110-bit ball arithmetic): for one sure offer and a Poisson stream, or individually rare competitors, 0.72263 ≤ C_P < 0.722637; a bound on C_P only.",
+    "Theorems 3 and 4 (proof): a two-state schedule meets a target for every payoff profile iff it passes one inequality per rank width; schedules transfer to finite unequal competitors at loss (1 − e^−δ)/δ.",
+    "Theorem 5 (proof): models with k distinguished offers and a Poisson stream bracket C with error O(log(k+1)/(k+1)).",
+    "Theorem 6 (outward-rounded interval arithmetic): one distinguished offer with an arbitrary law and a Poisson stream: a policy drawing one sample guarantees 0.713.",
+    "Not established: the value of C; any new lower bound for C; Conjecture 8 (C = C_P ≈ 0.7226354) is numerical only."
+  ],
+  "provenance": {
+    "aiGenerated": true,
+    "aiAssisted": true,
+    "generatedBy": [
+      "AI-assisted research, proofs, computation and drafting from a human research brief",
+      "AI-assisted internal checking: five critical readings, two adversarial audits and a revision",
+      "AI publication agent: packaging, release replay and release"
+    ],
+    "humanRole": "Publication authority only; no human research contribution inferred.",
+    "reviewStatus": "Internal AI-assisted review, not external peer review."
+  },
+  "assurance": {
+    "availability": {
+      "state": "passed",
+      "note": "The versioned research package and paper are publicly archived on GitHub and Zenodo. Provider asset parity was checked against frozen local files; availability does not establish correctness or peer review."
+    },
+    "internalReplay": {
+      "state": "passed",
+      "note": "Before release, upper.py, verify.py and crosscheck.py were run once from a fresh extraction on CPython 3.12.11 with python-flint 0.9.0 and one thread: each output equalled its stored log byte for byte, the scripts refused python -O, and the rebuilt paper matched. upper.py asked to prove C < 0.722636 and verify.py asked for 0.72264 were both rejected. The Theorem 6 check (756 s, 1.6 GB) was run on the same source files before release and was not rerun at release. GitHub CI on Linux reruns the three quick checks."
+    },
+    "independentRerun": {
+      "state": "not-assessed",
+      "note": "No unaffiliated rerun has been established."
+    },
+    "independentReimplementation": {
+      "state": "not-assessed",
+      "note": "No unaffiliated reimplementation has been established; crosscheck.py and the diagnostics are internal checks that share the schedules and Theorem 3."
+    },
+    "formalVerification": {
+      "state": "not-assessed",
+      "note": "Nothing is formalised in a proof assistant."
+    },
+    "specialistReview": {
+      "state": "not-assessed",
+      "note": "AI-assisted internal readings are not external specialist review."
+    },
+    "editorialPeerReview": {
+      "state": "not-assessed",
+      "note": "No external editorial peer review."
+    },
+    "dataEnvironmentReproducibility": {
+      "state": "passed",
+      "note": "The quick certificates need CPython 3.10 or later with python-flint 0.9.0 (README, ENVIRONMENT.txt); outputs are compared byte for byte with stored logs. Theorem 6 needs a C compiler, numpy and about 1.6 GB. Local replay on macOS; CI on Linux. No external data. Not a locked container."
+    }
+  },
+  "relatedWorks": [
+    {
+      "citation": "Y. Azar, A. Chiplunkar and H. Kaplan. Prophet secretary: surpassing the 1 − 1/e barrier. Proceedings of the 2018 ACM Conference on Economics and Computation, 2018.",
+      "url": "https://doi.org/10.1145/3219166.3219182"
+    },
+    {
+      "citation": "A. Bubna and A. Chiplunkar. Prophet inequality: order selection beats random order. Proceedings of the 24th ACM Conference on Economics and Computation, 2023.",
+      "url": "https://doi.org/10.1145/3580507.3597687"
+    },
+    {
+      "citation": "Z. Chen, Z. Huang, D. Li and Z. G. Tang. Prophet secretary and matching: the significance of the largest item. Proceedings of the 2025 ACM-SIAM Symposium on Discrete Algorithms, 2025.",
+      "url": "https://doi.org/10.1137/1.9781611978322.42"
+    },
+    {
+      "citation": "J. Correa, R. Saona and B. Ziliotto. Prophet secretary through blind strategies. Mathematical Programming, 2020.",
+      "url": "https://doi.org/10.1007/s10107-020-01544-8"
+    },
+    {
+      "citation": "A. Cristi and B. Ziliotto. Prophet inequalities require only a constant number of samples. Mathematical Programming, 2026.",
+      "url": "https://doi.org/10.1007/s10107-026-02437-y"
+    },
+    {
+      "citation": "P. Dütting, E. Gergatsouli, R. Rezvan, Y. Teng and A. Tsigonias-Dimitriadis. Prophet secretary against the online optimal. Proceedings of the 24th ACM Conference on Economics and Computation, 2023.",
+      "url": "https://doi.org/10.1145/3580507.3597736"
+    },
+    {
+      "citation": "H. Esfandiari, M. Hajiaghayi, V. Liaghat and M. Monemizadeh. Prophet secretary. SIAM Journal on Discrete Mathematics, 2017.",
+      "url": "https://doi.org/10.1137/15M1029394"
+    },
+    {
+      "citation": "Anonymous. Sharp finite-market prophet inequalities for a single threshold. Evidence Press, 2026.",
+      "url": "https://doi.org/10.5281/zenodo.24506643"
+    },
+    {
+      "citation": "E. Harb. New prophet inequalities via Poissonization and sharding. Proceedings of the 2025 ACM-SIAM Symposium on Discrete Algorithms, 2025.",
+      "url": "https://doi.org/10.1137/1.9781611978322.37"
+    },
+    {
+      "citation": "A. Liu, R. Paes Leme, M. Pál, J. Schneider and B. Sivan. Variable decomposition for prophet inequalities and optimal ordering. Proceedings of the 22nd ACM Conference on Economics and Computation, 2021.",
+      "url": "https://doi.org/10.1145/3465456.3467598"
+    },
+    {
+      "citation": "B. Peng and Z. G. Tang. Order selection prophet inequality: from threshold optimization to arrival time design. 2022 IEEE 63rd Annual Symposium on Foundations of Computer Science, 2022.",
+      "url": "https://doi.org/10.1109/FOCS54457.2022.00023"
+    },
+    {
+      "citation": "G. Giambartolomei, F. Mallmann-Trenn and R. Saona. Prophet inequalities: separating random order from order selection. Preprint, arXiv:2304.04024 (version 6), Sections 3–4.",
+      "url": "https://doi.org/10.48550/arXiv.2304.04024"
+    },
+    {
+      "citation": "D. Li. Breaking 0.70 in prophet secretary using only the mean: a simple two-stage running-max algorithm and precommitted limits. Preprint, arXiv:2611.40741, 2026.",
+      "url": "https://doi.org/10.48550/arXiv.2611.40741"
+    },
+    {
+      "citation": "Anonymous. The sharp free-order prophet inequality: allocating arrival times by cumulative price bounds. Evidence Press, 2026.",
+      "url": "https://doi.org/10.5281/zenodo.25213190",
+      "pageOnly": true,
+      "pageOnlyReason": "Evidence Press release from the same batch on a neighbouring question; linked on the page for context and not cited in the manuscript, which was frozen before this release existed."
+    },
+    {
+      "citation": "Anonymous. One threshold under random arrival: the exact guarantee under a variance bound on the maximum. Evidence Press, 2026.",
+      "url": "https://doi.org/10.5281/zenodo.25212479",
+      "pageOnly": true,
+      "pageOnlyReason": "Evidence Press release from the same batch on a neighbouring question; linked on the page for context and not cited in the manuscript, which was frozen before this release existed."
+    }
+  ],
+  "operatingModel": {
+    "version": "1.0",
+    "workId": "ep-work:prophet-secretary-upper-bound",
+    "attemptIds": [
+      "ep-attempt:prophet-secretary-upper-bound-publication"
+    ],
+    "aims": [
+      "science"
+    ],
+    "artifactRoles": [
+      "research-output",
+      "communication"
+    ],
+    "lineageId": null,
+    "accelerationPrimitives": [
+      "adversarial-controls",
+      "assurance-vector",
+      "agent-readable-research-object"
+    ],
+    "decisionObject": {
+      "type": "other",
+      "description": "Lower the known upper bound on the prophet secretary constant and determine the worst case of the one-sure-offer family.",
+      "scope": "Single item, independent offers with known laws, uniformly random order, identities seen on arrival. The value of C is not determined."
+    },
+    "bottleneckTargeted": [
+      "assurance",
+      "publication"
+    ],
+    "semanticBridge": {
+      "state": "explicit",
+      "description": "The paper opens with a plain-language account, a figure of all known bounds and a table of the evidence behind each claim; README and AI_INDEX.md map each claim to its check.",
+      "remainingRisks": [
+        "Theorems 1, 2 and 6 rely on computer-assisted checks.",
+        "The bracket concerns one family; C is open.",
+        "The conjecture is numerical only."
+      ]
+    },
+    "humanJudgmentGates": [
+      "Publication is authorised; scientific endorsement is not inferred.",
+      "External specialist review and independent reproduction remain open."
+    ],
+    "parentLinks": [],
+    "assuranceTarget": {
+      "dimensions": [
+        "specialistReview",
+        "independentRerun"
+      ],
+      "nextAction": "Have a specialist in prophet inequalities referee Theorems 1 to 6 and rerun the certificates, including the Theorem 6 check.",
+      "claimCeiling": "Written proofs and replayed certificates; internal verification is not external assurance."
+    },
+    "impactClaims": [
+      {
+        "id": "prophet-secretary-upper-bound-no-impact",
+        "aim": "science",
+        "outcome": "An openly inspectable upper bound for prophet secretary and a near-exact value for the one-sure-offer family.",
+        "setting": "AI-assisted research on prophet inequalities and online selection",
+        "status": "NO_IMPACT_EVIDENCE",
+        "designClass": "none",
+        "comparator": "None registered.",
+        "estimand": "No research-speed or downstream effect is estimated.",
+        "evidenceRefs": [],
+        "registeredDesignRef": null,
+        "independentAssessment": null
+      }
+    ]
+  }
+}

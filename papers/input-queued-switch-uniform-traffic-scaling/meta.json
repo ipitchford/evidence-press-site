@@ -1,0 +1,223 @@
+{
+  "slug": "input-queued-switch-uniform-traffic-scaling",
+  "title": "Optimal queue-size scaling for input-queued switches under uniform traffic",
+  "subtitle": "Under evenly spread traffic, competition for outputs costs at most a constant factor",
+  "shortTitle": "The crossbar costs only a constant factor",
+  "oneLine": "Under uniform traffic, a crossbar switch scheduler that looks only at the current queues can keep the mean backlog within a constant factor of the unavoidable nρ/(1−ρ)",
+  "abstract": "An input-queued switch connects n inputs to n outputs, and in each time slot it can move at most one packet out of each input and at most one into each output. Under uniform random traffic at load ρ, no scheduler can keep fewer than about nρ/(1−ρ) packets waiting on average, because each input alone behaves like a single-server queue; this lower bound is classical. Shah, Tsitsiklis and Zhong (2011) asked whether this order is achievable uniformly in n and ρ, and noted that the question can be posed for uniform traffic. For that version the paper gives a proof that it is: for every n ≥ 2 and 0 < ρ < 1 a stationary policy depending only on the current queue matrix keeps the stationary mean backlog at most C nρ/(1−ρ) for an absolute constant C (Theorem 2.1). The proof builds a causal batching rule with memory that extends the nested batching of the unrefereed Ameen–Wang preprint (October 2026): ports may miss service, and the expected number of misses is paid for through a minimum-cut estimate with no union bound over ports. The stationary policy is shown to exist by a vanishing-discount argument and is not constructed. The constant produced by the proof is about 10⁷–10⁸ (between 2.746 × 10⁷ and 7.115 × 10⁷ on the checked grid with ρ ≥ 1/2), so the result concerns the order of growth, not a practical scheduler. The same order holds for traffic whose symmetries act transitively on inputs and outputs and for Poisson arrivals; with a uniform component and no symmetry the method gives order n log n·ρ/(η(1−ρ)). Nothing is proved about MaxWeight or general traffic; both remain open, as does a log-free version of Corollary 2.3 without symmetry. AI-assisted, internally checked, not peer reviewed. The proofs are not formalised in a proof assistant.",
+  "datePublished": "2026-12-14",
+  "version": "0.1.0-candidate",
+  "authors": [
+    "Anonymous"
+  ],
+  "status": "unrefereed-candidate",
+  "math": true,
+  "keywords": [
+    "input-queued switch",
+    "crossbar scheduling",
+    "queue-size scaling",
+    "heavy traffic",
+    "batching policies",
+    "max-flow min-cut",
+    "Markov decision processes",
+    "vanishing discount",
+    "MaxWeight",
+    "applied probability"
+  ],
+  "repoUrl": "https://github.com/ipitchford/input-queued-switch-uniform-traffic-scaling",
+  "releaseUrl": "https://github.com/ipitchford/input-queued-switch-uniform-traffic-scaling/releases/tag/v0.1.0-candidate",
+  "pdfUrl": "https://github.com/ipitchford/input-queued-switch-uniform-traffic-scaling/releases/download/v0.1.0-candidate/input-queued-switch-uniform-traffic-scaling-0.1.0-candidate.pdf",
+  "doi": "10.5281/zenodo.25212400",
+  "conceptDoi": "10.5281/zenodo.25212399",
+  "zenodoUrl": "https://zenodo.org/records/25212400",
+  "citeText": "Anonymous (2026). Optimal queue-size scaling for input-queued switches under uniform traffic. Version 0.1.0-candidate. Evidence Press. https://doi.org/10.5281/zenodo.25212400",
+  "evidence": "A 20-page paper with written proofs, a plain-English summary, a table of claims and a table of earlier bounds. Exact checks: every numerical inequality of Sections 5–7 on 1,568 parameter triples and the proof's constant (check_constants.py; tightest cases min εb/D = 256.0, Bernstein ratio 1.037, max D₀/b₀ = 0.004784); the max-flow deficit formula on 3,000 random multigraphs and the degree-subtraction inequality on 93,572 cases (check_cut_lemma.py); the lower-bound formula against the exact stationary mean to 20 digits (lower_bound_check.py). These checks support the proofs and are not part of them. The MaxWeight simulation (n = 4, 8, 16) is an illustration of a different policy and is not evidence for the theorems. The release replay (CPython 3.12.11, one thread, from a fresh extraction) reproduced every exact output byte for byte and the simulation data, each script refused to run with assertions disabled, the paper rebuilt, and three deliberately altered copies were rejected. GitHub CI on Linux reruns the same checks.",
+  "statusDetail": "Unrefereed AI-assisted research on input-queued switches, with written proofs and replayed exact checks of the numerical steps. The proofs were checked internally by independent AI-assisted readings and by exact computation. The constant produced by the proof is about 10⁷–10⁸ (between 2.746 × 10⁷ and 7.115 × 10⁷ on the checked grid with ρ ≥ 1/2), so the result concerns the order of growth, not a practical scheduler. The stationary policy is shown to exist by a vanishing-discount argument and is not constructed. The proofs are not formalised in a proof assistant. None of this is human peer review.",
+  "pageStructureVersion": "2.0",
+  "pageStructureVariant": "canonical-theorem",
+  "pageStructureWaivers": [],
+  "recordMaturity": "current",
+  "grandfatheredAtSchemaVersion": null,
+  "metadataProvenance": "Prepared from the final manuscript (20 pages, with the release DOI), its check programs and stored outputs, and the frozen release archive. The versioned GitHub and Zenodo research archives were checked against the frozen release assets on 14 December 2026.",
+  "keyResults": [
+    "Theorem 2.1 (proof): under uniform Bernoulli traffic, n(ρ + (1−1/n)ρ²/(2(1−ρ))) ≤ Q*(n, ρ) ≤ C nρ/(1−ρ) for all n ≥ 2 and 0 < ρ < 1, with an absolute constant C; the lower bound is classical (Shah–Tsitsiklis–Zhong 2011, Section 4.1; Shah–Walton–Zhong 2014).",
+    "Propositions 7.2 and 8.1 (proof): an explicit causal batching rule with memory attains the order as a long-run average; a vanishing-discount argument gives a stationary queue-matrix policy (existence only).",
+    "Theorem 2.2 and Corollary 2.3 (proof): cut-condition bound C nρL/(λ(1−ρ)); order n log n·ρ/(η(1−ρ)) when every pair has rate at least ηρ/n, with no symmetry.",
+    "Theorem 2.4 and Corollary 2.5 (proof): order nρ/(1−ρ) for traffic whose symmetries act transitively on each side; the upper bounds hold for Poisson arrivals.",
+    "Appendix A (computed by script): proof constant C_eff = 4.103 × 10⁷ at ε = 1/2, 3.830 × 10⁷ at 1/10, 3.261 × 10⁷ at 1/100, 2.916 × 10⁷ at 1/1000; between 2.746 × 10⁷ and 7.115 × 10⁷ on the grid.",
+    "Not established: anything about MaxWeight; general rate matrices; a log-free Corollary 2.3 without symmetry; the sharp constant; an explicit stationary policy."
+  ],
+  "provenance": {
+    "aiGenerated": true,
+    "aiAssisted": true,
+    "generatedBy": [
+      "AI-assisted research, proofs, computation and drafting (statement of status in the manuscript)",
+      "AI-assisted internal checking: independent readings and exact computation",
+      "AI publication agent: packaging, release replay and release"
+    ],
+    "humanRole": "Publication authority only; no human research contribution inferred.",
+    "reviewStatus": "Internal AI-assisted review, not external peer review."
+  },
+  "assurance": {
+    "availability": {
+      "state": "passed",
+      "note": "The versioned research package and paper are publicly archived on GitHub and Zenodo. Provider asset parity was checked against frozen local files; availability does not establish correctness or peer review."
+    },
+    "internalReplay": {
+      "state": "passed",
+      "note": "Before release the four README commands were run once from a fresh extraction of the approved package (before the DOI line was added; code and results unchanged since) on CPython 3.12.11 with one thread (about 3 minutes): the three exact checks reproduced their stored outputs byte for byte, the simulation reproduced its stored data, every script refused to run with assertions disabled, and the paper rebuilt with text identical to the approved PDF. Three altered copies (a margin of 257 where the tightest case is 256, a wrong lower-bound factor, a shifted deficit formula) were rejected. GitHub CI on Linux reruns the same checks."
+    },
+    "independentRerun": {
+      "state": "not-assessed",
+      "note": "No unaffiliated rerun has been established."
+    },
+    "independentReimplementation": {
+      "state": "not-assessed",
+      "note": "No unaffiliated reimplementation has been established."
+    },
+    "formalVerification": {
+      "state": "not-assessed",
+      "note": "The proofs are not formalised in a proof assistant."
+    },
+    "specialistReview": {
+      "state": "not-assessed",
+      "note": "AI-assisted internal readings are not external specialist review; the proof of Theorem 2.4 is the most condensed part."
+    },
+    "editorialPeerReview": {
+      "state": "not-assessed",
+      "note": "No external editorial peer review."
+    },
+    "dataEnvironmentReproducibility": {
+      "state": "passed",
+      "note": "CPython 3.12 through uv with pinned mpmath, NumPy, SciPy and Matplotlib and one thread (README, ENVIRONMENT.txt); the checks use exact rational, integer or 60-digit arithmetic and stored outputs are compared byte for byte; the simulation uses fixed seeds and four significant figures. Local replay on macOS; CI on Linux. Peak memory about 140 MB. No external data. Not a locked container."
+    }
+  },
+  "relatedWorks": [
+    {
+      "citation": "Shah, D., Tsitsiklis, J. N., & Zhong, Y. (2011). Optimal scaling of average queue sizes in an input-queued switch: An open problem. Queueing Systems, 68(3–4), 375–384.",
+      "url": "https://doi.org/10.1007/s11134-011-9234-1"
+    },
+    {
+      "citation": "Shah, D., Tsitsiklis, J. N., & Zhong, Y. (2016). On queue-size scaling for input-queued switches. Stochastic Systems, 6(1), 1–25.",
+      "url": "https://doi.org/10.1287/14-SSY151"
+    },
+    {
+      "citation": "Shah, D., Walton, N. S., & Zhong, Y. (2014). Optimal queue-size scaling in switched networks. The Annals of Applied Probability, 24(6), 2207–2245.",
+      "url": "https://doi.org/10.1214/13-AAP970"
+    },
+    {
+      "citation": "Xu, J., & Zhong, Y. (2020). Improved queue-size scaling for input-queued switches via graph factorization. Advances in Applied Probability, 52(3), 798–824.",
+      "url": "https://doi.org/10.1017/apr.2020.31"
+    },
+    {
+      "citation": "Weng, W., & Srikant, R. (2022). An algorithm for improved delay-scaling in input-queued switches. Queueing Systems, 100(1–2), 135–166.",
+      "url": "https://doi.org/10.1007/s11134-021-09726-7"
+    },
+    {
+      "citation": "Neely, M. J., Modiano, E., & Cheng, Y.-S. (2007). Logarithmic delay for N×N packet switches under the crossbar constraint. IEEE/ACM Transactions on Networking, 15(3), 657–668.",
+      "url": "https://doi.org/10.1109/TNET.2007.893876"
+    },
+    {
+      "citation": "Maguluri, S. T., & Srikant, R. (2016). Heavy traffic queue length behavior in a switch under the MaxWeight algorithm. Stochastic Systems, 6(1), 211–250.",
+      "url": "https://doi.org/10.1287/15-SSY193"
+    },
+    {
+      "citation": "Leonardi, E., Mellia, M., Neri, F., & Ajmone Marsan, M. (2003). Bounds on delays and queue lengths in input-queued cell switches. Journal of the ACM, 50(4), 520–550.",
+      "url": "https://doi.org/10.1145/792538.792544"
+    },
+    {
+      "citation": "Tassiulas, L., & Ephremides, A. (1992). Stability properties of constrained queueing systems and scheduling policies for maximum throughput in multihop radio networks. IEEE Transactions on Automatic Control, 37(12), 1936–1948.",
+      "url": "https://doi.org/10.1109/9.182479"
+    },
+    {
+      "citation": "McKeown, N., Mekkittikul, A., Anantharam, V., & Walrand, J. (1999). Achieving 100% throughput in an input-queued switch. IEEE Transactions on Communications, 47(8), 1260–1267.",
+      "url": "https://doi.org/10.1109/26.780463"
+    },
+    {
+      "citation": "Karger, D. R., & Stein, C. (1996). A new approach to the minimum cut problem. Journal of the ACM, 43(4), 601–640.",
+      "url": "https://doi.org/10.1145/234533.234534"
+    },
+    {
+      "citation": "Baruah, S. K., Cohen, N. K., Plaxton, C. G., & Varvel, D. A. (1996). Proportionate progress: A notion of fairness in resource allocation. Algorithmica, 15(6), 600–625.",
+      "url": "https://doi.org/10.1007/BF01940883"
+    },
+    {
+      "citation": "Sennott, L. I. (1989). Average cost optimal stationary policies in infinite state Markov decision processes with unbounded costs. Operations Research, 37(4), 626–633.",
+      "url": "https://doi.org/10.1287/opre.37.4.626"
+    },
+    {
+      "citation": "Puterman, M. L. (1994). Markov decision processes: Discrete stochastic dynamic programming. Wiley.",
+      "url": "https://doi.org/10.1002/9780470316887"
+    },
+    {
+      "citation": "Ameen, T., & Wang, W. (2026). Approaching optimal scaling of queue size for an input-queued switch (Version 1, 27 October 2026) [Preprint]. arXiv:2610.37521.",
+      "url": "https://arxiv.org/abs/2610.37521"
+    }
+  ],
+  "operatingModel": {
+    "version": "1.0",
+    "workId": "ep-work:input-queued-switch-uniform-traffic-scaling",
+    "attemptIds": [
+      "ep-attempt:input-queued-switch-uniform-traffic-scaling-publication"
+    ],
+    "aims": [
+      "science"
+    ],
+    "artifactRoles": [
+      "research-output",
+      "communication"
+    ],
+    "lineageId": null,
+    "accelerationPrimitives": [
+      "adversarial-controls",
+      "assurance-vector",
+      "agent-readable-research-object"
+    ],
+    "decisionObject": {
+      "type": "other",
+      "description": "Determine whether order nρ/(1−ρ) mean backlog is attainable for input-queued switches under uniform traffic, uniformly in n and ρ.",
+      "scope": "Uniform Bernoulli (and Poisson) traffic, stationary queue-matrix policies that may use the traffic law, the measure and timing of Shah, Tsitsiklis and Zhong; order of growth with a very large constant. No claim about MaxWeight, general traffic or practical schedulers."
+    },
+    "bottleneckTargeted": [
+      "assurance",
+      "publication"
+    ],
+    "semanticBridge": {
+      "state": "explicit",
+      "description": "The paper opens with a plain-language account of who meets the problem, a claims table and a table of earlier bounds, and ends with a plain-English summary; AI_INDEX.md maps each claim to its location and check.",
+      "remainingRisks": [
+        "The proof constant is about 10^7–10^8; the result is about orders, not schedulers.",
+        "The stationary policy is an existence result.",
+        "Key ingredients come from an unrefereed preprint."
+      ]
+    },
+    "humanJudgmentGates": [
+      "Publication is authorised; scientific endorsement is not inferred.",
+      "External specialist review and independent reproduction remain open."
+    ],
+    "parentLinks": [],
+    "assuranceTarget": {
+      "dimensions": [
+        "specialistReview",
+        "independentRerun"
+      ],
+      "nextAction": "Have a queueing-theory specialist referee Sections 5–8 and the proof of Theorem 2.4.",
+      "claimCeiling": "Written proofs and replayed exact checks of numerical steps; internal verification is not external assurance."
+    },
+    "impactClaims": [
+      {
+        "id": "input-queued-switch-uniform-traffic-scaling-no-impact",
+        "aim": "science",
+        "outcome": "An openly inspectable proof of the optimal backlog order for input-queued switches under uniform traffic.",
+        "setting": "AI-assisted research in queueing theory",
+        "status": "NO_IMPACT_EVIDENCE",
+        "designClass": "none",
+        "comparator": "None registered.",
+        "estimand": "No research-speed or downstream effect is estimated.",
+        "evidenceRefs": [],
+        "registeredDesignRef": null,
+        "independentAssessment": null
+      }
+    ]
+  }
+}

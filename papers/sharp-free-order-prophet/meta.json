@@ -1,0 +1,305 @@
+{
+  "slug": "sharp-free-order-prophet",
+  "title": "The sharp free-order prophet inequality",
+  "subtitle": "Allocating arrival times by cumulative price bounds",
+  "shortTitle": "Choose the order, keep 74.54%: the sharp free-order constant",
+  "oneLine": "If you may choose the order in which to inspect independent offers, a fixed order with fixed thresholds secures at least γ ≈ 74.54% of the expected best offer, and no rule can promise more",
+  "abstract": "A seller with one item approaches buyers one at a time in an order chosen in advance, and each buyer who declines is gone for good. If the order is fixed by someone else, the best worst-case guarantee is one half of the expected best offer; if all buyers are alike it is the Hill–Kertz constant γ ≈ 0.74544. For buyers who differ and an order the seller may choose, the best guarantee had been 0.74500001 (Peng and Tang), and Harb conjectured that the answer is γ. This paper proves it: for independent offers with known laws, a deterministic order with deterministic thresholds always attains at least γ times the expected best offer, and γ cannot be improved (Theorem 1). The proof builds on the arrival-time framework of Peng and Tang, replacing a prescribed schedule by caps on the cumulative price of every initial portion of each offer's arrival time, which a greedy schedule meets whenever one aggregate inequality holds. With n offers the worst ratio is γ + ω/(2n) + o(1/n) with ω ≈ 0.48710, as for identical offers (Theorem 2); with two offers it is exactly 4/5. The paper also treats near-equality, a variance bound, a polynomial-time order, posted-price revenue (via the reduction of Correa, Foncea, Pizarro and Verdugo) and learning from samples. γ ≈ 0.74544 is a fraction of the expected best offer, not the probability of picking the best offer. Theorem 1 has a written proof with one computer-assisted step: the single-offer load bound (Proposition 7) is checked by interval arithmetic, in binary64 C++ (24,032,087 nodes), dyadic-integer C++ and a separate Julia traversal; all three share the analytic reduction of Appendix A, and some accepted boxes have margins of about 10⁻¹⁰. A Lean 4 development proves the expected-reward statement only, conditional on two Boolean tests evaluated to true by compiled code; it is not an unconditional kernel proof and does not cover the distributional identity or the finite-horizon results. AI-assisted, internally checked, not peer reviewed.",
+  "datePublished": "2026-12-14",
+  "version": "0.1.0-candidate",
+  "authors": [
+    "Anonymous"
+  ],
+  "status": "unrefereed-candidate",
+  "math": true,
+  "keywords": [
+    "prophet inequality",
+    "free-order",
+    "order selection",
+    "optimal stopping",
+    "sequential posted pricing",
+    "Hill–Kertz constant",
+    "computer-assisted proof",
+    "interval arithmetic",
+    "Lean"
+  ],
+  "repoUrl": "https://github.com/ipitchford/sharp-free-order-prophet",
+  "releaseUrl": "https://github.com/ipitchford/sharp-free-order-prophet/releases/tag/v0.1.0-candidate",
+  "pdfUrl": "https://github.com/ipitchford/sharp-free-order-prophet/releases/download/v0.1.0-candidate/sharp-free-order-prophet-0.1.0-candidate.pdf",
+  "doi": "10.5281/zenodo.25213190",
+  "conceptDoi": "10.5281/zenodo.25213189",
+  "zenodoUrl": "https://zenodo.org/records/25213190",
+  "citeText": "Anonymous (2026). The sharp free-order prophet inequality: allocating arrival times by cumulative price bounds. Version 0.1.0-candidate. Evidence Press. https://doi.org/10.5281/zenodo.25213190",
+  "evidence": "A 106-page paper with written proofs, a credit table separating borrowed from new ingredients, a claim map (CLAIMS.json) and a formal-scope statement (ASSURANCE.md). The interval verifier for Proposition 7 exists in three implementations: binary64 C++ with outward rounding, recorded under Clang and GCC; a dyadic-integer C++ version; and a Julia traversal with different arithmetic, quadrature and subdivisions (26,416,307 nodes). Arithmetic probes compare 6,159 rows per implementation and reject 15 invalid tables; exact finite tests cover orders, prices and lotteries. A separately written floating-point reimplementation reproduces the paper's diagnostic load 0.98322 against the stated bound 0.98328, and adversarial searches over two to six offers found no slack below 0.0849 against a certified margin of 1/2000; these are search tools, not proofs. A Lean 4 development proves the expected-reward statement only, conditional on two Boolean tests evaluated to true by compiled code; it is not an unconditional kernel proof and does not cover the distributional identity or the finite-horizon results. Before release the frozen package was replayed once from a fresh extraction with one thread (CPython 3.14.7, Apple Clang 21): python3 -B replay.py proof clang++ passed with 24,032,087 nodes and stable input and executable hashes (traversal 837.9 s); the constant enclosure, arithmetic probes, finite order and price tests, the independent load probe and diagnostic and the direct stress check reproduced their stored logs byte for byte; assert-using scripts refused python -O; the γ and ω brackets, each moved by one unit in the last digit, were rejected. The GCC, integer, Julia and Lean runs were not repeated at release; their recorded logs are reused. GitHub CI on Linux reruns the quick checks.",
+  "statusDetail": "Unrefereed AI-assisted research on the free-order prophet inequality, with written proofs, a computer-assisted step and replayed certificates. Internal checking was AI-assisted: several critical readings in separate contexts, adversarial audits of the proof chain and the finite-horizon claims, and the reimplementations listed. Theorem 1 has a written proof with one computer-assisted step: the single-offer load bound (Proposition 7) is checked by interval arithmetic, in binary64 C++ (24,032,087 nodes), dyadic-integer C++ and a separate Julia traversal; all three share the analytic reduction of Appendix A, and some accepted boxes have margins of about 10⁻¹⁰. A Lean 4 development proves the expected-reward statement only, conditional on two Boolean tests evaluated to true by compiled code; it is not an unconditional kernel proof and does not cover the distributional identity or the finite-horizon results. Theorem 2 is asymptotic; small-horizon instances are upper bounds only. None of this is human peer review.",
+  "pageStructureVersion": "2.0",
+  "pageStructureVariant": "canonical-theorem",
+  "pageStructureWaivers": [],
+  "recordMaturity": "current",
+  "grandfatheredAtSchemaVersion": null,
+  "metadataProvenance": "Prepared from the final manuscript (106 pages, with the release DOI), its check programs and stored outputs, the claim-to-output binding and the frozen release archive. The versioned GitHub and Zenodo research archives were checked against the frozen release assets on 14 December 2026.",
+  "keyResults": [
+    "Theorem 1 (written proof; one computer-assisted step): for independent nonnegative offers inspected in an order chosen in advance, a deterministic order with deterministic thresholds attains at least γ·E[max], with 0.74544033211423 < γ < 0.74544033211424; the constant is sharp and approached by identical laws; a randomised rule reproduces the prophet's distribution scaled by γ.",
+    "Theorem 2: the worst ratio with n offers is γ + ω/(2n) + o(1/n), ω ≈ 0.48709731808, the same as for identical laws; an order attaining at least γ + 1/(3,000,000 n) is found in polynomial time for rational finite supports.",
+    "Fixed horizons: r_n ≥ γ + 1/(2,592,000 n) (Lemma 12); r_2 = 4/5 exactly (Section 7.1); exact small-horizon instances are upper bounds only (Section 7.2).",
+    "Sections 8–14: near-equality structure, a variance bound, a polynomial-time order, γ for sequential posted-price revenue under regularity (Corollary 26), order ε⁻²log(1/δ) samples per offer (Theorem 28) and a fresh-sample audit (Theorem 29).",
+    "Not established: a computer-free proof of Proposition 7; exact worst ratios for three or more offers; whether a local allocation rule of the Peng–Tang kind attains γ; procurement, correlated values, several items."
+  ],
+  "provenance": {
+    "aiGenerated": true,
+    "aiAssisted": true,
+    "generatedBy": [
+      "AI-assisted research, proofs, computation and drafting from a human research brief",
+      "AI-assisted internal checking: several critical readings in separate contexts, adversarial audits and a revision",
+      "AI publication agent: packaging, release replay and release"
+    ],
+    "humanRole": "Publication authority only; no human research contribution inferred.",
+    "reviewStatus": "Internal AI-assisted review, not external peer review."
+  },
+  "assurance": {
+    "availability": {
+      "state": "passed",
+      "note": "The versioned research package and paper are publicly archived on GitHub and Zenodo. Provider asset parity was checked against frozen local files; availability does not establish correctness or peer review."
+    },
+    "internalReplay": {
+      "state": "partial",
+      "note": "Before release the frozen package was replayed once from a fresh extraction with one thread (CPython 3.14.7, Apple Clang 21): python3 -B replay.py proof clang++ passed with 24,032,087 nodes and stable input and executable hashes (traversal 837.9 s); the constant enclosure, arithmetic probes, finite order and price tests, the independent load probe and diagnostic and the direct stress check reproduced their stored logs byte for byte; assert-using scripts refused python -O; the γ and ω brackets, each moved by one unit in the last digit, were rejected. The GCC, integer, Julia and Lean runs were not repeated at release; their recorded logs are reused. GitHub CI on Linux reruns the quick checks."
+    },
+    "independentRerun": {
+      "state": "not-assessed",
+      "note": "No unaffiliated rerun has been established."
+    },
+    "independentReimplementation": {
+      "state": "not-assessed",
+      "note": "No unaffiliated reimplementation has been established; the Julia traversal and checks/independent are internal, separately written checks, and all interval implementations share the analytic reduction of Appendix A."
+    },
+    "formalVerification": {
+      "state": "partial",
+      "note": "A Lean 4 development proves the expected-reward statement only, conditional on two Boolean tests evaluated to true by compiled code; it is not an unconditional kernel proof and does not cover the distributional identity or the finite-horizon results."
+    },
+    "specialistReview": {
+      "state": "not-assessed",
+      "note": "AI-assisted internal readings are not external specialist review."
+    },
+    "editorialPeerReview": {
+      "state": "not-assessed",
+      "note": "No external editorial peer review."
+    },
+    "dataEnvironmentReproducibility": {
+      "state": "passed",
+      "note": "The quick checks need CPython 3.11 or later and an IEEE-compliant C++20 compiler without fast math; the stress check uses python-flint 0.9.0, the independent probes numpy 2.2.6 and scipy 1.15.3, the third traversal Julia, and the formal route Lean 4 (README, ENVIRONMENT.txt, REPLAY_RECEIPT.md). Outputs are compared byte for byte with stored logs (the independent probes to 10⁻⁶ on Linux). Local replay on macOS; CI on Linux. No external data. Not a locked container."
+    }
+  },
+  "relatedWorks": [
+    {
+      "citation": "M. Abolhassani, S. Ehsani, H. Esfandiari, M. T. Hajiaghayi, R. Kleinberg and B. Lucier. Beating 1 − 1/e for ordered prophets. Proceedings of the 49th Annual ACM Symposium on Theory of Computing (STOC), 2017.",
+      "url": "https://doi.org/10.1145/3055399.3055479"
+    },
+    {
+      "citation": "P. C. Allaart. Prophet inequalities for i.i.d. random variables with random arrival times. Sequential Analysis 26(4), 2007.",
+      "url": "https://doi.org/10.1080/07474940701620857"
+    },
+    {
+      "citation": "S. Agrawal, J. Sethuraman and X. Zhang. On optimal ordering in the optimal stopping problem. Proceedings of the 21st ACM Conference on Economics and Computation (EC), 2020. Section numbers refer to arXiv:1911.05096v2.",
+      "url": "https://doi.org/10.1145/3391403.3399484"
+    },
+    {
+      "citation": "R. R. Bahadur and L. J. Savage. The nonexistence of certain statistical procedures in nonparametric problems. Annals of Mathematical Statistics 27 (1956), 1115–1122.",
+      "url": "https://doi.org/10.1214/aoms/1177728077"
+    },
+    {
+      "citation": "S. Basu. Algorithms in real algebraic geometry: A survey. arXiv:1409.1534v1, 2014.",
+      "url": "https://doi.org/10.48550/arXiv.1409.1534"
+    },
+    {
+      "citation": "C. Bayer and J. Teichmann. The proof of Tchakaloff's theorem. Proceedings of the American Mathematical Society 134(10), 2006.",
+      "url": "https://doi.org/10.1090/S0002-9939-06-08249-9"
+    },
+    {
+      "citation": "H. Beyhaghi, N. Golrezaei, R. Paes Leme, M. Pál and B. Sivan. Improved revenue bounds for posted-price and second-price mechanisms. Operations Research 69(6), 2021.",
+      "url": "https://doi.org/10.1287/opre.2021.2121"
+    },
+    {
+      "citation": "A. Bubna and A. Chiplunkar. Prophet inequality: Order selection beats random order. Proceedings of the 24th ACM Conference on Economics and Computation (EC), 2023. Also arXiv:2211.04145v2.",
+      "url": "https://doi.org/10.1145/3580507.3597687"
+    },
+    {
+      "citation": "S. Chawla, J. D. Hartline, D. L. Malec and B. Sivan. Multi-parameter mechanism design and sequential posted pricing. Proceedings of the 42nd ACM Symposium on Theory of Computing (STOC), 2010.",
+      "url": "https://doi.org/10.1145/1806689.1806733"
+    },
+    {
+      "citation": "J. Correa, A. Cristi, B. Epstein and J. Soto. Sample-driven optimal stopping: From the secretary problem to the i.i.d. prophet inequality. Mathematics of Operations Research, 2024.",
+      "url": "https://doi.org/10.1287/moor.2023.1363"
+    },
+    {
+      "citation": "J. Correa, M. Fichtl, R. Jlibene, R. Laraki, V. Livanos, K. Schewior and V. Verdugo. Threshold dynamics and correlated prophet inequalities. arXiv:2607.09887v1, 2026.",
+      "url": "https://doi.org/10.48550/arXiv.2607.09887"
+    },
+    {
+      "citation": "J. Correa, P. Foncea, R. Hoeksma, T. Oosterwijk and T. Vredeveld. Posted price mechanisms and optimal threshold strategies for random arrivals. Mathematics of Operations Research 46(4), 2021.",
+      "url": "https://doi.org/10.1287/moor.2020.1105"
+    },
+    {
+      "citation": "J. Correa, P. Foncea, D. Pizarro and V. Verdugo. From pricing to prophets, and back! Operations Research Letters 47(1), 25–29, 2019.",
+      "url": "https://doi.org/10.1016/j.orl.2018.11.010"
+    },
+    {
+      "citation": "J. Correa, R. Saona and B. Ziliotto. Prophet secretary through blind strategies. Mathematical Programming 190, 2021 (online 2020).",
+      "url": "https://doi.org/10.1007/s10107-020-01544-8"
+    },
+    {
+      "citation": "A. Cristi and B. Ziliotto. Prophet inequalities require only a constant number of samples. Mathematical Programming, 2026.",
+      "url": "https://doi.org/10.1007/s10107-026-02437-y"
+    },
+    {
+      "citation": "G. Giambartolomei, F. Mallmann-Trenn and R. Saona. Prophet inequalities: Separating random order from order selection. arXiv:2304.04024, 2023.",
+      "url": "https://doi.org/10.48550/arXiv.2304.04024"
+    },
+    {
+      "citation": "E. Harb. New prophet inequalities via Poissonization and sharding. Proceedings of the 2025 ACM-SIAM Symposium on Discrete Algorithms (SODA), 2025. Section numbers refer to arXiv:2307.00971v4.",
+      "url": "https://doi.org/10.1137/1.9781611978322.37"
+    },
+    {
+      "citation": "T. P. Hill. Prophet inequalities and order selection in optimal stopping problems. Proceedings of the American Mathematical Society 88(1), 131–137, 1983.",
+      "url": "https://doi.org/10.1090/S0002-9939-1983-0691293-4"
+    },
+    {
+      "citation": "T. P. Hill. Expectation inequalities associated with prophet problems. Stochastic Analysis and Applications 5(3), 299–310, 1987.",
+      "url": "https://doi.org/10.1080/07362998708809118",
+      "pageOnly": true,
+      "pageOnlyReason": "Context for the page: the earlier factor-2 bound for best-order players; the frozen manuscript's reference list does not include it."
+    },
+    {
+      "citation": "T. P. Hill and R. P. Kertz. Comparisons of stop rule and supremum expectations of i.i.d. random variables. Annals of Probability 10(2), 336–345, 1982.",
+      "url": "https://doi.org/10.1214/aop/1176993861"
+    },
+    {
+      "citation": "R. P. Kertz. Stop rule and supremum expectations of i.i.d. random variables: A complete comparison by conjugate duality. Journal of Multivariate Analysis 19(1), 88–112, 1986.",
+      "url": "https://doi.org/10.1016/0047-259X(86)90095-3"
+    },
+    {
+      "citation": "A. Liu, R. Paes Leme, M. Pál, J. Schneider and B. Sivan. Variable decomposition for prophet inequalities and optimal ordering. Proceedings of the 22nd ACM Conference on Economics and Computation (EC), 2021. Theorem numbers refer to arXiv:2004.10163v2.",
+      "url": "https://doi.org/10.1145/3465456.3467598"
+    },
+    {
+      "citation": "P. Loiseau, M. Molina, V. Perchet, S. Perez-Salazar and V. Verdugo. Kernel methods for refined prophet inequalities. arXiv:2608.08662v1, 2026.",
+      "url": "https://doi.org/10.48550/arXiv.2608.08662"
+    },
+    {
+      "citation": "P. Massart. The tight constant in the Dvoretzky–Kiefer–Wolfowitz inequality. Annals of Probability 18 (1990), 1269–1283.",
+      "url": "https://doi.org/10.1214/aop/1176990746"
+    },
+    {
+      "citation": "R. B. Myerson. Optimal auction design. Mathematics of Operations Research 6(1), 58–73, 1981.",
+      "url": "https://doi.org/10.1287/moor.6.1.58"
+    },
+    {
+      "citation": "M. Nutz and F. Stebegg. Canonical supermartingale couplings. Annals of Probability 46(6), 2018. The cited lemma number refers to the author version of November 2017.",
+      "url": "https://doi.org/10.1214/17-AOP1249"
+    },
+    {
+      "citation": "B. Peng and Z. G. Tang. Order selection prophet inequality: From threshold optimization to arrival time design. IEEE 63rd Annual Symposium on Foundations of Computer Science (FOCS), 2022. Also arXiv:2204.01425v1.",
+      "url": "https://doi.org/10.1109/FOCS54457.2022.00023"
+    },
+    {
+      "citation": "B. Peng and Z. G. Tang. Order-selection prophet inequality (almost) goes i.i.d. arXiv:2610.34892v1, 2026.",
+      "url": "https://doi.org/10.48550/arXiv.2610.34892"
+    },
+    {
+      "citation": "E. Samuel-Cahn. Comparison of threshold stop rules and maximum for independent nonnegative random variables. Annals of Probability 12(4), 1984.",
+      "url": "https://doi.org/10.1214/aop/1176993150"
+    },
+    {
+      "citation": "D. Segev and S. Singla. Efficient approximation schemes for stochastic probing and selection-stopping problems. Mathematics of Operations Research, 2026. Also arXiv:2007.13121v3.",
+      "url": "https://doi.org/10.1287/moor.2023.0242"
+    },
+    {
+      "citation": "Q. Yan. Mechanism design via correlation gap. Proceedings of the 22nd ACM-SIAM Symposium on Discrete Algorithms (SODA), 2011.",
+      "url": "https://doi.org/10.1137/1.9781611973082.56"
+    },
+    {
+      "citation": "Anonymous. Limits of online selection with a fixed number of choices. Evidence Press, 2026.",
+      "url": "https://doi.org/10.5281/zenodo.23404235",
+      "manuscriptQuote": "Limits of online selection with a fixed number of choices (10.5281/zenodo.23404235)",
+      "manuscriptQuoteReason": "Earlier Evidence Press release cited by title and DOI in the running text of Section 15, not in the reference list."
+    },
+    {
+      "citation": "Anonymous. The long-run price of committing before seeing the future. Evidence Press, 2026.",
+      "url": "https://doi.org/10.5281/zenodo.23442742",
+      "manuscriptQuote": "The long-run price of committing before seeing the future (10.5281/zenodo.23442742)",
+      "manuscriptQuoteReason": "Earlier Evidence Press release cited by title and DOI in the running text of Section 15, not in the reference list."
+    },
+    {
+      "citation": "Anonymous. Sharp finite-market prophet inequalities for a single threshold. Evidence Press, 2026.",
+      "url": "https://doi.org/10.5281/zenodo.24506643",
+      "manuscriptQuote": "Sharp finite-market prophet inequalities for a single threshold (10.5281/zenodo.24506643)",
+      "manuscriptQuoteReason": "Earlier Evidence Press release cited by title and DOI in the running text of Section 15, not in the reference list."
+    }
+  ],
+  "operatingModel": {
+    "version": "1.0",
+    "workId": "ep-work:sharp-free-order-prophet",
+    "attemptIds": [
+      "ep-attempt:sharp-free-order-prophet-publication"
+    ],
+    "aims": [
+      "science"
+    ],
+    "artifactRoles": [
+      "research-output",
+      "communication"
+    ],
+    "lineageId": null,
+    "accelerationPrimitives": [
+      "adversarial-controls",
+      "assurance-vector",
+      "agent-readable-research-object"
+    ],
+    "decisionObject": {
+      "type": "other",
+      "description": "Determine the best share of the expected best offer that can be guaranteed when independent offers are inspected in an order chosen in advance, and orders and thresholds that attain it.",
+      "scope": "Independent nonnegative offers with known laws, one item, order chosen in advance, irrevocable decisions. No procurement, correlated values, several items or matroid constraints."
+    },
+    "bottleneckTargeted": [
+      "assurance",
+      "publication"
+    ],
+    "semanticBridge": {
+      "state": "explicit",
+      "description": "The paper opens with a reader-first introduction and practical guidance (Section 15); README, AI_INDEX.md and CLAIMS.json map each claim to its proof location and check, and ASSURANCE.md states the exact formal scope.",
+      "remainingRisks": [
+        "Theorem 1 relies on one interval computation whose implementations share the analytic reduction.",
+        "Lean covers expected reward only and is conditional on two compiled tests.",
+        "Theorem 2 is asymptotic; small-horizon values differ markedly."
+      ]
+    },
+    "humanJudgmentGates": [
+      "Publication is authorised; scientific endorsement is not inferred.",
+      "External specialist review and independent reproduction remain open."
+    ],
+    "parentLinks": [],
+    "assuranceTarget": {
+      "dimensions": [
+        "specialistReview",
+        "independentRerun"
+      ],
+      "nextAction": "Have a specialist in prophet inequalities referee the analytic reduction of Appendix A and the proof of Theorem 1.",
+      "claimCeiling": "Written proofs, one computer-assisted step and replayed certificates; internal verification is not external assurance."
+    },
+    "impactClaims": [
+      {
+        "id": "sharp-free-order-prophet-no-impact",
+        "aim": "science",
+        "outcome": "An openly inspectable sharp constant for the free-order prophet inequality.",
+        "setting": "AI-assisted research on prophet inequalities and online selection",
+        "status": "NO_IMPACT_EVIDENCE",
+        "designClass": "none",
+        "comparator": "None registered.",
+        "estimand": "No research-speed or downstream effect is estimated.",
+        "evidenceRefs": [],
+        "registeredDesignRef": null,
+        "independentAssessment": null
+      }
+    ]
+  }
+}

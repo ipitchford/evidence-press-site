@@ -330,6 +330,72 @@ const SPECS = {
     sub: "A proof of the Cadas–Doncel–Bušić conjecture: serving dedicated customers first and then holding two fixed reserves is optimal in the W matching model, with an exact test for any reserve pair.",
     tag: 'UNREFEREED CANDIDATE', hero: require('./w-matching-reserves-art').thumbnailHero()
   },
+  'input-queued-switch-uniform-traffic-scaling': {
+    palette: 'auto', kicker: ['RESEARCH RELEASE · 14 DECEMBER 2026', "QUEUEING · SWITCH SCHEDULING"],
+    head: ["The crossbar costs only", "<em>a constant factor</em>"], headSize: 48,
+    sub: "Under uniform traffic, a crossbar scheduler that sees only the current queues keeps the mean backlog of order n/(1−ρ), within a constant factor of the unavoidable nρ/(1−ρ).",
+    tag: 'UNREFEREED CANDIDATE', hero: require('./input-queued-switch-uniform-traffic-scaling-art').thumbnailHero()
+  },
+  'one-vote-guidance-certificates': {
+    palette: 'auto', kicker: ['RESEARCH RELEASE · 14 DECEMBER 2026', "MACHINE LEARNING · GENERALISATION"],
+    head: ["Train on the records", "<em>that grade the model</em>"], headSize: 48,
+    sub: "If each guidance record is used once, through one short answer fixed in advance, the network’s error on those records plus a small allowance bounds its true error for any data distribution.",
+    tag: 'UNREFEREED CANDIDATE', hero: require('./one-vote-guidance-certificates-art').thumbnailHero()
+  },
+  'one-threshold-random-arrival-variance': {
+    palette: 'auto', kicker: ['RESEARCH RELEASE · 14 DECEMBER 2026', "PROBABILITY · PROPHET SECRETARY"],
+    head: ["Predictable offers", "<em>buy a better bar</em>"], headSize: 48,
+    sub: "Under random arrival, one fixed acceptance bar can guarantee exactly C(V) of the expected best offer, a constant set by the best offer’s relative variance V: 86.80% when V = 0.01.",
+    tag: 'UNREFEREED CANDIDATE', hero: require('./one-threshold-random-arrival-variance-art').thumbnailHero()
+  },
+  'finite-bidding-ski-rental-rate': {
+    palette: 'auto', kicker: ['RESEARCH RELEASE · 14 DECEMBER 2026', "ONLINE ALGORITHMS · SKI RENTAL"],
+    head: ["Four is the wall.", "<em>The approach goes as n⁻²⁄³</em>"], headSize: 46,
+    sub: "With n purchase options or n thresholds, the best deterministic worst-case ratio falls short of 4 by an amount of order n^(−2/3), with explicit constants for every n.",
+    tag: 'UNREFEREED CANDIDATE', hero: require('./finite-bidding-ski-rental-rate-art').thumbnailHero()
+  },
+  'mixtures-of-real-data-and-earlier-estimates': {
+    palette: 'auto', kicker: ['RESEARCH RELEASE · 14 DECEMBER 2026', "STATISTICS · SYNTHETIC DATA"],
+    head: ["Copies dilute data quadratically.", "<em>Labels turn f²/n back into f.</em>"], headSize: 42,
+    sub: "When later batches mix fresh draws with draws from earlier estimates, an unlabelled batch with f fresh draws among n is worth about f²/n observations, and a labelled one about f.",
+    tag: 'UNREFEREED CANDIDATE', hero: require('./mixtures-of-real-data-art').thumbnailHero()
+  },
+  'sharp-free-order-prophet': {
+    palette: 'auto', kicker: ['RESEARCH RELEASE · 14 DECEMBER 2026', "PROBABILITY · OPTIMAL STOPPING"],
+    head: ["Choose the order, keep 74.5%", "<em>and no one can promise more</em>"], headSize: 44,
+    sub: "If you may choose the order in which to inspect independent offers, a fixed order with fixed thresholds secures about 74.54% of the expected best offer, and no rule can promise more.",
+    tag: 'UNREFEREED CANDIDATE', hero: require('./sharp-free-order-prophet-art').thumbnailHero()
+  },
+  'sticky-channel-run-cap': {
+    palette: 'auto', kicker: ['RESEARCH RELEASE · 14 DECEMBER 2026', "INFORMATION THEORY · DNA STORAGE"],
+    head: ["Odd runs, then one block", "<em>when long runs are capped</em>"], headSize: 46,
+    sub: "With runs capped at N, the exact capacity of a sticky channel: just below extension probability 1/2 the best code uses odd run lengths, plus one top block for even N.",
+    tag: 'UNREFEREED CANDIDATE', hero: require('./sticky-channel-run-cap-art').thumbnailHero()
+  },
+  'hidden-base-rate-forecast-combination': {
+    palette: 'auto', kicker: ['RESEARCH RELEASE · 14 DECEMBER 2026', "FORECASTING · AGGREGATION"],
+    head: ["Two forecasts, a hidden base rate:", "<em>one exact way to combine them</em>"], headSize: 42,
+    sub: "With a hidden common base rate, one rule of the product of two reported odds attains the best possible worst-case regret, K ≈ 0.02254, for any two conditionally independent forecasters.",
+    tag: 'UNREFEREED CANDIDATE', hero: require('./hidden-base-rate-art').thumbnailHero()
+  },
+  'prophet-secretary-upper-bound': {
+    palette: 'auto', kicker: ['RESEARCH RELEASE · 14 DECEMBER 2026', "PROBABILITY · PROPHET SECRETARY"],
+    head: ["Random order caps every rule", "<em>below 72.2637% of the best</em>"], headSize: 44,
+    sub: "When offers arrive in random order and must be taken or refused on the spot, no policy can be sure of 0.722637 of the expected best offer.",
+    tag: 'UNREFEREED CANDIDATE', hero: require('./prophet-secretary-upper-bound-art').thumbnailHero()
+  },
+  'sticky-channel-finite-length': {
+    palette: 'auto', kicker: ['RESEARCH RELEASE · 14 DECEMBER 2026', "INFORMATION THEORY · FINITE LENGTH"],
+    head: ["Stretched runs, short blocks:", "<em>when error-free is near-best</em>"], headSize: 44,
+    sub: "How many messages fit into n letters on a channel that lengthens runs: the square-root rule off a middle band, and inside it an error-free odd-run code within a constant factor of the best.",
+    tag: 'UNREFEREED CANDIDATE', hero: require('./sticky-channel-finite-length-art').thumbnailHero()
+  },
+  'gaussian-interference-two-curve-threshold': {
+    palette: 'auto', kicker: ['RESEARCH RELEASE · 14 DECEMBER 2026', "INFORMATION THEORY · INTERFERENCE"],
+    head: ["Two links, one band:", "<em>where simple codes stop</em>"], headSize: 48,
+    sub: "For weak cross gains, two Gaussian superposition curves give the exact capacity region precisely below a sharp interference edge; for equal links it sits at 2.148 times the noise, about 3.32 dB.",
+    tag: 'UNREFEREED CANDIDATE', hero: require('./gaussian-interference-two-curve-threshold-art').thumbnailHero()
+  },
   'when-discoveries-come-in-groups': {
     palette: 'auto', kicker: ['RESEARCH RELEASE · 11 DECEMBER 2026', 'PROBABILITY · UNSEEN SPECIES'],
     head: ['How many new kinds', '<em>will the next survey find?</em>'], headSize: 44,

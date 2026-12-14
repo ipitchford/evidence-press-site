@@ -1,0 +1,251 @@
+{
+  "slug": "one-threshold-random-arrival-variance",
+  "title": "One threshold under random arrival",
+  "subtitle": "The exact guarantee under a variance bound on the maximum",
+  "shortTitle": "One fixed bar, predictable offers: the exact guarantee",
+  "oneLine": "When the best offer is predictable, one fixed acceptance bar under random arrival can guarantee exactly C(V) of the expected best offer, for example 86.80% when its relative variance is 0.01",
+  "abstract": "A seller who posts one price, or a hiring panel that fixes one minimum score, accepts the first offer that clears a bar fixed in advance while offers arrive in uniformly random order. Without further information such a bar can guarantee 1 − 1/e ≈ 63.2% of the expected best offer. Answering a question of Loiseau, Molina, Perchet, Perez-Salazar and Verdugo, this paper computes the exact guarantee C(V) when the variance of the best offer divided by its squared mean is at most V, over every number of offers: a one-dimensional maximisation of an explicit second-moment functional (Theorem 1). For example C(0.01) ≈ 86.80%, C(0.1) ≈ 76.52% and C(1) ≈ 66.93%. The guarantee is achieved by setting the bar so that nothing is accepted with a prescribed probability q*(V), which needs only the law of the best offer; a second rule computed from the laws needs no V and is optimal at every fixed number of offers. C(V) is an infimum, not attained at any finite number of offers. A certified bound C(V) ≥ max{1 − 1/e, 1 − 0.72 V^(1/3)} holds for V ≥ 10⁻¹² (Corollary 15), and a certified table shows what a target designed for the wrong V still guarantees (Proposition 16). The hardest instances change character at V_c ≈ 0.1344; one preassigned target is optimal for up to four offers but not at five; and the earlier kernel bound is strict at every finite V. The practical gain over the earlier bound K(V) is small, about 0.05 to 0.6 percentage points in Table 1, and the five-offer separation is about 7·10⁻⁹ of the expected maximum. The lower bound in Theorem 1 is analytic; equality, the table values, the cube-root bound, the wrong-budget table and the five- and six-offer results rely on included interval or exact rational computations. AI-assisted, internally checked, not peer reviewed. Nothing is formalised in a proof assistant.",
+  "datePublished": "2026-12-14",
+  "version": "0.1.0-candidate",
+  "authors": [
+    "Anonymous"
+  ],
+  "status": "unrefereed-candidate",
+  "math": true,
+  "keywords": [
+    "prophet secretary",
+    "prophet inequality",
+    "single threshold",
+    "posted price",
+    "random order",
+    "variance constraint",
+    "coefficient of variation",
+    "computer-assisted proof",
+    "interval arithmetic",
+    "online selection"
+  ],
+  "repoUrl": "https://github.com/ipitchford/one-threshold-random-arrival-variance",
+  "releaseUrl": "https://github.com/ipitchford/one-threshold-random-arrival-variance/releases/tag/v0.1.0-candidate",
+  "pdfUrl": "https://github.com/ipitchford/one-threshold-random-arrival-variance/releases/download/v0.1.0-candidate/one-threshold-random-arrival-variance-0.1.0-candidate.pdf",
+  "doi": "10.5281/zenodo.25212479",
+  "conceptDoi": "10.5281/zenodo.25212478",
+  "zenodoUrl": "https://zenodo.org/records/25212479",
+  "citeText": "Anonymous (2026). One threshold under random arrival: the exact guarantee under a variance bound on the maximum. Version 0.1.0-candidate. Evidence Press. https://doi.org/10.5281/zenodo.25212479",
+  "evidence": "An 87-page paper with written proofs and a status label for every computer-assisted claim, a claim map and an account of which claim depends on which check. Standard-library Python certifies, with integer interval arithmetic on a 10⁻⁴² grid and exact rationals, the uniqueness of the maximising list, the table values, the 26 plotted points, the V_c bracket, the cube-root bound on 868 budgets, the wrong-budget table, the five-offer separation and the six-offer brackets, and rejects 23 invalid inputs or unjustified claims. Separate cross-checks in python-flint re-check the five- and six-offer results and several constants; a finite-law test covers Lemma 28. K(V) and the statement that the one-entry formula is within about 2·10⁻⁵ of C(V) are floating-point displays, not certificates. The release replay (python3 -B replay.py, CPython 3.14.7, one thread, from a fresh extraction) finished in about 5 minutes (250 s) and reproduced the stored reference output byte for byte; every cross-check reproduced its log; assert-using scripts refused python -O; the paper was rebuilt; altered copies (cube-root coefficient 0.705, one plotted coordinate shifted) were rejected. GitHub CI on Linux reruns the core replay and the cross-checks.",
+  "statusDetail": "Unrefereed AI-assisted research on single-threshold prophet secretary with a variance bound, with written proofs and replayed certificates. Internal checking was AI-assisted: several critical readings in separate contexts, followed by a revision that added the practical section, guards against python -O and status labels for every computer-assisted claim. The lower bound in Theorem 1 is analytic; equality, the table values, the cube-root bound, the wrong-budget table and the five- and six-offer results rely on included interval or exact rational computations. K(V) and the statement that the one-entry formula is within about 2·10⁻⁵ of C(V) are floating-point displays, not certificates. Nothing is formalised in a proof assistant. None of this is human peer review.",
+  "pageStructureVersion": "2.0",
+  "pageStructureVariant": "canonical-theorem",
+  "pageStructureWaivers": [],
+  "recordMaturity": "current",
+  "grandfatheredAtSchemaVersion": null,
+  "metadataProvenance": "Prepared from the final manuscript (87 pages, with the release DOI), its check programs and stored outputs, the claim-to-output binding and the frozen release archive. The versioned GitHub and Zenodo research archives were checked against the frozen release assets on 14 December 2026.",
+  "keyResults": [
+    "Theorem 1 (analytic lower bound; equality via an interval certificate): C(V) = max over 0 < q ≤ 1/e of {1 − q − √V F(q)}; C(0.01) ≈ 86.80%, C(0.1) ≈ 76.52%, C(1) ≈ 66.93%; guaranteed by the pass-all target q*(V); not attained at any finite number of offers.",
+    "Rules (proof): the pass-all target needs only the law of the best offer; a crossing rule from the laws needs no V and is sharp at every fixed number of offers.",
+    "Corollary 15 and Proposition 16 (certified): C(V) ≥ max{1 − 1/e, 1 − 0.72 V^(1/3)} for V ≥ 10⁻¹² on 868 budgets; guarantees of a target designed for a wrong V.",
+    "Theorem 2 and Theorems 18–22: phase change at V_c ≈ 0.1344 with C(V_c) ≈ 75.07%; first correction of order 1/n uniformly in V; one target optimal for n ≤ 4, strictly worse at n = 5 by about 7·10⁻⁹ of the expected maximum (exact rationals).",
+    "Theorems 23–30 (proof): worst split of a prescribed law of the maximum; the kernel bound K(V) is strict at every finite V, with gains of about 0.05 to 0.6 points in Table 1 (K(V) numerical).",
+    "Not established: a closed form for C(V); certified digits of K(V); adaptive thresholds, correlated offers, adversarial order, revenue or unknown laws."
+  ],
+  "provenance": {
+    "aiGenerated": true,
+    "aiAssisted": true,
+    "generatedBy": [
+      "AI-assisted research, proofs, computation and drafting from a human research brief",
+      "AI-assisted internal checking: several critical readings in separate contexts and a revision",
+      "AI publication agent: packaging, release replay and release"
+    ],
+    "humanRole": "Publication authority only; no human research contribution inferred.",
+    "reviewStatus": "Internal AI-assisted review, not external peer review."
+  },
+  "assurance": {
+    "availability": {
+      "state": "passed",
+      "note": "The versioned research package and paper are publicly archived on GitHub and Zenodo. Provider asset parity was checked against frozen local files; availability does not establish correctness or peer review."
+    },
+    "internalReplay": {
+      "state": "passed",
+      "note": "Before release, python3 -B replay.py was run once from a fresh extraction on CPython 3.14.7 with one thread (about 5 minutes; 250 s): its output equalled the stored reference.log byte for byte, every cross-check reproduced its log, assert-using scripts refused python -O, and the rebuilt paper matched. A cube-root coefficient lowered to 0.705 and a plotted coordinate shifted in its eighth decimal were both rejected. bound_trials.py, which only proposes untrusted trial lists, was not rerun. GitHub CI on Linux reruns the core replay and the cross-checks."
+    },
+    "independentRerun": {
+      "state": "not-assessed",
+      "note": "No unaffiliated rerun has been established."
+    },
+    "independentReimplementation": {
+      "state": "not-assessed",
+      "note": "No unaffiliated reimplementation has been established; independent-exact and independent-arb are internal, separately written cross-checks that share the paper's analytical reductions."
+    },
+    "formalVerification": {
+      "state": "not-assessed",
+      "note": "Nothing is formalised in a proof assistant."
+    },
+    "specialistReview": {
+      "state": "not-assessed",
+      "note": "AI-assisted internal readings are not external specialist review."
+    },
+    "editorialPeerReview": {
+      "state": "not-assessed",
+      "note": "No external editorial peer review."
+    },
+    "dataEnvironmentReproducibility": {
+      "state": "passed",
+      "note": "Certified checks need only CPython 3.11 or later and the standard library; cross-checks use python-flint 0.9.0, displays use mpmath 1.3.0 or numpy 2.1.3 and scipy 1.14.1 (README, ENVIRONMENT.txt). Outputs are compared byte for byte with stored logs. Local replay on macOS; CI on Linux. Peak memory of the replay about 87 MB. No external data. Not a locked container."
+    }
+  },
+  "relatedWorks": [
+    {
+      "citation": "Y. Azar, A. Chiplunkar and H. Kaplan. Prophet secretary: surpassing the 1 − 1/e barrier. In Proc. EC, 303–318, 2018.",
+      "url": "https://doi.org/10.1145/3219166.3219182"
+    },
+    {
+      "citation": "N. Arnosti and W. Ma. Tight guarantees for static threshold policies in the prophet secretary problem. Operations Research 71(5):1777–1788, 2023.",
+      "url": "https://doi.org/10.1287/opre.2022.2419"
+    },
+    {
+      "citation": "S. Chawla, N. Devanur and T. Lykouris. Static pricing for multi-unit prophet inequalities. Operations Research 72(4):1388–1399, 2024.",
+      "url": "https://doi.org/10.1287/opre.2023.0031"
+    },
+    {
+      "citation": "S. Chawla, J. D. Hartline, D. L. Malec and B. Sivan. Multi-parameter mechanism design and sequential posted pricing. In Proc. STOC, 311–320, 2010.",
+      "url": "https://doi.org/10.1145/1806689.1806733"
+    },
+    {
+      "citation": "J. Correa, P. Foncea, R. Hoeksma, T. Oosterwijk and T. Vredeveld. Posted price mechanisms and optimal threshold strategies for random arrivals. Mathematics of Operations Research 46(4):1452–1478, 2021.",
+      "url": "https://doi.org/10.1287/moor.2020.1105"
+    },
+    {
+      "citation": "J. Correa, M. Fichtl, R. Jlibene, R. Laraki, V. Livanos, K. Schewior and V. Verdugo. Threshold dynamics and correlated prophet inequalities. arXiv:2607.09887, 2026.",
+      "url": "https://doi.org/10.48550/arXiv.2607.09887"
+    },
+    {
+      "citation": "J. Correa, R. Saona and B. Ziliotto. Prophet secretary through blind strategies. Mathematical Programming 190:483–521, 2021.",
+      "url": "https://doi.org/10.1007/s10107-020-01544-8"
+    },
+    {
+      "citation": "P. Dütting, M. Feldman, T. Kesselheim and B. Lucier. Prophet inequalities made easy: stochastic optimization by pricing nonstochastic inputs. SIAM Journal on Computing 49(3):540–582, 2020.",
+      "url": "https://doi.org/10.1137/20M1323850"
+    },
+    {
+      "citation": "S. Ehsani, M. Hajiaghayi, T. Kesselheim and S. Singla. Prophet secretary for combinatorial auctions and matroids. In Proc. SODA, 700–714, 2018. Theorem numbers cited here follow arXiv:1710.11213v2.",
+      "url": "https://doi.org/10.1137/1.9781611975031.46"
+    },
+    {
+      "citation": "H. Esfandiari, M. Hajiaghayi, V. Liaghat and M. Monemizadeh. Prophet secretary. SIAM Journal on Discrete Mathematics 31(3):1685–1701, 2017.",
+      "url": "https://doi.org/10.1137/15M1029394"
+    },
+    {
+      "citation": "Anonymous. Sharp finite-market prophet inequalities for a single threshold. Evidence Press, version 0.1.0-candidate, 2026. Unrefereed; same anonymous authorship as the present paper.",
+      "url": "https://doi.org/10.5281/zenodo.24506643"
+    },
+    {
+      "citation": "T. P. Hill and R. P. Kertz. Comparisons of stop rule and supremum expectations of i.i.d. random variables. Annals of Probability 10(2):336–345, 1982.",
+      "url": "https://doi.org/10.1214/aop/1176993861"
+    },
+    {
+      "citation": "J. Jiang, W. Ma and J. Zhang. Tightness without counterexamples: a new approach and new results for prophet inequalities. Mathematics of Operations Research 51(2):956–987, 2026.",
+      "url": "https://doi.org/10.1287/moor.2023.0221"
+    },
+    {
+      "citation": "D. P. Kennedy and R. P. Kertz. A prophet inequality for independent random variables with finite variances. Journal of Applied Probability 34(4):945–958, 1997.",
+      "url": "https://doi.org/10.2307/3215009"
+    },
+    {
+      "citation": "U. Krengel and L. Sucheston. Semiamarts and finite values. Bulletin of the American Mathematical Society 83(4):745–747, 1977.",
+      "url": "https://doi.org/10.1090/S0002-9904-1977-14378-4"
+    },
+    {
+      "citation": "R. Kleinberg and S. M. Weinberg. Matroid prophet inequalities and applications to multi-dimensional mechanism design. Games and Economic Behavior 113:97–115, 2019.",
+      "url": "https://doi.org/10.1016/j.geb.2014.11.002"
+    },
+    {
+      "citation": "P. Loiseau, M. Molina, V. Perchet, S. Perez-Salazar and V. Verdugo. Kernel methods for refined prophet inequalities. arXiv:2608.08662v1, 2026.",
+      "url": "https://doi.org/10.48550/arXiv.2608.08662"
+    },
+    {
+      "citation": "B. Lucier. An economic view of prophet inequalities. ACM SIGecom Exchanges 16(1):24–47, 2017.",
+      "url": "https://doi.org/10.1145/3144722.3144725"
+    },
+    {
+      "citation": "M. Molina, N. Gast, P. Loiseau and V. Perchet. Prophet inequalities: competing with the top ℓ items is easy. In Proc. SODA, 1270–1307, 2025.",
+      "url": "https://doi.org/10.1137/1.9781611978322.38"
+    },
+    {
+      "citation": "A. Osękowski. A prophet inequality for Lᵖ-bounded dependent random variables. Positivity 19:289–303, 2015.",
+      "url": "https://doi.org/10.1007/s11117-014-0295-3"
+    },
+    {
+      "citation": "E. Samuel-Cahn. Comparison of threshold stop rules and maximum for independent nonnegative random variables. Annals of Probability 12(4):1213–1216, 1984.",
+      "url": "https://doi.org/10.1214/aop/1176993150"
+    },
+    {
+      "citation": "E. Samuel-Cahn. Prophet inequalities for threshold rules for independent bounded random variables. In Statistical Decision Theory and Related Topics IV, 177–182, Springer, 1988.",
+      "url": "https://doi.org/10.1007/978-1-4612-3818-8_14"
+    }
+  ],
+  "operatingModel": {
+    "version": "1.0",
+    "workId": "ep-work:one-threshold-random-arrival-variance",
+    "attemptIds": [
+      "ep-attempt:one-threshold-random-arrival-variance-publication"
+    ],
+    "aims": [
+      "science"
+    ],
+    "artifactRoles": [
+      "research-output",
+      "communication"
+    ],
+    "lineageId": null,
+    "accelerationPrimitives": [
+      "adversarial-controls",
+      "assurance-vector",
+      "agent-readable-research-object"
+    ],
+    "decisionObject": {
+      "type": "other",
+      "description": "Determine the exact share of the expected best offer that one fixed threshold can guarantee under random arrival when the relative variance of the best offer is bounded, and the rule that attains it.",
+      "scope": "Independent offers with known laws, uniformly random order, one fixed threshold, value not revenue. No closed form; no adaptive thresholds, correlated offers or unknown laws."
+    },
+    "bottleneckTargeted": [
+      "assurance",
+      "publication"
+    ],
+    "semanticBridge": {
+      "state": "explicit",
+      "description": "The paper opens with a reader-first introduction and a calculator table; README and AI_INDEX.md map each claim to its proof location and check, and ASSURANCE.md separates analytic from computer-assisted claims.",
+      "remainingRisks": [
+        "Equality and several finite results rely on computer-assisted checks.",
+        "The gain over the earlier bound is small.",
+        "K(V) digits are numerical displays."
+      ]
+    },
+    "humanJudgmentGates": [
+      "Publication is authorised; scientific endorsement is not inferred.",
+      "External specialist review and independent reproduction remain open."
+    ],
+    "parentLinks": [],
+    "assuranceTarget": {
+      "dimensions": [
+        "specialistReview",
+        "independentRerun"
+      ],
+      "nextAction": "Have a specialist in prophet inequalities referee Theorem 1, the uniqueness certificate and the finite-horizon results.",
+      "claimCeiling": "Written proofs and replayed certificates; internal verification is not external assurance."
+    },
+    "impactClaims": [
+      {
+        "id": "one-threshold-random-arrival-variance-no-impact",
+        "aim": "science",
+        "outcome": "An openly inspectable exact guarantee for single-threshold selection under random arrival with a variance bound.",
+        "setting": "AI-assisted research on prophet inequalities and online selection",
+        "status": "NO_IMPACT_EVIDENCE",
+        "designClass": "none",
+        "comparator": "None registered.",
+        "estimand": "No research-speed or downstream effect is estimated.",
+        "evidenceRefs": [],
+        "registeredDesignRef": null,
+        "independentAssessment": null
+      }
+    ]
+  }
+}
