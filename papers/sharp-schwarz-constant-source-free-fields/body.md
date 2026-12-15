@@ -74,14 +74,10 @@ The limit is not exotic. In a floating-point comparison, two opposed coaxial loo
 Download the archive from Zenodo or GitHub and install [uv](https://docs.astral.sh/uv/). From the `code/` folder:
 
 ```sh
-# Theorem 1, interval arithmetic
-uv run --no-project --python 3.12 --with python-flint==0.9.0 python3 -I validate.py
-# Theorem 1 again, Python integers only
-uv run --no-project --python 3.12 python3 -I integer_check.py
-# Theorem 2, interval arithmetic
-uv run --no-project --python 3.12 --with python-flint==0.9.0 python3 -I growth.py
-# Theorem 2, cross-check (not a second proof)
-uv run --no-project --python 3.12 --with numpy==2.3.5 python3 -I growth_second.py
+uv run --no-project --python 3.12 --with python-flint==0.9.0 python3 -I validate.py  # Theorem 1, interval arithmetic
+uv run --no-project --python 3.12 python3 -I integer_check.py  # Theorem 1 again, Python integers only
+uv run --no-project --python 3.12 --with python-flint==0.9.0 python3 -I growth.py  # Theorem 2, interval arithmetic
+uv run --no-project --python 3.12 --with numpy==2.3.5 python3 -I growth_second.py  # Theorem 2, cross-check (not a second proof)
 ```
 
 Each program takes from a few seconds to about two minutes, ends with `PASS` (the last one with `CROSS-CHECK PASS`) and stops with an error if any check fails. The output should equal the file of the same name in `results/`. `REPLAY_RECEIPT.md` records the release replay and `ENVIRONMENT.txt` the versions and the comparison rule used on Linux.

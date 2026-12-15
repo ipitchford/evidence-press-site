@@ -75,12 +75,9 @@ Low pressure is also where much of the signal forms. The cores of strong lines a
 Download the archive from Zenodo or GitHub and install [uv](https://docs.astral.sh/uv/). From the top folder:
 
 ```sh
-# all tests on the files
-uv run --no-project --python 3.12 --with numpy==2.3.5 --with scipy==1.17.0 python3 code/audit.py
-# the transit example
-uv run --no-project --python 3.12 --with numpy==2.3.5 --with scipy==1.17.0 python3 code/transit.py
-# the figures
-uv run --no-project --python 3.12 --with numpy==2.3.5 --with scipy==1.17.0 --with matplotlib==3.10.8 python3 code/figures.py
+uv run --no-project --python 3.12 --with numpy==2.3.5 --with scipy==1.17.0 python3 code/audit.py  # all tests on the files
+uv run --no-project --python 3.12 --with numpy==2.3.5 --with scipy==1.17.0 python3 code/transit.py  # the transit example
+uv run --no-project --python 3.12 --with numpy==2.3.5 --with scipy==1.17.0 --with matplotlib==3.10.8 python3 code/figures.py  # the figures
 ```
 
 Each step takes well under two minutes and needs no network access once the packages are installed. To check a table of your own, use `code/check_opacity.py`; `README.md` gives an example. It reads TauREx cross-section files and petitRADTRANS k-tables, and exits with status 1 if any value is above the ceiling.
