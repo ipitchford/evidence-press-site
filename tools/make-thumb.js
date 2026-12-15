@@ -396,6 +396,18 @@ const SPECS = {
     sub: "For weak cross gains, two Gaussian superposition curves give the exact capacity region precisely below a sharp interference edge; for equal links it sits at 2.148 times the noise, about 3.32 dB.",
     tag: 'UNREFEREED CANDIDATE', hero: require('./gaussian-interference-two-curve-threshold-art').thumbnailHero()
   },
+  'honest-log-concave-density-bands': {
+    palette: 'auto', kicker: ['RESEARCH RELEASE · 14 DECEMBER 2026', "STATISTICS · SHAPE CONSTRAINTS"],
+    head: ["A 95% band around a whole density,", "<em>valid at every sample size</em>"], headSize: 42,
+    sub: "For log-concave laws such as many lifetime and income models, the exact bands set by the constraints of Walther, Ali, Shen and Boyd reach the optimal width where the density is smooth; a band computed directly is also given.",
+    tag: 'UNREFEREED CANDIDATE', hero: require('./honest-log-concave-density-bands-art').thumbnailHero()
+  },
+  'anytime-comparison-overlapping-forecasts': {
+    palette: 'auto', kicker: ['RESEARCH RELEASE · 14 DECEMBER 2026', "STATISTICS · FORECAST EVALUATION"],
+    head: ["Scored h days later,", "<em>watched every day</em>"], headSize: 48,
+    sub: "A pooled interval for comparing two multi-day forecasters stays valid whenever you stop; on airport rain forecasts it was a median 11.5% narrower than one interval per day-stream.",
+    tag: 'UNREFEREED CANDIDATE', hero: require('./anytime-comparison-overlapping-forecasts-art').thumbnailHero()
+  },
   'when-discoveries-come-in-groups': {
     palette: 'auto', kicker: ['RESEARCH RELEASE · 11 DECEMBER 2026', 'PROBABILITY · UNSEEN SPECIES'],
     head: ['How many new kinds', '<em>will the next survey find?</em>'], headSize: 44,
