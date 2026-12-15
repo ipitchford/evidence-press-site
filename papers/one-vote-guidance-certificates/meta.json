@@ -1,0 +1,262 @@
+{
+  "slug": "one-vote-guidance-certificates",
+  "title": "Training on the records that certify it: one vote per guidance record gives distribution-free error bounds for neural networks",
+  "subtitle": "A record that casts one vote during training can still help certify the trained network",
+  "shortTitle": "Train on the records that certify it",
+  "oneLine": "If each guidance record is used once, through one short answer fixed in advance, the network's error on those records plus a small allowance bounds its true error for any data distribution",
+  "abstract": "A trained classifier's error is normally certified on a test set that played no part in training, which costs data. This candidate studies a middle road: each of n independent guidance records is used exactly once during training, and only through one of at most K answers to a question fixed before that record is seen; everything else may use a separate pool of data. It proves that the network's error on the guidance records plus ½√((K−1)/n) + √(log(1/δ)/n) bounds its true error with probability at least 1−δ, for every data distribution (Theorem 1), with a finite-population version (Theorem 3) and examples showing that the √((K−1)/n) rate cannot be improved (Propositions 2 and 4). In three preregistered MNIST studies (768 dense networks, each guidance record casting one yes-or-no vote on the step size) every bound held; on the main panel the bound averaged 11.32% against an exact error of 8.86%. In the matched study an ordinary untouched holdout gave tighter certificates (10.92% against 11.32%); at equal size a holdout radius is about 1.8 times narrower. The guarantee covers only training procedures that respect the one-answer-per-record restriction (no gradient, loss or prediction from a guidance record reaches training); ordinary full-gradient training is outside it. The pairwise evidence-value analysis is exploratory (threshold chosen after outcomes, outside the .05 budget), and the direct-vote design was registered after the randomised-vote panel failed its gate. AI-assisted, internally checked, not peer reviewed. The proofs are not formalised in a proof assistant.",
+  "datePublished": "2026-12-14",
+  "version": "0.1.0-candidate",
+  "authors": [
+    "Anonymous"
+  ],
+  "status": "unrefereed-candidate",
+  "math": true,
+  "keywords": [
+    "generalisation bounds",
+    "adaptive data analysis",
+    "holdout reuse",
+    "distribution-free certificates",
+    "neural networks",
+    "limited feedback",
+    "finite-population sampling",
+    "preregistration",
+    "MNIST"
+  ],
+  "repoUrl": "https://github.com/ipitchford/one-vote-guidance-certificates",
+  "releaseUrl": "https://github.com/ipitchford/one-vote-guidance-certificates/releases/tag/v0.1.0-candidate",
+  "pdfUrl": "https://github.com/ipitchford/one-vote-guidance-certificates/releases/download/v0.1.0-candidate/one-vote-guidance-certificates-0.1.0-candidate.pdf",
+  "doi": "10.5281/zenodo.25213477",
+  "conceptDoi": "10.5281/zenodo.25213476",
+  "zenodoUrl": "https://zenodo.org/records/25213477",
+  "citeText": "Anonymous (2026). Training on the records that certify it: one vote per guidance record gives distribution-free error bounds for neural networks. Version 0.1.0-candidate. Evidence Press. https://doi.org/10.5281/zenodo.25213477",
+  "evidence": "A 20-page paper with written proofs, a practical recipe, a table of what keeps and what breaks the guarantee, and a plain-English summary. A package that regenerates every reported number: code/quick.sh downloads MNIST and checks its digests, rebuilds all 768 per-fit record files and every certificate of the three studies without fitting a model; verify_results.py recomputes every experimental table from per-fit logs; theory_numbers.py computes every constant and holdout comparison at 50 digits; rowwise_check.py checks bitwise over 6,400 row replacements that a vote depends only on its own record. The release replay (CPython 3.12.11, one thread, from a fresh extraction) reproduced every stored output, the top-level scripts refused to run with assertions disabled and quick.sh refused PYTHONOPTIMIZE, the paper rebuilt, and four deliberately altered copies were rejected. GitHub CI on Linux reruns the same checks. The full retraining of all 768 networks was run before packaging and was not rerun for this release. The helper scripts that quick.sh runs inside each study folder have no -O guard of their own; run the checks only as the README gives them, never with python -O.",
+  "statusDetail": "Unrefereed AI-assisted research in learning theory with written proofs and a preregistered experiment. The proofs were checked internally by AI-assisted readings, adversarial audits and exact or 50-digit checks of every constant. The guarantee covers only training procedures that respect the one-answer-per-record restriction (no gradient, loss or prediction from a guidance record reaches training); ordinary full-gradient training is outside it. The proofs are not formalised in a proof assistant. None of this is human peer review.",
+  "pageStructureVersion": "2.0",
+  "pageStructureVariant": "canonical-theorem",
+  "pageStructureWaivers": [],
+  "recordMaturity": "current",
+  "grandfatheredAtSchemaVersion": null,
+  "metadataProvenance": "Prepared from the final manuscript (20 pages, with the release DOI), its scripts and stored outputs, and the frozen release archive. The versioned GitHub and Zenodo research archives were checked against the frozen release assets on 14 December 2026.",
+  "keyResults": [
+    "Theorem 1 (proof): under the one-answer-per-record restriction, risk ≤ guidance error + ½√((K−1)/n) + √(log(1/δ)/n) with probability at least 1−δ, for every distribution; no minimum cell probability.",
+    "Theorem 3 (proof): a finite-population version for a fixed dataset split uniformly at random, with radius O(√((K + log(1/δ))(1/n + 1/m))).",
+    "Propositions 2 and 4 (proof): the √((K−1)/n) rate is attained; in expectation the constant ½ is within √(π/2) ≈ 1.25 of optimal.",
+    "At δ = 0.05 and K = 2 the radius is 1.82 times that of an untouched holdout of the same size; at n = 24,576 the adaptivity term is 0.0032.",
+    "Experiment (preregistered, 768 MNIST networks): every bound held; main direct-vote panel 11.32% bound against 8.86% exact error; Kendall τ_b .941 and 125 of 128 orderings correct.",
+    "Matched study (96 pairs): holdout certificates tighter (10.92% against 11.32%); voting lowered mean exact error from 9.34% to 8.94%, with .257 of the .400-point difference from the momentum arm."
+  ],
+  "provenance": {
+    "aiGenerated": true,
+    "aiAssisted": true,
+    "generatedBy": [
+      "AI-assisted research, proofs, experiments and drafting (statement of status in the manuscript)",
+      "AI-assisted internal checking: independent readings, adversarial audits and exact computation",
+      "AI publication agent: packaging, release replay and release"
+    ],
+    "humanRole": "Publication authority only; no human research contribution inferred.",
+    "reviewStatus": "Internal AI-assisted review, not external peer review."
+  },
+  "assurance": {
+    "availability": {
+      "state": "passed",
+      "note": "The versioned research package and paper are publicly archived on GitHub and Zenodo. Provider asset parity was checked against frozen local files; availability does not establish correctness or peer review."
+    },
+    "internalReplay": {
+      "state": "passed",
+      "note": "Before release the README commands were run once from a fresh extraction of the approved package (before the DOI line was added; code, data and results unchanged since) on CPython 3.12.11 with one thread (about 90 seconds): the light check (MNIST downloaded and digest-checked, all certificates rebuilt) and the three exact checks reproduced their stored outputs, the top-level scripts refused to run with assertions disabled, quick.sh refused PYTHONOPTIMIZE, and the paper rebuilt with text identical to the approved PDF. Helper scripts inside the study folders have no guard of their own and are meant to run only through quick.sh. Four altered copies were rejected. GitHub CI on Linux reruns the same checks. The full retraining was not rerun for this release."
+    },
+    "independentRerun": {
+      "state": "not-assessed",
+      "note": "No unaffiliated rerun has been established."
+    },
+    "independentReimplementation": {
+      "state": "not-assessed",
+      "note": "No unaffiliated reimplementation has been established; verify_results.py recomputes the tables without importing study code, but it is not independent of the authors."
+    },
+    "formalVerification": {
+      "state": "not-assessed",
+      "note": "The proofs are not formalised in a proof assistant."
+    },
+    "specialistReview": {
+      "state": "not-assessed",
+      "note": "AI-assisted internal readings are not external specialist review."
+    },
+    "editorialPeerReview": {
+      "state": "not-assessed",
+      "note": "No external editorial peer review."
+    },
+    "dataEnvironmentReproducibility": {
+      "state": "passed",
+      "note": "CPython 3.12 with pinned NumPy, SciPy, Matplotlib and mpmath and one thread (README, ENVIRONMENT.txt); floating output rounded to six significant figures and compared byte for byte; MNIST (CC BY-SA 3.0) downloaded from a public mirror and checked against recorded digests, not redistributed. Local replay on macOS; CI on Linux. Not a locked container."
+    }
+  },
+  "relatedWorks": [
+    {
+      "citation": "J. Acharya, C. L. Canonne and H. Tyagi. Inference under information constraints I: lower bounds from chi-square contraction. IEEE Trans. Inf. Theory 66(12):7835–7855, 2020.",
+      "url": "https://doi.org/10.1109/TIT.2020.3028440"
+    },
+    {
+      "citation": "A. N. Angelopoulos, S. Bates, A. Fisch, L. Lei and T. Schuster. Conformal risk control. ICLR 2024.",
+      "url": "https://doi.org/10.48550/arXiv.2208.02814"
+    },
+    {
+      "citation": "R. Bassily, K. Nissim, A. Smith, T. Steinke, U. Stemmer and J. Ullman. Algorithmic stability for adaptive data analysis. STOC 2016, 1046–1059.",
+      "url": "https://doi.org/10.1145/2897518.2897566"
+    },
+    {
+      "citation": "S. Bates, A. Angelopoulos, L. Lei, J. Malik and M. I. Jordan. Distribution-free, risk-controlling prediction sets. J. ACM 68(6):43, 2021.",
+      "url": "https://doi.org/10.1145/3478535"
+    },
+    {
+      "citation": "G. Blanc. Subsampling suffices for adaptive data analysis. J. ACM 72(1), 2025 (conference version STOC 2023).",
+      "url": "https://doi.org/10.1145/3698104"
+    },
+    {
+      "citation": "A. Blum, A. Kalai and J. Langford. Beating the hold-out: bounds for K-fold and progressive cross-validation. COLT 1999, 203–208.",
+      "url": "https://doi.org/10.1145/307400.307439"
+    },
+    {
+      "citation": "J. Borcea, P. Brändén and T. M. Liggett. Negative dependence and the geometry of polynomials. J. Amer. Math. Soc. 22(2):521–567, 2009.",
+      "url": "https://doi.org/10.1090/S0894-0347-08-00618-8"
+    },
+    {
+      "citation": "Y. Bu, S. Zou and V. V. Veeravalli. Tightening mutual information-based bounds on generalization error. IEEE J. Sel. Areas Inf. Theory 1(1):121–130, 2020.",
+      "url": "https://doi.org/10.1109/JSAIT.2020.2991139"
+    },
+    {
+      "citation": "C. Dwork, V. Feldman, M. Hardt, T. Pitassi, O. Reingold and A. Roth. The reusable holdout: preserving validity in adaptive data analysis. Science 349(6248):636–638, 2015.",
+      "url": "https://doi.org/10.1126/science.aaa9375"
+    },
+    {
+      "citation": "G. K. Dziugaite and D. M. Roy. Computing nonvacuous generalization bounds for deep (stochastic) neural networks with many more parameters than training data. UAI 2017.",
+      "url": "https://doi.org/10.48550/arXiv.1703.11008"
+    },
+    {
+      "citation": "G. K. Dziugaite, A. Drouin, B. Neal, N. Rajkumar, E. Caballero, L. Wang, I. Mitliagkas and D. M. Roy. In search of robust measures of generalization. NeurIPS 2020.",
+      "url": "https://doi.org/10.48550/arXiv.2010.11924"
+    },
+    {
+      "citation": "V. Feldman, W. Perkins and S. Vempala. On the complexity of random satisfiability problems with planted solutions. SIAM J. Comput. 47(4):1294–1338, 2018.",
+      "url": "https://doi.org/10.1137/16M1078471"
+    },
+    {
+      "citation": "Y. Jiang, B. Neyshabur, H. Mobahi, D. Krishnan and S. Bengio. Fantastic generalization measures and where to find them. ICLR 2020.",
+      "url": "https://doi.org/10.48550/arXiv.1912.02178"
+    },
+    {
+      "citation": "C. Jung, K. Ligett, S. Neel, A. Roth, S. Sharifi-Malvajerdi and M. Shenfeld. A new analysis of differential privacy's generalization guarantees. ITCS 2020, LIPIcs 151:31:1–31:17.",
+      "url": "https://doi.org/10.4230/LIPIcs.ITCS.2020.31"
+    },
+    {
+      "citation": "Y. LeCun, L. Bottou, Y. Bengio and P. Haffner. Gradient-based learning applied to document recognition. Proc. IEEE 86(11):2278–2324, 1998.",
+      "url": "https://doi.org/10.1109/5.726791"
+    },
+    {
+      "citation": "V. Nagarajan and J. Z. Kolter. Uniform convergence may be unable to explain generalization in deep learning. NeurIPS 2019.",
+      "url": "https://doi.org/10.48550/arXiv.1902.04742"
+    },
+    {
+      "citation": "D. Russo and J. Zou. How much does your data exploration overfit? Controlling bias via information usage. IEEE Trans. Inf. Theory 66(1):302–323, 2020.",
+      "url": "https://doi.org/10.1109/TIT.2019.2945779"
+    },
+    {
+      "citation": "R. J. Serfling. Probability inequalities for the sum in sampling without replacement. Ann. Statist. 2(1):39–48, 1974.",
+      "url": "https://doi.org/10.1214/aos/1176342611"
+    },
+    {
+      "citation": "O. Shamir. Fundamental limits of online and distributed algorithms for statistical learning and estimation. NeurIPS 2014.",
+      "url": "https://doi.org/10.48550/arXiv.1311.3494"
+    },
+    {
+      "citation": "M. Shenfeld and K. Ligett. A necessary and sufficient stability notion for adaptive generalization. NeurIPS 2019, 11481–11490.",
+      "url": "https://doi.org/10.48550/arXiv.1906.00930"
+    },
+    {
+      "citation": "K. Than and D. Phan. Non-vacuous generalization bounds for deep neural networks without any modification to the trained models. arXiv:2503.07325, 2025.",
+      "url": "https://doi.org/10.48550/arXiv.2503.07325"
+    },
+    {
+      "citation": "V. Vovk and R. Wang. E-values: calibration, combination and applications. Ann. Statist. 49(3):1736–1754, 2021.",
+      "url": "https://doi.org/10.1214/20-AOS2020"
+    },
+    {
+      "citation": "A. Xu and M. Raginsky. Information-theoretic analysis of generalization capability of learning algorithms. NeurIPS 2017.",
+      "url": "https://doi.org/10.48550/arXiv.1705.07809"
+    }
+  ],
+  "corrections": [
+    {
+      "date": "2026-12-14",
+      "scope": "presentation",
+      "summary": "Corrected one rounded number. The archived paper (discussion after Proposition 2) gives the exact ratio for K = 2 at n = 100 as 0.7957; the package output theory_numbers.txt gives 0.795892, which rounds to 0.7959. This page gives it as about .796.",
+      "detail": "Proposition 2, its proof and the limit sqrt(2/pi) are unchanged. The archived PDF, version DOI and repository tag are unchanged."
+    }
+  ],
+  "operatingModel": {
+    "version": "1.0",
+    "workId": "ep-work:one-vote-guidance-certificates",
+    "attemptIds": [
+      "ep-attempt:one-vote-guidance-certificates-publication"
+    ],
+    "aims": [
+      "science"
+    ],
+    "artifactRoles": [
+      "research-output",
+      "communication"
+    ],
+    "lineageId": null,
+    "accelerationPrimitives": [
+      "adversarial-controls",
+      "assurance-vector",
+      "agent-readable-research-object"
+    ],
+    "decisionObject": {
+      "type": "other",
+      "description": "Determine whether records that steer training through one short answer each can still certify the trained network's error, and at what cost compared with a holdout.",
+      "scope": "Training under the one-answer-per-record restriction; distribution-free bounds; one preregistered benchmark (MNIST, small dense networks). No claim for ordinary full-gradient training or that voting beats a holdout."
+    },
+    "bottleneckTargeted": [
+      "assurance",
+      "publication"
+    ],
+    "semanticBridge": {
+      "state": "explicit",
+      "description": "The paper opens with who meets the problem and what is not claimed, gives a practical recipe and a table of what keeps and breaks the guarantee, and ends with a plain-English summary; AI_INDEX.md maps each claim to its location and check.",
+      "remainingRisks": [
+        "A plain holdout is tighter at equal size.",
+        "The experiment does not stress the adaptivity term.",
+        "Some analyses were derived after outcomes and are labelled as such."
+      ]
+    },
+    "humanJudgmentGates": [
+      "Publication is authorised; scientific endorsement is not inferred.",
+      "External specialist review and independent reproduction remain open."
+    ],
+    "parentLinks": [],
+    "assuranceTarget": {
+      "dimensions": [
+        "specialistReview",
+        "independentRerun"
+      ],
+      "nextAction": "Have a learning theorist referee the proofs of Theorems 1 and 3, and run a matched study with a split-holdout control.",
+      "claimCeiling": "Written proofs and a preregistered experiment with replayed checks; internal verification is not external assurance."
+    },
+    "impactClaims": [
+      {
+        "id": "one-vote-guidance-certificates-no-impact",
+        "aim": "science",
+        "outcome": "An openly inspectable distribution-free bound for training on the records that certify it.",
+        "setting": "AI-assisted research in learning theory",
+        "status": "NO_IMPACT_EVIDENCE",
+        "designClass": "none",
+        "comparator": "None registered.",
+        "estimand": "No research-speed or downstream effect is estimated.",
+        "evidenceRefs": [],
+        "registeredDesignRef": null,
+        "independentAssessment": null
+      }
+    ]
+  }
+}

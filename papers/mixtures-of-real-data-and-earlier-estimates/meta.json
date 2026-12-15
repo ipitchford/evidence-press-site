@@ -1,0 +1,208 @@
+{
+ "slug": "mixtures-of-real-data-and-earlier-estimates",
+ "title": "Learning from mixtures of real data and earlier estimates",
+ "subtitle": "Which accuracy guarantees are possible when each generation trains on data partly produced by earlier models?",
+ "shortTitle": "Mixtures of real data and earlier estimates",
+ "oneLine": "For a categorical source whose later batches mix fresh draws with draws from earlier published estimates in known proportions, the risks attainable at every generation are characterised up to explicit universal constants; as a rule of thumb, an unlabelled batch with f fresh draws among n is worth about f²/n observations and a labelled one about f.",
+ "abstract": "Models are increasingly trained on data that contain outputs of earlier models. This paper studies the simplest exact version of that problem, in the setting of Kanabar and Gastpar: a learner estimates an unknown distribution on k categories in generations, publishes an estimate after each batch, and later batches mix fresh draws with draws from earlier published estimates in known proportions. Kanabar and Gastpar showed that occasionally publishing a point mass (a mask) makes later synthetic draws recognisable, and asked whether the remaining gap between an expected reciprocal and a reciprocal expectation could be closed. Up to explicit universal factors, the paper characterises every sequence of worst-case risks that one policy can meet at all generations, for squared and total-variation loss. With synthetic draws from the latest estimate, one inequality per time, with each batch's extra information capped at the precision sought, is necessary and sufficient, and a least-load schedule that spreads masks evenly over runs attains it. For arbitrary known mixtures, policies and random mask schedules convert into each other with comparable risks. Consequences include the faster rate in an example of Kanabar and Gastpar at every generation, a consistency criterion for uniform replay of earlier estimates, an iterated-logarithm limit for a balanced mixture, and a rule of thumb in effective sample sizes. The results assume known mixing proportions and a fixed categorical source; they are not empirical predictions about neural models.",
+ "datePublished": "2026-12-14",
+ "version": "0.1.0-candidate",
+ "authors": [
+  "Anonymous"
+ ],
+ "status": "unrefereed-candidate",
+ "math": true,
+ "keywords": [
+  "model collapse",
+  "synthetic data",
+  "recursive training",
+  "minimax estimation",
+  "discrete distribution estimation",
+  "provenance",
+  "watermarking",
+  "masking",
+  "effective sample size",
+  "information theory"
+ ],
+ "repoUrl": "https://github.com/ipitchford/mixtures-of-real-data-and-earlier-estimates",
+ "releaseUrl": "https://github.com/ipitchford/mixtures-of-real-data-and-earlier-estimates/releases/tag/v0.1.0-candidate",
+ "pdfUrl": "https://github.com/ipitchford/mixtures-of-real-data-and-earlier-estimates/releases/download/v0.1.0-candidate/mixtures-of-real-data-and-earlier-estimates-0.1.0-candidate.pdf",
+ "doi": "10.5281/zenodo.25213559",
+ "conceptDoi": "10.5281/zenodo.25213558",
+ "zenodoUrl": "https://zenodo.org/records/25213559",
+ "citeText": "Anonymous (2026). Learning from mixtures of real data and earlier estimates: which accuracy guarantees are possible when each generation trains on data partly produced by earlier models? Version 0.1.0-candidate. Evidence Press. https://doi.org/10.5281/zenodo.25213559",
+ "evidence": "A 24-page paper with a plain-language introduction, a claims-and-status table, a notation table, three figures, written proofs (the two longest in an appendix), limitations and a plain-English summary. Five scripts check the computable parts: the least-load schedule against an equal-atom implementation on 36,864 prefixes with 184,320 inequality checks; the estimator increments in 72 rational cases and five small schedule optima with exact primal and dual certificates; the bounds of the finite binary comparison, exactly; the rule of thumb in exact arithmetic; and separately written code that re-checks the least-load inequality on 307 random rational instances, recomputes the finite comparison and the constants of Theorem 2, and simulates the released estimates. One runner, code/run_all.sh, regenerates every recorded result and figure; before release it was replayed once from a fresh copy of the frozen archive, byte-identically, with rejected negative controls, and GitHub CI on Linux reruns it.",
+ "statusDetail": "Unrefereed AI-assisted research in information theory and statistics, with written proofs and exact computational checks. Internal checking was AI-assisted, including an adversarial proof audit and separately written verification code. This is not human peer review, and nothing is formalised in a proof assistant. The constants are explicit but large and not optimised; the model assumes known mixing proportions and a fixed categorical source, and makes no empirical claim about neural models. The lower half of the rule of thumb is conditional on earlier risks following the same profile.",
+ "pageStructureVersion": "2.0",
+ "pageStructureVariant": "canonical-theorem",
+ "pageStructureWaivers": [],
+ "recordMaturity": "current",
+ "grandfatheredAtSchemaVersion": null,
+ "metadataProvenance": "Prepared from the final manuscript (24 pages, with the release DOI), its programs and recorded outputs, the claim-to-evidence binding and the frozen release archive. The versioned GitHub and Zenodo research archives were checked against the frozen release assets on 14 December 2026.",
+ "keyResults": [
+  "Theorem 1 (proof): with synthetic draws from the latest release, a profile of risk targets is attainable at every generation iff the capped criterion F_t is bounded below; any policy meeting the targets has F_t ≥ 1/2048, and F_t ≥ κ for all t gives one least-load policy with R_t ≤ (8/κ) r_t.",
+  "Theorem 2 (proof): for arbitrary known mixtures of earlier releases, every policy yields a random mask schedule with objective at most 4144 (squared loss) or 224 (total variation) times its risks, and every schedule yields a policy with risks at most 3 times its objective.",
+  "Theorem 3 (proof): for a fixed schedule the terminal minimax risk is of the order of the expected reciprocal information, so the gap noted by Kanabar and Gastpar is genuine for fixed schedules and removed by a designed one.",
+  "Theorem 8 and Corollary 11 (proofs): in Claim 2 of Kanabar and Gastpar (b = 1/2, a = 7/8) the rate t^(−3/4) is attainable at every generation with the latest release, against t^(−5/8) under uniform replay of all earlier releases.",
+  "Theorem 12 and Corollary 15 (proofs): under the balanced mixture, consistency is possible only on iterated-logarithm scales, and on a fair binary source every policy consistent in probability has running average error whose limit points are almost surely [0, 1/2].",
+  "Proposition 13 (rule of thumb): an unlabelled batch with f fresh draws among n is worth about f²/n observations, a labelled one about f; designed masks add little unless each generation is worth less than about one observation. Attainability is proved; the lower bound is conditional on earlier risks.",
+  "Section 10 (exact computation): with the same mask probabilities, independent masks leave no mask on (19/20)^20 = 0.358486 of runs; for one estimator they have at least 2.06556 times the worst risk of the coordinated schedule at α = 10⁻³, while at α = 1/5000 the bound (0.645275) leaves the ordering undetermined."
+ ],
+ "provenance": {
+  "aiGenerated": true,
+  "aiAssisted": true,
+  "generatedBy": [
+   "AI-assisted research, proofs, computation and drafting (statement of status in the manuscript)",
+   "AI-assisted internal checking: an adversarial proof audit, exact computation and separately written verification code",
+   "AI publication agent: packaging, release replay and release"
+  ],
+  "humanRole": "Publication authority only; no human research contribution inferred.",
+  "reviewStatus": "Internal AI-assisted review, not external peer review."
+ },
+ "assurance": {
+  "availability": {
+   "state": "passed",
+   "note": "The versioned research package and paper are publicly archived on GitHub and Zenodo. Provider asset parity was checked against frozen local files; availability does not establish correctness or peer review."
+  },
+  "internalReplay": {
+   "state": "passed",
+   "note": "Before release, code/run_all.sh was run once from a fresh copy of the frozen archive (CPython 3.12.11 with NumPy 2.3.5, SciPy 1.17.0 and matplotlib 3.10.7 pinned through uv; one thread) in 16 seconds: every recorded result and figure was regenerated byte for byte. All five scripts refused python -O, and copies with deliberately tightened checks (an expected count of 1118 instead of 1119, a simulation bound of 1.5 instead of 8) were rejected. GitHub CI on Linux reruns the replay, compares the results with the recorded files (exactly, or within one unit in the last printed digit; no line needed the tolerance) and repeats the controls."
+  },
+  "independentRerun": {
+   "state": "not-assessed",
+   "note": "No unaffiliated rerun has been established."
+  },
+  "independentReimplementation": {
+   "state": "not-assessed",
+   "note": "No unaffiliated reimplementation has been established; verify_independent.py was written separately within the project, not by an unaffiliated party."
+  },
+  "formalVerification": {
+   "state": "not-assessed",
+   "note": "No part of the work has been formalised in a proof assistant; the proofs are written, and the computable parts are checked by exact computation."
+  },
+  "specialistReview": {
+   "state": "not-assessed",
+   "note": "AI-assisted internal review is not external specialist review."
+  },
+  "editorialPeerReview": {
+   "state": "not-assessed",
+   "note": "No external editorial peer review."
+  },
+  "dataEnvironmentReproducibility": {
+   "state": "passed",
+   "note": "Python 3.12 with NumPy 2.3.5, SciPy 1.17.0 and matplotlib 3.10.7 pinned in code/run_all.sh through uv; no external data. Local replay used CPython 3.12.11 on macOS; CI runs on Linux. Not a locked container."
+  }
+ },
+ "relatedWorks": [
+  {
+   "citation": "Kanabar, M., & Gastpar, M. (2026). Model non-collapse: minimax bounds for recursive discrete distribution estimation. IEEE Transactions on Information Theory, 72(3), 1817–1830.",
+   "url": "https://doi.org/10.1109/TIT.2025.3649611"
+  },
+  {
+   "citation": "Kanabar, M., & Gastpar, M. (2026). Minimax bounds for watermarked and masked recursive discrete distribution estimation. arXiv:2608.31091.",
+   "url": "https://doi.org/10.48550/arXiv.2608.31091"
+  },
+  {
+   "citation": "Shumailov, I., Shumaylov, Z., Zhao, Y., Papernot, N., Anderson, R., & Gal, Y. (2024). AI models collapse when trained on recursively generated data. Nature, 631, 755–759.",
+   "url": "https://doi.org/10.1038/s41586-024-07566-y"
+  },
+  {
+   "citation": "Alemohammad, S., Casco-Rodriguez, J., Luzi, L., Humayun, A. I., Babaei, H., LeJeune, D., Siahkoohi, A., & Baraniuk, R. G. (2024). Self-consuming generative models go MAD. International Conference on Learning Representations.",
+   "url": "https://doi.org/10.48550/arXiv.2307.01850"
+  },
+  {
+   "citation": "Bertrand, Q., Bose, A. J., Duplessis, A., Jiralerspong, M., & Gidel, G. (2024). On the stability of iterative retraining of generative models on their own data. International Conference on Learning Representations.",
+   "url": "https://doi.org/10.48550/arXiv.2310.00429"
+  },
+  {
+   "citation": "Dohmatob, E., Feng, Y., & Kempe, J. (2024). Model collapse demystified: the case of regression. Advances in Neural Information Processing Systems.",
+   "url": "https://doi.org/10.48550/arXiv.2402.07712"
+  },
+  {
+   "citation": "Gerstgrasser, M., Schaeffer, R., Dey, A., Rafailov, R., Sleight, H., Hughes, J., Korbak, T., Agrawal, R., Pai, D., Gromov, A., Roberts, D. A., Yang, D., Donoho, D. L., & Koyejo, S. (2024). Is model collapse inevitable? Breaking the curse of recursion by accumulating real and synthetic data. Conference on Language Modeling.",
+   "url": "https://doi.org/10.48550/arXiv.2404.01413"
+  },
+  {
+   "citation": "Fu, S., Zhang, S., Wang, Y., Tian, X., & Tao, D. (2024). Towards theoretical understandings of self-consuming generative models. Proceedings of the 41st International Conference on Machine Learning, PMLR 235, 14228–14255.",
+   "url": "https://doi.org/10.48550/arXiv.2402.11778"
+  },
+  {
+   "citation": "Seddik, M. E. A., Chen, S.-W., Hayou, S., Youssef, P., & Debbah, M. (2024). How bad is training on synthetic data? A statistical analysis of language model collapse. Conference on Language Modeling.",
+   "url": "https://doi.org/10.48550/arXiv.2404.05090"
+  },
+  {
+   "citation": "Puccetti, G., & Rüschendorf, L. (2012). Computation of sharp bounds on the distribution of a function of dependent risks. Journal of Computational and Applied Mathematics, 236(7), 1833–1840.",
+   "url": "https://doi.org/10.1016/j.cam.2011.10.015"
+  },
+  {
+   "citation": "Bernard, C., Bondarenko, O., & Vanduffel, S. (2018). Rearrangement algorithm and maximum entropy. Annals of Operations Research, 261, 107–134.",
+   "url": "https://doi.org/10.1007/s10479-017-2612-2"
+  }
+ ],
+ "operatingModel": {
+  "version": "1.0",
+  "workId": "ep-work:mixtures-of-real-data-and-earlier-estimates",
+  "attemptIds": [
+   "ep-attempt:mixtures-of-real-data-and-earlier-estimates-publication"
+  ],
+  "aims": [
+   "science"
+  ],
+  "artifactRoles": [
+   "research-output",
+   "communication"
+  ],
+  "lineageId": null,
+  "accelerationPrimitives": [
+   "adversarial-controls",
+   "assurance-vector",
+   "agent-readable-research-object"
+  ],
+  "decisionObject": {
+   "type": "other",
+   "description": "Decide how much fresh data, provenance labelling or coordinated masking a recursive estimation pipeline needs to keep worst-case error at target levels at every generation, when later batches mix real draws with draws from earlier published estimates.",
+   "scope": "A fixed categorical source; known, deterministic mixing proportions, metadata law and batch sizes; accumulation of all data; squared Euclidean and total-variation loss."
+  },
+  "bottleneckTargeted": [
+   "assurance",
+   "publication"
+  ],
+  "semanticBridge": {
+   "state": "explicit",
+   "description": "The paper opens with a plain-language account of the problem and results, a claims-and-status table and a notation table, and ends with practical guidance, limitations and a plain-English summary; AI_INDEX.md maps each claim to its proof or check.",
+   "remainingRisks": [
+    "The constants are explicit but large and not optimised.",
+    "Known mixing proportions are essential; a misspecified real fraction gives a bias that does not vanish.",
+    "The rule of thumb is a statement about a categorical model, not a guarantee for neural generators; its lower bound is conditional."
+   ]
+  },
+  "humanJudgmentGates": [
+   "Publication is authorised; scientific endorsement is not inferred.",
+   "External specialist review and independent reproduction remain open."
+  ],
+  "parentLinks": [],
+  "assuranceTarget": {
+   "dimensions": [
+    "specialistReview",
+    "formalVerification"
+   ],
+   "nextAction": "Have a specialist in minimax estimation check the converse (Theorem 2 and Lemma 7) and the appendix proofs of Theorems 8 and 12.",
+   "claimCeiling": "Written proofs and replayed exact checks; internal verification is not external assurance."
+  },
+  "impactClaims": [
+   {
+    "id": "mixtures-of-real-data-and-earlier-estimates-no-impact",
+    "aim": "science",
+    "outcome": "An openly inspectable characterisation of attainable risks in recursive discrete distribution estimation with known mixing, with replayable checks.",
+    "setting": "AI-assisted research in information theory and statistics",
+    "status": "NO_IMPACT_EVIDENCE",
+    "designClass": "none",
+    "comparator": "None registered.",
+    "estimand": "No research-speed or downstream effect is estimated.",
+    "evidenceRefs": [],
+    "registeredDesignRef": null,
+    "independentAssessment": null
+   }
+  ]
+ }
+}

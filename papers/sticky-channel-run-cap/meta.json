@@ -1,0 +1,250 @@
+{
+  "slug": "sticky-channel-run-cap",
+  "title": "Sticky channels with a run-length cap",
+  "subtitle": "Exact capacity, a corrected finite-cap formula and the worst noise at a given mean",
+  "shortTitle": "Capped runs on a sticky channel: the exact capacity",
+  "oneLine": "With runs capped at N, the best code for a sticky channel uses odd run lengths (plus, for even N, one block at the top) in a window of extension probabilities just below 1/2; a published shortcut formula is an upper bound (0.471 against 0.400 bits per symbol at p = 1/4, N = 2)",
+  "abstract": "In an additive-noise sticky channel each run of identical symbols is received with a random number of extra copies, drawn independently for every run, while the order and identity of the run symbols are preserved; it is a model for length errors in homopolymer runs, motivated by DNA data storage. Bouette, Pearson, Con and Ribeiro asked for its capacity with and without a cap N on run length; their conjectured formula for unrestricted Bernoulli extensions was proved by Metya and Mukherjee. This paper treats the capped problem. For every cap N and every truncated geometric addition law it finds the capacity and the unique optimal distribution of run lengths, with an explicit rule for Bernoulli extensions: every length when p ≥ 1/2 or when extensions are rare enough that u = ((1 − p)/p)·e^(−C) ≥ 1; otherwise odd lengths, followed for even N by one block of consecutive lengths at the top (Theorem 4.1, Corollary 4.2). The closed form in Theorem 4.4 of Bouette et al. remains a valid upper bound but is strictly above the capacity except at one boundary; ball arithmetic gives, for example, 0.4004242372 against 0.4711576451 bits per symbol at p = 1/4 and N = 2 (Proposition 4.4, Table 3). The paper also bounds the cost of a cap, which shrinks like e^(−CN) (Propositions 5.1–5.3, with loose constants in 5.2), proves that the unrestricted binary capacity is strictly monotone on either side of its plateau at log2 φ ≈ 0.6942 bits, gives its curvature where the plateau ends and its expansion near p = 1 (Theorems 6.1–6.3), and studies which addition law of a given mean is worst for the communicator (Theorems 7.1–7.5, Table 4 certified). For four letters, capping runs at three costs between 0.6 and 0.9 per cent of capacity over the range tabulated (numerical). All results concern the mathematical model; no storage or sequencing system is claimed to follow it. AI-assisted, internally checked, not peer reviewed; not formalised in a proof assistant.",
+  "datePublished": "2026-12-14",
+  "version": "0.1.0-candidate",
+  "authors": [
+    "Anonymous"
+  ],
+  "status": "unrefereed-candidate",
+  "math": true,
+  "keywords": [
+    "sticky channel",
+    "run-length constraint",
+    "homopolymer",
+    "DNA data storage",
+    "channel capacity per unit cost",
+    "Blahut-Arimoto",
+    "interval arithmetic",
+    "least favourable noise",
+    "synchronization channels"
+  ],
+  "repoUrl": "https://github.com/ipitchford/sticky-channel-run-cap",
+  "releaseUrl": "https://github.com/ipitchford/sticky-channel-run-cap/releases/tag/v0.1.0-candidate",
+  "pdfUrl": "https://github.com/ipitchford/sticky-channel-run-cap/releases/download/v0.1.0-candidate/sticky-channel-run-cap-0.1.0-candidate.pdf",
+  "doi": "10.5281/zenodo.25213196",
+  "conceptDoi": "10.5281/zenodo.25213195",
+  "zenodoUrl": "https://zenodo.org/records/25213196",
+  "citeText": "Anonymous (2026). Sticky channels with a run-length cap: exact capacity, a corrected finite-cap formula and the worst noise at a given mean. Version 0.1.0-candidate. Evidence Press. https://doi.org/10.5281/zenodo.25213196",
+  "evidence": "A 31-page paper with written proofs, a status table of claims, a notation table and a plain-English summary. Seven scripts and an independent Blahut–Arimoto solver with two-sided bounds check the finite statements: Table 3 (eight points where the closed form of Bouette et al. applies), Table 4 and the decimal inequalities in the proof of Theorem 7.3 are certified in ball arithmetic (cert_counterexample.py, lf_certificate.py, nongeom_inequalities.py); the support of Theorem 4.1 is checked against the solver in 288 cases (general_check.py) and the Bernoulli rule of Corollary 4.2 in 627 cases for alphabets of size 2, 3 and 4, together with Table 5 (qary_tables.py); Figure 1 is computed with the solver (figure.py); Theorem 3.1, Propositions 5.1–5.3 and Theorems 6.1–6.3 are tested in multiple precision (shape_checks.py). Solver brackets and multiple-precision tests are evidence, not certificates. The release replay (CPython 3.12.11, one thread, from a fresh extraction) reproduced the stored output of all seven scripts byte for byte, with the generated tables and the PNG figure; every script refused to run with assertions disabled; the rebuilt paper matched; two deliberately altered copies (a constant in the proof of Theorem 7.3 tightened from 0.525 to 0.524, and the terminal block removed from the predicted support) were rejected. GitHub CI on Linux reruns the four faster scripts, three with exact comparison and the Table 4 certificate within a declared 1e-9 bits.",
+  "statusDetail": "Unrefereed AI-assisted research on the capacity of additive-noise sticky channels with a run-length cap, with written proofs, interval certificates and replayed checks. The paper was merged from three independent drafts. Internal checking was AI-assisted: line-by-line readings in separate contexts, an independent audit of the finite-cap, worst-noise and shape arguments, an independent solver and ball-arithmetic certificates; no counterexample was found. The unrestricted Bernoulli formula (Theorem 3.1) is due to Metya and Mukherjee and is restated with credit. The archived summary omits one condition of Corollary 4.2 (u < 1); this page states it and carries a correction note. The constants in Proposition 5.2 are loose, and Table 5 and the rule checks are numerical. The proofs are not formalised in a proof assistant. None of this is human peer review.",
+  "pageStructureVersion": "2.0",
+  "pageStructureVariant": "canonical-theorem",
+  "pageStructureWaivers": [],
+  "recordMaturity": "current",
+  "grandfatheredAtSchemaVersion": null,
+  "metadataProvenance": "Prepared from the final manuscript (31 pages, with the release DOI), its check scripts and stored outputs, REPLAY_RECEIPT.md, REVIEW.md and the frozen release archive. The versioned GitHub and Zenodo research archives were checked against the frozen release assets on 14 December 2026.",
+  "keyResults": [
+    "Theorem 4.1 and Corollary 4.2: for every cap N and every truncated geometric addition law, the capacity and the unique optimal distribution of run lengths, with an explicit rule for which lengths are used. For Bernoulli extensions: every length when p ≥ 1/2, or when u = ((1 − p)/p)·e^(−C) ≥ 1 (extensions rare); otherwise, which happens in a window of p just below 1/2, odd lengths only when N is odd, and odd lengths followed by one block of consecutive lengths at the top when N is even. The rule was checked against an independent solver in 627 cases for alphabets of size 2, 3 and 4, and the general support in 288 cases.",
+    "Proposition 4.4 and Table 3: the closed form in Theorem 4.4 of Bouette et al. (their equation (26)) omits the last output equation of the channel. It is a valid upper bound on the capped capacity, strictly larger than it except when N is odd and the capacity sits at the junction with their Theorem 4.1. Ball-arithmetic enclosures at eight points where their hypothesis holds: for example at p = 1/4 and N = 2 the capacity is 0.4004242372 bits per symbol against 0.4711576451.",
+    "Propositions 5.1–5.3: the cost of a cap is at most −log(1 − e^(−CN)) nats per symbol for any bounded addition law, and of exact order e^(−CN) for Bernoulli extensions, with a leading constant when p > 1/2 (the constants in Proposition 5.2 are loose).",
+    "Theorems 6.1–6.3: the unrestricted binary capacity decreases strictly up to φ^(−2), is flat at log2 φ ≈ 0.6942 bits on [φ^(−2), 1/2] and increases strictly afterwards; its curvature where the plateau ends is 8(log φ)²/√5 nats (about 1.19523 bits); and two further terms of its expansion near p = 1.",
+    "Theorems 7.1–7.5: which addition law of a given mean is worst for the communicator. An exact quadratic law near uniform noise, asymptotics near the largest mean, for means above the midpoint the truncated geometric law is never worst once two or more extra copies are possible, and certified intervals otherwise.",
+    "Section 8 and Table 5: all formulas extend to larger alphabets; for four letters, capping runs at N = 3 costs between 0.6 and 0.9 per cent of capacity over the range tabulated (numerical, not certified)."
+  ],
+  "provenance": {
+    "aiGenerated": true,
+    "aiAssisted": true,
+    "generatedBy": [
+      "AI-assisted research, proofs, computation and drafting, merged from three independent drafts (statement of status in the manuscript)",
+      "AI-assisted internal checking: line-by-line readings, an independent audit, an independent solver and interval certificates",
+      "AI publication agent: packaging, release replay and release"
+    ],
+    "humanRole": "Publication authority only; no human research contribution inferred.",
+    "reviewStatus": "Internal AI-assisted review, not external peer review."
+  },
+  "assurance": {
+    "availability": {
+      "state": "passed",
+      "note": "The versioned research package and paper are publicly archived on GitHub and Zenodo. Provider asset parity was checked against frozen local files; availability does not establish correctness or peer review."
+    },
+    "internalReplay": {
+      "state": "passed",
+      "note": "Before release the seven README commands were run once from a fresh extraction of the frozen package (before the DOI line was added; code and data unchanged since) on CPython 3.12.11 with one thread: every script reproduced its stored output byte for byte, the regenerated tables and PNG figure matched the shipped copies (the figure PDF differs only by its creation time), every script refused to run with assertions disabled, and the rebuilt paper had text identical to the shipped PDF. Two altered copies (a Theorem 7.3 constant tightened from 0.525 to 0.524, the terminal block removed from the predicted support) were rejected. GitHub CI on Linux reruns the four faster scripts; there the Table 4 certificate is compared within a declared 1e-9 bits."
+    },
+    "independentRerun": {
+      "state": "not-assessed",
+      "note": "No unaffiliated rerun has been established."
+    },
+    "independentReimplementation": {
+      "state": "not-assessed",
+      "note": "No unaffiliated reimplementation has been established; ba_solver.py is an internal independent solver used to test the closed-form rules."
+    },
+    "formalVerification": {
+      "state": "not-assessed",
+      "note": "The proofs are not formalised in a proof assistant."
+    },
+    "specialistReview": {
+      "state": "not-assessed",
+      "note": "Theorem 4.1, Proposition 4.4 and the worst-noise results (Section 7, Appendix B) have had AI-assisted internal checking only; this is not external specialist review."
+    },
+    "editorialPeerReview": {
+      "state": "not-assessed",
+      "note": "No external editorial peer review."
+    },
+    "dataEnvironmentReproducibility": {
+      "state": "passed",
+      "note": "CPython 3.12 through uv with pinned NumPy, SciPy, mpmath, python-flint and Matplotlib and one thread (README, ENVIRONMENT.txt); the certificates use ball arithmetic and stored outputs are compared byte for byte. Local replay on macOS (about 17 minutes of script time); CI on Linux for the four faster scripts, with a declared tolerance for the Table 4 certificate. No external data. Not a locked container."
+    }
+  },
+  "relatedWorks": [
+    {
+      "citation": "K. A. S. Abdel-Ghaffar, Capacity per unit cost of a discrete memoryless channel, Electronics Letters 29(2):142–144, 1993.",
+      "url": "https://doi.org/10.1049/el:19930096"
+    },
+    {
+      "citation": "V. Anantharam and S. Verdú, Bits through queues, IEEE Trans. Inf. Theory 42(1):4–18, 1996.",
+      "url": "https://doi.org/10.1109/18.481773"
+    },
+    {
+      "citation": "S. Arimoto, An algorithm for computing the capacity of arbitrary discrete memoryless channels, IEEE Trans. Inf. Theory 18(1):14–20, 1972.",
+      "url": "https://doi.org/10.1109/TIT.1972.1054753"
+    },
+    {
+      "citation": "A. S. Bedekar and M. Azizoğlu, The information-theoretic capacity of discrete-time queues, IEEE Trans. Inf. Theory 44(2):446–461, 1998.",
+      "url": "https://doi.org/10.1109/18.661496"
+    },
+    {
+      "citation": "R. E. Blahut, Computation of channel capacity and rate-distortion functions, IEEE Trans. Inf. Theory 18(4):460–473, 1972.",
+      "url": "https://doi.org/10.1109/TIT.1972.1054855"
+    },
+    {
+      "citation": "A. Bouette, L. Pearson, R. Con and J. Ribeiro, Capacity of additive-noise sticky channels, arXiv:2608.01433v1, 2026.",
+      "url": "https://doi.org/10.48550/arXiv.2608.01433"
+    },
+    {
+      "citation": "M. Cheraghchi, Capacity upper bounds for deletion-type channels, Journal of the ACM 66(2):9, 2019.",
+      "url": "https://doi.org/10.1145/3281275"
+    },
+    {
+      "citation": "M. Cheraghchi and J. Ribeiro, Sharp analytical capacity upper bounds for sticky and related channels, IEEE Trans. Inf. Theory 65(11):6950–6974, 2019.",
+      "url": "https://doi.org/10.1109/TIT.2019.2920375"
+    },
+    {
+      "citation": "M. Cheraghchi and J. Ribeiro, An overview of capacity results for synchronization channels, IEEE Trans. Inf. Theory 67(6):3207–3232, 2021.",
+      "url": "https://doi.org/10.1109/TIT.2020.2997329"
+    },
+    {
+      "citation": "E. Drinea and M. Mitzenmacher, On lower bounds for the capacity of deletion channels, IEEE Trans. Inf. Theory 52(10):4648–4657, 2006.",
+      "url": "https://doi.org/10.1109/TIT.2006.881832"
+    },
+    {
+      "citation": "E. Drinea and M. Mitzenmacher, Improved lower bounds for the capacity of i.i.d. deletion and duplication channels, IEEE Trans. Inf. Theory 53(8):2693–2714, 2007.",
+      "url": "https://doi.org/10.1109/TIT.2007.901221"
+    },
+    {
+      "citation": "Anonymous, The fourth-order loss of independent-run inputs on the binary deletion channel: a proposed proof of the Kanoria–Montanari conjecture, and the price of finite run memory, Evidence Press, 2026.",
+      "url": "https://doi.org/10.5281/zenodo.25110392"
+    },
+    {
+      "citation": "R. Heckel, G. Mikutis and R. N. Grass, A characterization of the DNA data storage channel, Scientific Reports 9:9663, 2019.",
+      "url": "https://doi.org/10.1038/s41598-019-45832-6"
+    },
+    {
+      "citation": "Y. Kanoria and A. Montanari, Optimal coding for the binary deletion channel with small deletion probability, IEEE Trans. Inf. Theory 59(10):6192–6219, 2013.",
+      "url": "https://doi.org/10.1109/TIT.2013.2262020"
+    },
+    {
+      "citation": "A. Kirsch and E. Drinea, Directly lower bounding the information capacity for channels with i.i.d. deletions and duplications, IEEE Trans. Inf. Theory 56(1):86–102, 2010.",
+      "url": "https://doi.org/10.1109/TIT.2009.2034883"
+    },
+    {
+      "citation": "M. Kovačević, Exact capacity results for sticky channels, arXiv:2607.28281v2, 2026.",
+      "url": "https://doi.org/10.48550/arXiv.2607.28281"
+    },
+    {
+      "citation": "S. Metya and S. Mukherjee, Approximate uniformity in finite convolution models, arXiv:2609.38243, 2026.",
+      "url": "https://doi.org/10.48550/arXiv.2609.38243"
+    },
+    {
+      "citation": "M. Mitzenmacher, Capacity bounds for sticky channels, IEEE Trans. Inf. Theory 54(1):72–77, 2008.",
+      "url": "https://doi.org/10.1109/TIT.2007.911291"
+    },
+    {
+      "citation": "M. Mitzenmacher, A survey of results for deletion channels and related synchronization channels, Probability Surveys 6:1–33, 2009.",
+      "url": "https://doi.org/10.1214/08-PS141"
+    },
+    {
+      "citation": "S. Verdú, On channel capacity per unit cost, IEEE Trans. Inf. Theory 36(5):1019–1030, 1990.",
+      "url": "https://doi.org/10.1109/18.57201"
+    }
+  ],
+  "corrections": [
+    {
+      "date": "2026-12-14",
+      "scope": "claim",
+      "summary": "Corrected the stated condition for odd run lengths. The archived paper's plain-English summary and list of contributions (Section 1), the README and the archived citation metadata (CITATION.cff, .zenodo.json and RESEARCH_GATES.json) say that for Bernoulli extensions with p < 1/2 the optimal code uses odd lengths (followed, for even N, by one block of consecutive lengths at the top). Corollary 4.2 also requires u = ((1 − p)/p)·e^(−C) < 1; when u ≥ 1 every allowed length is used. For N = 16 the odd-length pattern occurs only for p between about 0.39 and 0.49 (Figure 1, right), and every length is used below that.",
+      "detail": "Corollary 4.2, its proof and the checks against the independent solver state the condition correctly and are unchanged; this page uses the precise statement. The archived PDF, version DOI and repository tag are unchanged."
+    }
+  ],
+  "operatingModel": {
+    "version": "1.0",
+    "workId": "ep-work:sticky-channel-run-cap",
+    "attemptIds": [
+      "ep-attempt:sticky-channel-run-cap-publication"
+    ],
+    "aims": [
+      "science"
+    ],
+    "artifactRoles": [
+      "research-output",
+      "communication"
+    ],
+    "lineageId": null,
+    "accelerationPrimitives": [
+      "adversarial-controls",
+      "assurance-vector",
+      "agent-readable-research-object"
+    ],
+    "decisionObject": {
+      "type": "other",
+      "description": "Determine the exact capacity and optimal run-length law of the additive-noise sticky channel under a run-length cap, test the published closed form for small extension probabilities, and state what remains open.",
+      "scope": "Mathematical model: one independent addition per run with a length-independent law, no deletions, merged runs or substitutions; exact results for truncated geometric laws, local and certified results for other laws; capacity only, not finite-length coding. No claim about real storage or sequencing systems."
+    },
+    "bottleneckTargeted": [
+      "assurance",
+      "publication"
+    ],
+    "semanticBridge": {
+      "state": "explicit",
+      "description": "The paper opens with a plain-English summary, a status table of claims and a notation table, and ends with practical guidance and limitations; AI_INDEX.md maps each claim to its location and check.",
+      "remainingRisks": [
+        "Theorem 4.1, Proposition 4.4 and the worst-noise arguments have AI-assisted checking only.",
+        "Table 5 and the rule checks are numerical solver brackets, not interval certificates.",
+        "The archived summary, README and citation metadata omit the condition u < 1 of Corollary 4.2; the page carries a correction note."
+      ]
+    },
+    "humanJudgmentGates": [
+      "Publication is authorised; scientific endorsement is not inferred.",
+      "External specialist review and independent reproduction remain open."
+    ],
+    "parentLinks": [],
+    "assuranceTarget": {
+      "dimensions": [
+        "specialistReview",
+        "independentRerun"
+      ],
+      "nextAction": "Have an information theorist referee Theorem 4.1, Proposition 4.4 and the worst-noise results of Section 7.",
+      "claimCeiling": "Written proofs, interval certificates and replayed checks; internal verification is not external assurance."
+    },
+    "impactClaims": [
+      {
+        "id": "sticky-channel-run-cap-no-impact",
+        "aim": "science",
+        "outcome": "Openly inspectable exact capacities and optimal run-length laws for capped sticky channels, with certified values in place of an upper-bound closed form.",
+        "setting": "AI-assisted research in information theory",
+        "status": "NO_IMPACT_EVIDENCE",
+        "designClass": "none",
+        "comparator": "None registered.",
+        "estimand": "No research-speed or downstream effect is estimated.",
+        "evidenceRefs": [],
+        "registeredDesignRef": null,
+        "independentAssessment": null
+      }
+    ]
+  }
+}

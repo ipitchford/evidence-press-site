@@ -1,0 +1,265 @@
+{
+  "slug": "sticky-channel-finite-length",
+  "title": "How many messages fit when runs are stretched",
+  "subtitle": "Fixed-error coding for sticky channels and exotic memoryless channels",
+  "shortTitle": "Sticky channels at finite length",
+  "oneLine": "For channels that lengthen runs of repeated letters, how many messages fit into n letters at a fixed error rate: the usual square-root rule off a middle band of stretching probabilities, and inside it an error-free odd-run code within a constant factor of the best",
+  "abstract": "In a sticky channel each run of identical symbols may come out longer than it was written, while the symbols and their order arrive intact. Such models describe length errors in homopolymer runs of DNA data storage and integer timing errors. Capacity, the best rate for very long blocks, is known in several cases (Mitzenmacher; Bouette, Pearson, Con and Ribeiro; Metya and Mukherjee; Kovačević; a companion Evidence Press release on capped runs). This paper asks the finite-length question: with n written symbols and a tolerated block error probability ε, how many messages M*(n, ε) can a code carry? For any law of run stretching that acts independently on runs, log M* is determined to within O(log² n) by an optimisation over laws on O(log n) run lengths, which gives the dispersion per written symbol (Theorem 3.1, Corollary 3.4). For the binary channel that adds one copy to a run with probability p, inside the capacity plateau φ^(−2) ≤ p ≤ 1/2 a zero-error code using only odd run lengths is within a bounded factor of optimal at every error level; at the edges the optimum gains factors of order √n, n^(1/4) and exp(Θ(n^(1/3))); off the plateau the usual expansion nC + Φ^(−1)(ε)√(nV) + (1/2) log n holds (Theorems 6.1–6.4). For independent geometric repetition at its zero-error threshold the gain above the median error is of order log n/log log n, but only 1.44 to 5.54 nats at practical lengths; an explicit code with integer-arithmetic error bounds is more informative (Theorem 5.1, Proposition 5.2). The same mechanism gives, for every exotic memoryless channel of Polyanskiy, Poor and Verdú, the exact n^(1/3) coefficient and the terms (1/4) log n at ε = 1/2 and (1/3) log n above it; for Polyanskiy's example the sharp coefficient is about 4.4 times the one reached along the direction used in the original lower bound (Theorem 4.2, Proposition 4.3). Table 4 gives capacities, dispersions and approximate block lengths for binary and four-letter alphabets. All results concern mathematical models: runs are stretched independently and never shortened, merged or deleted, and symbols are never substituted. No claim is made that any storage or timing system follows them. The Bernoulli theorems are for binary alphabets; all O(1) constants are unspecified; only Proposition 5.2 is a certified finite-length statement; Table 4 rests on the normal approximation. AI-assisted, internally checked, not peer reviewed; not formalised in a proof assistant.",
+  "datePublished": "2026-12-14",
+  "version": "0.1.0-candidate",
+  "authors": [
+    "Anonymous"
+  ],
+  "status": "unrefereed-candidate",
+  "math": true,
+  "keywords": [
+    "finite blocklength",
+    "channel dispersion",
+    "third-order asymptotics",
+    "sticky channel",
+    "synchronization errors",
+    "DNA data storage",
+    "exotic channels",
+    "zero-error capacity",
+    "meta-converse"
+  ],
+  "repoUrl": "https://github.com/ipitchford/sticky-channel-finite-length",
+  "releaseUrl": "https://github.com/ipitchford/sticky-channel-finite-length/releases/tag/v0.1.0-candidate",
+  "pdfUrl": "https://github.com/ipitchford/sticky-channel-finite-length/releases/download/v0.1.0-candidate/sticky-channel-finite-length-0.1.0-candidate.pdf",
+  "doi": "10.5281/zenodo.25214363",
+  "conceptDoi": "10.5281/zenodo.25214362",
+  "zenodoUrl": "https://zenodo.org/records/25214363",
+  "citeText": "Anonymous (2026). How many messages fit when runs are stretched: fixed-error coding for sticky channels and exotic memoryless channels. Version 0.1.0-candidate. Evidence Press. https://doi.org/10.5281/zenodo.25214363",
+  "evidence": "A 30-page paper with written proofs in Appendices A–D, a status table of claims, a notation table and a plain-English summary. Four scripts check the finite statements: every closed-form constant is recomputed independently at 50 digits, including the moments of the odd-run law, the cube-root coefficient, the threshold η* by bisection, the likelihood identity exactly on 800 random input–output pairs and the exotic quadratic programme by enumeration of active sets (constants_check.py); the explicit code of Proposition 5.2, the only certified finite-length statement, is checked in exact integer arithmetic (geometric_code.py); Table 4 and Figure 1 come from the normal approximation and are indicative at short lengths (dispersion_table.py, figure.py). These checks support the proofs and are not part of them. The release replay (CPython 3.12.11, one thread, from a fresh extraction) reproduced every printed output and every file the scripts write byte for byte; every script refused to run with assertions disabled; the rebuilt paper matched; two deliberately altered copies (the odd-run variance asserted as 3 instead of 4, and a changed win probability for a single long run) were rejected. GitHub CI on Linux reruns all four scripts.",
+  "statusDetail": "Unrefereed AI-assisted research on finite-length coding limits for sticky channels and exotic memoryless channels, with written proofs and replayed checks of the constants. Internal checking was AI-assisted: five independent readings (editorial, methodology, domain literature, practical perspective and adversarial), an independent audit of the four headline proof families that reproduced the main constants and the certified code ratios, and a check of each load-bearing cited result against its source; no correctness problem was reported. All O(1) constants are unspecified; the Bernoulli theorems are for binary alphabets; only Proposition 5.2 is a certified finite-length statement; Table 4 rests on the normal approximation. The proofs are not formalised in a proof assistant. None of this is human peer review.",
+  "pageStructureVersion": "2.0",
+  "pageStructureVariant": "canonical-theorem",
+  "pageStructureWaivers": [],
+  "recordMaturity": "current",
+  "grandfatheredAtSchemaVersion": null,
+  "metadataProvenance": "Prepared from the final manuscript (30 pages, with the release DOI and the companion release DOI in reference [9]), its check scripts and stored outputs, REPLAY_RECEIPT.md, REVIEW.md and the frozen release archive. The versioned GitHub and Zenodo research archives were checked against the frozen release assets on 14 December 2026.",
+  "keyResults": [
+    "Theorem 3.1 and Corollary 3.4: for any law of run stretching that acts independently on runs, log M* is determined to within O(log² n) by an optimisation over laws on O(log n) run lengths, even when received lengths have infinite mean; this gives the dispersion per written symbol.",
+    "Theorem 4.2 and Proposition 4.3: for every exotic discrete memoryless channel (Polyanskiy, Poor and Verdú 2010), the exact n^(1/3) coefficient through a small quadratic programme, and the terms (1/4) log n at ε = 1/2 and (1/3) log n above it. For Polyanskiy's example S_W = 10.04829881795, and the coefficient reached along the perturbation direction e5 − e4 used in the original lower bound is smaller by the factor 0.22956 (the sharp one is about 4.4 times larger).",
+    "Theorem 5.1 and Proposition 5.2: for independent geometric repetition at its zero-error threshold the correction is bounded below the median error, of order log log n at the median and of order log n/log log n above it. At practical lengths the leading term is only 1.44 to 5.54 nats (n = 10^3 to 10^18, ε = 0.9), comparable with unquantified constants, and the simple asymptote overstates it by 14 to 42 per cent; an explicit code with integer-arithmetic error bounds gains factors of at least 1.0116917, 1.2329661 and 4.5536295 over the zero-error optimum at n = 1000 and errors 1%, 10% and 50%.",
+    "Theorems 6.1–6.4 and Table 3: for the binary channel that adds one copy to a run with probability p, on the capacity plateau φ^(−2) ≤ p ≤ 1/2 a zero-error code using only odd run lengths is within a bounded factor of optimal at every error level; at the edges the optimum gains factors of order √n, n^(1/4) and exp(Θ(n^(1/3))); off the plateau the usual expansion nC + Φ^(−1)(ε)√(nV) + (1/2) log n holds.",
+    "Table 4 and Figure 1: capacities, dispersions and approximate block lengths for binary and four-letter alphabets, from the normal approximation. For example, with stretching probability 0.1, binary blocks of about 1,300 symbols reach 95% of capacity at error 10^(−3)."
+  ],
+  "provenance": {
+    "aiGenerated": true,
+    "aiAssisted": true,
+    "generatedBy": [
+      "AI-assisted research, proofs, computation and drafting, developed from a larger draft on run-preserving channels (statement of status in the manuscript)",
+      "AI-assisted internal checking: five independent readings, an independent audit of the headline proofs and 50-digit recomputation of constants",
+      "AI publication agent: packaging, release replay and release"
+    ],
+    "humanRole": "Publication authority only; no human research contribution inferred.",
+    "reviewStatus": "Internal AI-assisted review, not external peer review."
+  },
+  "assurance": {
+    "availability": {
+      "state": "passed",
+      "note": "The versioned research package and paper are publicly archived on GitHub and Zenodo. Provider asset parity was checked against frozen local files; availability does not establish correctness or peer review."
+    },
+    "internalReplay": {
+      "state": "passed",
+      "note": "Before release the four README commands were run once from a fresh extraction of the frozen package (before the DOI lines were added; code and data unchanged since) on CPython 3.12.11 with one thread (about 40 seconds): every printed output and every file the scripts write was byte-identical to the shipped copy, every script refused to run with assertions disabled, and the rebuilt paper had text identical to the shipped PDF. Two altered copies (the odd-run variance asserted as 3, the win probability of a single long run changed) were rejected. GitHub CI on Linux reruns all four scripts and compares their text outputs exactly or within a declared last-digit tolerance."
+    },
+    "independentRerun": {
+      "state": "not-assessed",
+      "note": "No unaffiliated rerun has been established."
+    },
+    "independentReimplementation": {
+      "state": "not-assessed",
+      "note": "No unaffiliated reimplementation has been established; the internal audit recomputed the main constants and the certified code ratios independently."
+    },
+    "formalVerification": {
+      "state": "not-assessed",
+      "note": "The proofs are not formalised in a proof assistant."
+    },
+    "specialistReview": {
+      "state": "not-assessed",
+      "note": "Theorem 3.1, Theorem 4.2, Theorem 5.1 and the Bernoulli expansions of Theorems 6.1–6.4 have had AI-assisted internal checking only; this is not external specialist review."
+    },
+    "editorialPeerReview": {
+      "state": "not-assessed",
+      "note": "No external editorial peer review."
+    },
+    "dataEnvironmentReproducibility": {
+      "state": "passed",
+      "note": "CPython 3.12 through uv with pinned NumPy, mpmath and Matplotlib and one thread (README, ENVIRONMENT.txt); constants are computed at 50 digits and the code certificate in exact integer arithmetic, and stored outputs are compared byte for byte in the local replay. Local replay on macOS; CI on Linux with a declared last-digit tolerance. No external data. Not a locked container."
+    }
+  },
+  "relatedWorks": [
+    {
+      "citation": "V. Anantharam and S. Verdú, Bits through queues, IEEE Trans. Inf. Theory 42(1):4–18, 1996.",
+      "url": "https://doi.org/10.1109/18.481773"
+    },
+    {
+      "citation": "Y. Altuğ, H. V. Poor and S. Verdú, On channel dispersion per unit cost, Proc. IEEE ISIT, 2429–2433, 2016.",
+      "url": "https://doi.org/10.1109/ISIT.2016.7541735"
+    },
+    {
+      "citation": "Y. Altuğ and A. B. Wagner, The third-order term in the normal approximation for singular channels, Proc. IEEE ISIT, 1897–1901, 2014.",
+      "url": "https://doi.org/10.1109/ISIT.2014.6875163"
+    },
+    {
+      "citation": "C. Bouette, S. Pearson, R. Con and J. Ribeiro, Capacity of additive-noise sticky channels, arXiv:2608.01433v1, 2026.",
+      "url": "https://doi.org/10.48550/arXiv.2608.01433"
+    },
+    {
+      "citation": "M. Cheraghchi, Capacity upper bounds for deletion-type channels, J. ACM 66(2):9:1–9:79, 2019.",
+      "url": "https://doi.org/10.1145/3281275"
+    },
+    {
+      "citation": "M. Cheraghchi and J. Ribeiro, Sharp analytical capacity upper bounds for sticky and related channels, IEEE Trans. Inf. Theory 65(11):6950–6974, 2019.",
+      "url": "https://doi.org/10.1109/TIT.2019.2920375"
+    },
+    {
+      "citation": "M. Cheraghchi and J. Ribeiro, An overview of capacity results for synchronization channels, IEEE Trans. Inf. Theory 67(6):3207–3232, 2021.",
+      "url": "https://doi.org/10.1109/TIT.2020.2997329"
+    },
+    {
+      "citation": "E. Drinea and M. Mitzenmacher, Improved lower bounds for the capacity of i.i.d. deletion and duplication channels, IEEE Trans. Inf. Theory 53(8):2693–2714, 2007.",
+      "url": "https://doi.org/10.1109/TIT.2007.901221"
+    },
+    {
+      "citation": "Evidence Press, Sticky channels with a run-length cap: exact capacity, a corrected finite-cap formula and the worst noise at a given mean, companion research release, December 2026.",
+      "url": "https://doi.org/10.5281/zenodo.25213196"
+    },
+    {
+      "citation": "Evidence Press, The fourth-order loss of independent-run inputs on the binary deletion channel: a proposed proof of the Kanoria–Montanari conjecture, and the price of finite run memory, research release, 2026.",
+      "url": "https://doi.org/10.5281/zenodo.25110392"
+    },
+    {
+      "citation": "A. Feinstein, A new basic theorem of information theory, Trans. IRE Prof. Group Inf. Theory 4(4):2–22, 1954.",
+      "url": "https://doi.org/10.1109/TIT.1954.1057459"
+    },
+    {
+      "citation": "M. Hayashi, Information spectrum approach to second-order coding rate in channel coding, IEEE Trans. Inf. Theory 55(11):4947–4966, 2009.",
+      "url": "https://doi.org/10.1109/TIT.2009.2030478"
+    },
+    {
+      "citation": "R. Heckel, G. Mikutis and R. N. Grass, A characterization of the DNA data storage channel, Scientific Reports 9:9663, 2019.",
+      "url": "https://doi.org/10.1038/s41598-019-45832-6"
+    },
+    {
+      "citation": "A. R. Iyengar, P. H. Siegel and J. K. Wolf, On the capacity of channels with timing synchronization errors, IEEE Trans. Inf. Theory 62(2):793–810, 2016.",
+      "url": "https://doi.org/10.1109/TIT.2015.2504358"
+    },
+    {
+      "citation": "M. Kovačević, Exact capacity results for sticky channels, arXiv:2607.28281v2, 2026.",
+      "url": "https://doi.org/10.48550/arXiv.2607.28281"
+    },
+    {
+      "citation": "V. Kostina and S. Verdú, Channels with cost constraints: strong converse and dispersion, IEEE Trans. Inf. Theory 61(5):2415–2429, 2015.",
+      "url": "https://doi.org/10.1109/TIT.2015.2409261"
+    },
+    {
+      "citation": "N. Metya and S. Mukherjee, Approximate uniformity in finite convolution models, arXiv:2609.38243, 2026.",
+      "url": "https://doi.org/10.48550/arXiv.2609.38243"
+    },
+    {
+      "citation": "M. Mitzenmacher, Capacity bounds for sticky channels, IEEE Trans. Inf. Theory 54(1):72–77, 2008.",
+      "url": "https://doi.org/10.1109/TIT.2007.911291"
+    },
+    {
+      "citation": "M. Mitzenmacher, A survey of results for deletion channels and related synchronization channels, Probability Surveys 6:1–33, 2009.",
+      "url": "https://doi.org/10.1214/08-PS141"
+    },
+    {
+      "citation": "P. Moulin, The log-volume of optimal codes for memoryless channels, asymptotically within a few nats, IEEE Trans. Inf. Theory 63(4):2278–2313, 2017.",
+      "url": "https://doi.org/10.1109/TIT.2016.2643681"
+    },
+    {
+      "citation": "B. Nakiboğlu and H.-C. Cheng, The mutual information in the vicinity of capacity-achieving input distributions, IEEE Trans. Inf. Theory 71(8):5771–5787, 2025.",
+      "url": "https://doi.org/10.1109/TIT.2025.3562098"
+    },
+    {
+      "citation": "Y. Polyanskiy, H. V. Poor and S. Verdú, Channel coding rate in the finite blocklength regime, IEEE Trans. Inf. Theory 56(5):2307–2359, 2010.",
+      "url": "https://doi.org/10.1109/TIT.2010.2043769"
+    },
+    {
+      "citation": "V. Y. F. Tan, Asymptotic estimates in information theory with non-vanishing error probabilities, Found. Trends Commun. Inf. Theory 11(1–2):1–184, 2014.",
+      "url": "https://doi.org/10.1561/0100000086"
+    },
+    {
+      "citation": "M. Tomamichel and V. Y. F. Tan, A tight upper bound for the third-order asymptotics for most discrete memoryless channels, IEEE Trans. Inf. Theory 59(11):7041–7051, 2013.",
+      "url": "https://doi.org/10.1109/TIT.2013.2276077"
+    },
+    {
+      "citation": "S. Verdú and T. S. Han, A general formula for channel capacity, IEEE Trans. Inf. Theory 40(4):1147–1157, 1994.",
+      "url": "https://doi.org/10.1109/18.335960"
+    },
+    {
+      "citation": "S. Verdú, On channel capacity per unit cost, IEEE Trans. Inf. Theory 36(5):1019–1030, 1990.",
+      "url": "https://doi.org/10.1109/18.57201"
+    }
+  ],
+  "operatingModel": {
+    "version": "1.0",
+    "workId": "ep-work:sticky-channel-finite-length",
+    "attemptIds": [
+      "ep-attempt:sticky-channel-finite-length-publication"
+    ],
+    "aims": [
+      "science"
+    ],
+    "artifactRoles": [
+      "research-output",
+      "communication"
+    ],
+    "lineageId": null,
+    "accelerationPrimitives": [
+      "adversarial-controls",
+      "assurance-vector",
+      "agent-readable-research-object"
+    ],
+    "decisionObject": {
+      "type": "other",
+      "description": "Determine how many messages a code of n written symbols can carry at a fixed error probability on sticky channels, identify where the usual square-root rule fails, and give the exact n^(1/3) constant for exotic memoryless channels.",
+      "scope": "Mathematical models: runs stretched independently and never shortened, merged or deleted, no substitutions; Bernoulli theorems for binary alphabets; O(1) constants unspecified; existence results apart from the odd-run and position codes. No claim about real storage or timing systems."
+    },
+    "bottleneckTargeted": [
+      "assurance",
+      "publication"
+    ],
+    "semanticBridge": {
+      "state": "explicit",
+      "description": "The paper opens with a plain-English summary, an account of who meets the problem, a status table of claims and a notation table, and moves the proofs to appendices with a reading guide; AI_INDEX.md maps each claim to its location and check.",
+      "remainingRisks": [
+        "The O(1) constants are not quantified, so most statements are asymptotic.",
+        "The proofs have AI-assisted checking only.",
+        "Table 4 and Figure 1 rest on the normal approximation."
+      ]
+    },
+    "humanJudgmentGates": [
+      "Publication is authorised; scientific endorsement is not inferred.",
+      "External specialist review and independent reproduction remain open."
+    ],
+    "parentLinks": [],
+    "assuranceTarget": {
+      "dimensions": [
+        "specialistReview",
+        "independentRerun"
+      ],
+      "nextAction": "Have an information theorist referee Theorem 3.1, Theorem 4.2 and the Bernoulli expansions of Section 6.",
+      "claimCeiling": "Written proofs and replayed checks of constants; internal verification is not external assurance."
+    },
+    "impactClaims": [
+      {
+        "id": "sticky-channel-finite-length-no-impact",
+        "aim": "science",
+        "outcome": "Openly inspectable finite-length limits for sticky channels and the sharp n^(1/3) constant for exotic memoryless channels.",
+        "setting": "AI-assisted research in information theory",
+        "status": "NO_IMPACT_EVIDENCE",
+        "designClass": "none",
+        "comparator": "None registered.",
+        "estimand": "No research-speed or downstream effect is estimated.",
+        "evidenceRefs": [],
+        "registeredDesignRef": null,
+        "independentAssessment": null
+      }
+    ]
+  }
+}
