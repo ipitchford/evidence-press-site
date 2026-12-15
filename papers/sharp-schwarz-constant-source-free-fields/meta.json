@@ -1,0 +1,222 @@
+{
+  "slug": "sharp-schwarz-constant-source-free-fields",
+  "title": "How fast can a bounded source-free field vary?",
+  "subtitle": "The sharp Schwarz constant and growth profile in three dimensions",
+  "shortTitle": "How fast can a source-free field vary?",
+  "oneLine": "In a ball with no magnets or currents inside, the exact limit on how fast a bounded magnetic field can change at the centre and grow away from a zero, and the one field that reaches both",
+  "abstract": "In a region with no magnets or currents, a static magnetic field cannot change arbitrarily fast. If it changes sharply at some point, then either it is strong somewhere nearby or a source is nearby. This paper finds the exact trade-off in its simplest form. Take a ball with no sources inside and divide the peak field in the ball by the radius. At the centre the field can change, per unit length, by at most 1.3576… times that ratio, and one explicit field reaches the limit. In analysis this is a Schwarz lemma in three dimensions: the constant is the Schwarz constant of monogenic functions with values in the reduced quaternions. Nguyen (arXiv:2611.16332) posed the problem, gave the bounds 80/61 ≤ C* ≤ 1.35784, and asked for a description of the extremal function and whether |f(x)| ≤ C*|x| holds in the ball. Theorem 1 (centre): in the unit ball with peak strength 1, the largest operator norm of the derivative at the centre is C* = 1.357619251814…, enclosed to within 6·10⁻⁴¹. The largest Frobenius norm is √(3/2)·C* = 1.662737…. The extremal field is unique up to rotation and sign, is zero at the centre, has strength 1 at every point of the sphere and extends past the sphere. Theorem 2 (growth away from a zero): if the field vanishes at the centre, then |B(x)| < C*|x| for 0 < |x| < 1. For |x| ≤ 9/10 the exact maximum is a profile Φ(|x|), attained by the same field. Corollary 3 states both results for monogenic functions with values in the reduced quaternions. Corollary 10 restates them for static magnetic fields. If |B| ≤ M in a source-free ball of radius d about a point, the gradient G there satisfies G·d ≤ 1.35762 M (operator norm) and G·d ≤ 1.66274 M (Frobenius norm). No closed form for C* is given. Sharpness of Φ is proved for |x| ≤ 9/10 only; beyond that there is numerical evidence. Other dimensions and functions with values in all the quaternions are not treated. The magnetic statement is an upper bound on the distance to a source or to the edge of the region where the peak bound holds, whichever is nearer. It never guarantees clearance and does not show that a source exists. The paper does not design a coil. Computer-assisted proof; AI-assisted; internally checked; not peer reviewed; not formalised in a proof assistant. The finite inequalities behind Theorem 1 are checked by two rigorous programs with separate arithmetic (Arb interval arithmetic, and Python integers only). Those behind Theorem 2 are checked by one interval program; a second program agrees, but it is a cross-check and not a second proof. At release the frozen package was replayed once from a fresh extraction: all six check and illustration programs reproduced the stored results byte for byte, and altered copies of the stored numbers were rejected.",
+  "datePublished": "2026-12-15",
+  "version": "0.1.0-candidate",
+  "authors": [
+    "Anonymous"
+  ],
+  "status": "unrefereed-candidate",
+  "math": true,
+  "keywords": [
+    "Schwarz lemma",
+    "monogenic functions",
+    "harmonic gradients",
+    "extremal problem",
+    "computer-assisted proof",
+    "interval arithmetic",
+    "vacuum magnetic field",
+    "magnetic null",
+    "gradient scale length"
+  ],
+  "repoUrl": "https://github.com/ipitchford/sharp-schwarz-constant-source-free-fields",
+  "releaseUrl": "https://github.com/ipitchford/sharp-schwarz-constant-source-free-fields/releases/tag/v0.1.0-candidate",
+  "pdfUrl": "https://github.com/ipitchford/sharp-schwarz-constant-source-free-fields/releases/download/v0.1.0-candidate/sharp-schwarz-constant-source-free-fields-0.1.0-candidate.pdf",
+  "doi": "10.5281/zenodo.25243058",
+  "conceptDoi": "10.5281/zenodo.25243057",
+  "zenodoUrl": "https://zenodo.org/records/25243058",
+  "citeText": "Anonymous (2026). How fast can a bounded source-free field vary? The sharp Schwarz constant and growth profile in three dimensions. Version 0.1.0-candidate. Evidence Press. https://doi.org/10.5281/zenodo.25243058",
+  "evidence": "A 14-page paper with written proofs whose finite inequalities are checked by computer. Theorem 1 is checked by two rigorous programs with separate arithmetic: validate.py (interval arithmetic with the Arb library) and integer_check.py (Python integers only); they share the mathematics and the stored numbers. Theorem 2 is checked by one interval program, growth.py; growth_second.py agrees with it but has no complete rounding analysis, so it is a cross-check and not a second proof. The table of simple coils, both figures and the evidence beyond nine tenths of the radius are floating-point illustrations. The release replay ran once from a fresh extraction: six outputs and both figures were byte-identical, and altered copies of the stored numbers were rejected. The same six outputs were byte-identical on Linux in GitHub CI.",
+  "statusDetail": "Unrefereed AI-assisted research with computer-assisted proofs. Theorem 1 rests on a written proof and two rigorous programs; Theorem 2 rests on a written proof and one interval program, with a cross-check that is not a second proof. The exact growth profile is proved only up to nine tenths of the radius, while the linear bound holds in the whole ball. There is no closed form for the constant. The distance corollary bounds the distance to a source or to the edge of the region where the peak bound holds, and never guarantees clearance from a coil. Internal checking was AI-assisted. None of this is peer review, and nothing is formalised in a proof assistant.",
+  "pageStructureVersion": "2.0",
+  "pageStructureVariant": "canonical-theorem",
+  "pageStructureWaivers": [],
+  "recordMaturity": "current",
+  "grandfatheredAtSchemaVersion": null,
+  "metadataProvenance": "Prepared from the final manuscript (14 pages, with the release DOI), its proof programs and recorded outputs, and the frozen release archive. The versioned GitHub and Zenodo research archives were checked against the frozen release assets on 15 December 2026.",
+  "keyResults": [
+    "Theorem 1 (centre): in the unit ball with peak strength 1, the largest operator norm of the derivative at the centre is C* = 1.357619251814…, enclosed to within 6·10⁻⁴¹. The largest Frobenius norm is √(3/2)·C* = 1.662737…. The extremal field is unique up to rotation and sign, is zero at the centre, has strength 1 at every point of the sphere and extends past the sphere.",
+    "Theorem 2 (growth away from a zero): if the field vanishes at the centre, then |B(x)| < C*|x| for 0 < |x| < 1. For |x| ≤ 9/10 the exact maximum is a profile Φ(|x|), attained by the same field.",
+    "Corollary 3 states both results for monogenic functions with values in the reduced quaternions.",
+    "Corollary 10 restates them for static magnetic fields. If |B| ≤ M in a source-free ball of radius d about a point, the gradient G there satisfies G·d ≤ 1.35762 M (operator norm) and G·d ≤ 1.66274 M (Frobenius norm)."
+  ],
+  "provenance": {
+    "aiGenerated": true,
+    "aiAssisted": true,
+    "generatedBy": [
+      "AI-assisted research, computation and drafting (statement of status in the manuscript)",
+      "AI-assisted internal checking recorded in REVIEW.md",
+      "AI publication agent: packaging, release replay and release"
+    ],
+    "humanRole": "Publication authority only; no human research contribution inferred.",
+    "reviewStatus": "Internal AI-assisted review, not external peer review."
+  },
+  "assurance": {
+    "availability": {
+      "state": "passed",
+      "note": "The versioned research package and paper are publicly archived on GitHub and Zenodo. Provider asset parity was checked against frozen local files; availability does not establish correctness or peer review."
+    },
+    "internalReplay": {
+      "state": "passed",
+      "note": "Before release, the package was run once from a fresh extraction on one thread: six outputs and both figures were byte-identical, and altered copies of the stored numbers were rejected. GitHub CI on Linux reproduced the six outputs byte for byte and rejected an altered coefficient."
+    },
+    "independentRerun": {
+      "state": "not-assessed",
+      "note": "No unaffiliated rerun has been established."
+    },
+    "independentReimplementation": {
+      "state": "not-assessed",
+      "note": "No unaffiliated reimplementation has been established; integer_check.py is an internal second program for Theorem 1 and growth_second.py an internal cross-check for Theorem 2."
+    },
+    "formalVerification": {
+      "state": "not-assessed",
+      "note": "Nothing in this release has been formalised in a proof assistant."
+    },
+    "specialistReview": {
+      "state": "not-assessed",
+      "note": "Theorems 1 and 2 have had AI-assisted internal checking only; this is not external specialist review."
+    },
+    "editorialPeerReview": {
+      "state": "not-assessed",
+      "note": "No external editorial peer review."
+    },
+    "dataEnvironmentReproducibility": {
+      "state": "passed",
+      "note": "CPython with python-flint 0.9.0 and NumPy 2.3.5 through uv, one thread (README, ENVIRONMENT.txt). Local replay on macOS; CI on Linux. Not a locked container."
+    }
+  },
+  "relatedWorks": [
+    {
+      "citation": "F. Johansson, Arb: efficient arbitrary-precision midpoint-radius interval arithmetic, IEEE Trans. Comput. 66 (2017), 1281–1292.",
+      "url": "https://doi.org/10.1109/TC.2017.2690633"
+    },
+    {
+      "citation": "S. Axler, P. Bourdon, W. Ramey, Harmonic Function Theory, 2nd ed., Springer, 2001.",
+      "url": "https://doi.org/10.1007/978-1-4757-8137-3"
+    },
+    {
+      "citation": "G. E. Backus, Application of a non-linear boundary-value problem for Laplace's equation to gravity and geomagnetic intensity surveys, Quart. J. Mech. Appl. Math. 21 (1968), 195–221.",
+      "url": "https://doi.org/10.1093/qjmam/21.2.195"
+    },
+    {
+      "citation": "B. Burgeth, A Schwarz lemma for harmonic and hyperbolic-harmonic functions in higher dimensions, Manuscripta Math. 77 (1992), 283–291.",
+      "url": "https://doi.org/10.1007/BF02567058"
+    },
+    {
+      "citation": "F. Forstnerič, D. Kalaj, Schwarz–Pick lemma for harmonic maps which are conformal at a point, Anal. PDE 17 (2024), 981–1003.",
+      "url": "https://doi.org/10.2140/apde.2024.17.981"
+    },
+    {
+      "citation": "D. Kalaj, Schwarz lemma for harmonic mappings in the unit ball, Complex Anal. Oper. Theory 12 (2018), 545–554.",
+      "url": "https://doi.org/10.1007/s11785-017-0723-z"
+    },
+    {
+      "citation": "T. Kan, R. Magnanini, M. Onodera, The interior Backus problem: local resolution in Hölder spaces, J. Differential Equations 381 (2024), 20–47.",
+      "url": "https://doi.org/10.1016/j.jde.2023.10.050"
+    },
+    {
+      "citation": "J. Kappel, M. Landreman, D. Malhotra, The magnetic gradient scale length explains why certain plasmas require close external magnetic coils, Plasma Phys. Control. Fusion 66 (2024), 025018.",
+      "url": "https://doi.org/10.1088/1361-6587/ad1a3e"
+    },
+    {
+      "citation": "D. Khavinson, An extremal problem for harmonic functions in the ball, Canad. Math. Bull. 35 (1992), 218–220.",
+      "url": "https://doi.org/10.4153/CMB-1992-031-8"
+    },
+    {
+      "citation": "G. Kresin, V. Maz'ya, Sharp pointwise estimates for directional derivatives of harmonic functions in a multidimensional ball, J. Math. Sci. 169 (2010), 167–187.",
+      "url": "https://doi.org/10.1007/s10958-010-0045-4"
+    },
+    {
+      "citation": "C. Liu, Schwarz–Pick lemma for harmonic functions, Int. Math. Res. Not. IMRN 2022, 15092–15110.",
+      "url": "https://doi.org/10.1093/imrn/rnab158"
+    },
+    {
+      "citation": "Z. Xu, T. Yu, Q. Huo, Schwarz lemma for harmonic functions in the unit ball, Proc. Edinb. Math. Soc. 68 (2025), 616–633.",
+      "url": "https://doi.org/10.1017/S0013091524000798"
+    },
+    {
+      "citation": "Y. Yang, T. Qian, Schwarz lemma in Euclidean spaces, Complex Var. Elliptic Equ. 51 (2006), 653–659.",
+      "url": "https://doi.org/10.1080/17476930600688623"
+    },
+    {
+      "citation": "Z. Zhang, The Schwarz lemma in Clifford analysis, Proc. Amer. Math. Soc. 142 (2014), 1237–1248.",
+      "url": "https://doi.org/10.1090/S0002-9939-2014-11854-5"
+    },
+    {
+      "citation": "Anonymous, What a winding-surface offset says about stellarator coil distance, Evidence Press (2026).",
+      "url": "https://doi.org/10.5281/zenodo.25245675",
+      "pageOnly": true,
+      "pageOnlyReason": "Context for readers on how a gradient length is used in stellarator design; not cited or used in the manuscript."
+    }
+  ],
+  "operatingModel": {
+    "version": "1.0",
+    "workId": "ep-work:sharp-schwarz-constant-source-free-fields",
+    "attemptIds": [
+      "ep-attempt:sharp-schwarz-constant-source-free-fields-publication"
+    ],
+    "aims": [
+      "science"
+    ],
+    "artifactRoles": [
+      "research-output",
+      "communication"
+    ],
+    "lineageId": null,
+    "accelerationPrimitives": [
+      "adversarial-controls",
+      "assurance-vector",
+      "agent-readable-research-object"
+    ],
+    "decisionObject": {
+      "type": "other",
+      "description": "Determine the sharp limit on the derivative at the centre, and on growth away from a zero, of a bounded field with no sources in a three-dimensional ball.",
+      "scope": "Divergence-free and curl-free fields bounded by one in the unit ball of three-dimensional space, equivalently monogenic functions with values in the reduced quaternions. Exact profile for radius at most 9/10."
+    },
+    "bottleneckTargeted": [
+      "assurance",
+      "publication"
+    ],
+    "semanticBridge": {
+      "state": "explicit",
+      "description": "The paper and page open with a region that holds no magnets or currents, give the limit in words, and only then state it for harmonic gradients and monogenic functions.",
+      "remainingRisks": [
+        "Theorem 2 rests on one rigorous program.",
+        "The distance corollary could be misread as a guarantee of coil clearance.",
+        "The proofs have AI-assisted checking only."
+      ]
+    },
+    "humanJudgmentGates": [
+      "Publication is authorised; scientific endorsement is not inferred.",
+      "External specialist review and independent reproduction remain open."
+    ],
+    "parentLinks": [],
+    "assuranceTarget": {
+      "dimensions": [
+        "specialistReview",
+        "independentRerun"
+      ],
+      "nextAction": "Have a specialist in hypercomplex or harmonic analysis referee Theorems 1 and 2, and write a second fully rigorous program for Theorem 2.",
+      "claimCeiling": "Computer-assisted proofs with replayed programs; internal verification is not external assurance."
+    },
+    "impactClaims": [
+      {
+        "id": "sharp-schwarz-constant-source-free-fields-no-impact",
+        "aim": "science",
+        "outcome": "An openly inspectable computer-assisted proof of a sharp three-dimensional Schwarz constant and growth profile.",
+        "setting": "AI-assisted research in analysis",
+        "status": "NO_IMPACT_EVIDENCE",
+        "designClass": "none",
+        "comparator": "None registered.",
+        "estimand": "No research-speed or downstream effect is estimated.",
+        "evidenceRefs": [],
+        "registeredDesignRef": null,
+        "independentAssessment": null
+      }
+    ]
+  }
+}

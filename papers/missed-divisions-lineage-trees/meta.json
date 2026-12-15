@@ -1,0 +1,257 @@
+{
+  "slug": "missed-divisions-lineage-trees",
+  "title": "A missed division looks like a long cell cycle",
+  "subtitle": "What a lineage tree can and cannot say about division, termination and capture",
+  "shortTitle": "Missed divisions in cell family trees",
+  "oneLine": "When a branch is missing from a reconstructed cell family tree, the division that started it disappears too; one extra measurement usually settles the confusion, but ended and unreadable lineages look alike unless the rates are restricted, and in 106 filmed colonies of one cell type the missed cells ran in families",
+  "abstract": "Some experiments let cells carry heritable marks, read the marks at the end and rebuild the family tree of the cells that were read. Such trees are used to estimate how often cells divide, how long a cell cycle lasts and how often a lineage ends. But the tree has gaps. If every descendant of one daughter cell has ended or was not read, the division that produced it disappears too, and two ordinary cell cycles look like one long one. This paper works out what such a tree can settle by itself and what must be measured separately. \"Termination\" here means that a lineage stops; it is not the same as cell death, because a track can also end when a cell leaves the field or tracking fails. Theorem 1: if cells behave independently and no shape is assumed for the cell-cycle distribution, all explanations of the same trees form a family indexed by one number, which trades capture against termination and cycle length. Corollary 3: knowing the captured fraction of all living cells, or the fraction of founders that left a captured descendant, removes the ambiguity. Theorem 4: with a minimum cycle time the same holds if the experiment lasts more than twice that minimum. In shorter experiments two numbers are missing, and knowing the captured fraction leaves one. Theorem 5: assuming a standard clock family (for example a gamma clock that is not exponential) also removes the ambiguity, but then the assumption supplies the information. Proposition 6: when the rates involved are not restricted, a lineage that ends and a lineage that permanently loses its readout, for itself and all descendants, leave the same trees, even if the capture probability is known. Filmed benchmark (one cell type, one recorder, 106 colonies, 1,883 final cells; \"captured\" means included in the analysed set): capture ran in families, with excess agreement 0.55 for sisters, 0.36 for cousins and 0.16 for second cousins, and distance between cells did not explain it. Ignoring this and estimating capture from the trees gave a termination probability of 0.139, while the films show about 0.098. Supplying a loss rate measured from the same films gave 0.104, which is a consistency check and not a validation. The theorems concern error-free trees, independent cells and rates that do not change during the experiment. The benchmark is one experiment, and the kinship pattern should not be assumed for other recorders. That an inherited loss of readout causes the pattern is a statistical inference, not an observation. AI-assisted, internally checked, not peer reviewed; not formalised in a proof assistant.",
+  "datePublished": "2026-12-15",
+  "version": "0.1.0-candidate",
+  "licenseScope": "Mixed licences: text, figures and result files CC0-1.0; original code MIT; the two tables in data/ are CC BY, derived from Chow K-HK, Budde MW, Granados AA, et al. (2020), Data for 'Imaging cell lineage with a synthetic digital recording system', version 1.0, CaltechDATA, https://doi.org/10.22002/D1.1444. Changes made to the source data are listed in LICENSE-DATA.txt; please credit that source when reusing the tables. The original authors have not endorsed this use.",
+  "authors": [
+    "Anonymous"
+  ],
+  "status": "unrefereed-candidate",
+  "math": true,
+  "keywords": [
+    "lineage tracing",
+    "cell division",
+    "identifiability",
+    "birth-death models",
+    "age-dependent branching",
+    "phylodynamics",
+    "heritable silencing",
+    "experimental design"
+  ],
+  "repoUrl": "https://github.com/ipitchford/missed-divisions-lineage-trees",
+  "releaseUrl": "https://github.com/ipitchford/missed-divisions-lineage-trees/releases/tag/v0.1.0-candidate",
+  "pdfUrl": "https://github.com/ipitchford/missed-divisions-lineage-trees/releases/download/v0.1.0-candidate/missed-divisions-lineage-trees-0.1.0-candidate.pdf",
+  "doi": "10.5281/zenodo.25244160",
+  "conceptDoi": "10.5281/zenodo.25244159",
+  "zenodoUrl": "https://zenodo.org/records/25244160",
+  "citeText": "Anonymous (2026). A missed division looks like a long cell cycle: what a lineage tree can and cannot say about division, termination and capture. Version 0.1.0-candidate. Evidence Press. https://doi.org/10.5281/zenodo.25244160",
+  "evidence": "A 16-page paper with complete proofs, exact rational checks of the identities and worked examples on small discrete cases, synthetic forests with known answers (100 for each scenario) and an analysis of 106 published filmed colonies (1,883 cells alive in the last frame). The release replay ran once from a fresh extraction on one thread, with the full simulation study from start to finish: all three result files and three figures were byte-identical and the text of the rebuilt paper matched. Two altered copies were rejected. The two data tables were used as shipped; the script that derives them from the public source was not rerun. GitHub CI on Linux runs the theory checks, film analysis and figures in full and the simulations in a one-minute mode.",
+  "statusDetail": "Unrefereed AI-assisted research on what trees of captured cells can say about division, termination and capture. The theorems assume independent cells, rates that do not change during the experiment, and correct trees. Termination is not the same as death. Termination and permanent loss of readout are inseparable only when the rates are not restricted by assumption. The film analysis covers one cell type, one recorder and 106 colonies; the mechanism of inherited loss is a statistical inference, and the figure of 0.104 is a consistency check, not a validation. The proofs were checked internally with AI assistance, including a separate adversarial reading. None of this is peer review, and nothing is formalised in a proof assistant.",
+  "pageStructureVersion": "2.0",
+  "pageStructureVariant": "canonical-theorem",
+  "pageStructureWaivers": [],
+  "recordMaturity": "current",
+  "grandfatheredAtSchemaVersion": null,
+  "metadataProvenance": "Prepared from the final manuscript (16 pages, with the release DOI), its programs, data tables and recorded results, and the frozen release archive. The versioned GitHub and Zenodo research archives were checked against the frozen release assets on 15 December 2026.",
+  "keyResults": [
+    "Theorem 1: if cells behave independently and no shape is assumed for the cell-cycle distribution, all explanations of the same trees form a family indexed by one number, which trades capture against termination and cycle length. Corollary 3: knowing the captured fraction of all living cells, or the fraction of founders that left a captured descendant, removes the ambiguity.",
+    "Theorem 4: with a minimum cycle time the same holds if the experiment lasts more than twice that minimum. In shorter experiments two numbers are missing, and knowing the captured fraction leaves one.",
+    "Theorem 5: assuming a standard clock family (for example a gamma clock that is not exponential) also removes the ambiguity, but then the assumption supplies the information.",
+    "Proposition 6: when the rates involved are not restricted, a lineage that ends and a lineage that permanently loses its readout, for itself and all descendants, leave the same trees, even if the capture probability is known.",
+    "Filmed benchmark (one cell type, one recorder, 106 colonies, 1,883 final cells; \"captured\" means included in the analysed set): capture ran in families, with excess agreement 0.55 for sisters, 0.36 for cousins and 0.16 for second cousins, and distance between cells did not explain it. Ignoring this and estimating capture from the trees gave a termination probability of 0.139, while the films show about 0.098. Supplying a loss rate measured from the same films gave 0.104, which is a consistency check and not a validation."
+  ],
+  "provenance": {
+    "aiGenerated": true,
+    "aiAssisted": true,
+    "generatedBy": [
+      "AI-assisted research, computation and drafting (statement of status in the manuscript)",
+      "AI-assisted internal checking recorded in REVIEW.md",
+      "AI publication agent: packaging, release replay and release"
+    ],
+    "humanRole": "Publication authority only; no human research contribution inferred.",
+    "reviewStatus": "Internal AI-assisted review, not external peer review."
+  },
+  "assurance": {
+    "availability": {
+      "state": "passed",
+      "note": "The versioned research package and paper are publicly archived on GitHub and Zenodo. Provider asset parity was checked against frozen local files; availability does not establish correctness or peer review."
+    },
+    "internalReplay": {
+      "state": "passed",
+      "note": "Before release, the package was run once from a fresh extraction on one thread, with the full simulation study: all three result files and three figures were byte-identical and the text of the rebuilt paper matched. Two altered copies and two optimised-mode runs were rejected. The script that derives the data tables was not rerun. GitHub CI on Linux uses a one-minute version of the simulations."
+    },
+    "independentRerun": {
+      "state": "not-assessed",
+      "note": "No unaffiliated rerun has been established."
+    },
+    "independentReimplementation": {
+      "state": "not-assessed",
+      "note": "No unaffiliated reimplementation has been established; the independent code used to check the computations is internal."
+    },
+    "formalVerification": {
+      "state": "not-assessed",
+      "note": "Nothing in this release has been formalised in a proof assistant."
+    },
+    "specialistReview": {
+      "state": "not-assessed",
+      "note": "Theorems 1, 4 and 5, Propositions 6 and 7 and the film analysis have had AI-assisted internal checking only; this is not external specialist review."
+    },
+    "editorialPeerReview": {
+      "state": "not-assessed",
+      "note": "No external editorial peer review."
+    },
+    "dataEnvironmentReproducibility": {
+      "state": "passed",
+      "note": "CPython 3.12 with pinned NumPy, SciPy and Matplotlib through uv, and a C++17 compiler; one thread (README, ENVIRONMENT.txt). Two CC BY tables derived from CaltechDATA doi:10.22002/D1.1444 are included with attribution. Local replay on macOS; CI on Linux. Not a locked container."
+    }
+  },
+  "relatedWorks": [
+    {
+      "citation": "Alexander HK, Lambert A, Stadler T (2016). Quantifying age-dependent extinction from species phylogenies. Systematic Biology 65(1):35–50.",
+      "url": "https://doi.org/10.1093/sysbio/syv065"
+    },
+    {
+      "citation": "Cao X, Winkel M (2010). Growth of Galton–Watson trees: immigration and lifetimes. arXiv:1004.3061.",
+      "url": "https://doi.org/10.48550/arXiv.1004.3061"
+    },
+    {
+      "citation": "Chen R, Hyrien O (2014). On classes of equivalence and identifiability of age-dependent branching processes. Advances in Applied Probability 46(3):704–718.",
+      "url": "https://doi.org/10.1239/aap/1409319556"
+    },
+    {
+      "citation": "Chow K-HK, Budde MW, Granados AA, et al. (2021). Imaging cell lineage with a synthetic digital recording system. Science 372(6538):eabb3099.",
+      "url": "https://doi.org/10.1126/science.abb3099"
+    },
+    {
+      "citation": "Chow K-HK, Budde MW, Granados AA, et al. (2020). Data for ‘Imaging cell lineage with a synthetic digital recording system’, version 1.0. CaltechDATA.",
+      "url": "https://doi.org/10.22002/D1.1444"
+    },
+    {
+      "citation": "Chu G, Mai U, Schmidt H, Raphael BJ (2025). Maximum likelihood inference of time-scaled cell lineage trees with mixed-type missing data using LAML. Genome Biology 26:189.",
+      "url": "https://doi.org/10.1186/s13059-025-03649-9"
+    },
+    {
+      "citation": "Dieselhorst T, Stadler T (2026). Information on hidden birth events restores identifiability in phylodynamic inference. arXiv:2604.17926.",
+      "url": "https://doi.org/10.48550/arXiv.2604.17926"
+    },
+    {
+      "citation": "Duquesne T, Winkel M (2019). Hereditary tree growth and Lévy forests. Stochastic Processes and their Applications 129(10):3690–3747.",
+      "url": "https://doi.org/10.1016/j.spa.2018.10.007"
+    },
+    {
+      "citation": "Evidence Press (2026). Conditional sharp partial identification of diversification histories: affine measure geometry, event congruence and certified extremes.",
+      "url": "https://doi.org/10.5281/zenodo.21851319"
+    },
+    {
+      "citation": "Evidence Press (2026). Finite-sample signal uncertainty and sharp partial identification of diversification histories: an affine signal-to-decision workflow with a bounded CRABS comparison.",
+      "url": "https://doi.org/10.5281/zenodo.22041054"
+    },
+    {
+      "citation": "Fok P-W, Chou T (2013). Identifiability of age-dependent branching processes from extinction probabilities and number distributions. Journal of Statistical Physics 152(4):769–786.",
+      "url": "https://doi.org/10.1007/s10955-013-0781-1"
+    },
+    {
+      "citation": "Höhna S, Stadler T, Ronquist F, Britton T (2011). Inferring speciation and extinction rates under different sampling schemes. Molecular Biology and Evolution 28(9):2577–2589.",
+      "url": "https://doi.org/10.1093/molbev/msr095"
+    },
+    {
+      "citation": "Jones G (2011). Calculations for multi-type age-dependent binary branching processes. Journal of Mathematical Biology 63(1):33–56.",
+      "url": "https://doi.org/10.1007/s00285-010-0362-8"
+    },
+    {
+      "citation": "Kuchen EE, Becker NB, Claudino N, Höfer T (2020). Hidden long-range memories of growth and cycle speed correlate cell cycles in lineage trees. eLife 9:e51002.",
+      "url": "https://doi.org/10.7554/eLife.51002"
+    },
+    {
+      "citation": "Legried B, Terhorst J (2022). A class of identifiable phylogenetic birth–death models. Proceedings of the National Academy of Sciences 119(35):e2119513119.",
+      "url": "https://doi.org/10.1073/pnas.2119513119"
+    },
+    {
+      "citation": "Louca S, Pennell MW (2020). Extant timetrees are consistent with a myriad of diversification histories. Nature 580:502–505.",
+      "url": "https://doi.org/10.1038/s41586-020-2176-1"
+    },
+    {
+      "citation": "Louca S, McLaughlin A, MacPherson A, Joy JB, Pennell MW (2021). Fundamental identifiability limits in molecular epidemiology. Molecular Biology and Evolution 38(9):4010–4024.",
+      "url": "https://doi.org/10.1093/molbev/msab149"
+    },
+    {
+      "citation": "Mulberry N, Pilarski J, Dinger J, Stadler T (2026). Age-dependent phylodynamics with application to single-cell lineage trees. Molecular Biology and Evolution 43(4):msag080.",
+      "url": "https://doi.org/10.1093/molbev/msag080"
+    },
+    {
+      "citation": "Sandler O, Mizrahi SP, Weiss N, Agam O, Simon I, Balaban NQ (2015). Lineage correlations of single cell division time as a probe of cell-cycle dynamics. Nature 519:468–471.",
+      "url": "https://doi.org/10.1038/nature14318"
+    },
+    {
+      "citation": "Seidel S, Stadler T (2022). TiDeTree: a Bayesian phylogenetic framework to estimate single-cell trees and population dynamic parameters from genetic lineage tracing data. Proceedings of the Royal Society B 289(1986):20221844.",
+      "url": "https://doi.org/10.1098/rspb.2022.1844"
+    },
+    {
+      "citation": "Smith JA, Martin L (1973). Do cells cycle? Proceedings of the National Academy of Sciences 70(4):1263–1267.",
+      "url": "https://doi.org/10.1073/pnas.70.4.1263"
+    },
+    {
+      "citation": "Stadler T (2009). On incomplete sampling under birth–death models and connections to the sampling-based coalescent. Journal of Theoretical Biology 261(1):58–66.",
+      "url": "https://doi.org/10.1016/j.jtbi.2009.07.018"
+    },
+    {
+      "citation": "Tsiatis A (1975). A nonidentifiability aspect of the problem of competing risks. Proceedings of the National Academy of Sciences 72(1):20–22.",
+      "url": "https://doi.org/10.1073/pnas.72.1.20"
+    },
+    {
+      "citation": "Volz EM, Frost SDW (2014). Sampling through time and phylodynamic inference with coalescent and birth–death models. Journal of the Royal Society Interface 11(101):20140945.",
+      "url": "https://doi.org/10.1098/rsif.2014.0945"
+    }
+  ],
+  "operatingModel": {
+    "version": "1.0",
+    "workId": "ep-work:missed-divisions-lineage-trees",
+    "attemptIds": [
+      "ep-attempt:missed-divisions-lineage-trees-publication"
+    ],
+    "aims": [
+      "science"
+    ],
+    "artifactRoles": [
+      "research-output",
+      "communication"
+    ],
+    "lineageId": null,
+    "accelerationPrimitives": [
+      "adversarial-controls",
+      "assurance-vector",
+      "agent-readable-research-object"
+    ],
+    "decisionObject": {
+      "type": "other",
+      "description": "Determine what a tree of captured cells can and cannot say about division, termination and capture, and which extra measurement settles each ambiguity.",
+      "scope": "Independent cells, constant rates and correct trees for the theorems; one filmed data set with one cell type and one recorder for the benchmark."
+    },
+    "bottleneckTargeted": [
+      "assurance",
+      "publication"
+    ],
+    "semanticBridge": {
+      "state": "explicit",
+      "description": "The paper and page start from a missing branch that hides a division, define captured, termination and readout, and keep termination apart from death.",
+      "remainingRisks": [
+        "Termination could be misread as death.",
+        "The kinship pattern was found in one data set.",
+        "The theorems assume trees without errors."
+      ]
+    },
+    "humanJudgmentGates": [
+      "Publication is authorised; scientific endorsement is not inferred.",
+      "External specialist review and independent reproduction remain open."
+    ],
+    "parentLinks": [],
+    "assuranceTarget": {
+      "dimensions": [
+        "specialistReview",
+        "independentRerun"
+      ],
+      "nextAction": "Have a specialist in branching processes or phylodynamics referee Theorems 1 and 4, and repeat the kinship test on a second filmed data set.",
+      "claimCeiling": "Written proofs, replayed simulations and one filmed benchmark; internal verification is not external assurance."
+    },
+    "impactClaims": [
+      {
+        "id": "missed-divisions-lineage-trees-no-impact",
+        "aim": "science",
+        "outcome": "An openly inspectable classification of what captured cell trees leave undetermined, with the measurements that settle it.",
+        "setting": "AI-assisted research in quantitative cell biology",
+        "status": "NO_IMPACT_EVIDENCE",
+        "designClass": "none",
+        "comparator": "None registered.",
+        "estimand": "No research-speed or downstream effect is estimated.",
+        "evidenceRefs": [],
+        "registeredDesignRef": null,
+        "independentAssessment": null
+      }
+    ]
+  }
+}

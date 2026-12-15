@@ -1,0 +1,222 @@
+{
+  "slug": "wealth-snapshot-tax-revenue",
+  "title": "How much can a wealth snapshot say about wealth-tax revenue?",
+  "subtitle": "Exact limits at every horizon, and what 36 years of the Forbes 400 add",
+  "shortTitle": "Wealth snapshots and tax revenue",
+  "oneLine": "One year's wealth statistics do not show whether the same people stay rich, and that can change what a wealth tax raises: in an illustrative economy with a 2% tax above US$50 million, mixes of slow and fast movers barely change ten-year revenue but spread the long-run figure from 18% to 51% of static; not a forecast for any country",
+  "abstract": "Forecasts of wealth-tax revenue often start from a snapshot: how many people hold how much wealth, and how wealth at each level moves on average. A snapshot does not show whether the same people stay rich. That matters, because a tax paid by the same fortunes every year wears them down, while a tax on fortunes that come and go keeps meeting new ones. This paper asks how much revenue can differ between economies that share one snapshot, and what records that follow the same fortunes can add. In a standard class of models with permanent, unobserved types of wealth holder, revenue can be any amount strictly between zero and the static figure (the tax applied to today's fortunes for ever): in any year, over any budget window and in the long run (Theorem 2). The extremes need contrived types, and this is not a forecast range. If types differ only in how fast they move, an illustrative 2% tax above US$50 million raises 91–92% of static revenue over ten years, while the long-run figure runs from 18% to 51%, or from 26% to 69% if wealth is more volatile; these bands are computed on a grid, not proved, and are not a forecast for any country. Among fortunes on the Forbes 400 between 2003 and 2007, between 50% and 86% kept at least half of their share of US household wealth ten years later, if reporting errors changed by no more than a factor of 1.25. These are bounds on the listed fortunes, not confidence intervals, and the factor is an assumption that has not been validated. No revenue estimate is made for any country and no position is taken on whether wealth should be taxed. The theorem concerns a steady state with permanent types and leaves out births, deaths, inheritance, migration, avoidance, behavioural and price responses. The worked example is one illustrative economy. Forbes 400 fortunes are not a sample of taxpayers, and names are not tax units. Only aggregate counts are distributed; the raw inputs, which contain named records, are not included. AI-assisted, internally checked, not peer reviewed; not formalised in a proof assistant.",
+  "datePublished": "2026-12-15",
+  "version": "0.1.0-candidate",
+  "authors": [
+    "Anonymous"
+  ],
+  "status": "unrefereed-candidate",
+  "math": true,
+  "keywords": [
+    "wealth tax",
+    "partial identification",
+    "wealth mobility",
+    "diffusion models",
+    "Forbes 400",
+    "revenue forecasting"
+  ],
+  "repoUrl": "https://github.com/ipitchford/wealth-snapshot-tax-revenue",
+  "releaseUrl": "https://github.com/ipitchford/wealth-snapshot-tax-revenue/releases/tag/v0.1.0-candidate",
+  "pdfUrl": "https://github.com/ipitchford/wealth-snapshot-tax-revenue/releases/download/v0.1.0-candidate/wealth-snapshot-tax-revenue-0.1.0-candidate.pdf",
+  "doi": "10.5281/zenodo.25242392",
+  "conceptDoi": "10.5281/zenodo.25242391",
+  "zenodoUrl": "https://zenodo.org/records/25242392",
+  "citeText": "Anonymous (2026). How much can a wealth snapshot say about wealth-tax revenue? Exact limits at every horizon, and what 36 years of the Forbes 400 add. Version 0.1.0-candidate. Evidence Press. https://doi.org/10.5281/zenodo.25242392",
+  "evidence": "A 17-page paper with complete proofs in its appendices, numerical examples in one illustrative economy, and counts from a public panel of the Forbes 400 from 1982 to 2017. The economy solver was compared with direct integration and with a finer grid. A second program recounted all 216 rows of the main retention table in exact arithmetic and agreed on every one; it shares the definitions, and the sensitivity, breakdown and by-year tables were not recounted. The release replay ran once from a fresh extraction with a fresh download of the inputs (one thread): every table and figure was byte-identical and the text of the rebuilt paper matched. Three altered copies were rejected. GitHub CI on Linux covers only the programs that need no download.",
+  "statusDetail": "Unrefereed AI-assisted research on what one year's wealth statistics say about later wealth-tax revenue. The proofs were read line by line in separate AI-assisted checks, and the repairs those prompted were re-read. The wide theoretical range needs contrived types and is not a forecast range. The bands for mixed speeds are computed on a grid, not proved, in one illustrative economy. The Forbes figures are bounds on listed fortunes, not confidence intervals, and the 1.25 reporting-error factor is an assumption that has not been validated. No revenue estimate is made for any country, and no position is taken on whether to tax wealth. None of this is peer review, and nothing is formalised in a proof assistant.",
+  "pageStructureVersion": "2.0",
+  "pageStructureVariant": "canonical-theorem",
+  "pageStructureWaivers": [],
+  "recordMaturity": "current",
+  "grandfatheredAtSchemaVersion": null,
+  "metadataProvenance": "Prepared from the final manuscript (17 pages, with the release DOI), its programs and recorded tables, and the frozen release archive. The versioned GitHub and Zenodo research archives were checked against the frozen release assets on 15 December 2026.",
+  "keyResults": [
+    "Theorem 2: in a standard class of models with permanent, unobserved types of wealth holder, revenue in any given year, over any budget window and in the long run can be any amount strictly between zero and the static figure (the tax applied to today's fortunes for ever). The extremes need contrived types that nobody should believe in; the result says what the snapshot does not exclude and is not a forecast range.",
+    "Proposition 3: at the moment a tax begins, smooth summaries of the wealth distribution (of bounded range) start to change at a rate that is the same for every mix of types. Only this starting slope is settled.",
+    "Theorem 5: when types differ only in how fast they move, the exact range of revenue, attained with at most two speeds.",
+    "Worked example (illustrative economy, 2% tax above US$50 million, not a forecast for any country): for mixtures of speeds between one tenth and ten times the average, revenue over ten years is 91–92% of static, while the long-run figure runs from 18% to 51%, or from 26% to 69% if wealth is more volatile. These bands are computed on a grid of speeds, not proved. Types with home ranges raise ten-year revenue instead (98% of static against 91% in one case).",
+    "Forbes 400, 1982–2017: among fortunes listed between 2003 and 2007, between 50% and 86% kept at least half of their share of US household wealth ten years later, if reporting errors changed by no more than a factor of 1.25. These are bounds on the listed fortunes, not confidence intervals, and the factor is an assumption that has not been validated."
+  ],
+  "provenance": {
+    "aiGenerated": true,
+    "aiAssisted": true,
+    "generatedBy": [
+      "AI-assisted research, computation and drafting (statement of status in the manuscript)",
+      "AI-assisted internal checking recorded in REVIEW.md",
+      "AI publication agent: packaging, release replay and release"
+    ],
+    "humanRole": "Publication authority only; no human research contribution inferred.",
+    "reviewStatus": "Internal AI-assisted review, not external peer review."
+  },
+  "assurance": {
+    "availability": {
+      "state": "passed",
+      "note": "The versioned research package and paper are publicly archived on GitHub and Zenodo. Provider asset parity was checked against frozen local files; availability does not establish correctness or peer review."
+    },
+    "internalReplay": {
+      "state": "passed",
+      "note": "Before release, the package was run once from a fresh extraction with a fresh download of the inputs, on one thread: every table and figure was byte-identical, 216 rows were recounted with no disagreement, and the text of the rebuilt paper matched. Three altered copies were rejected. GitHub CI on Linux regenerates the tables that need no download; the panel programs are not run there."
+    },
+    "independentRerun": {
+      "state": "not-assessed",
+      "note": "No unaffiliated rerun has been established."
+    },
+    "independentReimplementation": {
+      "state": "not-assessed",
+      "note": "No unaffiliated reimplementation has been established; the second counting program is internal, shares the definitions and covers the main retention table only."
+    },
+    "formalVerification": {
+      "state": "not-assessed",
+      "note": "Nothing in this release has been formalised in a proof assistant."
+    },
+    "specialistReview": {
+      "state": "not-assessed",
+      "note": "Theorems 2 and 5 and the panel bounds have had AI-assisted internal checking only; this is not external specialist review."
+    },
+    "editorialPeerReview": {
+      "state": "not-assessed",
+      "note": "No external editorial peer review."
+    },
+    "dataEnvironmentReproducibility": {
+      "state": "passed",
+      "note": "CPython 3.12 with pinned NumPy, SciPy, pandas and Matplotlib through uv, one thread (ENVIRONMENT.txt). The public inputs are downloaded and checked against recorded SHA-256 values; they contain named records and are not redistributed. Local replay on macOS; CI on Linux. Not a locked container."
+    }
+  },
+  "relatedWorks": [
+    {
+      "citation": "Blanchet, T. (2022). Uncovering the dynamics of the wealth distribution. arXiv:2211.15509.",
+      "url": "https://doi.org/10.48550/arXiv.2211.15509"
+    },
+    {
+      "citation": "Fagereng, A., Guiso, L., Malacrino, D., & Pistaferri, L. (2020). Heterogeneity and persistence in returns to wealth. Econometrica, 88(1), 115–170.",
+      "url": "https://doi.org/10.3982/ECTA14835"
+    },
+    {
+      "citation": "Gabaix, X., Lasry, J.-M., Lions, P.-L., & Moll, B. (2016). The dynamics of inequality. Econometrica, 84(6), 2071–2111.",
+      "url": "https://doi.org/10.3982/ECTA13569"
+    },
+    {
+      "citation": "Gomez, M. (2023). Decomposing the growth of top wealth shares. Econometrica, 91(3), 979–1024.",
+      "url": "https://doi.org/10.3982/ECTA16755"
+    },
+    {
+      "citation": "Gomez, M. (2023). Replication files for “Decomposing the growth of top wealth shares”. Zenodo. CC BY 4.0.",
+      "url": "https://doi.org/10.5281/zenodo.10045153"
+    },
+    {
+      "citation": "Guvenen, F., Kambourov, G., Kuruscu, B., Ocampo, S., & Chen, D. (2023). Use it or lose it: Efficiency and redistributional effects of wealth taxation. Quarterly Journal of Economics, 138(2), 835–894.",
+      "url": "https://doi.org/10.1093/qje/qjac047"
+    },
+    {
+      "citation": "Gyöngy, I. (1986). Mimicking the one-dimensional marginal distributions of processes having an Itô differential. Probability Theory and Related Fields, 71(4), 501–516.",
+      "url": "https://doi.org/10.1007/BF00699039"
+    },
+    {
+      "citation": "Horowitz, J. L., & Manski, C. F. (1995). Identification and robustness with contaminated and corrupted data. Econometrica, 63(2), 281–302.",
+      "url": "https://doi.org/10.2307/2951627"
+    },
+    {
+      "citation": "Hubmer, J., Halvorsen, E., Salgado, S., & Ozkan, S. (2026). Why are the wealthiest so wealthy? New longitudinal empirical evidence and implications for theories of wealth inequality. Econometrica, 94(6), 2117–2148.",
+      "url": "https://doi.org/10.3982/ECTA23194"
+    },
+    {
+      "citation": "Molinari, F. (2008). Partial identification of probability distributions with misclassified data. Journal of Econometrics, 144(1), 81–117.",
+      "url": "https://doi.org/10.1016/j.jeconom.2007.12.003"
+    },
+    {
+      "citation": "Saez, E., & Zucman, G. (2019). Progressive wealth taxation. Brookings Papers on Economic Activity, 2019(2), 437–533.",
+      "url": "https://doi.org/10.1353/eca.2019.0017"
+    },
+    {
+      "citation": "Spilerman, S. (1972). Extensions of the mover-stayer model. American Journal of Sociology, 78(3), 599–626.",
+      "url": "https://doi.org/10.1086/225366"
+    },
+    {
+      "citation": "Winkler, G. (1988). Extreme points of moment sets. Mathematics of Operations Research, 13(4), 581–587.",
+      "url": "https://doi.org/10.1287/moor.13.4.581"
+    },
+    {
+      "citation": "Anonymous (2026). When a Unique Answer Is Not an Identified Answer: Selectors, observational equivalence, and evidential overreach across four applied fields. Evidence Press.",
+      "url": "https://doi.org/10.5281/zenodo.21891811",
+      "pageOnly": true,
+      "pageOnlyReason": "Earlier Evidence Press release that uses related reasoning about what data can and cannot settle; linked by the page for context and not cited in the paper."
+    },
+    {
+      "citation": "Anonymous (2026). Finite-Sample Signal Uncertainty and Sharp Partial Identification of Diversification Histories: An Affine Signal-to-Decision Workflow with a Bounded CRABS Comparison. Evidence Press.",
+      "url": "https://doi.org/10.5281/zenodo.22041054",
+      "pageOnly": true,
+      "pageOnlyReason": "Earlier Evidence Press release that uses related reasoning about what data can and cannot settle; linked by the page for context and not cited in the paper."
+    }
+  ],
+  "operatingModel": {
+    "version": "1.0",
+    "workId": "ep-work:wealth-snapshot-tax-revenue",
+    "attemptIds": [
+      "ep-attempt:wealth-snapshot-tax-revenue-publication"
+    ],
+    "aims": [
+      "science"
+    ],
+    "artifactRoles": [
+      "research-output",
+      "communication"
+    ],
+    "lineageId": null,
+    "accelerationPrimitives": [
+      "adversarial-controls",
+      "assurance-vector",
+      "agent-readable-research-object"
+    ],
+    "decisionObject": {
+      "type": "other",
+      "description": "Determine how far a snapshot of the wealth distribution, with the average drift and variance of wealth changes, fixes the revenue of a wealth tax in later years, and what records that follow the same fortunes add.",
+      "scope": "Steady state with permanent types and a mechanical response only; one illustrative economy; Forbes 400 listings. No revenue estimate for any country and no policy recommendation."
+    },
+    "bottleneckTargeted": [
+      "assurance",
+      "publication"
+    ],
+    "semanticBridge": {
+      "state": "explicit",
+      "description": "The paper and page open with two countries that share the same statistics, define a snapshot, static revenue and a type, and keep the contrived extremes apart from the ordinary examples.",
+      "remainingRisks": [
+        "The attainable range could be misread as a forecast range.",
+        "The bands for mixed speeds are grid computations in one economy.",
+        "The reporting-error factor of 1.25 has not been validated."
+      ]
+    },
+    "humanJudgmentGates": [
+      "Publication is authorised; scientific endorsement is not inferred.",
+      "External specialist review and independent reproduction remain open."
+    ],
+    "parentLinks": [],
+    "assuranceTarget": {
+      "dimensions": [
+        "specialistReview",
+        "independentRerun"
+      ],
+      "nextAction": "Have a specialist in public finance or partial identification referee Theorems 2 and 5 and the retention bounds.",
+      "claimCeiling": "Written proofs, grid computations and replayed counts; internal verification is not external assurance."
+    },
+    "impactClaims": [
+      {
+        "id": "wealth-snapshot-tax-revenue-no-impact",
+        "aim": "science",
+        "outcome": "An openly inspectable account of which revenues share one wealth snapshot, with bounds on ten-year retention among listed fortunes.",
+        "setting": "AI-assisted research in public economics",
+        "status": "NO_IMPACT_EVIDENCE",
+        "designClass": "none",
+        "comparator": "None registered.",
+        "estimand": "No research-speed or downstream effect is estimated.",
+        "evidenceRefs": [],
+        "registeredDesignRef": null,
+        "independentAssessment": null
+      }
+    ]
+  }
+}

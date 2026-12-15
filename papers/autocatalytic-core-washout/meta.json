@@ -1,0 +1,266 @@
+{
+  "slug": "autocatalytic-core-washout",
+  "title": "Survival without steadiness",
+  "subtitle": "Exact washout rates and oscillation in minimal autocatalytic cores",
+  "shortTitle": "Washout of autocatalytic cores",
+  "oneLine": "For minimal self-amplifying reaction networks whose forward steps each use one internal molecule, in a flow reactor, the growth rate of a tiny seed decides survival from every start, yet a surviving mixture may never settle",
+  "abstract": "Picture a stirred tank fed with simple food molecules, a pump that steadily replaces its contents, and a pinch of a mixture that copies itself. Washout is what happens when the pump removes the mixture faster than it can grow. An autocatalytic core is a smallest possible set of reactions that can make more of itself. This paper asks when such a core survives in the tank, and whether a mixture that survives must settle down. For a well-defined class of minimal networks one number decides survival: the growth rate of a tiny seed in fresh inlet food, called the washout rate. At or above it every seed dies out, however large; below it every non-zero seed survives. Surviving is not settling: in one worked reactor the washout rate is about 41.04, yet the steady state is unstable between flow rates of about 0.263 and 2.415, and at 43 flow rates checked inside that window almost every starting mixture survives without approaching a steady state. The theorems need one internal reactant in every forward step, no background synthesis of internal species, and everything washing out together. Networks such as hypercycles and cross-catalysis are outside the class. The rate constants of the worked reactor are illustrative, not measured. It is not proved that the oscillation is unique or that it attracts almost every start, and uniqueness of the steady state is checked at 43 flow rates only. The plotted curves, the computed cycles and the study of errors in the constants are ordinary numerical computation, not certified. AI-assisted, internally checked, not peer reviewed; not formalised in a proof assistant.",
+  "datePublished": "2026-12-15",
+  "version": "0.1.0-candidate",
+  "authors": [
+    "Anonymous"
+  ],
+  "status": "unrefereed-candidate",
+  "math": true,
+  "keywords": [
+    "autocatalysis",
+    "autocatalytic cores",
+    "origins of life",
+    "flow reactor",
+    "washout",
+    "chemostat",
+    "permanence",
+    "Hopf bifurcation",
+    "chemical oscillation",
+    "computer-assisted proof"
+  ],
+  "repoUrl": "https://github.com/ipitchford/autocatalytic-core-washout",
+  "releaseUrl": "https://github.com/ipitchford/autocatalytic-core-washout/releases/tag/v0.1.0-candidate",
+  "pdfUrl": "https://github.com/ipitchford/autocatalytic-core-washout/releases/download/v0.1.0-candidate/autocatalytic-core-washout-0.1.0-candidate.pdf",
+  "doi": "10.5281/zenodo.25244031",
+  "conceptDoi": "10.5281/zenodo.25244030",
+  "zenodoUrl": "https://zenodo.org/records/25244031",
+  "citeText": "Anonymous (2026). Survival without steadiness: exact washout rates and oscillation in minimal autocatalytic cores. Version 0.1.0-candidate. Evidence Press. https://doi.org/10.5281/zenodo.25244031",
+  "evidence": "An 18-page paper with written proofs of the survival rule, a computer-assisted proof of the unstable window with rigorous error bounds (780 slabs of flow rate), exact elimination at 43 flow rates, and uncertified numerical work on the cycles. A search through 60 random reactors and 60 fixed-food systems found no counterexample. The release replay ran once from a fresh extraction on one thread: every stored result and data figure was byte-identical and the text of the rebuilt paper matched. Both proof programs rejected a copy with one altered rate constant and refuse Python's optimised mode. On Linux in GitHub CI, seven of nine result files were byte-identical and the other two agreed within the stated 2% rule.",
+  "statusDetail": "Unrefereed AI-assisted research on survival and washout of minimal autocatalytic networks. The survival rule is proved by hand for networks in which every forward step uses one internal molecule, with no background synthesis and everything washing out together. The unstable window of one worked reactor is a computer-assisted proof; its rate constants are illustrative. The cycle is not proved to be unique or attracting, and uniqueness of the steady state is established at 43 flow rates and at values close enough to them. The cycle figures and the tolerance to errors are ordinary numerical computation. Internal checking was AI-assisted. None of this is peer review, and nothing is formalised in a proof assistant.",
+  "pageStructureVersion": "2.0",
+  "pageStructureVariant": "canonical-theorem",
+  "pageStructureWaivers": [],
+  "recordMaturity": "current",
+  "grandfatheredAtSchemaVersion": null,
+  "metadataProvenance": "Prepared from the final manuscript (18 pages, with the release DOI), its proof programs and recorded results, and the frozen release archive. The versioned GitHub and Zenodo research archives were checked against the frozen release assets on 15 December 2026.",
+  "keyResults": [
+    "Theorem 3.1: for minimal autocatalytic cores in which every forward step uses one internal molecule, one number decides the outcome. It is the washout rate, the growth rate of a tiny seed in fresh inlet food after any extra decay is subtracted. At a flow rate equal to or above it, every seed dies out, however large. Below it, every non-zero seed survives, every species stays above a positive level that does not depend on the seed, and a positive steady state exists. Several foods, food depletion, first-order decay and irreversible steps are covered.",
+    "Theorem 3.2: the same dichotomy when food is held fixed and each species of a reversible core has its own loss rate, which may be zero.",
+    "Theorem 5.1 (computer-assisted): in one worked reactor with seven internal species the washout rate is about 41.044, yet the steady state is unstable for flow rates between about 0.2632 and 2.4152. On the branch followed, from 0.01 to 41, it is stable on either side of that window. Stable small oscillations exist just inside both ends.",
+    "Proposition 5.2: at 43 flow rates checked inside the window there is exactly one positive steady state, and almost every starting mixture survives without ever converging to a steady state.",
+    "A short program computes the washout rate of any network in the class from its rate constants."
+  ],
+  "provenance": {
+    "aiGenerated": true,
+    "aiAssisted": true,
+    "generatedBy": [
+      "AI-assisted research, computation and drafting (statement of status in the manuscript)",
+      "AI-assisted internal checking recorded in REVIEW.md",
+      "AI publication agent: packaging, release replay and release"
+    ],
+    "humanRole": "Publication authority only; no human research contribution inferred.",
+    "reviewStatus": "Internal AI-assisted review, not external peer review."
+  },
+  "assurance": {
+    "availability": {
+      "state": "passed",
+      "note": "The versioned research package and paper are publicly archived on GitHub and Zenodo. Provider asset parity was checked against frozen local files; availability does not establish correctness or peer review."
+    },
+    "internalReplay": {
+      "state": "passed",
+      "note": "Before release, the package was run once from a fresh extraction on one thread: every result and data figure was byte-identical and the text of the rebuilt paper matched. Both proof programs rejected one altered rate constant, and the washout tool refused a network outside the class. GitHub CI on Linux reproduced seven of nine result files byte for byte and the other two within a stated 2% rule."
+    },
+    "independentRerun": {
+      "state": "not-assessed",
+      "note": "No unaffiliated rerun has been established."
+    },
+    "independentReimplementation": {
+      "state": "not-assessed",
+      "note": "No unaffiliated reimplementation has been established."
+    },
+    "formalVerification": {
+      "state": "not-assessed",
+      "note": "Nothing in this release has been formalised in a proof assistant."
+    },
+    "specialistReview": {
+      "state": "not-assessed",
+      "note": "Theorems 3.1, 3.2 and 5.1 and Proposition 5.2 have had AI-assisted internal checking only; this is not external specialist review."
+    },
+    "editorialPeerReview": {
+      "state": "not-assessed",
+      "note": "No external editorial peer review."
+    },
+    "dataEnvironmentReproducibility": {
+      "state": "passed",
+      "note": "CPython 3.12 with pinned python-flint, SymPy, NumPy, SciPy and Matplotlib through uv, one thread (README, ENVIRONMENT.txt). No external data. Local replay on macOS; CI on Linux. Not a locked container."
+    }
+  },
+  "relatedWorks": [
+    {
+      "citation": "D. Angeli, P. De Leenheer and E. D. Sontag. A Petri net approach to the study of persistence in chemical reaction networks. Mathematical Biosciences 210(2):598–618, 2007.",
+      "url": "https://doi.org/10.1016/j.mbs.2007.07.003"
+    },
+    {
+      "citation": "M. Banaji, B. Boros and J. Hofbauer. The inheritance of local bifurcations in mass action networks. Journal of Nonlinear Science 35(4):72, 2025.",
+      "url": "https://doi.org/10.1007/s00332-025-10165-4"
+    },
+    {
+      "citation": "A. Blokhuis, D. Lacoste and P. Nghe. Universal motifs and the diversity of autocatalytic systems. Proceedings of the National Academy of Sciences 117(41):25230–25236, 2020.",
+      "url": "https://doi.org/10.1073/pnas.2013527117"
+    },
+    {
+      "citation": "A. Blokhuis, P. F. Stadler and N. Vassena. Stoichiometric recipes for periodic oscillations in reaction networks. Proceedings of the Royal Society A 482(2340):20250886, 2026.",
+      "url": "https://doi.org/10.1098/rspa.2025.0886"
+    },
+    {
+      "citation": "G. Craciun, F. Nazarov and C. Pantea. Persistence and permanence of mass-action and power-law dynamical systems. SIAM Journal on Applied Mathematics 73(1):305–329, 2013.",
+      "url": "https://doi.org/10.1137/100812355"
+    },
+    {
+      "citation": "A. Deshpande and M. Gopalkrishnan. Autocatalysis in reaction networks. Bulletin of Mathematical Biology 76(10):2570–2595, 2014.",
+      "url": "https://doi.org/10.1007/s11538-014-0024-x"
+    },
+    {
+      "citation": "A. Despons, J. Unterberger and D. Lacoste. Stability conditions of chemical networks in a linear framework. New Journal of Physics 27(12):124201, 2025.",
+      "url": "https://doi.org/10.1088/1367-2630/ae2153"
+    },
+    {
+      "citation": "M. Gopalkrishnan, E. Miller and A. Shiu. A geometric approach to the global attractor conjecture. SIAM Journal on Applied Dynamical Systems 13(2):758–797, 2014.",
+      "url": "https://doi.org/10.1137/130928170"
+    },
+    {
+      "citation": "J. Hofbauer, J. Mallet-Paret and H. L. Smith. Stable periodic solutions for the hypercycle system. Journal of Dynamics and Differential Equations 3:423–436, 1991.",
+      "url": "https://doi.org/10.1007/BF01049740"
+    },
+    {
+      "citation": "F. Horn and R. Jackson. General mass action kinetics. Archive for Rational Mechanics and Analysis 47(2):81–116, 1972.",
+      "url": "https://doi.org/10.1007/BF00251225"
+    },
+    {
+      "citation": "V. Hutson and K. Schmitt. Permanence and the dynamics of biological systems. Mathematical Biosciences 111(1):1–71, 1992.",
+      "url": "https://doi.org/10.1016/0025-5564(92)90078-B"
+    },
+    {
+      "citation": "F. Johansson. Arb: efficient arbitrary-precision midpoint-radius interval arithmetic. IEEE Transactions on Computers 66(8):1281–1292, 2017.",
+      "url": "https://doi.org/10.1109/TC.2017.2690633"
+    },
+    {
+      "citation": "G. A. Johnson. A generalization of N-matrices. Linear Algebra and its Applications 48:201–217, 1982.",
+      "url": "https://doi.org/10.1016/0024-3795(82)90108-2"
+    },
+    {
+      "citation": "B. Könnyű, E. Szathmáry, T. Czárán and A. Szilágyi. Kinetics and coexistence of autocatalytic reaction cycles. Scientific Reports 14:18441, 2024.",
+      "url": "https://doi.org/10.1038/s41598-024-69267-w"
+    },
+    {
+      "citation": "Y. A. Kuznetsov. Elements of Applied Bifurcation Theory, 2nd ed. Applied Mathematical Sciences 112, Springer, 1998.",
+      "url": "https://doi.org/10.1007/b98848"
+    },
+    {
+      "citation": "A. Lajmanovich and J. A. Yorke. A deterministic model for gonorrhea in a nonhomogeneous population. Mathematical Biosciences 28(3–4):221–236, 1976.",
+      "url": "https://doi.org/10.1016/0025-5564(76)90125-5"
+    },
+    {
+      "citation": "M. Mislan. Unistationarity of Type IIℓ and Type V autocatalytic cores with nonnegative degradation. Archived manuscript, 2026.",
+      "url": "https://doi.org/10.5281/zenodo.23479920"
+    },
+    {
+      "citation": "P. Nandan, P. Nghe and J. Unterberger. Autocatalytic cores in the diluted regime: classification and properties. Journal of Mathematical Biology 92(3):36, 2026.",
+      "url": "https://doi.org/10.1007/s00285-026-02357-7"
+    },
+    {
+      "citation": "W. E. Robinson, E. Daines, P. van Duppen, T. de Jong and W. T. S. Huck. Environmental conditions drive self-organization of reaction pathways in a prebiotic reaction network. Nature Chemistry 14(6):623–631, 2022.",
+      "url": "https://doi.org/10.1038/s41557-022-00956-7"
+    },
+    {
+      "citation": "S. N. Semenov et al. Autocatalytic, bistable, oscillatory networks of biologically relevant organic reactions. Nature 537(7622):656–660, 2016.",
+      "url": "https://doi.org/10.1038/nature19776"
+    },
+    {
+      "citation": "H. L. Smith and H. R. Thieme. Dynamical Systems and Population Persistence. Graduate Studies in Mathematics 118, American Mathematical Society, 2011.",
+      "url": "https://doi.org/10.1090/gsm/118"
+    },
+    {
+      "citation": "H. L. Smith and P. Waltman. The Theory of the Chemostat. Cambridge University Press, 1995.",
+      "url": "https://doi.org/10.1017/CBO9780511530043"
+    },
+    {
+      "citation": "H. R. Thieme. Persistence under relaxed point-dissipativity (with application to an endemic model). SIAM Journal on Mathematical Analysis 24(2):407–435, 1993.",
+      "url": "https://doi.org/10.1137/0524026"
+    },
+    {
+      "citation": "J. Unterberger and P. Nghe. Stoechiometric and dynamical autocatalysis for diluted chemical reaction networks. Journal of Mathematical Biology 85(3):26, 2022.",
+      "url": "https://doi.org/10.1007/s00285-022-01798-0"
+    },
+    {
+      "citation": "N. Vassena. Mass action systems: two criteria for Hopf bifurcation without Hurwitz. SIAM Journal on Applied Mathematics 85(3):1046–1066, 2025.",
+      "url": "https://doi.org/10.1137/24M1666859"
+    },
+    {
+      "citation": "N. Vassena and P. F. Stadler. Unstable cores are the source of instability in chemical reaction networks. Proceedings of the Royal Society A 480(2285):20230694, 2024.",
+      "url": "https://doi.org/10.1098/rspa.2023.0694"
+    }
+  ],
+  "operatingModel": {
+    "version": "1.0",
+    "workId": "ep-work:autocatalytic-core-washout",
+    "attemptIds": [
+      "ep-attempt:autocatalytic-core-washout-publication"
+    ],
+    "aims": [
+      "science"
+    ],
+    "artifactRoles": [
+      "research-output",
+      "communication"
+    ],
+    "lineageId": null,
+    "accelerationPrimitives": [
+      "adversarial-controls",
+      "assurance-vector",
+      "agent-readable-research-object"
+    ],
+    "decisionObject": {
+      "type": "other",
+      "description": "Determine when a minimal autocatalytic network survives in a flow reactor, whether the size of the seed matters, and whether survival implies a steady state.",
+      "scope": "Minimal networks whose forward steps each use one internal molecule, without background synthesis; the unstable window concerns one reactor with illustrative rate constants."
+    },
+    "bottleneckTargeted": [
+      "assurance",
+      "publication"
+    ],
+    "semanticBridge": {
+      "state": "explicit",
+      "description": "The paper and page start from a stirred tank and a pump, define washout and an autocatalytic core, and state survival and steadiness as separate questions.",
+      "remainingRisks": [
+        "The rule could be applied to networks outside the class.",
+        "The certified instability could be misread as a proof that every start oscillates.",
+        "The proofs have AI-assisted checking only."
+      ]
+    },
+    "humanJudgmentGates": [
+      "Publication is authorised; scientific endorsement is not inferred.",
+      "External specialist review and independent reproduction remain open."
+    ],
+    "parentLinks": [],
+    "assuranceTarget": {
+      "dimensions": [
+        "specialistReview",
+        "independentRerun"
+      ],
+      "nextAction": "Have a specialist in reaction-network theory referee Theorems 3.1 and 3.2 and the certificate behind Theorem 5.1.",
+      "claimCeiling": "Written and computer-assisted proofs with replayed programs; internal verification is not external assurance."
+    },
+    "impactClaims": [
+      {
+        "id": "autocatalytic-core-washout-no-impact",
+        "aim": "science",
+        "outcome": "An openly inspectable survival threshold for a defined class of autocatalytic networks, with a worked reactor that survives without settling.",
+        "setting": "AI-assisted research in chemical reaction network theory",
+        "status": "NO_IMPACT_EVIDENCE",
+        "designClass": "none",
+        "comparator": "None registered.",
+        "estimand": "No research-speed or downstream effect is estimated.",
+        "evidenceRefs": [],
+        "registeredDesignRef": null,
+        "independentAssessment": null
+      }
+    ]
+  }
+}
