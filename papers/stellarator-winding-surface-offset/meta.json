@@ -1,0 +1,221 @@
+{
+  "slug": "stellarator-winding-surface-offset",
+  "title": "What a winding-surface offset says about stellarator coil distance",
+  "shortTitle": "What a winding-surface offset means",
+  "oneLine": "The usual quick number for stellarator coil distance is neither a ceiling nor always a distance, but a simple formula based on a published gradient length predicts it to about 8 per cent on 47 new designs; ideal sheets, not coils",
+  "abstract": "A stellarator is a fusion machine that holds hot plasma with magnetic fields made by shaped coils. A blanket and a shield must fit between the plasma and the coils, so designers want to know early how much room a plasma shape allows. The usual quick number comes from an ideal sheet of current wrapped around the plasma at the same distance everywhere (a uniform offset). The sheet is pushed outwards until it can no longer make the field accurately without carrying too much current per metre. This paper asks what that number means, using the published benchmark of 45 plasma shapes by Kappel, Landreman and Malhotra. It is not a ceiling. Proved with interval arithmetic, for ideal sheets only: for two precisely quasisymmetric shapes, sheets that meet both limits exist with gaps above 3.1625 m and 2.000 m, where the benchmark offsets are 2.875 m and 1.796 m (Theorem 2). Computed on grids, not certified: limiting the peak current directly gives a larger offset on all 45 shapes, with a median gain of 12 per cent. That figure is a grid estimate for idealised sheets with unknown net numerical bias, and nothing here shows that finite coils could achieve it. It is not always a distance. Proved with interval arithmetic: at the published offsets the surfaces of shapes 2 and 35 cross themselves, so the real gap is smaller than the quoted number (Theorem 4). A test on one pair of boundary points, proved by hand, detects this (Proposition 3). It is roughly predictable. Computed: a simple formula based on a published gradient length of the magnetic field, Eq. (3), was fitted in this paper to the 45 benchmark shapes and then applied unchanged to new designs. On the 47 that met the conditions of a protocol fixed beforehand it gives the benchmark offset with a root mean square relative error of 0.076. That figure is descriptive. Of 244 designs drawn, 115 were set aside because their coils fit the boundary field poorly. Adding a second, third-order length did not show a reliable improvement. On the 47 new designs the error in metres was slightly lower (0.214 against 0.235 m, not a reliable difference), but the relative error was larger (0.116 against 0.076), so the two-length formula did not meet the criterion fixed beforehand. Ideal current sheets are not coils: nothing here covers finite coils, forces, plasma response or cost. No distance is shown to be the greatest possible. The fitted line holds only at the benchmark size, field, accuracy and current limit. AI-assisted, internally checked, not peer reviewed; not formalised in a proof assistant. Third-party data keep their own licences and are not covered by CC0. CC BY 4.0: benchmark data from J. Kappel, Magnetic Gradient Scale Length Auxillary Dataset, doi:10.5281/zenodo.8349409, and design lists from J. Kappel, Supplemental Files, doi:10.5281/zenodo.18726860 (both with changes). MIT: design data from A. Giuliani, QUASR, doi:10.5281/zenodo.13717741. Files, changes and notices are listed in THIRD-PARTY.md. No endorsement by these authors is implied.",
+  "datePublished": "2026-12-15",
+  "version": "0.1.0-candidate",
+  "licenseScope": "Original text, figures and data: CC0-1.0. Original code: MIT. Exceptions, not covered by CC0: the benchmark dataset and supplemental files of J. Kappel (https://doi.org/10.5281/zenodo.8349409 and https://doi.org/10.5281/zenodo.18726860) are CC BY 4.0 and were adapted; the QUASR design data of A. Giuliani (https://doi.org/10.5281/zenodo.13717741) are under the MIT licence. THIRD-PARTY.md lists the files, changes and notices. No endorsement by these authors is implied.",
+  "authors": [
+    "Anonymous"
+  ],
+  "status": "unrefereed-candidate",
+  "math": true,
+  "keywords": [
+    "stellarator",
+    "magnetic coils",
+    "winding surface",
+    "current potential",
+    "coil-plasma distance",
+    "magnetic gradient length",
+    "interval arithmetic",
+    "fusion reactor design"
+  ],
+  "repoUrl": "https://github.com/ipitchford/stellarator-winding-surface-offset",
+  "releaseUrl": "https://github.com/ipitchford/stellarator-winding-surface-offset/releases/tag/v0.1.0-candidate",
+  "pdfUrl": "https://github.com/ipitchford/stellarator-winding-surface-offset/releases/download/v0.1.0-candidate/stellarator-winding-surface-offset-0.1.0-candidate.pdf",
+  "doi": "10.5281/zenodo.25245675",
+  "conceptDoi": "10.5281/zenodo.25245674",
+  "zenodoUrl": "https://zenodo.org/records/25245675",
+  "citeText": "Anonymous (2026). What a winding-surface offset says about stellarator coil distance. Version 0.1.0-candidate. Evidence Press. https://doi.org/10.5281/zenodo.25245675",
+  "evidence": "A 14-page paper with interval-arithmetic proofs of two larger gaps and two self-crossing offset surfaces, two statements proved by hand, and floating-point computations on 45 benchmark shapes and 47 new designs. The release replay ran once from a fresh extraction on one thread: the quick replay passed, and all certificates passed with output identical to the recorded output once timings were removed. Three altered copies were rejected. The several-hour recomputation of every offset was not run as a single pass. GitHub CI on Linux repeats the quick replay and does not run the certificates.",
+  "statusDetail": "Unrefereed AI-assisted research on what a uniform winding-surface offset says about stellarator coil distance. Only the two larger gaps and the two self-crossings are certified. The median gain of 12 per cent is a grid estimate for idealised sheets with unknown net bias. The one-length formula's relative error of 0.076 on 47 new designs is descriptive; 115 of 244 drawn designs were set aside because their coils fit the boundary field poorly, and a formula with a second length did not show a reliable improvement. Ideal sheets are not coils. Internal checking was AI-assisted. None of this is peer review, and nothing is formalised in a proof assistant.",
+  "pageStructureVersion": "2.0",
+  "pageStructureVariant": "canonical-theorem",
+  "pageStructureWaivers": [],
+  "recordMaturity": "current",
+  "grandfatheredAtSchemaVersion": null,
+  "metadataProvenance": "Prepared from the final manuscript (14 pages, with the release DOI), its programs, certificates and recorded results, and the frozen release archive. The versioned GitHub and Zenodo research archives were checked against the frozen release assets on 15 December 2026.",
+  "keyResults": [
+    "It is not a ceiling. Proved with interval arithmetic, for ideal sheets only: for two precisely quasisymmetric shapes, sheets that meet both limits exist with gaps above 3.1625 m and 2.000 m, where the benchmark offsets are 2.875 m and 1.796 m (Theorem 2). Computed on grids, not certified: limiting the peak current directly gives a larger offset on all 45 shapes, with a median gain of 12 per cent. That figure is a grid estimate for idealised sheets with unknown net numerical bias, and nothing here shows that finite coils could achieve it.",
+    "It is not always a distance. Proved with interval arithmetic: at the published offsets the surfaces of shapes 2 and 35 cross themselves, so the real gap is smaller than the quoted number (Theorem 4). A test on one pair of boundary points, proved by hand, detects this (Proposition 3).",
+    "It is roughly predictable. Computed: a simple formula based on a published gradient length of the magnetic field, Eq. (3), was fitted in this paper to the 45 benchmark shapes and then applied unchanged to new designs. On the 47 that met the conditions of a protocol fixed beforehand it gives the benchmark offset with a root mean square relative error of 0.076. That figure is descriptive. Of 244 designs drawn, 115 were set aside because their coils fit the boundary field poorly.",
+    "Adding a second, third-order length did not show a reliable improvement. On the 47 new designs the error in metres was slightly lower (0.214 against 0.235 m, not a reliable difference), but the relative error was larger (0.116 against 0.076), so the two-length formula did not meet the criterion fixed beforehand."
+  ],
+  "provenance": {
+    "aiGenerated": true,
+    "aiAssisted": true,
+    "generatedBy": [
+      "AI-assisted research, computation and drafting (statement of status in the manuscript)",
+      "AI-assisted internal checking recorded in REVIEW.md",
+      "AI publication agent: packaging, release replay and release"
+    ],
+    "humanRole": "Publication authority only; no human research contribution inferred.",
+    "reviewStatus": "Internal AI-assisted review, not external peer review."
+  },
+  "assurance": {
+    "availability": {
+      "state": "passed",
+      "note": "The versioned research package and paper are publicly archived on GitHub and Zenodo. Provider asset parity was checked against frozen local files; availability does not establish correctness or peer review."
+    },
+    "internalReplay": {
+      "state": "passed",
+      "note": "Before release, the quick replay and the full set of certificates were run once from a fresh extraction on CPython 3.13.5 with one thread; both passed, and the certificate output matched the recorded output with timings removed. Three altered copies were rejected. The several-hour full recomputation was not run as a single pass. GitHub CI on Linux repeats the quick replay only."
+    },
+    "independentRerun": {
+      "state": "not-assessed",
+      "note": "No unaffiliated rerun has been established."
+    },
+    "independentReimplementation": {
+      "state": "not-assessed",
+      "note": "No unaffiliated reimplementation has been established."
+    },
+    "formalVerification": {
+      "state": "not-assessed",
+      "note": "Nothing in this release has been formalised in a proof assistant."
+    },
+    "specialistReview": {
+      "state": "not-assessed",
+      "note": "Theorems 2 and 4 and the benchmark computations have had AI-assisted internal checking only; this is not external specialist review."
+    },
+    "editorialPeerReview": {
+      "state": "not-assessed",
+      "note": "No external editorial peer review."
+    },
+    "dataEnvironmentReproducibility": {
+      "state": "passed",
+      "note": "CPython 3.13 with pinned NumPy, SciPy, pandas, Matplotlib and python-flint through uv, a C and C++ compiler, one thread (README, ENVIRONMENT.txt). Third-party benchmark and design data are included under their own licences (THIRD-PARTY.md). Local replay on macOS; CI on Linux. Not a locked container."
+    }
+  },
+  "relatedWorks": [
+    {
+      "citation": "J. Kappel, M. Landreman and D. Malhotra, The magnetic gradient scale length explains why certain plasmas require close external magnetic coils, Plasma Phys. Control. Fusion 66, 025018 (2024).",
+      "url": "https://doi.org/10.1088/1361-6587/ad1a3e"
+    },
+    {
+      "citation": "M. Landreman, An improved current potential method for fast computation of stellarator coil shapes, Nucl. Fusion 57, 046003 (2017).",
+      "url": "https://doi.org/10.1088/1741-4326/aa57d4"
+    },
+    {
+      "citation": "L. Fu, E. J. Paul, A. A. Kaptanoglu and A. Bhattacharjee, Global stellarator coil optimization with quadratic constraints and objectives, Nucl. Fusion 65, 026045 (2025).",
+      "url": "https://doi.org/10.1088/1741-4326/ada810"
+    },
+    {
+      "citation": "L. Fu, E. J. Paul, A. A. Kaptanoglu and A. Bhattacharjee, Corrigendum: Global stellarator coil optimization with quadratic constraints and objectives (2025 Nucl. Fusion 65 026045), Nucl. Fusion (2026).",
+      "url": "https://doi.org/10.1088/1741-4326/ae9e47"
+    },
+    {
+      "citation": "E. J. Paul, M. Landreman, A. Bader and W. Dorland, An adjoint method for gradient-based optimization of stellarator coil shapes, Nucl. Fusion 58, 076015 (2018).",
+      "url": "https://doi.org/10.1088/1741-4326/aac1c7"
+    },
+    {
+      "citation": "J. Kappel, M. Landreman, S. Jurašić and S. A. Henneberg, How does the magnetic gradient scale length influence complexity of filamentary coils in stellarators?, Nucl. Fusion 66, 066021 (2026).",
+      "url": "https://doi.org/10.1088/1741-4326/ae69fa"
+    },
+    {
+      "citation": "Anonymous, How close is a stellarator computation to an exact equilibrium? A rigorous error certificate for a three-dimensional DESC benchmark, and why its exact computed surfaces cannot carry an active magnetic core, Evidence Press (2026).",
+      "url": "https://doi.org/10.5281/zenodo.25135159"
+    },
+    {
+      "citation": "M. Landreman and E. Paul, Magnetic fields with precise quasisymmetry for plasma confinement, Phys. Rev. Lett. 128, 035001 (2022).",
+      "url": "https://doi.org/10.1103/PhysRevLett.128.035001"
+    },
+    {
+      "citation": "W. Gerner, Influence of coil geometry and coil-plasma distance on the magnetic field approximation error, Plasma Phys. Control. Fusion 68, 045011 (2026).",
+      "url": "https://doi.org/10.1088/1361-6587/ae56bb"
+    },
+    {
+      "citation": "J. F. Parisi and J. D. Suh, Cold stellarator coils that outlast power plant lifetime, arXiv:2611.20601 (2026).",
+      "url": "https://doi.org/10.48550/arXiv.2611.20601"
+    },
+    {
+      "citation": "J. Kappel, Magnetic Gradient Scale Length Auxillary Dataset, Zenodo (2023).",
+      "url": "https://doi.org/10.5281/zenodo.8349409"
+    },
+    {
+      "citation": "J. Kappel, Supplemental files for “How does the magnetic gradient scale length influence complexity of filamentary coils in stellarators?”, Zenodo (2026).",
+      "url": "https://doi.org/10.5281/zenodo.18726860"
+    },
+    {
+      "citation": "A. Giuliani, QUASR: the QUAsisymmetric Stellarator Repository, Zenodo (2024).",
+      "url": "https://doi.org/10.5281/zenodo.13717741"
+    },
+    {
+      "citation": "A. Giuliani, E. Rodríguez and M. Spivak, A comprehensive exploration of quasisymmetric stellarators and their coil sets, J. Plasma Phys. 91, E128 (2025).",
+      "url": "https://doi.org/10.1017/S0022377825000509"
+    },
+    {
+      "citation": "Anonymous, How fast can a bounded source-free field vary? The sharp Schwarz constant and growth profile in three dimensions, Evidence Press (2026).",
+      "url": "https://doi.org/10.5281/zenodo.25243058",
+      "pageOnly": true,
+      "pageOnlyReason": "Context for readers on how field gradients limit the distance to sources; not cited or used in the manuscript."
+    }
+  ],
+  "operatingModel": {
+    "version": "1.0",
+    "workId": "ep-work:stellarator-winding-surface-offset",
+    "attemptIds": [
+      "ep-attempt:stellarator-winding-surface-offset-publication"
+    ],
+    "aims": [
+      "science"
+    ],
+    "artifactRoles": [
+      "research-output",
+      "communication"
+    ],
+    "lineageId": null,
+    "accelerationPrimitives": [
+      "adversarial-controls",
+      "assurance-vector",
+      "agent-readable-research-object"
+    ],
+    "decisionObject": {
+      "type": "other",
+      "description": "Determine whether the uniform winding-surface offset used as a quick coil distance is a ceiling, whether it is always a distance, and how well it can be predicted.",
+      "scope": "Ideal current sheets at one size, field, accuracy and current limit; 45 benchmark shapes and 47 new designs. Nothing is shown for finite coils."
+    },
+    "bottleneckTargeted": [
+      "assurance",
+      "publication"
+    ],
+    "semanticBridge": {
+      "state": "explicit",
+      "description": "The paper and page start from the room needed for a blanket and shield, define an offset and a sheet current, and mark each result as proved or computed.",
+      "remainingRisks": [
+        "Results for sheets could be misread as results for coils.",
+        "The gain on 45 shapes is a grid estimate.",
+        "The formula holds at one size, field and set of limits."
+      ]
+    },
+    "humanJudgmentGates": [
+      "Publication is authorised; scientific endorsement is not inferred.",
+      "External specialist review and independent reproduction remain open."
+    ],
+    "parentLinks": [],
+    "assuranceTarget": {
+      "dimensions": [
+        "specialistReview",
+        "independentRerun"
+      ],
+      "nextAction": "Have a specialist in stellarator optimisation referee Theorems 2 and 4, and test how much of the extra distance survives with filaments or finite coils.",
+      "claimCeiling": "Interval-arithmetic proofs of four statements and replayed grid computations; internal verification is not external assurance."
+    },
+    "impactClaims": [
+      {
+        "id": "stellarator-winding-surface-offset-no-impact",
+        "aim": "science",
+        "outcome": "An openly inspectable account of what one common coil-distance number measures, with certified examples.",
+        "setting": "AI-assisted research in fusion engineering",
+        "status": "NO_IMPACT_EVIDENCE",
+        "designClass": "none",
+        "comparator": "None registered.",
+        "estimand": "No research-speed or downstream effect is estimated.",
+        "evidenceRefs": [],
+        "registeredDesignRef": null,
+        "independentAssessment": null
+      }
+    ]
+  }
+}

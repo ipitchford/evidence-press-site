@@ -2822,6 +2822,33 @@ palette['honest-log-concave-density-bands'] = logConcaveBandsArt.colors;
 const overlappingForecastsArt = require('./anytime-comparison-overlapping-forecasts-art');
 art['anytime-comparison-overlapping-forecasts'] = overlappingForecastsArt.draw;
 palette['anytime-comparison-overlapping-forecasts'] = overlappingForecastsArt.colors;
+const wealthSnapshotTaxRevenueArt = require('./wealth-snapshot-tax-revenue-art');
+art['wealth-snapshot-tax-revenue'] = wealthSnapshotTaxRevenueArt.draw;
+palette['wealth-snapshot-tax-revenue'] = wealthSnapshotTaxRevenueArt.colors;
+const sharpSchwarzConstantSourceFreeFieldsArt = require('./sharp-schwarz-constant-source-free-fields-art');
+art['sharp-schwarz-constant-source-free-fields'] = sharpSchwarzConstantSourceFreeFieldsArt.draw;
+palette['sharp-schwarz-constant-source-free-fields'] = sharpSchwarzConstantSourceFreeFieldsArt.colors;
+const ridgeOneMoreObservationArt = require('./ridge-one-more-observation-art');
+art['ridge-one-more-observation'] = ridgeOneMoreObservationArt.draw;
+palette['ridge-one-more-observation'] = ridgeOneMoreObservationArt.colors;
+const certifiedNeuralEigenspectraArt = require('./certified-neural-eigenspectra-art');
+art['certified-neural-eigenspectra'] = certifiedNeuralEigenspectraArt.draw;
+palette['certified-neural-eigenspectra'] = certifiedNeuralEigenspectraArt.colors;
+const autocatalyticCoreWashoutArt = require('./autocatalytic-core-washout-art');
+art['autocatalytic-core-washout'] = autocatalyticCoreWashoutArt.draw;
+palette['autocatalytic-core-washout'] = autocatalyticCoreWashoutArt.colors;
+const protolunarWindSodiumEnergyBudgetArt = require('./protolunar-wind-sodium-energy-budget-art');
+art['protolunar-wind-sodium-energy-budget'] = protolunarWindSodiumEnergyBudgetArt.draw;
+palette['protolunar-wind-sodium-energy-budget'] = protolunarWindSodiumEnergyBudgetArt.colors;
+const missedDivisionsLineageTreesArt = require('./missed-divisions-lineage-trees-art');
+art['missed-divisions-lineage-trees'] = missedDivisionsLineageTreesArt.draw;
+palette['missed-divisions-lineage-trees'] = missedDivisionsLineageTreesArt.colors;
+const opacityLineCoreCeilingTestArt = require('./opacity-line-core-ceiling-test-art');
+art['opacity-line-core-ceiling-test'] = opacityLineCoreCeilingTestArt.draw;
+palette['opacity-line-core-ceiling-test'] = opacityLineCoreCeilingTestArt.colors;
+const stellaratorWindingSurfaceOffsetArt = require('./stellarator-winding-surface-offset-art');
+art['stellarator-winding-surface-offset'] = stellaratorWindingSurfaceOffsetArt.draw;
+palette['stellarator-winding-surface-offset'] = stellaratorWindingSurfaceOffsetArt.colors;
 const dominationTransferArt = require('./domination-transfer-art');
 art['domination-versus-maximal-matching'] = dominationTransferArt.draw;
 palette['domination-versus-maximal-matching'] = dominationTransferArt.colors;
@@ -3100,6 +3127,17 @@ for (const [slug, fn] of Object.entries(art)) {
   if (slug === 'spectrally-negative-resetting-extremes') svg = withDescription(svg, require('./levy-resetting-extremes-art').description);
   if (slug === 'initialisation-dependent-fixation') svg = withDescription(svg, require('./initialisation-fixation-art').description);
   if (slug === 'mprk-nonnegative-two-cycles') svg = withDescription(svg, require('./mprk-two-cycle-art').description);
+  if ([
+    'wealth-snapshot-tax-revenue',
+    'sharp-schwarz-constant-source-free-fields',
+    'ridge-one-more-observation',
+    'certified-neural-eigenspectra',
+    'autocatalytic-core-washout',
+    'protolunar-wind-sodium-energy-budget',
+    'missed-divisions-lineage-trees',
+    'opacity-line-core-ceiling-test',
+    'stellarator-winding-surface-offset',
+  ].includes(slug)) svg = withDescription(svg, require(`./${slug}-art`).description);
   if (motifs[slug]) svg = withDescription(svg, motifs[slug].description);
   if (slug === 'ptolemaic-negative-type') {
     svg = withDescription(svg, ptolemaicArt.description);

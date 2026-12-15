@@ -1,0 +1,188 @@
+{
+  "slug": "opacity-line-core-ceiling-test",
+  "title": "A physical ceiling test for opacity tables, applied to the sodium and potassium lines of ExoMolOP",
+  "shortTitle": "How tall can a spectral line be?",
+  "oneLine": "A quick test for the tables used to read the light of other planets, based on the greatest height a spectral line can have, and what it shows for sodium and potassium in one widely used set",
+  "abstract": "Starlight that passes through the rim of a planet's atmosphere loses some of its colours to the atoms and molecules there. To read such a spectrum, a computer code looks up how strongly each gas absorbs. An opacity table is a stored list of those absorption strengths for many pressures, temperatures and wavelengths. A spectral line is a narrow range of wavelengths that one kind of atom absorbs strongly. Atoms in a warm gas are always moving, and the Doppler effect spreads each line over at least its thermal width. The total absorption in a line is fixed, so a line has a greatest possible height at each temperature. That ceiling does not depend on pressure broadening, and coarse sampling cannot lift a correct table above it. The paper turns this into a quick check and applies it to the sodium and potassium files of the ExoMolOP database (version label v1_200520). At low pressure, both resonance doublets lie above the ceiling. Between 500 and 3000 K this holds at 273 of 462 tabulated pressure and temperature points for sodium and at 245 of 462 for potassium, all at or below about 0.2 bar. At 600 K and 10⁻⁵ bar the ratio to the ceiling is 5200 for sodium and 2200 for potassium; the largest ratios are 3.5·10⁴ and 1.4·10⁴. At high pressure the files match known line strengths: at 100 bar the area under each doublet is between 1.01 and 1.12 times the known value from 500 to 3000 K. Below about 10⁻³ bar the values in the wings near the lines are lower than the natural width of the lines implies. Both core and wings vary with pressure as a profile with collisional width only would. Carbon monoxide and the next sodium and potassium doublets stay below their ceilings (at most 8% for the doublets; for carbon monoxide, at most 3% of the ceiling for the whole band treated as one line). In one illustrative transit spectrum (cloud-free, 1200 K, model top at 10⁻⁶ bar), using the sodium table as supplied changes the transit depth by about −230 parts per million in a narrow band on the stronger line and by about −100 in a broad band over the doublet. A short program, check_opacity.py, applies the test to other tables. The paper describes the values in the files. It does not address how they arose. Being below the ceiling does not certify a table: the test sees only values that are too high. Only the sodium and potassium doublets and one carbon monoxide band were examined, and nothing here suggests that other species behave in the same way. The transit example is idealised, and no published analysis was examined. A short written proof of the ceiling under stated assumptions, and calculations on the files. AI-assisted; internally checked, including by a second, separately written analysis; not peer reviewed; not formalised in a proof assistant. At release the frozen package was replayed once from a fresh extraction: all five result files and four figures were reproduced byte for byte, and the checker rejected a table with one altered value.",
+  "datePublished": "2026-12-15",
+  "version": "0.1.0-candidate",
+  "licenseScope": "Text and figures: CC0-1.0. Original code: MIT. Exception: the files in data/ are extracts and summaries of ExoMol / ExoMolOP files (https://www.exomol.com) and are distributed under the Creative Commons Attribution-ShareAlike 4.0 International licence (CC BY-SA 4.0), not CC0. The attribution and the list of changes are in data/LICENSE-ExoMol.txt and data/PROVENANCE.json. No endorsement by the ExoMol project is implied. The files in results/ are numbers computed from these extracts; please credit ExoMol / ExoMolOP when reusing them.",
+  "authors": [
+    "Anonymous"
+  ],
+  "status": "unrefereed-candidate",
+  "math": true,
+  "keywords": [
+    "opacity tables",
+    "line broadening",
+    "sodium D lines",
+    "potassium",
+    "k-distributions",
+    "exoplanet spectra",
+    "data quality"
+  ],
+  "repoUrl": "https://github.com/ipitchford/opacity-line-core-ceiling-test",
+  "releaseUrl": "https://github.com/ipitchford/opacity-line-core-ceiling-test/releases/tag/v0.1.0-candidate",
+  "pdfUrl": "https://github.com/ipitchford/opacity-line-core-ceiling-test/releases/download/v0.1.0-candidate/opacity-line-core-ceiling-test-0.1.0-candidate.pdf",
+  "doi": "10.5281/zenodo.25244773",
+  "conceptDoi": "10.5281/zenodo.25244772",
+  "zenodoUrl": "https://zenodo.org/records/25244773",
+  "citeText": "Anonymous (2026). A physical ceiling test for opacity tables, applied to the sodium and potassium lines of ExoMolOP. Version 0.1.0-candidate. Evidence Press. https://doi.org/10.5281/zenodo.25244773",
+  "evidence": "A 9-page paper with a short proof of the thermal ceiling under stated assumptions, calculations on small extracts of the official ExoMolOP files with checksums of the full files recorded, and one illustrative transit spectrum. The release replay ran once from a fresh extraction on one thread, starting from the shipped extracts: five result files and four figures were byte-identical and the text of the rebuilt paper matched. The checker passes a table cut to just below the ceiling and rejects it after one value is raised above it. GitHub CI on Linux reproduced the five result files byte for byte.",
+  "statusDetail": "Unrefereed AI-assisted research that tests opacity tables against the greatest height a thermally broadened line can have. The paper describes the numbers in the files labelled v1_200520 and does not address how they arose. Two resonance doublets, two weaker doublets and one carbon monoxide band were examined. A pass does not certify a table, because the test sees only values that are too high. The transit spectrum is an illustration: cloud-free, one temperature, no other absorbers. Internal checking was AI-assisted and included a second, separately written analysis. None of this is peer review, and nothing is formalised in a proof assistant.",
+  "pageStructureVersion": "2.0",
+  "pageStructureVariant": "canonical-theorem",
+  "pageStructureWaivers": [],
+  "recordMaturity": "current",
+  "grandfatheredAtSchemaVersion": null,
+  "metadataProvenance": "Prepared from the final manuscript (9 pages, with the release DOI), its programs, data extracts and recorded results, and the frozen release archive. The versioned GitHub and Zenodo research archives were checked against the frozen release assets on 15 December 2026.",
+  "keyResults": [
+    "At low pressure, both resonance doublets lie above the ceiling. Between 500 and 3000 K this holds at 273 of 462 tabulated pressure and temperature points for sodium and at 245 of 462 for potassium, all at or below about 0.2 bar. At 600 K and 10⁻⁵ bar the ratio to the ceiling is 5200 for sodium and 2200 for potassium; the largest ratios are 3.5·10⁴ and 1.4·10⁴.",
+    "At high pressure the files match known line strengths: at 100 bar the area under each doublet is between 1.01 and 1.12 times the known value from 500 to 3000 K.",
+    "Below about 10⁻³ bar the values in the wings near the lines are lower than the natural width of the lines implies. Both core and wings vary with pressure as a profile with collisional width only would.",
+    "Carbon monoxide and the next sodium and potassium doublets stay below their ceilings (at most 8% for the doublets; for carbon monoxide, at most 3% of the ceiling for the whole band treated as one line).",
+    "In one illustrative transit spectrum (cloud-free, 1200 K, model top at 10⁻⁶ bar), using the sodium table as supplied changes the transit depth by about −230 parts per million in a narrow band on the stronger line and by about −100 in a broad band over the doublet.",
+    "A short program, check_opacity.py, applies the test to other tables."
+  ],
+  "provenance": {
+    "aiGenerated": true,
+    "aiAssisted": true,
+    "generatedBy": [
+      "AI-assisted research, computation and drafting (statement of status in the manuscript)",
+      "AI-assisted internal checking recorded in REVIEW.md",
+      "AI publication agent: packaging, release replay and release"
+    ],
+    "humanRole": "Publication authority only; no human research contribution inferred.",
+    "reviewStatus": "Internal AI-assisted review, not external peer review."
+  },
+  "assurance": {
+    "availability": {
+      "state": "passed",
+      "note": "The versioned research package and paper are publicly archived on GitHub and Zenodo. Provider asset parity was checked against frozen local files; availability does not establish correctness or peer review."
+    },
+    "internalReplay": {
+      "state": "passed",
+      "note": "Before release, the package was run once from a fresh extraction on one thread, starting from the shipped extracts: five result files and four figures were byte-identical and the text of the rebuilt paper matched. The checker controls behaved as required. GitHub CI on Linux reproduced the five result files byte for byte."
+    },
+    "independentRerun": {
+      "state": "not-assessed",
+      "note": "No unaffiliated rerun has been established."
+    },
+    "independentReimplementation": {
+      "state": "not-assessed",
+      "note": "No unaffiliated reimplementation has been established; the second analysis is internal."
+    },
+    "formalVerification": {
+      "state": "not-assessed",
+      "note": "Nothing in this release has been formalised in a proof assistant."
+    },
+    "specialistReview": {
+      "state": "not-assessed",
+      "note": "Proposition 1 and the calculations on the files have had AI-assisted internal checking only; this is not external specialist review."
+    },
+    "editorialPeerReview": {
+      "state": "not-assessed",
+      "note": "No external editorial peer review."
+    },
+    "dataEnvironmentReproducibility": {
+      "state": "passed",
+      "note": "CPython 3.12 with pinned NumPy, SciPy and Matplotlib through uv, one thread (README, ENVIRONMENT.txt). Small extracts of the ExoMolOP files are included under CC BY-SA 4.0 with provenance and checksums. Local replay on macOS; CI on Linux. Not a locked container."
+    }
+  },
+  "relatedWorks": [
+    {
+      "citation": "K. L. Chubb, M. Rocchetto, S. N. Yurchenko, et al. The ExoMolOP database: Cross sections and k-tables for molecules of interest in high-temperature exoplanet atmospheres. Astronomy & Astrophysics 646, A21 (2021).",
+      "url": "https://doi.org/10.1051/0004-6361/202038350"
+    },
+    {
+      "citation": "N. F. Allard, F. Spiegelman, T. Leininger, P. Mollière. New study of the line profiles of sodium perturbed by H₂. Astronomy & Astrophysics 628, A120 (2019).",
+      "url": "https://doi.org/10.1051/0004-6361/201935593"
+    },
+    {
+      "citation": "N. F. Allard, F. Spiegelman, J. F. Kielkopf. K–H₂ line shapes for the spectra of cool brown dwarfs. Astronomy & Astrophysics 589, A21 (2016).",
+      "url": "https://doi.org/10.1051/0004-6361/201628270"
+    },
+    {
+      "citation": "R. H. Dicke. The effect of collisions upon the Doppler width of spectral lines. Physical Review 89, 472–473 (1953).",
+      "url": "https://doi.org/10.1103/PhysRev.89.472"
+    },
+    {
+      "citation": "U. Volz, M. Majerus, H. Liebel, A. Schmitt, H. Schmoranzer. Precision lifetime measurements on Na I 3p ²P₁/₂ and 3p ²P₃/₂ by beam-gas-laser spectroscopy. Physical Review Letters 76, 2862–2865 (1996).",
+      "url": "https://doi.org/10.1103/PhysRevLett.76.2862"
+    },
+    {
+      "citation": "J. E. Sansonetti, W. C. Martin. Handbook of basic atomic spectroscopic data. Journal of Physical and Chemical Reference Data 34, 1559–2259 (2005).",
+      "url": "https://doi.org/10.1063/1.1800011"
+    },
+    {
+      "citation": "G. Li, I. E. Gordon, L. S. Rothman, et al. Rovibrational line lists for nine isotopologues of the CO molecule in the X ¹Σ⁺ ground electronic state. Astrophysical Journal Supplement Series 216, 15 (2015).",
+      "url": "https://doi.org/10.1088/0067-0049/216/1/15"
+    }
+  ],
+  "operatingModel": {
+    "version": "1.0",
+    "workId": "ep-work:opacity-line-core-ceiling-test",
+    "attemptIds": [
+      "ep-attempt:opacity-line-core-ceiling-test-publication"
+    ],
+    "aims": [
+      "science"
+    ],
+    "artifactRoles": [
+      "research-output",
+      "communication"
+    ],
+    "lineageId": null,
+    "accelerationPrimitives": [
+      "adversarial-controls",
+      "assurance-vector",
+      "agent-readable-research-object"
+    ],
+    "decisionObject": {
+      "type": "other",
+      "description": "Determine whether the sodium and potassium line cores in one widely used set of opacity tables lie below the height that thermal motion allows, and supply a test for other tables.",
+      "scope": "Files labelled v1_200520; two resonance doublets, two weaker doublets and one carbon monoxide band. No statement about how the values arose or about other entries."
+    },
+    "bottleneckTargeted": [
+      "assurance",
+      "publication"
+    ],
+    "semanticBridge": {
+      "state": "explicit",
+      "description": "The paper and page explain how a planet's air is read from starlight, what an opacity table and a spectral line are, and why a line has a greatest possible height.",
+      "remainingRisks": [
+        "A pass could be misread as a certificate.",
+        "The result could be extended to entries that were not examined.",
+        "The transit example is an illustration with simple assumptions."
+      ]
+    },
+    "humanJudgmentGates": [
+      "Publication is authorised; scientific endorsement is not inferred.",
+      "External specialist review and independent reproduction remain open."
+    ],
+    "parentLinks": [],
+    "assuranceTarget": {
+      "dimensions": [
+        "specialistReview",
+        "independentRerun"
+      ],
+      "nextAction": "Have a specialist in line shapes or opacities referee Proposition 1 and the comparison with the files.",
+      "claimCeiling": "A short proof and replayed calculations on file extracts; internal verification is not external assurance."
+    },
+    "impactClaims": [
+      {
+        "id": "opacity-line-core-ceiling-test-no-impact",
+        "aim": "science",
+        "outcome": "An openly inspectable ceiling test for opacity tables, with a short program that runs it.",
+        "setting": "AI-assisted research in astrophysical data quality",
+        "status": "NO_IMPACT_EVIDENCE",
+        "designClass": "none",
+        "comparator": "None registered.",
+        "estimand": "No research-speed or downstream effect is estimated.",
+        "evidenceRefs": [],
+        "registeredDesignRef": null,
+        "independentAssessment": null
+      }
+    ]
+  }
+}

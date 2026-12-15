@@ -1,0 +1,212 @@
+{
+  "slug": "ridge-one-more-observation",
+  "title": "When does one more observation help a well-tuned ridge regression?",
+  "subtitle": "Two matrix inequalities fail, and the risk still falls",
+  "shortTitle": "One more observation and ridge regression",
+  "oneLine": "Two matrix inequalities proposed to show that extra data never hurts an optimally tuned ridge regression fail at every sample size, yet in the same cases one more observation strictly lowers the best achievable risk; the general conjecture stays open",
+  "abstract": "Does one more observation ever hurt a well-tuned model? Ridge regression is a way of fitting a linear model that discourages large coefficients. The penalty is the number that sets how strongly it does so. With a badly chosen penalty, extra data can make predictions worse. Nakkiran, Venkat, Kakade and Ma conjectured that this never happens for Gaussian features when the best penalty is used at each sample size (Conjecture 1), and proposed two matrix inequalities that would imply it (Conjecture 2). This paper studies the step from n to n+1 observations exactly, with no large-sample approximation. Conjecture 1 in general remains open. Both matrix inequalities fail: for every sample size n of at least 1 and every number of features d of at least n+2, there is a nonempty open set of covariance matrices on which each has a counterexample (Theorem 3, Corollary 4). On that same open set the risk still falls: for every nonzero target and every noise level, one more observation strictly lowers the expected risk at every old best penalty, so the best achievable risk strictly falls (Theorem 2). The covariances have n+1 strong features of nearly equal variance; the other variances must be sufficiently small, and how small is not made explicit. For every covariance, the best achievable risk strictly falls when the signal-to-noise ratio is positive and below an explicit but very small bound (Theorem 6): about 3.3 in a million for one observation and three features. The signals that violate the inequalities would need a negative noise variance for the penalty in question to be optimal. An exact finite test replaces the failed inequalities for the signals that are compatible with a penalty (Proposition 7). A seven-feature example for the first inequality, in exact rational arithmetic, with a gap of at least 1/3 (Proposition 9). Conjecture 1 is not settled. Theorem 2 covers one step only, from n to n+1 where n+1 is the number of strong features, and not a whole learning curve. The numerical values in Section 8 are floating point, not certified. Nothing here concerns penalties chosen by cross-validation, negative penalties, a single data set, non-Gaussian features or neural networks. AI-assisted, internally checked, not peer reviewed; not formalised in a proof assistant.",
+  "datePublished": "2026-12-15",
+  "version": "0.1.0-candidate",
+  "authors": [
+    "Anonymous"
+  ],
+  "status": "unrefereed-candidate",
+  "math": true,
+  "keywords": [
+    "ridge regression",
+    "double descent",
+    "sample-wise monotonicity",
+    "optimal regularisation",
+    "Gaussian design",
+    "finite-sample risk",
+    "Wishart matrices"
+  ],
+  "repoUrl": "https://github.com/ipitchford/ridge-one-more-observation",
+  "releaseUrl": "https://github.com/ipitchford/ridge-one-more-observation/releases/tag/v0.1.0-candidate",
+  "pdfUrl": "https://github.com/ipitchford/ridge-one-more-observation/releases/download/v0.1.0-candidate/ridge-one-more-observation-0.1.0-candidate.pdf",
+  "doi": "10.5281/zenodo.25243797",
+  "conceptDoi": "10.5281/zenodo.25243796",
+  "zenodoUrl": "https://zenodo.org/records/25243797",
+  "citeText": "Anonymous (2026). When does one more observation help a well-tuned ridge regression? Two matrix inequalities fail, and the risk still falls. Version 0.1.0-candidate. Evidence Press. https://doi.org/10.5281/zenodo.25243797",
+  "evidence": "An 18-page paper with complete proofs. The proofs do not depend on the programs: one repeats the arithmetic of Proposition 9 in exact rational arithmetic, and the others are floating-point checks and simulations. The release replay ran once from a fresh extraction on one thread: six commands passed, four result files and both figures were byte-identical, and the text of the rebuilt paper matched. Three altered copies were rejected, and the two scripts whose assertions are the checks refuse Python's optimised mode. GitHub CI on Linux repeats the six commands and found no differences.",
+  "statusDetail": "Unrefereed AI-assisted research on sample-size monotonicity in ridge regression. Conjecture 1, the general statement, remains open. Both proposed matrix inequalities fail, and in the same family of covariances the best achievable risk still falls. Theorem 2 covers one step in sample size, needs nearly equal strong variances and sufficiently small weak ones, and gives no explicit size; the bound in Theorem 6 is explicit but very small. The values in Section 8 are floating point and not certified. The proofs were re-derived in two adversarial AI-assisted readings, each covering a different part of the paper. None of this is peer review, and nothing is formalised in a proof assistant.",
+  "pageStructureVersion": "2.0",
+  "pageStructureVariant": "canonical-theorem",
+  "pageStructureWaivers": [],
+  "recordMaturity": "current",
+  "grandfatheredAtSchemaVersion": null,
+  "metadataProvenance": "Prepared from the final manuscript (18 pages, with the release DOI), its scripts and saved results, and the frozen release archive. The versioned GitHub and Zenodo research archives were checked against the frozen release assets on 15 December 2026.",
+  "keyResults": [
+    "Both matrix inequalities fail: for every sample size n of at least 1 and every number of features d of at least n+2, there is a nonempty open set of covariance matrices on which each has a counterexample (Theorem 3, Corollary 4).",
+    "On that same open set the risk still falls: for every nonzero target and every noise level, one more observation strictly lowers the expected risk at every old best penalty, so the best achievable risk strictly falls (Theorem 2). The covariances have n+1 strong features of nearly equal variance; the other variances must be sufficiently small, and how small is not made explicit.",
+    "For every covariance, the best achievable risk strictly falls when the signal-to-noise ratio is positive and below an explicit but very small bound (Theorem 6): about 3.3 in a million for one observation and three features.",
+    "The signals that violate the inequalities would need a negative noise variance for the penalty in question to be optimal. An exact finite test replaces the failed inequalities for the signals that are compatible with a penalty (Proposition 7).",
+    "A seven-feature example for the first inequality, in exact rational arithmetic, with a gap of at least 1/3 (Proposition 9)."
+  ],
+  "provenance": {
+    "aiGenerated": true,
+    "aiAssisted": true,
+    "generatedBy": [
+      "AI-assisted research, computation and drafting (statement of status in the manuscript)",
+      "AI-assisted internal checking recorded in REVIEW.md",
+      "AI publication agent: packaging, release replay and release"
+    ],
+    "humanRole": "Publication authority only; no human research contribution inferred.",
+    "reviewStatus": "Internal AI-assisted review, not external peer review."
+  },
+  "assurance": {
+    "availability": {
+      "state": "passed",
+      "note": "The versioned research package and paper are publicly archived on GitHub and Zenodo. Provider asset parity was checked against frozen local files; availability does not establish correctness or peer review."
+    },
+    "internalReplay": {
+      "state": "passed",
+      "note": "Before release, the six README commands were run once from a fresh extraction on CPython 3.12.11 with one thread: four result files and both figures were byte-identical and the text of the rebuilt paper matched. Three altered copies were rejected. GitHub CI on Linux repeated the commands with no differences in the compared files."
+    },
+    "independentRerun": {
+      "state": "not-assessed",
+      "note": "No unaffiliated rerun has been established."
+    },
+    "independentReimplementation": {
+      "state": "not-assessed",
+      "note": "No unaffiliated reimplementation has been established; the two adversarial readings, each of a different part, were internal and AI-assisted."
+    },
+    "formalVerification": {
+      "state": "not-assessed",
+      "note": "Nothing in this release has been formalised in a proof assistant."
+    },
+    "specialistReview": {
+      "state": "not-assessed",
+      "note": "Theorems 2, 3 and 6 and Proposition 7 have had AI-assisted internal checking only; this is not external specialist review."
+    },
+    "editorialPeerReview": {
+      "state": "not-assessed",
+      "note": "No external editorial peer review."
+    },
+    "dataEnvironmentReproducibility": {
+      "state": "passed",
+      "note": "CPython 3.12 with pinned NumPy 2.2.6 and Matplotlib 3.10.0 (requirements.txt), one thread. Simulated data only. Local replay on macOS; CI on Linux. Not a locked container."
+    }
+  },
+  "relatedWorks": [
+    {
+      "citation": "E. Dobriban and S. Wager. High-dimensional asymptotics of prediction: ridge regression and classification. Ann. Statist. 46(1):247–279, 2018.",
+      "url": "https://doi.org/10.1214/17-AOS1549"
+    },
+    {
+      "citation": "I. Dumitriu and A. Edelman. Matrix models for beta ensembles. J. Math. Phys. 43(11):5830–5847, 2002.",
+      "url": "https://doi.org/10.1063/1.1507823"
+    },
+    {
+      "citation": "M. Loog, T. Viering and A. Mey. Minimizers of the empirical risk and risk monotonicity. Adv. Neural Inf. Process. Syst. 32, 2019.",
+      "url": "https://doi.org/10.48550/arXiv.1907.05476"
+    },
+    {
+      "citation": "Z. Mhammedi. Risk monotonicity in statistical learning. Adv. Neural Inf. Process. Syst. 34, 2021.",
+      "url": "https://doi.org/10.48550/arXiv.2011.14126"
+    },
+    {
+      "citation": "P. Nakkiran, P. Venkat, S. Kakade and T. Ma. Optimal regularization can mitigate double descent. International Conference on Learning Representations, 2021.",
+      "url": "https://doi.org/10.48550/arXiv.2003.01897"
+    },
+    {
+      "citation": "P. Patil and J.-H. Du. Generalized equivalences between subsampling and ridge regularization. Adv. Neural Inf. Process. Syst. 36:78926–78963, 2023.",
+      "url": "https://doi.org/10.52202/075280-3452"
+    },
+    {
+      "citation": "P. Patil, J.-H. Du and R. J. Tibshirani. Optimal ridge regularization for out-of-distribution prediction. Proc. Mach. Learn. Res. 235:39908–39954, 2024.",
+      "url": "https://doi.org/10.48550/arXiv.2404.01233"
+    },
+    {
+      "citation": "J. B. Simon, D. Karkada, N. Ghosh and M. Belkin. More is better in modern machine learning: when infinite overparameterization is optimal and overfitting is obligatory. International Conference on Learning Representations, 2024.",
+      "url": "https://doi.org/10.48550/arXiv.2311.14646"
+    },
+    {
+      "citation": "C. M. Stein. Estimation of the mean of a multivariate normal distribution. Ann. Statist. 9(6):1135–1151, 1981.",
+      "url": "https://doi.org/10.1214/aos/1176345632"
+    },
+    {
+      "citation": "J. Timmermans and S. A. Alvarez. Optimal ridge regularization revisited. Preprint, 2026.",
+      "url": "https://doi.org/10.48550/arXiv.2605.28679"
+    },
+    {
+      "citation": "O. T. Turan, M. Loog and D. M. J. Tax. On sample-wise strict monotonicity with a gradient update. In Advances in Intelligent Data Analysis XXIV, 72–83, 2026.",
+      "url": "https://doi.org/10.1007/978-3-032-23833-7_6"
+    },
+    {
+      "citation": "T. Viering and M. Loog. The shape of learning curves: a review. IEEE Trans. Pattern Anal. Mach. Intell. 45(6):7799–7819, 2023.",
+      "url": "https://doi.org/10.1109/TPAMI.2022.3220744"
+    },
+    {
+      "citation": "D. Wu and J. Xu. On the optimal weighted ℓ₂ regularization in overparameterized linear regression. Adv. Neural Inf. Process. Syst. 33, 2020.",
+      "url": "https://doi.org/10.48550/arXiv.2006.05800"
+    }
+  ],
+  "operatingModel": {
+    "version": "1.0",
+    "workId": "ep-work:ridge-one-more-observation",
+    "attemptIds": [
+      "ep-attempt:ridge-one-more-observation-publication"
+    ],
+    "aims": [
+      "science"
+    ],
+    "artifactRoles": [
+      "research-output",
+      "communication"
+    ],
+    "lineageId": null,
+    "accelerationPrimitives": [
+      "adversarial-controls",
+      "assurance-vector",
+      "agent-readable-research-object",
+      "counterexample-proxy-first"
+    ],
+    "decisionObject": {
+      "type": "other",
+      "description": "Determine whether the two matrix inequalities proposed by Nakkiran, Venkat, Kakade and Ma hold, and whether one more observation lowers the optimally tuned ridge risk where they fail.",
+      "scope": "Gaussian features and noise, finite samples, the ideal penalty; one step in sample size for a special family of covariances, or very weak signals. The general conjecture is not decided."
+    },
+    "bottleneckTargeted": [
+      "assurance",
+      "publication"
+    ],
+    "semanticBridge": {
+      "state": "explicit",
+      "description": "The paper and page ask whether more data can hurt a well-tuned model, define ridge regression and the penalty, and state both halves of the answer beside the open conjecture.",
+      "remainingRisks": [
+        "The failure of the inequalities could be misread as a failure of the conjecture.",
+        "No explicit size is given for the small variances.",
+        "The proofs have AI-assisted checking only."
+      ]
+    },
+    "humanJudgmentGates": [
+      "Publication is authorised; scientific endorsement is not inferred.",
+      "External specialist review and independent reproduction remain open."
+    ],
+    "parentLinks": [],
+    "assuranceTarget": {
+      "dimensions": [
+        "specialistReview",
+        "independentRerun"
+      ],
+      "nextAction": "Have a specialist in high-dimensional statistics referee Theorems 2, 3 and 6 and Proposition 7.",
+      "claimCeiling": "Written proofs with replayed checks; internal verification is not external assurance."
+    },
+    "impactClaims": [
+      {
+        "id": "ridge-one-more-observation-no-impact",
+        "aim": "science",
+        "outcome": "An openly inspectable proof that two proposed matrix inequalities fail while the optimally tuned risk still falls in the same cases.",
+        "setting": "AI-assisted research in statistical learning theory",
+        "status": "NO_IMPACT_EVIDENCE",
+        "designClass": "none",
+        "comparator": "None registered.",
+        "estimand": "No research-speed or downstream effect is estimated.",
+        "evidenceRefs": [],
+        "registeredDesignRef": null,
+        "independentAssessment": null
+      }
+    ]
+  }
+}

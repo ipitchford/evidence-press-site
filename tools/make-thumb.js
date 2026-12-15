@@ -408,6 +408,60 @@ const SPECS = {
     sub: "A pooled interval for comparing two multi-day forecasters stays valid whenever you stop; on airport rain forecasts it was a median 11.5% narrower than one interval per day-stream.",
     tag: 'UNREFEREED CANDIDATE', hero: require('./anytime-comparison-overlapping-forecasts-art').thumbnailHero()
   },
+  'wealth-snapshot-tax-revenue': {
+    palette: 'auto', kicker: ['RESEARCH RELEASE · 15 DECEMBER 2026', "PUBLIC ECONOMICS · WEALTH TAX"],
+    head: ["Same wealth statistics today.", "<em>Very different tax takes later.</em>"], headSize: 42,
+    sub: "One year's statistics do not show whether the same people stay rich. In an illustrative economy that barely changes ten-year revenue but spreads the long-run figure widely. Not a forecast for any country.",
+    tag: 'UNREFEREED CANDIDATE', hero: require('./wealth-snapshot-tax-revenue-art').thumbnailHero()
+  },
+  'sharp-schwarz-constant-source-free-fields': {
+    palette: 'auto', kicker: ['RESEARCH RELEASE · 15 DECEMBER 2026', "ANALYSIS · MAGNETIC FIELDS"],
+    head: ["How fast can a field change", "<em>with no magnets inside?</em>"], headSize: 44,
+    sub: "In a ball with no magnets or currents, the exact limit on how fast a bounded field can change at the centre, and the one field that reaches it. Computer-assisted proof.",
+    tag: 'UNREFEREED CANDIDATE', hero: require('./sharp-schwarz-constant-source-free-fields-art').thumbnailHero()
+  },
+  'ridge-one-more-observation': {
+    palette: 'auto', kicker: ['RESEARCH RELEASE · 15 DECEMBER 2026', "STATISTICS · RIDGE REGRESSION"],
+    head: ["More data can hurt.", "<em>Not if the penalty is right?</em>"], headSize: 48,
+    sub: "Two matrix inequalities proposed to settle the question fail, yet in the same cases one more observation still lowers the best achievable risk. The general conjecture stays open.",
+    tag: 'UNREFEREED CANDIDATE', hero: require('./ridge-one-more-observation-art').thumbnailHero()
+  },
+  'certified-neural-eigenspectra': {
+    palette: 'auto', kicker: ['RESEARCH RELEASE · 15 DECEMBER 2026', "NEUROSCIENCE · STATISTICS"],
+    head: ["Seen twice:", "<em>which patterns are real?</em>"], headSize: 50,
+    sub: "A test certifies at least 42 to 65 repeating response patterns per recording at a nominal 95% level, or 29 to 63 with a cautious correction for noise that departs from the assumptions.",
+    tag: 'UNREFEREED CANDIDATE', hero: require('./certified-neural-eigenspectra-art').thumbnailHero()
+  },
+  'autocatalytic-core-washout': {
+    palette: 'auto', kicker: ['RESEARCH RELEASE · 15 DECEMBER 2026', "CHEMISTRY · FLOW REACTORS"],
+    head: ["Outrun the pump,", "<em>or wash away</em>"], headSize: 52,
+    sub: "For a defined class of minimal self-copying networks, the growth rate of a tiny seed decides survival. Yet a surviving mixture may never settle to a steady state.",
+    tag: 'UNREFEREED CANDIDATE', hero: require('./autocatalytic-core-washout-art').thumbnailHero()
+  },
+  'protolunar-wind-sodium-energy-budget': {
+    palette: 'auto', kicker: ['RESEARCH RELEASE · 15 DECEMBER 2026', "PLANETARY SCIENCE · THE MOON"],
+    head: ["A hydrogen wind", "<em>with sodium aboard</em>"], headSize: 52,
+    sub: "Hydrogen-rich gas from the disc that formed the Moon has energy to spare without sodium. An energy budget limits how much sodium it can carry.",
+    tag: 'UNREFEREED CANDIDATE', hero: require('./protolunar-wind-sodium-energy-budget-art').thumbnailHero()
+  },
+  'missed-divisions-lineage-trees': {
+    palette: 'auto', kicker: ['RESEARCH RELEASE · 15 DECEMBER 2026', "CELL BIOLOGY · LINEAGE TREES"],
+    head: ["Did the branch end,", "<em>or become unreadable?</em>"], headSize: 48,
+    sub: "When a branch is missing from a cell family tree, the division that started it disappears too. One extra measurement usually settles the confusion.",
+    tag: 'UNREFEREED CANDIDATE', hero: require('./missed-divisions-lineage-trees-art').thumbnailHero()
+  },
+  'opacity-line-core-ceiling-test': {
+    palette: 'auto', kicker: ['RESEARCH RELEASE · 15 DECEMBER 2026', "ASTROPHYSICS · OPACITY TABLES"],
+    head: ["How tall can", "<em>a spectral line be?</em>"], headSize: 52,
+    sub: "Thermal motion sets a greatest possible height. A short test compares opacity tables with that ceiling, here for the sodium and potassium lines of one widely used set.",
+    tag: 'UNREFEREED CANDIDATE', hero: require('./opacity-line-core-ceiling-test-art').thumbnailHero()
+  },
+  'stellarator-winding-surface-offset': {
+    palette: 'auto', kicker: ['RESEARCH RELEASE · 15 DECEMBER 2026', "FUSION · STELLARATORS"],
+    head: ["Room for the magnets?", "<em>Check what was measured</em>"], headSize: 46,
+    sub: "A common quick number for coil distance is not a ceiling and not always a distance, though a simple formula roughly predicts it. Results for ideal current sheets, not coils.",
+    tag: 'UNREFEREED CANDIDATE', hero: require('./stellarator-winding-surface-offset-art').thumbnailHero()
+  },
   'when-discoveries-come-in-groups': {
     palette: 'auto', kicker: ['RESEARCH RELEASE · 11 DECEMBER 2026', 'PROBABILITY · UNSEEN SPECIES'],
     head: ['How many new kinds', '<em>will the next survey find?</em>'], headSize: 44,
