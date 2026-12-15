@@ -1,0 +1,269 @@
+{
+  "slug": "honest-log-concave-density-bands",
+  "title": "Honest confidence bands for log-concave densities",
+  "subtitle": "Optimal width on smooth stretches, a direct construction and sharp one-sided errors",
+  "shortTitle": "A 95% band around a whole density, valid at every sample size",
+  "oneLine": "The exact global extremes of the published constraints of Walther, Ali, Shen and Boyd give honest confidence bands for a log-concave density whose width is of optimal order (log n/n)^(β/(2β+1)) where the log density is smooth, settling their conjecture for those extremes; a directly computed band and sharp one-sided constants follow",
+  "abstract": "A confidence band for a density is honest if it contains the whole unknown density with the promised probability for every sample size and every density allowed by the model, not only in a large-sample limit. Log-concave laws, such as the normal, logistic, gamma and Weibull with shape at least one, are a common shape assumption in reliability and economics. Walther, Ali, Shen and Boyd (2022) built honest bands for log-concave densities and conjectured that their width reaches the optimal rate where the log density is smooth. This paper proves the conjecture for the exact global extremes of their published constraint set, with a stated rule for the rare samples on which that set is empty: on a fixed interval inside the support the largest error of the log band is of order (log n/n)^(β/(2β+1)) for Hölder smoothness 1 < β ≤ 2, and no honest band can do better at some fixed smooth density. The numerical convex–concave routine the authors use is not analysed. The proof gives a band computed directly, without nonconvex optimisation, in one and in several dimensions; a logarithm-free rate at the Lipschitz endpoint; and the exact leading constants of the largest error below and above the truth for twice-differentiable log densities. A worked example with 2,000 simulated Weibull lifetimes shows the band rejecting the exponential (constant-hazard) family at level 0.05; a crossing of the band is itself a level-α test of log-concavity. The implemented direct band costs width: at n = 1000 its median width at the sample median is about 1.6 to 1.9 times the average width reported for the optimised band of Walther et al. for the normal and exponential laws, and about 30 times for the uniform law. AI-assisted, internally checked, not peer reviewed. No proof has been formalised in a proof assistant.",
+  "datePublished": "2026-12-14",
+  "version": "0.1.0-candidate",
+  "authors": [
+    "Anonymous"
+  ],
+  "status": "unrefereed-candidate",
+  "math": true,
+  "keywords": [
+    "log-concave density",
+    "honest confidence bands",
+    "shape constraints",
+    "nonparametric inference",
+    "order statistics",
+    "multiscale scan",
+    "minimax rates",
+    "sharp constants",
+    "test of log-concavity",
+    "reliability"
+  ],
+  "repoUrl": "https://github.com/ipitchford/honest-log-concave-density-bands",
+  "releaseUrl": "https://github.com/ipitchford/honest-log-concave-density-bands/releases/tag/v0.1.0-candidate",
+  "pdfUrl": "https://github.com/ipitchford/honest-log-concave-density-bands/releases/download/v0.1.0-candidate/honest-log-concave-density-bands-0.1.0-candidate.pdf",
+  "doi": "10.5281/zenodo.25215028",
+  "conceptDoi": "10.5281/zenodo.25215027",
+  "zenodoUrl": "https://zenodo.org/records/25215028",
+  "citeText": "Anonymous (2026). Honest confidence bands for log-concave densities: optimal width on smooth stretches. Version 0.1.0-candidate. Evidence Press. https://doi.org/10.5281/zenodo.25215028",
+  "evidence": "A 25-page paper with written proofs, a claims and status table, a one-page heuristic, a practitioner section with a worked example and checklist, consolidated limitations and a plain-English summary. Reference implementations of the direct one-dimensional band (spacing.py) and the fixed-dictionary multivariate band (simplex.py). Eight check scripts: 384 one-dimensional samples with truth checks and a mass-event audit (363 of 384 satisfied every mass constraint; the truth was excluded in 13, all among the 21 failures); a two-dimensional simulation; rational and symbolic checks of the sharp constants for general dimension (D-^5 = 9π/64 and D+^5 = 9π/8 for the standard normal); paired simulations for Theorem 12; one finite run of the maximum-bias band; and the worked example. These runs use double precision and are diagnostics, not proof certificates. The release replay (CPython 3.12.11, one thread) reran every script from a fresh extraction and matched the records line by line at a relative tolerance of 1e-6 (absolute 1e-9), with timing columns ignored; every script refused to run with assertions disabled; the text of the paper rebuilt with three pdflatex passes matched the shipped PDF; deliberately altered copies (a changed constant, a changed published comparison value, a changed record) were rejected. GitHub CI on Linux reruns the comparison. The figure was not regenerated in the release replay (make_figures.py was not rerun), so it is not claimed to reproduce byte for byte.",
+  "statusDetail": "Unrefereed AI-assisted research on honest confidence bands for log-concave densities, with written proofs and replayed numerical checks. Internal checking was AI-assisted: five independent readings (including a proof and code audit and an attempt to break the main claims), three adversarial audits of the headline proofs, a clean rerun of all code and an independent symbolic check of the constants; no reader or audit reported a mathematical error. Theorem 2 concerns the exact global extremes of the published constraints, not the numerical solver; the adaptive, Lipschitz and sharp-constant bands are existence constructions. No proof has been formalised in a proof assistant. None of this is human peer review.",
+  "pageStructureVersion": "2.0",
+  "pageStructureVariant": "canonical-theorem",
+  "pageStructureWaivers": [],
+  "recordMaturity": "current",
+  "grandfatheredAtSchemaVersion": null,
+  "metadataProvenance": "Prepared from the final manuscript (25 pages, with the release DOI), its check scripts and recorded outputs, and the frozen release archive. The versioned GitHub and Zenodo research archives were checked against the frozen release assets on 14 December 2026.",
+  "keyResults": [
+    "Theorem 2 with Lemma 1 (proof): the exact global extremes of the published constraints of Walther, Ali, Shen and Boyd (2022), completed on empty feasible sets, are honest at level 1 − α for every n, and on a compact interval inside the support their maximum log error is O((log n/n)^(β/(2β+1))) when log f is Hölder with 1 < β ≤ 2. Remark 3: every feasible polygon is within the same order of the truth.",
+    "Theorem 9 (proof): no honest band can have smaller width at some fixed smooth density.",
+    "Section 4.4, Lemma 4 and Theorem 5 (proof; one-dimensional and fixed-dictionary bands implemented, adaptive version an existence construction): a band computed directly from three-interval comparisons, in any fixed dimension, adapting to smoothness and to unknown anisotropic directions.",
+    "Theorem 7 (proof; existence): width n^(−1/(d+2)) without a logarithm at the Lipschitz endpoint.",
+    "Theorem 10 and Corollary 11 (proof; constants checked symbolically): exact leading constants of the largest error below and above the truth for a fixed density with twice-differentiable log density, depending on the determinant of the curvature; for the standard normal D− = (9π/64)^(1/5) ≈ 0.849 and D+ = (9π/8)^(1/5) ≈ 1.287.",
+    "Theorem 12 (proof): the published scan weights pay the worst-case sharp constant, a cube-root rate at a kink and a √(log log n) factor on affine stretches.",
+    "Section 10 (illustration): 2,000 simulated Weibull lifetimes; no crossing; no exponential density lies inside the band, so the constant-hazard family is rejected at level 0.05; a crossing of the band is a level-α test of log-concavity.",
+    "Not established: any analysis of the convex–concave solver of Walther et al.; the exact constant for the total width U − L; uniformity of the sharp constants over a class; tails, support boundaries, censoring, truncation, rounding or dependence."
+  ],
+  "provenance": {
+    "aiGenerated": true,
+    "aiAssisted": true,
+    "generatedBy": [
+      "AI-assisted research, proofs, computation and drafting (statement of status in the manuscript)",
+      "AI-assisted internal checking: independent proof audits, adversarial audits and symbolic checks of the constants",
+      "AI publication agent: packaging, release replay and release"
+    ],
+    "humanRole": "Publication authority only; no human research contribution inferred.",
+    "reviewStatus": "Internal AI-assisted review, not external peer review."
+  },
+  "assurance": {
+    "availability": {
+      "state": "passed",
+      "note": "The versioned research package and paper are publicly archived on GitHub and Zenodo. Provider asset parity was checked against frozen local files; availability does not establish correctness or peer review."
+    },
+    "internalReplay": {
+      "state": "passed",
+      "note": "Before release, code/reproduce.py was run once from a fresh extraction on CPython 3.12.11 with one thread; every script matched its record line by line at a relative tolerance of 1e-6 (absolute 1e-9; timing columns ignored), every script refused to run with assertions disabled, and the text of the paper rebuilt with three pdflatex passes matched the shipped PDF. Altered copies (a changed constant, a changed published comparison value, a changed record) were rejected. GitHub CI on Linux reruns the comparison. The figure was not regenerated (make_figures.py was not rerun)."
+    },
+    "independentRerun": {
+      "state": "not-assessed",
+      "note": "No unaffiliated rerun has been established."
+    },
+    "independentReimplementation": {
+      "state": "not-assessed",
+      "note": "No unaffiliated reimplementation has been established; exact_constants.py and check_constants.py are internal symbolic and rational re-derivations of the constants."
+    },
+    "formalVerification": {
+      "state": "not-assessed",
+      "note": "No proof has been formalised in a proof assistant."
+    },
+    "specialistReview": {
+      "state": "not-assessed",
+      "note": "Theorems 2, 7, 10 and 12 have had AI-assisted internal checking only; this is not external specialist review."
+    },
+    "editorialPeerReview": {
+      "state": "not-assessed",
+      "note": "No external editorial peer review."
+    },
+    "dataEnvironmentReproducibility": {
+      "state": "passed",
+      "note": "CPython 3.12 with pinned NumPy, SciPy and SymPy through uv, one thread (README, ENVIRONMENT.txt); records are rounded and compared at a stated tolerance. Simulated data only, generated from fixed seeds. Local replay on macOS; CI on Linux. Not a locked container."
+    }
+  },
+  "relatedWorks": [
+    {
+      "citation": "Armstrong, T. B., & Kolesár, M. (2018). Optimal inference in a class of regression models. Econometrica, 86(2), 655–683.",
+      "url": "https://doi.org/10.3982/ECTA14434"
+    },
+    {
+      "citation": "Bagnoli, M., & Bergstrom, T. (2005). Log-concave probability and its applications. Economic Theory, 26(2), 445–469.",
+      "url": "https://doi.org/10.1007/s00199-004-0514-4"
+    },
+    {
+      "citation": "Balabdaoui, F., Rufibach, K., & Wellner, J. A. (2009). Limit distribution theory for maximum likelihood estimation of a log-concave density. Annals of Statistics, 37(3), 1299–1331.",
+      "url": "https://doi.org/10.1214/08-AOS609"
+    },
+    {
+      "citation": "Cai, T. T., & Low, M. G. (2004). An adaptation theory for nonparametric confidence intervals. Annals of Statistics, 32(5), 1805–1840.",
+      "url": "https://doi.org/10.1214/009053604000000049"
+    },
+    {
+      "citation": "Cule, M., Samworth, R., & Stewart, M. (2010). Maximum likelihood estimation of a multi-dimensional log-concave density. Journal of the Royal Statistical Society B, 72(5), 545–607.",
+      "url": "https://doi.org/10.1111/j.1467-9868.2010.00753.x"
+    },
+    {
+      "citation": "Datta, A., Mukherjee, S., & Sen, B. (2026). Optimal confidence bands for shape-restricted regression in multidimensions. Bernoulli, 32(4), 2916–2943. Theorem and equation numbers follow the preprint, arXiv:2401.12753.",
+      "url": "https://doi.org/10.3150/26-BEJ1973"
+    },
+    {
+      "citation": "Deng, H., Han, Q., & Sen, B. (2023). Inference for local parameters in convexity constrained models. Journal of the American Statistical Association, 118, 2721–2735.",
+      "url": "https://doi.org/10.1080/01621459.2022.2071721"
+    },
+    {
+      "citation": "Doss, C. R., & Wellner, J. A. (2016). Global rates of convergence of the MLEs of log-concave and s-concave densities. Annals of Statistics, 44(3), 954–981.",
+      "url": "https://doi.org/10.1214/15-AOS1394"
+    },
+    {
+      "citation": "Doss, C. R., & Wellner, J. A. (2019). Inference for the mode of a log-concave density. Annals of Statistics, 47(5), 2950–2976.",
+      "url": "https://doi.org/10.1214/18-AOS1770"
+    },
+    {
+      "citation": "Dümbgen, L. (2003). Optimal confidence bands for shape-restricted curves. Bernoulli, 9(3), 423–449.",
+      "url": "https://doi.org/10.3150/bj/1065444812"
+    },
+    {
+      "citation": "Dümbgen, L., & Rufibach, K. (2009). Maximum likelihood estimation of a log-concave density and its distribution function: basic properties and uniform consistency. Bernoulli, 15(1), 40–68.",
+      "url": "https://doi.org/10.3150/08-BEJ141"
+    },
+    {
+      "citation": "Dümbgen, L., & Walther, G. (2008). Multiscale inference about a density. Annals of Statistics, 36(4), 1758–1785.",
+      "url": "https://doi.org/10.1214/07-AOS521"
+    },
+    {
+      "citation": "Dunn, R., Gangrade, A., Wasserman, L., & Ramdas, A. (2025). Universal inference meets random projections: a scalable test for log-concavity. Journal of Computational and Graphical Statistics, 34(1), 267–279.",
+      "url": "https://doi.org/10.1080/10618600.2024.2347338"
+    },
+    {
+      "citation": "Giné, E., & Nickl, R. (2010). Confidence bands in density estimation. Annals of Statistics, 38(2), 1122–1170.",
+      "url": "https://doi.org/10.1214/09-AOS738"
+    },
+    {
+      "citation": "Ham, D., Westling, T., & Doss, C. R. (2024). Doubly robust estimation and inference for a log-concave counterfactual density. arXiv:2403.19917.",
+      "url": "https://doi.org/10.48550/arXiv.2403.19917"
+    },
+    {
+      "citation": "Hengartner, N. W., & Stark, P. B. (1995). Finite-sample confidence envelopes for shape-restricted densities. Annals of Statistics, 23(2), 525–550.",
+      "url": "https://doi.org/10.1214/aos/1176324534"
+    },
+    {
+      "citation": "Kim, A. K. H., Guntuboyina, A., & Samworth, R. J. (2018). Adaptation in log-concave density estimation. Annals of Statistics, 46(5), 2279–2306.",
+      "url": "https://doi.org/10.1214/17-AOS1619"
+    },
+    {
+      "citation": "Kim, A. K. H., & Samworth, R. J. (2016). Global rates of convergence in log-concave density estimation. Annals of Statistics, 44(6), 2756–2779.",
+      "url": "https://doi.org/10.1214/16-AOS1480"
+    },
+    {
+      "citation": "Lebair, T. M., Shen, J., & Wang, X. (2017). Minimax lower bound and optimal estimation of convex functions in the sup-norm. IEEE Transactions on Automatic Control, 62(7), 3482–3487.",
+      "url": "https://doi.org/10.1109/TAC.2016.2612543"
+    },
+    {
+      "citation": "Lewis, R. M., Feng, O. Y., Reeve, H. W. J., Xu, M., & Samworth, R. J. (2025). Learning the score under shape constraints. arXiv:2512.14624.",
+      "url": "https://doi.org/10.48550/arXiv.2512.14624"
+    },
+    {
+      "citation": "Low, M. G. (1997). On nonparametric confidence intervals. Annals of Statistics, 25(6), 2547–2554.",
+      "url": "https://doi.org/10.1214/aos/1030741084"
+    },
+    {
+      "citation": "Samworth, R. J. (2018). Recent progress in log-concave density estimation. Statistical Science, 33(4), 493–509.",
+      "url": "https://doi.org/10.1214/18-STS666"
+    },
+    {
+      "citation": "Saumard, A., & Wellner, J. A. (2014). Log-concavity and strong log-concavity: a review. Statistics Surveys, 8, 45–114.",
+      "url": "https://doi.org/10.1214/14-SS107"
+    },
+    {
+      "citation": "Walther, G., & Perry, A. (2022). Calibrating the scan statistic: finite sample performance versus asymptotics. Journal of the Royal Statistical Society B, 84(5), 1608–1639.",
+      "url": "https://doi.org/10.1111/rssb.12549"
+    },
+    {
+      "citation": "Walther, G., Ali, A., Shen, X., & Boyd, S. (2022). Confidence bands for a log-concave density. Journal of Computational and Graphical Statistics, 31(4), 1426–1438.",
+      "url": "https://doi.org/10.1080/10618600.2022.2076688"
+    },
+    {
+      "citation": "Wasserman, L., Ramdas, A., & Balakrishnan, S. (2020). Universal inference. Proceedings of the National Academy of Sciences, 117(29), 16880–16890.",
+      "url": "https://doi.org/10.1073/pnas.1922664117"
+    }
+  ],
+  "operatingModel": {
+    "version": "1.0",
+    "workId": "ep-work:honest-log-concave-density-bands",
+    "attemptIds": [
+      "ep-attempt:honest-log-concave-density-bands-publication"
+    ],
+    "aims": [
+      "science"
+    ],
+    "artifactRoles": [
+      "research-output",
+      "communication"
+    ],
+    "lineageId": null,
+    "accelerationPrimitives": [
+      "adversarial-controls",
+      "assurance-vector",
+      "agent-readable-research-object"
+    ],
+    "decisionObject": {
+      "type": "other",
+      "description": "Determine whether the honest confidence bands of Walther, Ali, Shen and Boyd for log-concave densities attain the optimal width where the log density is smooth, and give a band that can be computed directly.",
+      "scope": "Exact global extremes of the published constraints; compact interior sets; Hölder smoothness 1 < β ≤ 2; no claim about the numerical solver, tails, boundaries, censoring or dependence."
+    },
+    "bottleneckTargeted": [
+      "assurance",
+      "publication"
+    ],
+    "semanticBridge": {
+      "state": "explicit",
+      "description": "The paper opens with a plain abstract, who meets the problem, the answer in words and a status table, gives a one-page heuristic and a practitioner section, and ends with a plain-English summary; AI_INDEX.md maps each claim to its proof location and check.",
+      "remainingRisks": [
+        "The proofs have AI-assisted checking only.",
+        "The numerical runs are double-precision diagnostics, not certificates.",
+        "Several constructions are existence results and are not implemented."
+      ]
+    },
+    "humanJudgmentGates": [
+      "Publication is authorised; scientific endorsement is not inferred.",
+      "External specialist review and independent reproduction remain open."
+    ],
+    "parentLinks": [],
+    "assuranceTarget": {
+      "dimensions": [
+        "specialistReview",
+        "independentRerun"
+      ],
+      "nextAction": "Have a specialist in shape-constrained inference referee Theorems 2, 7 and 10.",
+      "claimCeiling": "Written proofs and replayed numerical diagnostics; internal verification is not external assurance."
+    },
+    "impactClaims": [
+      {
+        "id": "honest-log-concave-density-bands-no-impact",
+        "aim": "science",
+        "outcome": "An openly inspectable proof of the smooth-case conjecture for honest log-concave density bands, with a directly computable band.",
+        "setting": "AI-assisted research in nonparametric statistics",
+        "status": "NO_IMPACT_EVIDENCE",
+        "designClass": "none",
+        "comparator": "None registered.",
+        "estimand": "No research-speed or downstream effect is estimated.",
+        "evidenceRefs": [],
+        "registeredDesignRef": null,
+        "independentAssessment": null
+      }
+    ]
+  }
+}

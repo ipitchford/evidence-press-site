@@ -1,0 +1,233 @@
+{
+  "slug": "anytime-comparison-overlapping-forecasts",
+  "title": "Anytime comparison of overlapping forecasts",
+  "subtitle": "Valid monitoring when forecasts are scored days after they are made",
+  "shortTitle": "Overlapping forecasts, watched daily",
+  "oneLine": "How to monitor a running comparison of two forecasters whose forecasts are scored days after they are made, with an interval that stays valid whenever one stops; on airport rain forecasts the pooled interval was a median 11.5% narrower than splitting by day",
+  "abstract": "Two forecasters predict an event h days ahead, every day. Each prediction is scored only when its event resolves, so at any moment h − 1 predictions are still open and the daily score differences overlap. Anytime-valid methods (confidence sequences and e-processes) let an analyst watch a running comparison and stop whenever the evidence is clear, with an interval that stays valid however long the monitoring lasts. For one-step forecasts such methods are routine (Henzi and Ziegel; Choe and Ramdas). This paper studies the overlapping case and the weak null about the average advantage over all issue days, which Choe and Ramdas (Operations Research, 2024) also posed. A weak-null p-process printed in the online supplement of Choe and Ramdas (EC.68; (94) in arXiv v6, which prints the same construction) keeps separate running maxima for the h daily streams; for every lag h ≥ 2 and every fixed tilt it can reject with certainty under the null for an explicit family of laws (Proposition 1). A pooled confidence sequence with an explicit allowance for the forecasts still open is valid at every stopping time under arbitrary dependence (Theorem 2, Corollary 4). On the scale of the law of the iterated logarithm the sharp worst-case leading width is (Σ_k √V^(k)) √(2 log log V); equal-weight pooling attains it only for balanced streams, splitting the error budget or weighted pooling always (Theorems 5 and 7, Lemma 6). For irregular deterministic delays the paper gives the exact worst-case variance proxy, the coefficient 2 in Vovk's fixed-time bound, a strong-law criterion for growing delays and an exact learnability condition (Theorems 8, 10 and 11, Corollary 9). On archived precipitation forecasts for four European airports, pooling narrowed 95% intervals by a median of 11.5% during daily monitoring at leads of 2–5 days, almost all from not splitting α into h parts; no delayed comparison's final interval excluded zero. The width results are worst-case over dependence and asymptotic on the iterated-logarithm scale. The finite-sample calibration of the weighted pooled procedure is not studied, and the supplied tool implements equal weights only. Statements about the comparecast 1.0.0 and seqcomp 0.3.0 software are transcriptions of their source code, not runs of the installed packages. Theorem 11 is an existence result. The weather replay is retrospective and descriptive; it assesses neither real-world coverage nor power. The third-party weather files are not redistributed; the package checks their Git blob hashes. AI-assisted, internally checked, not peer reviewed; not formalised in a proof assistant.",
+  "datePublished": "2026-12-14",
+  "version": "0.1.0-candidate",
+  "authors": [
+    "Anonymous"
+  ],
+  "status": "unrefereed-candidate",
+  "math": true,
+  "keywords": [
+    "anytime-valid inference",
+    "confidence sequences",
+    "e-processes",
+    "forecast evaluation",
+    "multi-step forecasts",
+    "law of the iterated logarithm",
+    "Brier score",
+    "weather forecasts",
+    "delayed feedback"
+  ],
+  "repoUrl": "https://github.com/ipitchford/anytime-comparison-overlapping-forecasts",
+  "releaseUrl": "https://github.com/ipitchford/anytime-comparison-overlapping-forecasts/releases/tag/v0.1.0-candidate",
+  "pdfUrl": "https://github.com/ipitchford/anytime-comparison-overlapping-forecasts/releases/download/v0.1.0-candidate/anytime-comparison-overlapping-forecasts-0.1.0-candidate.pdf",
+  "doi": "10.5281/zenodo.25215361",
+  "conceptDoi": "10.5281/zenodo.25215360",
+  "zenodoUrl": "https://zenodo.org/records/25215361",
+  "citeText": "Anonymous (2026). Anytime comparison of overlapping forecasts: valid monitoring when forecasts are scored days after they are made. Version 0.1.0-candidate. Evidence Press. https://doi.org/10.5281/zenodo.25215361",
+  "evidence": "A paper with written proofs (counterexample, pooled supermartingale, width asymptotics, lower bounds, transfer to forecasts, fixed-time constant, strong-law criterion and learnability), exact and 50-digit recomputation of the counterexample and the constants (check_exact.py), a retrospective replay of airport rain forecasts at leads 2 to 5 days from a public data file pinned by Git blob hashes (weather_replay.py), the figure script and a small practical tool for daily monitoring with equal weights (lagged_forecast.py). The release replay (one thread) reran every script from a fresh extraction and matched every stored output and the figure byte for byte; the two check scripts refused to run with assertions disabled; deliberately altered copies (a wrong variance constant, the negation of Proposition 1, a corrupted data hash) were rejected. GitHub CI on Linux reran the same steps. Statements about other software are transcriptions of its source code, not runs of the installed packages.",
+  "statusDetail": "Unrefereed AI-assisted research on anytime-valid comparison of forecasts that are scored days after they are made, with written proofs, exact recomputation and a retrospective weather replay. Internal checking was AI-assisted: five independent reviewer perspectives, three adversarial proof audits and exact or 50-digit recomputation; no reviewer or audit reported a correctness problem in any proof. The guarantees are worst case over dependence and the width results are asymptotic at the scale of the law of the iterated logarithm; the weighted procedure's finite-sample calibration is not studied. No proof has been formalised in a proof assistant. None of this is human peer review.",
+  "pageStructureVersion": "2.0",
+  "pageStructureVariant": "canonical-theorem",
+  "pageStructureWaivers": [],
+  "recordMaturity": "current",
+  "grandfatheredAtSchemaVersion": null,
+  "metadataProvenance": "Prepared from the final manuscript (with the release DOI), its check scripts and recorded outputs, and the frozen release archive. The versioned GitHub and Zenodo research archives were checked against the frozen release assets on 14 December 2026.",
+  "keyResults": [
+    "Proposition 1: the weak-null p-process (EC.68) printed in the online supplement of Choe and Ramdas (equation (94) of arXiv:2110.00115v6; the two versions print the same construction) keeps separate running maxima for the h daily streams. For every lag h ≥ 2 and every fixed tilt there is a deterministic family of null laws under which this p-process, and its calibrated e-process (EC.69), can reject with certainty. With h = 2 and tilt 1/2 the p-value is 0.0176987 after 164 issues; the period-wise null, the one-step results and the minimum (EC.67) are different statistics and are not concerned.",
+    "Theorem 2 and Corollary 4: a pooled confidence sequence with an explicit allowance for the forecasts still open is valid at every stopping time under arbitrary dependence, with no unknown inputs.",
+    "Theorems 5 and 7 and Lemma 6: on the scale of the law of the iterated logarithm the best worst-case leading width is (Σ_k √V^(k)) √(2 log log V), where V^(k) is the accumulated squared residual in daily stream k. Equal-weight pooling attains it only when the streams are balanced; splitting the error budget across streams, or a weighted pooled version, attains it always.",
+    "Theorems 8, 10 and 11 and Corollary 9: for irregular deterministic delays, the exact worst-case variance proxy (for example 3 + 2√2 = 5.8284271 against 6 for equal weights), the coefficient 2 in Vovk's fixed-time bound with a matching lower bound, a strong-law criterion for growing delays, and an exact condition for when any method can learn the expected performance (an existence result).",
+    "Section 7: on archived probability-of-precipitation forecasts for four European airports and leads of 1–5 days (20 public files; 31,305 records per method pair), pooling narrowed 95% intervals by a median of 11.5% during daily monitoring at leads of 2–5 days (6.63% to 14.32% by lead). Almost all of this comes from not splitting the error level α into h parts. No delayed comparison's final interval excluded zero."
+  ],
+  "provenance": {
+    "aiGenerated": true,
+    "aiAssisted": true,
+    "generatedBy": [
+      "AI-assisted research, proofs, computation and drafting (statement of status in the manuscript)",
+      "AI-assisted internal checking: reviewer perspectives, adversarial proof audits and exact recomputation",
+      "AI publication agent: packaging, release replay and release"
+    ],
+    "humanRole": "Publication authority only; no human research contribution inferred.",
+    "reviewStatus": "Internal AI-assisted review, not external peer review."
+  },
+  "assurance": {
+    "availability": {
+      "state": "passed",
+      "note": "The versioned research package and paper are publicly archived on GitHub and Zenodo. Provider asset parity was checked against frozen local files; availability does not establish correctness or peer review."
+    },
+    "internalReplay": {
+      "state": "passed",
+      "note": "Before release, check_exact.py, weather_replay.py (with a fresh download of the 20 pinned data files), figure.py and the lagged_forecast.py demo were run once from a fresh extraction with one thread; every output and the figure were byte-identical to the stored files, the two check scripts refused to run with assertions disabled, and altered copies (a wrong variance constant, the negation of Proposition 1, a corrupted data hash) were rejected. GitHub CI on Linux reran the same steps."
+    },
+    "independentRerun": {
+      "state": "not-assessed",
+      "note": "No unaffiliated rerun has been established."
+    },
+    "independentReimplementation": {
+      "state": "not-assessed",
+      "note": "No unaffiliated reimplementation has been established; the 50-digit recomputations in check_exact.py are internal."
+    },
+    "formalVerification": {
+      "state": "not-assessed",
+      "note": "No proof has been formalised in a proof assistant."
+    },
+    "specialistReview": {
+      "state": "not-assessed",
+      "note": "The proofs have had AI-assisted internal checking only; this is not external specialist review."
+    },
+    "editorialPeerReview": {
+      "state": "not-assessed",
+      "note": "No external editorial peer review."
+    },
+    "dataEnvironmentReproducibility": {
+      "state": "passed",
+      "note": "CPython 3.12 with pinned NumPy, SciPy, mpmath and Matplotlib through uv, one thread (README, ENVIRONMENT.txt). The weather data are a public file fetched by Git blob hash and checked on download. Local replay on macOS; CI on Linux; compared outputs contain no timing lines. Not a locked container."
+    }
+  },
+  "relatedWorks": [
+    {
+      "citation": "Arnold, S., Henzi, A., & Ziegel, J. F. (2023). Sequentially valid tests for forecast calibration. The Annals of Applied Statistics, 17(3), 1909–1935.",
+      "url": "https://doi.org/10.1214/22-AOAS1697"
+    },
+    {
+      "citation": "Choe, Y. J., & Ramdas, A. (2024). Comparing sequential forecasters. Operations Research, 72(4), 1368–1387. Lagged-forecast material and EC equation numbers from the online supplement (e-companion), Section EC.5, pp. ec15–ec21. Parenthetical equation numbers refer to the author manuscript, arXiv:2110.00115v6 (9 November 2023), Appendix E.",
+      "url": "https://doi.org/10.1287/opre.2021.0792"
+    },
+    {
+      "citation": "Choe, Y. J., & Ramdas, A. (2026). Combining evidence across filtrations. Journal of the Royal Statistical Society Series B: Statistical Methodology, 88(4), 1492–1514.",
+      "url": "https://doi.org/10.1093/jrsssb/qkag058"
+    },
+    {
+      "citation": "Diebold, F. X., & Mariano, R. S. (1995). Comparing predictive accuracy. Journal of Business & Economic Statistics, 13(3), 253–263.",
+      "url": "https://doi.org/10.1080/07350015.1995.10524599"
+    },
+    {
+      "citation": "Evidence Press (2026). The recomputed split likelihood-ratio interval is not a confidence sequence.",
+      "url": "https://doi.org/10.5281/zenodo.23856728"
+    },
+    {
+      "citation": "Evidence Press (2026). No single e-process serves every confidence level within a bounded number of observations of the optimal test.",
+      "url": "https://doi.org/10.5281/zenodo.24906384"
+    },
+    {
+      "citation": "Giacomini, R., & White, H. (2006). Tests of conditional predictive ability. Econometrica, 74(6), 1545–1578.",
+      "url": "https://doi.org/10.1111/j.1468-0262.2006.00718.x"
+    },
+    {
+      "citation": "Henzi, A., & Ziegel, J. F. (2022). Valid sequential inference on probability forecast performance. Biometrika, 109(3), 647–663.",
+      "url": "https://doi.org/10.1093/biomet/asab047"
+    },
+    {
+      "citation": "Henzi, A., & Ziegel, J. F. (2022). Correction to: ‘Valid sequential inference on probability forecast performance’. Biometrika, 109(4), 1181–1182.",
+      "url": "https://doi.org/10.1093/biomet/asac043"
+    },
+    {
+      "citation": "Henzi, A., Ziegel, J. F., & Gneiting, T. (2021). Isotonic distributional regression. Journal of the Royal Statistical Society Series B: Statistical Methodology, 83(5), 963–993.",
+      "url": "https://doi.org/10.1111/rssb.12450"
+    },
+    {
+      "citation": "Howard, S. R., Ramdas, A., McAuliffe, J., & Sekhon, J. (2021). Time-uniform, nonparametric, nonasymptotic confidence sequences. The Annals of Statistics, 49(2), 1055–1080.",
+      "url": "https://doi.org/10.1214/20-AOS1991"
+    },
+    {
+      "citation": "Janson, S. (2004). Large deviations for sums of partly dependent random variables. Random Structures & Algorithms, 24(3), 234–248.",
+      "url": "https://doi.org/10.1002/rsa.20008"
+    },
+    {
+      "citation": "Lai, T. L. (1976). On confidence sequences. The Annals of Statistics, 4(2), 265–280.",
+      "url": "https://doi.org/10.1214/aos/1176343406"
+    },
+    {
+      "citation": "Ramdas, A., Grünwald, P., Vovk, V., & Shafer, G. (2023). Game-theoretic statistics and safe anytime-valid inference. Statistical Science, 38(4), 576–601.",
+      "url": "https://doi.org/10.1214/23-STS894"
+    },
+    {
+      "citation": "Vovk, V. (2026). A law of large numbers for predicting several steps ahead. Statistics & Probability Letters, 236, 110785. Theorem, remark and section numbers follow arXiv:2508.17507v2.",
+      "url": "https://doi.org/10.1016/j.spl.2026.110785"
+    },
+    {
+      "citation": "Vovk, V., & Wang, R. (2020). Combining p-values via averaging. Biometrika, 107(4), 791–808.",
+      "url": "https://doi.org/10.1093/biomet/asaa027"
+    },
+    {
+      "citation": "Vovk, V., & Wang, R. (2021). E-values: Calibration, combination and applications. The Annals of Statistics, 49(3), 1736–1754.",
+      "url": "https://doi.org/10.1214/20-AOS2020"
+    },
+    {
+      "citation": "Waudby-Smith, I., & Ramdas, A. (2024). Estimating means of bounded random variables by betting. Journal of the Royal Statistical Society Series B: Statistical Methodology, 86(1), 1–27.",
+      "url": "https://doi.org/10.1093/jrsssb/qkad009"
+    }
+  ],
+  "operatingModel": {
+    "version": "1.0",
+    "workId": "ep-work:anytime-comparison-overlapping-forecasts",
+    "attemptIds": [
+      "ep-attempt:anytime-comparison-overlapping-forecasts-publication"
+    ],
+    "aims": [
+      "science"
+    ],
+    "artifactRoles": [
+      "research-output",
+      "communication"
+    ],
+    "lineageId": null,
+    "accelerationPrimitives": [
+      "adversarial-controls",
+      "assurance-vector",
+      "agent-readable-research-object"
+    ],
+    "decisionObject": {
+      "type": "other",
+      "description": "Determine how to monitor a running comparison of two forecasters whose h-step forecasts are scored days after they are made, with intervals and tests that stay valid at any stopping time, and how much pooling the overlapping streams gains over splitting by day.",
+      "scope": "Bounded score differences; worst case over dependence; width results asymptotic at the law-of-the-iterated-logarithm scale; equal weights in the tool; retrospective, descriptive weather replay."
+    },
+    "bottleneckTargeted": [
+      "assurance",
+      "publication"
+    ],
+    "semanticBridge": {
+      "state": "explicit",
+      "description": "The paper opens with the forecasting picture and the answer in words, gives a practical recipe and a worked weather replay, and AI_INDEX.md maps each claim to its proof location and check.",
+      "remainingRisks": [
+        "The proofs have AI-assisted checking only.",
+        "The width results are asymptotic, and the weighted procedure's finite-sample calibration is not studied.",
+        "Statements about other software are transcriptions of source code, not runs of the packages."
+      ]
+    },
+    "humanJudgmentGates": [
+      "Publication is authorised; scientific endorsement is not inferred.",
+      "External specialist review and independent reproduction remain open."
+    ],
+    "parentLinks": [],
+    "assuranceTarget": {
+      "dimensions": [
+        "specialistReview",
+        "independentRerun"
+      ],
+      "nextAction": "Have a specialist in sequential inference referee Proposition 1 and the pooled supermartingale.",
+      "claimCeiling": "Written proofs, exact recomputation and a descriptive replay; internal verification is not external assurance."
+    },
+    "impactClaims": [
+      {
+        "id": "anytime-comparison-overlapping-forecasts-no-impact",
+        "aim": "science",
+        "outcome": "An openly inspectable method for anytime-valid comparison of overlapping multi-step forecasts, with a small monitoring tool.",
+        "setting": "AI-assisted research in sequential statistics and forecast evaluation",
+        "status": "NO_IMPACT_EVIDENCE",
+        "designClass": "none",
+        "comparator": "None registered.",
+        "estimand": "No research-speed or downstream effect is estimated.",
+        "evidenceRefs": [],
+        "registeredDesignRef": null,
+        "independentAssessment": null
+      }
+    ]
+  }
+}
