@@ -1,0 +1,244 @@
+{
+  "slug": "douglas-rachford-smooth-residual-bound",
+  "title": "Douglas–Rachford splitting with a smooth term",
+  "subtitle": "the sharp proximal-point residual bound holds up to relaxation 11/10, and fails from about 1.398",
+  "shortTitle": "Douglas–Rachford with a smooth term: exact bound up to 1.1",
+  "oneLine": "With a smooth term, Douglas–Rachford splitting (and ADMM, when the matching dual term is smooth) keeps the exact proximal-point worst-case bound for relaxation up to 1.1, and explicit examples break it from 1.3985, below the proximal-point limit √2",
+  "abstract": "Douglas–Rachford splitting and its close relative ADMM solve problems of the form \"smooth convex term plus simple convex term\" and are usually stopped when successive iterates barely change. How many iterations can that take in the worst case? For the proximal point method the exact answer is known (Wang, Ma, Yang and Zhou): after N−1 updates with relaxation λ the update has length at most λD/[1+(N−1)λ], where D is the initial distance to a fixed point, for 0 < λ ≤ √2. Abbaszadehpeivasti and Zamani conjectured the same exact bound for splitting with one cocoercive operator. An earlier Evidence Press release (https://doi.org/10.5281/zenodo.23990902) showed that this operator-level conjecture fails for cocoercive operators that are not gradients, and left open whether gradient structure repairs it. This paper answers that question. Theorem 2.1 (proved): if f is convex with a 1/β-Lipschitz gradient, g is closed convex, 0 < γ ≤ β and 0 < λ ≤ 11/10, then for every horizon N, in any real Hilbert space, ‖w_{N+1} − w_N‖² ≤ λ²D²/[1+(N−1)λ]². The constant is exact. The proof is a decreasing potential whose sign conditions are settled by exact rational certificates. The proof also gives an exact deficit identity, a description of all worst-case trajectories, a residual/shadow trade-off, a certified stationarity bound and an a-priori iteration count; Proposition 2.3 proves the bound at horizon N = 2 up to λ = 5/4. Theorem 2.2 (disproved beyond a point): explicit three-dimensional examples violate the bound after one update for every λ ≥ 2797/2000 ≈ 1.3985 with γ = β, and separately for every λ ≥ 1399/1000 with γ = 99β/100. Since the proximal-point bound holds up to √2, a smooth term genuinely worsens the exact worst case on a narrow window. Numerical only: performance estimation places the true threshold near 1.3969, set by the shortest horizon; thresholds rise with N. At the common overrelaxation default λ = 1.6 the numerical worst case after one update is 2.43 times the formula (squared). The all-horizon statement for 11/10 < λ < 2797/2000 is open (and 5/4 < λ < 2797/2000 at N = 2). The numerical threshold is not certified. Stepsizes above β, the swapped order of the proximal steps, variable relaxation and inexact proximal maps are not covered. The worst-case statements say nothing about typical performance. Applying them to ADMM needs the corresponding term of the dual problem to be smooth. AI-assisted; internally checked; not peer reviewed; not formalised in a proof assistant. Nine exact programs (Python standard library only) check the certificates, the counterexamples and the identities, and two SymPy programs check the main identities symbolically; every proof-carrying program refuses to run under python -O. The internal review included an AI-assisted adversarial check of the proofs. At release the frozen package was replayed once from a fresh extraction: every program reproduced its stored receipt, and altered copies of the certificate data were rejected.",
+  "datePublished": "2026-12-17",
+  "version": "0.1.0-candidate",
+  "authors": [
+    "Anonymous"
+  ],
+  "status": "unrefereed-candidate",
+  "math": true,
+  "keywords": [
+    "Douglas–Rachford splitting",
+    "ADMM",
+    "fixed-point residual",
+    "relaxation",
+    "performance estimation",
+    "exact worst-case bounds",
+    "proximal point method",
+    "polynomial certificates"
+  ],
+  "repoUrl": "https://github.com/ipitchford/douglas-rachford-smooth-residual-bound",
+  "releaseUrl": "https://github.com/ipitchford/douglas-rachford-smooth-residual-bound/releases/tag/v0.1.0-candidate",
+  "pdfUrl": "https://github.com/ipitchford/douglas-rachford-smooth-residual-bound/releases/download/v0.1.0-candidate/douglas-rachford-smooth-residual-bound-0.1.0-candidate.pdf",
+  "doi": "10.5281/zenodo.25345548",
+  "conceptDoi": "10.5281/zenodo.25345547",
+  "zenodoUrl": "https://zenodo.org/records/25345548",
+  "citeText": "Anonymous (2026). Douglas–Rachford splitting with a smooth term: the sharp proximal-point residual bound holds up to relaxation 11/10, and fails from about 1.398. Version 0.1.0-candidate. Evidence Press. https://doi.org/10.5281/zenodo.25345548",
+  "evidence": "An 18-page paper with written proofs. Nine exact programs (Python standard library only) check the rational certificates, the counterexamples and families, and random exact instances of the identities; two SymPy programs check the main identities symbolically; every proof-carrying program refuses to run under python -O. The performance-estimation map is numerical only. The release replay ran once from a fresh extraction on one thread: every program reproduced its stored receipt, the numerical map and both figures were byte-identical, and 16 negative controls (two altered certificates and 14 -O refusals) fired. GitHub CI on Linux repeats the exact programs and compares the receipts.",
+  "statusDetail": "Unrefereed AI-assisted research on the worst-case fixed-point residual of relaxed Douglas–Rachford splitting with a smooth term. Proved for relaxation up to 11/10 at every horizon (and up to 5/4 at horizon 2); exact examples break the bound from 2797/2000 with stepsize equal to the inverse Lipschitz constant and from 1399/1000 with 99/100 of it. Between 11/10 and 2797/2000 the all-horizon statement is open; the threshold near 1.3969 is numerical, not certified. For ADMM the matching term of the dual problem must be smooth. Internal checking was AI-assisted and included an AI-assisted adversarial check of the proofs. None of this is peer review, and nothing is formalised in a proof assistant.",
+  "pageStructureVersion": "2.0",
+  "pageStructureVariant": "canonical-theorem",
+  "pageStructureWaivers": [],
+  "recordMaturity": "current",
+  "grandfatheredAtSchemaVersion": null,
+  "metadataProvenance": "Prepared from the final manuscript (18 pages, with the release DOI), its check programs and recorded outputs, and the frozen release archive. The versioned GitHub and Zenodo research archives were checked against the frozen release assets on 17 December 2026.",
+  "keyResults": [
+    "Theorem 2.1 (proved): if f is convex with a 1/β-Lipschitz gradient, g is closed convex, 0 < γ ≤ β and 0 < λ ≤ 11/10, then for every horizon N, in any real Hilbert space, ‖w_{N+1} − w_N‖² ≤ λ²D²/[1+(N−1)λ]². The constant is exact. The proof is a decreasing potential whose sign conditions are settled by exact rational certificates.",
+    "The proof also gives an exact deficit identity, a description of all worst-case trajectories, a residual/shadow trade-off, a certified stationarity bound and an a-priori iteration count; Proposition 2.3 proves the bound at horizon N = 2 up to λ = 5/4.",
+    "Theorem 2.2 (disproved beyond a point): explicit three-dimensional examples violate the bound after one update for every λ ≥ 2797/2000 ≈ 1.3985 with γ = β, and separately for every λ ≥ 1399/1000 with γ = 99β/100. Since the proximal-point bound holds up to √2, a smooth term genuinely worsens the exact worst case on a narrow window.",
+    "Numerical only: performance estimation places the true threshold near 1.3969, set by the shortest horizon; thresholds rise with N. At the common overrelaxation default λ = 1.6 the numerical worst case after one update is 2.43 times the formula (squared)."
+  ],
+  "provenance": {
+    "aiGenerated": true,
+    "aiAssisted": true,
+    "generatedBy": [
+      "AI-assisted research, computation and drafting (statement of status in the manuscript)",
+      "AI-assisted internal checking recorded in REVIEW.md",
+      "AI publication agent: packaging, release replay and release"
+    ],
+    "humanRole": "Publication authority only; no human research contribution inferred.",
+    "reviewStatus": "Internal AI-assisted review, not external peer review."
+  },
+  "assurance": {
+    "availability": {
+      "state": "passed",
+      "note": "The versioned research package and paper are publicly archived on GitHub and Zenodo. Provider asset parity was checked against frozen local files; availability does not establish correctness or peer review."
+    },
+    "internalReplay": {
+      "state": "passed",
+      "note": "Before release, the frozen package was replayed once from a fresh extraction on CPython 3.14.7 with one thread: the nine exact programs and two SymPy checks reproduced their receipts, the numerical map and both figures were byte-identical, and altered certificate data and -O runs were rejected. GitHub CI on Linux repeats the exact programs."
+    },
+    "independentRerun": {
+      "state": "not-assessed",
+      "note": "No unaffiliated rerun has been established."
+    },
+    "independentReimplementation": {
+      "state": "not-assessed",
+      "note": "No unaffiliated reimplementation has been established."
+    },
+    "formalVerification": {
+      "state": "not-assessed",
+      "note": "Nothing in this release has been formalised in a proof assistant."
+    },
+    "specialistReview": {
+      "state": "not-assessed",
+      "note": "Theorems 2.1 and 2.2 and the certificates have had AI-assisted internal checking only; this is not external specialist review."
+    },
+    "editorialPeerReview": {
+      "state": "not-assessed",
+      "note": "No external editorial peer review."
+    },
+    "dataEnvironmentReproducibility": {
+      "state": "passed",
+      "note": "Exact programs use the Python standard library only; SymPy and the numerical map (CVXPY, Clarabel, NumPy) are pinned through uv; one thread (README, ENVIRONMENT.txt). Local replay on macOS; CI on Linux with declared comparison rules. Not a locked container."
+    }
+  },
+  "relatedWorks": [
+    {
+      "citation": "Abbaszadehpeivasti, H., & Zamani, M. (2025). On the convergence rate of the Douglas–Rachford splitting algorithm (arXiv:2509.06676, version 2; Conjecture 3.5 in the HTML, Conjecture 1 in the PDF).",
+      "url": "https://doi.org/10.48550/arXiv.2509.06676"
+    },
+    {
+      "citation": "Bauschke, H. H., & Combettes, P. L. (2017). Convex Analysis and Monotone Operator Theory in Hilbert Spaces (2nd ed.). Springer.",
+      "url": "https://doi.org/10.1007/978-3-319-48311-5"
+    },
+    {
+      "citation": "Chen, K. (2026). Exact non-ergodic convergence rate of relaxed Douglas–Rachford splitting: a computer-assisted proof (software and manuscript, version 3.0.0). Zenodo.",
+      "url": "https://doi.org/10.5281/zenodo.24769752"
+    },
+    {
+      "citation": "Davis, D., & Yin, W. (2017). Faster convergence rates of relaxed Peaceman–Rachford and ADMM under regularity assumptions. Mathematics of Operations Research, 42(3), 783–805.",
+      "url": "https://doi.org/10.1287/moor.2016.0827"
+    },
+    {
+      "citation": "Drori, Y., & Teboulle, M. (2013). Performance of first-order methods for smooth convex minimization: a novel approach. Mathematical Programming, 145, 451–482.",
+      "url": "https://doi.org/10.1007/s10107-013-0653-0"
+    },
+    {
+      "citation": "Eckstein, J., & Bertsekas, D. P. (1992). On the Douglas–Rachford splitting method and the proximal point algorithm for maximal monotone operators. Mathematical Programming, 55, 293–318.",
+      "url": "https://doi.org/10.1007/BF01581204"
+    },
+    {
+      "citation": "Evidence Press (2026). Cocoercivity does not give a quadratic residual rate for Douglas–Rachford splitting. Zenodo.",
+      "url": "https://doi.org/10.5281/zenodo.23990902"
+    },
+    {
+      "citation": "Evidence Press (2026). Exact finite-horizon gap constants and non-attainment for Davis–Yin splitting. Zenodo.",
+      "url": "https://doi.org/10.5281/zenodo.23505130"
+    },
+    {
+      "citation": "Evidence Press (2026). Exact gradient-mapping rates for the difference-of-convex algorithm and proximal gradient: a proof of the Rotaru–Patrinos–Glineur conjecture. Zenodo.",
+      "url": "https://doi.org/10.5281/zenodo.24525074"
+    },
+    {
+      "citation": "Gu, G., & Yang, J. (2020). Tight sublinear convergence rate of the proximal point algorithm for maximal monotone inclusion problems. SIAM Journal on Optimization, 30(3), 1905–1921.",
+      "url": "https://doi.org/10.1137/19M1299049"
+    },
+    {
+      "citation": "Gu, G., & Yang, J. (2025). Tight convergence rate in subgradient norm of the proximal point algorithm. Optimization.",
+      "url": "https://doi.org/10.1080/02331934.2025.2602877"
+    },
+    {
+      "citation": "Liu, K., & Hu, J. (2026). Sharp last-iterate objective bounds for Douglas–Rachford splitting (arXiv:2612.01305).",
+      "url": "https://doi.org/10.48550/arXiv.2612.01305"
+    },
+    {
+      "citation": "Lions, P.-L., & Mercier, B. (1979). Splitting algorithms for the sum of two nonlinear operators. SIAM Journal on Numerical Analysis, 16(6), 964–979.",
+      "url": "https://doi.org/10.1137/0716071"
+    },
+    {
+      "citation": "Ryu, E. K., Taylor, A. B., Bergeling, C., & Giselsson, P. (2020). Operator splitting performance estimation: tight contraction factors and optimal parameter selection. SIAM Journal on Optimization, 30(3), 2251–2271.",
+      "url": "https://doi.org/10.1137/19M1304854"
+    },
+    {
+      "citation": "Santamaria, M. (2026). Sharp convergence of extended Douglas–Rachford splitting with variable relaxation (arXiv:2611.29137).",
+      "url": "https://doi.org/10.48550/arXiv.2611.29137"
+    },
+    {
+      "citation": "Taylor, A. B., Hendrickx, J. M., & Glineur, F. (2016). Smooth strongly convex interpolation and exact worst-case performance of first-order methods. Mathematical Programming, 161, 307–345.",
+      "url": "https://doi.org/10.1007/s10107-016-1009-3"
+    },
+    {
+      "citation": "Taylor, A. B., Hendrickx, J. M., & Glineur, F. (2017). Exact worst-case performance of first-order methods for composite convex optimization. SIAM Journal on Optimization, 27(3), 1283–1313.",
+      "url": "https://doi.org/10.1137/16M108104X"
+    },
+    {
+      "citation": "Themelis, A., & Patrinos, P. (2020). Douglas–Rachford splitting and ADMM for nonconvex optimization: tight convergence results. SIAM Journal on Optimization, 30(1), 149–181.",
+      "url": "https://doi.org/10.1137/18M1163993"
+    },
+    {
+      "citation": "Wang, B., Ma, S., Yang, J., & Zhou, D. (2026). Relaxed proximal point algorithm: tight complexity bounds and acceleration without momentum. INFORMS Journal on Optimization, 8(2), 141–162.",
+      "url": "https://doi.org/10.1287/ijoo.2025.0075"
+    }
+  ],
+  "operatingModel": {
+    "version": "1.0",
+    "workId": "ep-work:douglas-rachford-smooth-residual-bound",
+    "attemptIds": [
+      "ep-attempt:douglas-rachford-smooth-residual-bound-publication"
+    ],
+    "aims": [
+      "science"
+    ],
+    "artifactRoles": [
+      "research-output",
+      "communication"
+    ],
+    "lineageId": null,
+    "accelerationPrimitives": [
+      "adversarial-controls",
+      "assurance-vector",
+      "agent-readable-research-object"
+    ],
+    "decisionObject": {
+      "type": "other",
+      "description": "Determine for which relaxation values relaxed Douglas–Rachford splitting with a smooth convex term keeps the exact proximal-point worst-case bound on the fixed-point residual, and where it fails.",
+      "scope": "Convex f with Lipschitz gradient, closed convex g, stepsize at most the inverse Lipschitz constant, constant relaxation, exact proximal steps, real Hilbert space; worst-case statements only."
+    },
+    "bottleneckTargeted": [
+      "assurance",
+      "publication"
+    ],
+    "semanticBridge": {
+      "state": "explicit",
+      "description": "The paper and page start from the stopping test of ADMM and Douglas–Rachford solvers, state the known proximal-point bound, and mark each result as proved, disproved by exact examples or numerical.",
+      "remainingRisks": [
+        "The numerical threshold near 1.3969 could be misread as proved.",
+        "The window between 1.1 and 1.3985 is open for the all-horizon statement.",
+        "Applying the result to ADMM needs the matching dual term to be smooth."
+      ]
+    },
+    "humanJudgmentGates": [
+      "Publication is authorised; scientific endorsement is not inferred.",
+      "External specialist review and independent reproduction remain open."
+    ],
+    "parentLinks": [
+      {
+        "relation": "extends-result",
+        "workId": "ep-work:douglas-rachford-residual-counterexamples",
+        "legacyReleaseSlug": null,
+        "externalUrl": null,
+        "inheritedClaim": "The 2026 release showed that the conjectured exact residual bound fails for cocoercive operators that are not gradients and left the gradient case open; this release answers that question.",
+        "inheritedAssuranceCeiling": "Unrefereed candidate with written proofs and replayed exact checks; internal AI-assisted checking only."
+      }
+    ],
+    "assuranceTarget": {
+      "dimensions": [
+        "specialistReview",
+        "independentRerun"
+      ],
+      "nextAction": "Have a specialist in first-order methods referee Theorems 2.1 and 2.2 and the certificate reductions, and close the window between 1.1 and 1.3985.",
+      "claimCeiling": "Written proofs with exact rational certificates and replayed checks; internal verification is not external assurance."
+    },
+    "impactClaims": [
+      {
+        "id": "douglas-rachford-smooth-residual-bound-no-impact",
+        "aim": "science",
+        "outcome": "An openly inspectable exact worst-case residual bound for Douglas–Rachford splitting with a smooth term, with the range where it holds and where it fails.",
+        "setting": "AI-assisted research in convex optimisation",
+        "status": "NO_IMPACT_EVIDENCE",
+        "designClass": "none",
+        "comparator": "None registered.",
+        "estimand": "No research-speed or downstream effect is estimated.",
+        "evidenceRefs": [],
+        "registeredDesignRef": null,
+        "independentAssessment": null
+      }
+    ]
+  }
+}

@@ -1731,6 +1731,16 @@
    "classification": "Research use",
    "label": "Fusion reactor design",
    "application": "Stellarator designers can use this work to estimate, from one equilibrium file, whether a plasma shape is likely to leave room for a blanket, and to check whether a quoted offset is a true distance. The estimate uses a simple formula based on a published gradient length and is meant for ranking shapes, not for accepting or rejecting them. The main limit is that the results concern ideal current sheets at one size, field and set of limits; nothing here shows that finite coils could reach the larger distances. This remains an unrefereed candidate."
+  },
+  "douglas-rachford-smooth-residual-bound": {
+   "classification": "Research use",
+   "label": "Optimisation solvers",
+   "application": "People who run ADMM or Douglas–Rachford solvers on problems with a smooth term (for ADMM, the matching term of the dual problem must be smooth) can use the exact bound to fix in advance how many iterations guarantee that the stopping test passes, and to read a small update as certified near-optimality, for relaxation up to 1.1. The paper also shows that this guarantee cannot be taken for granted at the common overrelaxation defaults of about 1.5 to 1.6. The main limit is the open range between 1.1 and 1.3985, where the bound for every iteration count is neither proved nor disproved. This remains an unrefereed candidate."
+  },
+  "k2p-shared-ratio-mimicry": {
+   "classification": "Research use",
+   "label": "Phylogenetic network inference",
+   "application": "Researchers who fit hybridisation networks to DNA with one shared Kimura two-parameter model can use this work to read a transition/transversion ratio estimated by fitting a tree to data that may come from hybridisation, which an exact match with a tree of a different ratio would pull towards 1, and to decide which network classes can hide exactly behind a tree. Sparse networks in which sister taxa form a cherry are never exactly mimicked by a tree of a different ratio, while classes that admit two-terminal loops contain exact mimics for every allowed ratio pair. The main limit is that the results concern exact population distributions with independent per-site switching; they say nothing about finite data, coalescent models or rate variation across sites. This remains an unrefereed candidate."
   }
  }
 }

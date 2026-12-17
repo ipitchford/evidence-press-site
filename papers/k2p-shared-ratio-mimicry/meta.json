@@ -1,0 +1,234 @@
+{
+  "slug": "k2p-shared-ratio-mimicry",
+  "title": "When one substitution ratio is not enough to tell a network from a tree",
+  "shortTitle": "One shared ratio: when a network looks like a tree",
+  "oneLine": "With one shared K2P ratio, a network can look exactly like a tree with a different shared ratio only if the tree’s ratio is pulled towards 1; with two-terminal blobs every such pair occurs for every tree shape, but it needs at least n−1 reticulations",
+  "abstract": "Phylogenetic networks are fitted to DNA alignments to detect hybridisation, and a common modelling choice gives every branch the same transition/transversion ratio κ (the Kimura two-parameter, or K2P, model with one shared ratio). This paper asks when such a network can produce exactly the same site-pattern distribution as an ordinary tree that also uses one shared ratio κ′. When that happens, no amount of sequence data can tell the two histories apart. An earlier Evidence Press release (https://doi.org/10.5281/zenodo.23165616) showed that a network and a tree cannot share one ratio κ > 1 in its specific construction and left the different-ratio case open; this paper settles that case when two-terminal blobs are allowed. Theorem 2 (ratio classification): a tree with a different shared ratio κ′ ≠ κ can mimic the network only if κ ≠ 1 and κ′ lies strictly between κ and 1, so fitting a tree pulls the apparent ratio towards the Jukes–Cantor value; this part needs no external input. For networks with a non-trivial blob attached at three or more points, κ′ = κ is also excluded, using Corollary 5.7 of Brits, Holtgrefe, van Iersel and Martin (arXiv:2607.12919v3), an unrefereed preprint. Theorem 1 (complete mimicking at level two): if networks may contain two-terminal blobs, then for every such ratio pair and every binary tree shape on n ≥ 3 taxa, one fixed level-two network with 4n−4 reticulations and a single genuine three-terminal blob reproduces every positive-length tree distribution of that shape. Theorem 3 (reticulation lower bound): any exact mimicry with κ′ ≠ κ needs every pair of taxa to be separated by reticulations, hence at least n−1 reticulations; the bound is attained for n = 3 (κ = 3, κ′ = 5/2, two reticulations). Proposition 5 (no two-terminal blobs): for κ > 1 and (κ+1)/2 < κ′ < κ, joining n−2 copies of one theta core along any binary tree shape gives an exact coincidence with 2n−4 reticulations. Exact population distributions under the displayed-tree model with independent per-site switching, a uniform root and one shared K2P ratio. Without two-terminal blobs the paper gives single coincidences, not whole-model inclusion, and only for κ > 1 and (κ+1)/2 < κ′ < κ. Not covered: coalescent models, per-gene switching, rate variation across sites, and the practical power of finite data. The minimum number of reticulations (between n−1 and 4n−4) is open. AI-assisted, internally checked, not peer reviewed; not formalised in a proof assistant.",
+  "datePublished": "2026-12-17",
+  "version": "0.1.0-candidate",
+  "authors": [
+    "Anonymous"
+  ],
+  "status": "unrefereed-candidate",
+  "math": true,
+  "keywords": [
+    "phylogenetic networks",
+    "Kimura two-parameter model",
+    "identifiability",
+    "transition/transversion ratio",
+    "complete mimicking",
+    "two-terminal blobs",
+    "displayed-tree model"
+  ],
+  "repoUrl": "https://github.com/ipitchford/k2p-shared-ratio-mimicry",
+  "releaseUrl": "https://github.com/ipitchford/k2p-shared-ratio-mimicry/releases/tag/v0.1.0-candidate",
+  "pdfUrl": "https://github.com/ipitchford/k2p-shared-ratio-mimicry/releases/download/v0.1.0-candidate/k2p-shared-ratio-mimicry-0.1.0-candidate.pdf",
+  "doi": "10.5281/zenodo.25346798",
+  "conceptDoi": "10.5281/zenodo.25346797",
+  "zenodoUrl": "https://zenodo.org/records/25346798",
+  "citeText": "Anonymous (2026). When one substitution ratio is not enough to tell a network from a tree: exact Kimura two-parameter mimicry with two-terminal blobs. Version 0.1.0-candidate. Evidence Press. https://doi.org/10.5281/zenodo.25346798",
+  "evidence": "An 18-page paper with analytic proofs. Exact SymPy algebra checks the theta-core identities and the two-point moment lemma; exact rational arithmetic checks the two-terminal gadget and brackets the roots of the two explicit examples. Two independent 50-digit cross-checks rebuild the constructions for small trees; they are high-precision numerical checks, not certificates. The release replay ran once from a fresh extraction on one thread: every text and JSON output was byte-identical to the shipped data and ten negative controls were rejected. GitHub CI on Linux repeats the full replay and the byte comparison.",
+  "statusDetail": "Unrefereed AI-assisted research on exact tree mimicry by phylogenetic networks under the Kimura two-parameter model with one shared ratio. With κ′ ≠ κ the ratio restriction and the reticulation lower bound need no external input; excluding κ′ = κ for networks with a non-trivial blob attached at three or more points uses an unrefereed preprint (Brits et al., Corollary 5.7). Statements concern exact population distributions under the displayed-tree model with independent per-site switching; finite data, coalescent models and rate variation are not covered. The minimum reticulation number is open. Internal checking was AI-assisted. None of this is peer review, and nothing is formalised in a proof assistant.",
+  "pageStructureVersion": "2.0",
+  "pageStructureVariant": "canonical-theorem",
+  "pageStructureWaivers": [],
+  "recordMaturity": "current",
+  "grandfatheredAtSchemaVersion": null,
+  "metadataProvenance": "Prepared from the final manuscript (18 pages, with the release DOI), its check programs and recorded outputs, and the frozen release archive. The versioned GitHub and Zenodo research archives were checked against the frozen release assets on 17 December 2026.",
+  "keyResults": [
+    "Theorem 2 (ratio classification): a tree with a different shared ratio κ′ ≠ κ can mimic the network only if κ ≠ 1 and κ′ lies strictly between κ and 1, so fitting a tree pulls the apparent ratio towards the Jukes–Cantor value; this part needs no external input. For networks with a non-trivial blob attached at three or more points, κ′ = κ is also excluded, using Corollary 5.7 of Brits, Holtgrefe, van Iersel and Martin (arXiv:2607.12919v3), an unrefereed preprint.",
+    "Theorem 1 (complete mimicking at level two): if networks may contain two-terminal blobs, then for every such ratio pair and every binary tree shape on n ≥ 3 taxa, one fixed level-two network with 4n−4 reticulations and a single genuine three-terminal blob reproduces every positive-length tree distribution of that shape.",
+    "Theorem 3 (reticulation lower bound): any exact mimicry with κ′ ≠ κ needs every pair of taxa to be separated by reticulations, hence at least n−1 reticulations; the bound is attained for n = 3 (κ = 3, κ′ = 5/2, two reticulations).",
+    "Proposition 5 (no two-terminal blobs): for κ > 1 and (κ+1)/2 < κ′ < κ, joining n−2 copies of one theta core along any binary tree shape gives an exact coincidence with 2n−4 reticulations."
+  ],
+  "provenance": {
+    "aiGenerated": true,
+    "aiAssisted": true,
+    "generatedBy": [
+      "AI-assisted research, computation and drafting (statement of status in the manuscript)",
+      "AI-assisted internal checking recorded in REVIEW.md",
+      "AI publication agent: packaging, release replay and release"
+    ],
+    "humanRole": "Publication authority only; no human research contribution inferred.",
+    "reviewStatus": "Internal AI-assisted review, not external peer review."
+  },
+  "assurance": {
+    "availability": {
+      "state": "passed",
+      "note": "The versioned research package and paper are publicly archived on GitHub and Zenodo. Provider asset parity was checked against frozen local files; availability does not establish correctness or peer review."
+    },
+    "internalReplay": {
+      "state": "passed",
+      "note": "Before release, the frozen package was replayed once from a fresh extraction on CPython 3.12.11 with one thread: every text and JSON output was byte-identical to the shipped data and ten negative controls (altered targets and parameters, perturbed core values, -O refusals) were rejected. GitHub CI on Linux repeats the full replay and the byte comparison."
+    },
+    "independentRerun": {
+      "state": "not-assessed",
+      "note": "No unaffiliated rerun has been established."
+    },
+    "independentReimplementation": {
+      "state": "not-assessed",
+      "note": "No unaffiliated reimplementation has been established."
+    },
+    "formalVerification": {
+      "state": "not-assessed",
+      "note": "Nothing in this release has been formalised in a proof assistant."
+    },
+    "specialistReview": {
+      "state": "not-assessed",
+      "note": "Theorems 1 to 3 and Propositions 4, 5 and 9 have had AI-assisted internal checking only; this is not external specialist review. The equal-ratio case relies on an unrefereed preprint whose hypotheses were matched but not re-proved."
+    },
+    "editorialPeerReview": {
+      "state": "not-assessed",
+      "note": "No external editorial peer review."
+    },
+    "dataEnvironmentReproducibility": {
+      "state": "passed",
+      "note": "CPython 3.12 with pinned SymPy, mpmath, Matplotlib and NumPy through uv, one thread (README, ENVIRONMENT.txt). Local replay on macOS; CI on Linux. Not a locked container."
+    }
+  },
+  "relatedWorks": [
+    {
+      "citation": "E. S. Allman, J. A. Rhodes and S. Sullivant. When do phylogenetic mixture models mimic other phylogenetic models? Systematic Biology 61(6):1049–1059, 2012.",
+      "url": "https://doi.org/10.1093/sysbio/sys064"
+    },
+    {
+      "citation": "Evidence Press (Anonymous). Sharp rank bounds and all-parameter tree–network separation. Research release, version 0.1.0, 4 October 2026.",
+      "url": "https://doi.org/10.5281/zenodo.23140370"
+    },
+    {
+      "citation": "Evidence Press (Anonymous). Tree–network distinguishability fails under the Kimura two-parameter model. Research release, version 1.1.0, 5 October 2026.",
+      "url": "https://doi.org/10.5281/zenodo.23165616"
+    },
+    {
+      "citation": "E. Gross and C. Long. Distinguishing phylogenetic networks. SIAM Journal on Applied Algebra and Geometry 2(1):72–93, 2018.",
+      "url": "https://doi.org/10.1137/17M1134238"
+    },
+    {
+      "citation": "E. Gross, L. van Iersel, R. Janssen, M. Jones, C. Long and Y. Murakami. Distinguishing level-1 phylogenetic networks on the basis of data generated by Markov processes. Journal of Mathematical Biology 83:32, 2021.",
+      "url": "https://doi.org/10.1007/s00285-021-01653-8"
+    },
+    {
+      "citation": "W. Hoeffding. Probability inequalities for sums of bounded random variables. Journal of the American Statistical Association 58(301):13–30, 1963.",
+      "url": "https://doi.org/10.1080/01621459.1963.10500830"
+    },
+    {
+      "citation": "C. Jia. A solution to the reversible embedding problem for finite Markov chains. Statistics & Probability Letters 116:122–130, 2016.",
+      "url": "https://doi.org/10.1016/j.spl.2016.04.020"
+    },
+    {
+      "citation": "M. Kimura. A simple method for estimating evolutionary rates of base substitutions through comparative studies of nucleotide sequences. Journal of Molecular Evolution 16:111–120, 1980.",
+      "url": "https://doi.org/10.1007/BF01731581"
+    },
+    {
+      "citation": "A. Kriebel. Exact tree–theta-trinet collisions under the Kimura 2- and 3-parameter models. Preprint, Zenodo, version 1.2.6, 2026.",
+      "url": "https://doi.org/10.5281/zenodo.22136869"
+    },
+    {
+      "citation": "F. A. Matsen and M. Steel. Phylogenetic mixtures on a single tree can mimic a tree of another topology. Systematic Biology 56(5):767–775, 2007.",
+      "url": "https://doi.org/10.1080/10635150701627304"
+    },
+    {
+      "citation": "S. Lutteropp, C. Scornavacca, A. M. Kozlov, B. Morel and A. Stamatakis. NetRAX: accurate and fast maximum likelihood phylogenetic network inference. Bioinformatics 38(15):3725–3733, 2022.",
+      "url": "https://doi.org/10.1093/bioinformatics/btac396"
+    },
+    {
+      "citation": "F. Pardi and C. Scornavacca. Reconstructible phylogenetic networks: do not distinguish the indistinguishable. PLoS Computational Biology 11(4):e1004135, 2015.",
+      "url": "https://doi.org/10.1371/journal.pcbi.1004135"
+    },
+    {
+      "citation": "D. Štefankovič and E. Vigoda. Pitfalls of heterogeneous processes for phylogenetic reconstruction. Systematic Biology 56(1):113–124, 2007.",
+      "url": "https://doi.org/10.1080/10635150701245388"
+    },
+    {
+      "citation": "S. Sullivant. Phylogenetic network models as graphical models. Bulletin of Mathematical Biology 88, Article 136, 2026.",
+      "url": "https://doi.org/10.1007/s11538-026-01695-3"
+    },
+    {
+      "citation": "J. Wakeley. Substitution-rate variation among sites and the estimation of transition bias. Molecular Biology and Evolution 11(3):436–442, 1994.",
+      "url": "https://doi.org/10.1093/oxfordjournals.molbev.a040124"
+    },
+    {
+      "citation": "G. Weiss and A. von Haeseler. Testing substitution models within a phylogenetic tree. Molecular Biology and Evolution 20(4):572–578, 2003.",
+      "url": "https://doi.org/10.1093/molbev/msg073"
+    },
+    {
+      "citation": "Z. Yang and A. D. Yoder. Estimation of the transition/transversion rate bias and species sampling. Journal of Molecular Evolution 48:274–283, 1999.",
+      "url": "https://doi.org/10.1007/PL00006470"
+    }
+  ],
+  "operatingModel": {
+    "version": "1.0",
+    "workId": "ep-work:k2p-shared-ratio-mimicry",
+    "attemptIds": [
+      "ep-attempt:k2p-shared-ratio-mimicry-publication"
+    ],
+    "aims": [
+      "science"
+    ],
+    "artifactRoles": [
+      "research-output",
+      "communication"
+    ],
+    "lineageId": null,
+    "accelerationPrimitives": [
+      "adversarial-controls",
+      "assurance-vector",
+      "agent-readable-research-object"
+    ],
+    "decisionObject": {
+      "type": "other",
+      "description": "Determine when a phylogenetic network with one shared Kimura two-parameter ratio can have exactly the site-pattern distribution of a tree with one shared ratio, and how many reticulations that needs.",
+      "scope": "Binary networks, displayed-tree model with independent per-site switching, uniform root, exact population distributions; no finite-data, coalescent or rate-variation claims."
+    },
+    "bottleneckTargeted": [
+      "assurance",
+      "publication"
+    ],
+    "semanticBridge": {
+      "state": "explicit",
+      "description": "The paper and page start from hybridisation networks fitted with one shared substitution ratio, define two-terminal blobs, and mark which statements need κ′ ≠ κ and which use an external preprint.",
+      "remainingRisks": [
+        "The equal-ratio exclusion could be read as unconditional; it needs a non-trivial blob attached at three or more points.",
+        "Exact ties say nothing about weak signal in finite data.",
+        "The equal-ratio case rests on an unrefereed preprint."
+      ]
+    },
+    "humanJudgmentGates": [
+      "Publication is authorised; scientific endorsement is not inferred.",
+      "External specialist review and independent reproduction remain open."
+    ],
+    "parentLinks": [
+      {
+        "relation": "extends-result",
+        "workId": "ep-work:k2p-tree-network-counterexample",
+        "legacyReleaseSlug": null,
+        "externalUrl": null,
+        "inheritedClaim": "The October 2026 release built an exact network–tree match with edge-specific K2P ratios and listed the different shared-ratio case as open; this release settles that case when two-terminal blobs are allowed.",
+        "inheritedAssuranceCeiling": "Unrefereed candidate with analytic proofs and replayed exact checks; internal AI-assisted checking only."
+      }
+    ],
+    "assuranceTarget": {
+      "dimensions": [
+        "specialistReview",
+        "independentRerun"
+      ],
+      "nextAction": "Have a specialist in phylogenetic identifiability referee Theorems 1 to 3 and the use of the external separation theorem, and find the minimum reticulation number.",
+      "claimCeiling": "Analytic proofs with exact symbolic and rational checks and replayed numerical cross-checks; internal verification is not external assurance."
+    },
+    "impactClaims": [
+      {
+        "id": "k2p-shared-ratio-mimicry-no-impact",
+        "aim": "science",
+        "outcome": "An openly inspectable classification of exact tree mimicry by shared-ratio K2P networks.",
+        "setting": "AI-assisted research in mathematical phylogenetics",
+        "status": "NO_IMPACT_EVIDENCE",
+        "designClass": "none",
+        "comparator": "None registered.",
+        "estimand": "No research-speed or downstream effect is estimated.",
+        "evidenceRefs": [],
+        "registeredDesignRef": null,
+        "independentAssessment": null
+      }
+    ]
+  }
+}

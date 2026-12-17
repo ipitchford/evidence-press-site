@@ -462,6 +462,18 @@ const SPECS = {
     sub: "A common quick number for coil distance is not a ceiling and not always a distance, though a simple formula roughly predicts it. Results for ideal current sheets, not coils.",
     tag: 'UNREFEREED CANDIDATE', hero: require('./stellarator-winding-surface-offset-art').thumbnailHero()
   },
+  'douglas-rachford-smooth-residual-bound': {
+    palette: 'auto', kicker: ['RESEARCH RELEASE · 17 DECEMBER 2026', "OPTIMISATION · OPERATOR SPLITTING"],
+    head: ["A smooth term costs nothing,", "<em>up to a point</em>"], headSize: 46,
+    sub: "With a smooth term, Douglas–Rachford splitting keeps the exact proximal-point worst-case bound for relaxation up to 1.1; exact examples break it from 1.3985. In between it is open.",
+    tag: 'UNREFEREED CANDIDATE', hero: require('./douglas-rachford-smooth-residual-bound-art').thumbnailHero()
+  },
+  'k2p-shared-ratio-mimicry': {
+    palette: 'auto', kicker: ['RESEARCH RELEASE · 17 DECEMBER 2026', "PHYLOGENETICS · NETWORKS"],
+    head: ["Can a network hide", "<em>behind a tree?</em>"], headSize: 50,
+    sub: "With one shared K2P ratio, an exact match with a tree of a different ratio forces the tree's ratio strictly between the network's and 1, and needs at least n−1 reticulations.",
+    tag: 'UNREFEREED CANDIDATE', hero: require('./k2p-shared-ratio-mimicry-art').thumbnailHero()
+  },
   'when-discoveries-come-in-groups': {
     palette: 'auto', kicker: ['RESEARCH RELEASE · 11 DECEMBER 2026', 'PROBABILITY · UNSEEN SPECIES'],
     head: ['How many new kinds', '<em>will the next survey find?</em>'], headSize: 44,

@@ -2849,6 +2849,12 @@ palette['opacity-line-core-ceiling-test'] = opacityLineCoreCeilingTestArt.colors
 const stellaratorWindingSurfaceOffsetArt = require('./stellarator-winding-surface-offset-art');
 art['stellarator-winding-surface-offset'] = stellaratorWindingSurfaceOffsetArt.draw;
 palette['stellarator-winding-surface-offset'] = stellaratorWindingSurfaceOffsetArt.colors;
+const douglasRachfordSmoothResidualBoundArt = require('./douglas-rachford-smooth-residual-bound-art');
+art['douglas-rachford-smooth-residual-bound'] = douglasRachfordSmoothResidualBoundArt.draw;
+palette['douglas-rachford-smooth-residual-bound'] = douglasRachfordSmoothResidualBoundArt.colors;
+const k2pSharedRatioMimicryArt = require('./k2p-shared-ratio-mimicry-art');
+art['k2p-shared-ratio-mimicry'] = k2pSharedRatioMimicryArt.draw;
+palette['k2p-shared-ratio-mimicry'] = k2pSharedRatioMimicryArt.colors;
 const dominationTransferArt = require('./domination-transfer-art');
 art['domination-versus-maximal-matching'] = dominationTransferArt.draw;
 palette['domination-versus-maximal-matching'] = dominationTransferArt.colors;
@@ -3137,6 +3143,8 @@ for (const [slug, fn] of Object.entries(art)) {
     'missed-divisions-lineage-trees',
     'opacity-line-core-ceiling-test',
     'stellarator-winding-surface-offset',
+    'douglas-rachford-smooth-residual-bound',
+    'k2p-shared-ratio-mimicry',
   ].includes(slug)) svg = withDescription(svg, require(`./${slug}-art`).description);
   if (motifs[slug]) svg = withDescription(svg, motifs[slug].description);
   if (slug === 'ptolemaic-negative-type') {
