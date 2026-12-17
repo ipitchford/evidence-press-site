@@ -64,13 +64,10 @@ For the proximal point method ($f=0$) the bound and its extremal example are due
 Download the archive from Zenodo or GitHub and install [uv](https://docs.astral.sh/uv/). From the top folder:
 
 ```sh
-# nine exact programs, standard library only (about 2 seconds)
-python3 -I run_checks.py OUTDIR
-# symbolic identities (SymPy)
-uv run --no-project --python 3.12 --with sympy==1.13.3 python3 -I audit/verify_algebra.py
-uv run --no-project --python 3.12 --with sympy==1.13.3 python3 -I audit/verify_theta_identity.py
-# numerical map, not a proof (about half a minute; rewrites data/pep_map.json)
-uv run --no-project --python 3.12 --with cvxpy==1.6.0 --with clarabel==0.10.0 --with numpy==2.2.6 python3 -I pep/pep_map.py
+python3 -I run_checks.py OUTDIR  # nine exact programs, standard library only (about 2 seconds)
+uv run --no-project --python 3.12 --with sympy==1.13.3 python3 -I audit/verify_algebra.py  # symbolic identities (SymPy)
+uv run --no-project --python 3.12 --with sympy==1.13.3 python3 -I audit/verify_theta_identity.py  # symbolic identities (SymPy)
+uv run --no-project --python 3.12 --with cvxpy==1.6.0 --with clarabel==0.10.0 --with numpy==2.2.6 python3 -I pep/pep_map.py  # numerical map, not a proof (about half a minute; rewrites data/pep_map.json)
 ```
 
 Each exact program stops with an error if any check fails. Compare the receipts with `receipts/`, ignoring timing fields and interpreter version strings. `REPLAY_RECEIPT.md` records the release replay and `ENVIRONMENT.txt` the versions and the comparison rule used on Linux.
