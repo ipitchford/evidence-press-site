@@ -1,0 +1,245 @@
+{
+  "slug": "eulerian-flow-witnesses-near-three",
+  "title": "How large must a flow obstruction be near three?",
+  "subtitle": "Eulerian witnesses with negative flow polynomial, logarithmic size bounds, and the random-cluster bunkbed problem",
+  "shortTitle": "Eulerian flow witnesses near three",
+  "oneLine": "Negative flow values of 4-regular graphs certified on [2.75, 3.8] except 3, so the random-cluster bunkbed inequality fails there (via an earlier transfer theorem); near 3 the smallest witness has order log(1/|q-3|) vertices",
+  "abstract": "The bunkbed inequality says that, in a graph doubled into two layers, a vertex is at least as likely to be connected to another vertex on its own layer as to that vertex's copy on the other layer. For the random-cluster model with cluster weight q it holds at q = 2 and fails on a window around it; which q are universally valid is an open problem of Ayyer, Linusson and Ravichandran. An earlier Evidence Press release (https://doi.org/10.5281/zenodo.23063182) reduced failure at a given q > 1 to finding one connected loopless Eulerian graph (all degrees even) whose flow polynomial is negative at q. At an integer q the flow polynomial counts flows and is never negative, so witnesses close to 3 must be finely balanced. This paper certifies such witnesses and measures how large they must be. Theorem 1 (certified range): for every q in [2.75, 3.8] except 3, and at q = 3.9, 3.95, 3.99, 4.01 and 4.05, some simple 4-regular 4-edge-connected graph has a negative flow polynomial. Assuming the transfer theorem of the earlier release, the random-cluster bunkbed inequality fails at all these q, for every edge probability p. Theorem 2 (witness size near three): writing nu_4(q) for the least number of vertices of a connected loopless Eulerian graph of maximum degree four with negative flow polynomial at q, nu_4(q) = Theta(log 1/|q-3|), with explicit constants on 0 < |q-3| <= 10^-12: each factor of ten closer to 3 costs at least nearly one more vertex and at most about 19. Theorem 3 (witness size near two): the same order, Theta(log 1/|q-2|), as q approaches 2. Theorem 4 (exact counts): at q = 2 and q = 3 the sum of flow polynomials over the whole graph family is a single exponential, A_{N,T}(2) = (N-1)^T (N-1)!! and A_{N,T}(3) = 6^{N/4} (N/2)! (3N/2-1)^T. At q = 4 and 5 the family sum is not a single exponential for the cases computed (N <= 20; Proposition 5). Nothing is proved at q = 3; flow-polynomial methods cannot prove failure at an integer. No continuous range beyond 3.8 is certified; only five points between 3.8 and 4.05. The size bounds concern the auxiliary Eulerian flow graph of maximum degree four, not the much larger bunkbed graph produced by the transfer; the leading constants differ by a factor of about 20. No explicit witness graph is written down. All bunkbed conclusions depend on the unrefereed transfer theorem of https://doi.org/10.5281/zenodo.23063182. AI-assisted; internally checked; not peer reviewed; not formalised in a proof assistant. The theorems are proved in the paper; the interval and point certificates and the near-integer spectral certificates are exact rational or integer computations. Two independent implementations reproduce every interval polynomial (N = 12 to 28), all six sign certificates and all five point values, and a direct enumeration of 131,088 explicit graphs checks the recurrence. Every script that carries a proof obligation refuses to run under python -O. The internal review included an AI-assisted adversarial check of the proofs. At release the frozen package was replayed once from a fresh extraction: the default verifier and the five point certificates reproduced every shipped result byte for byte, and altered copies were rejected.",
+  "datePublished": "2026-12-17",
+  "version": "0.1.0-candidate",
+  "authors": [
+    "Anonymous"
+  ],
+  "status": "unrefereed-candidate",
+  "math": true,
+  "keywords": [
+    "bunkbed inequality",
+    "random-cluster model",
+    "flow polynomial",
+    "Eulerian graphs",
+    "transfer matrix",
+    "real flow roots",
+    "Beraha-Kahane-Weiss",
+    "certified computation",
+    "Welsh conjecture"
+  ],
+  "repoUrl": "https://github.com/ipitchford/eulerian-flow-witnesses-near-three",
+  "releaseUrl": "https://github.com/ipitchford/eulerian-flow-witnesses-near-three/releases/tag/v0.1.0-candidate",
+  "pdfUrl": "https://github.com/ipitchford/eulerian-flow-witnesses-near-three/releases/download/v0.1.0-candidate/eulerian-flow-witnesses-near-three-0.1.0-candidate.pdf",
+  "doi": "10.5281/zenodo.25349269",
+  "conceptDoi": "10.5281/zenodo.25349268",
+  "zenodoUrl": "https://zenodo.org/records/25349269",
+  "citeText": "Anonymous (2026). How large must a flow obstruction be near three? Eulerian witnesses with negative flow polynomial, logarithmic size bounds, and the random-cluster bunkbed problem. Version 0.1.0-candidate. Evidence Press. https://doi.org/10.5281/zenodo.25349269",
+  "evidence": "An 18-page paper with proofs and exact certificates. Exact rational and integer arithmetic rebuilds the six interval polynomials and certifies their signs, evaluates the five point values, and checks the two near-integer spectral certificates with negative controls; a direct enumeration of 131,088 explicit graphs checks the recurrence. A second implementation, written from the mathematical rules alone, reproduces every interval polynomial for N = 12 to 28, all six sign certificates and all five point values. The release replay ran once from a fresh extraction on one thread: the default verifier reproduced every result file byte for byte, the five point values were identical to the shipped records, and altered copies were rejected. GitHub CI on Linux reruns the verifier and the point replay. The optional full mode (N = 24 and 28) was not part of the release replay.",
+  "statusDetail": "Unrefereed AI-assisted research on negative flow polynomials of 4-regular graphs and the random-cluster bunkbed problem. Every bunkbed conclusion depends on the transfer theorem of an earlier, unrefereed Evidence Press release (10.5281/zenodo.23063182). Nothing is proved at q = 3; beyond 3.8 only five points (3.9, 3.95, 3.99, 4.01, 4.05) are certified. The size bounds concern the auxiliary flow graph of maximum degree four, not the bunkbed network, and their constants differ by a factor of about 20. No explicit witness graph is written down. Internal checking was AI-assisted. None of this is peer review, and nothing is formalised in a proof assistant.",
+  "pageStructureVersion": "2.0",
+  "pageStructureVariant": "canonical-theorem",
+  "pageStructureWaivers": [],
+  "recordMaturity": "current",
+  "grandfatheredAtSchemaVersion": null,
+  "metadataProvenance": "Prepared from the final manuscript (18 pages, with the release DOI), its check programs and recorded outputs, and the frozen release archive. The versioned GitHub and Zenodo research archives were checked against the frozen release assets on 18 December 2026.",
+  "keyResults": [
+    "Theorem 1 (certified range): for every q in [2.75, 3.8] except 3, and at q = 3.9, 3.95, 3.99, 4.01 and 4.05, some simple 4-regular 4-edge-connected graph has a negative flow polynomial. Assuming the transfer theorem of the earlier release, the random-cluster bunkbed inequality fails at all these q, for every edge probability p.",
+    "Theorem 2 (witness size near three): writing nu_4(q) for the least number of vertices of a connected loopless Eulerian graph of maximum degree four with negative flow polynomial at q, nu_4(q) = Theta(log 1/|q-3|), with explicit constants on 0 < |q-3| <= 10^-12: each factor of ten closer to 3 costs at least nearly one more vertex and at most about 19.",
+    "Theorem 3 (witness size near two): the same order, Theta(log 1/|q-2|), as q approaches 2.",
+    "Theorem 4 (exact counts): at q = 2 and q = 3 the sum of flow polynomials over the whole graph family is a single exponential, A_{N,T}(2) = (N-1)^T (N-1)!! and A_{N,T}(3) = 6^{N/4} (N/2)! (3N/2-1)^T. At q = 4 and 5 the family sum is not a single exponential for the cases computed (N <= 20; Proposition 5)."
+  ],
+  "provenance": {
+    "aiGenerated": true,
+    "aiAssisted": true,
+    "generatedBy": [
+      "AI-assisted research, computation and drafting (statement of status in the manuscript)",
+      "AI-assisted internal checking recorded in REVIEW.md",
+      "AI publication agent: packaging, release replay and release"
+    ],
+    "humanRole": "Publication authority only; no human research contribution inferred. The parameters of Theorem 1 were first set out in an unpublished note supplied to Evidence Press.",
+    "reviewStatus": "Internal AI-assisted review, not external peer review."
+  },
+  "assurance": {
+    "availability": {
+      "state": "passed",
+      "note": "The versioned research package and paper are publicly archived on GitHub and Zenodo. Provider asset parity was checked by full download against frozen local files; availability does not establish correctness or peer review."
+    },
+    "internalReplay": {
+      "state": "passed",
+      "note": "Before release, the frozen package was replayed once from a fresh extraction on CPython 3.12.11 with python-flint 0.7.1 and one thread: the default verifier reproduced every result file byte for byte, the compiled point evaluator reproduced the five point records exactly, and altered data and every -O run were rejected. GitHub CI on Linux reruns the verifier and the point replay. The optional full mode (N = 24 and 28) was not rerun."
+    },
+    "independentRerun": {
+      "state": "not-assessed",
+      "note": "No unaffiliated rerun has been established."
+    },
+    "independentReimplementation": {
+      "state": "not-assessed",
+      "note": "A second implementation written from the mathematical rules alone reproduces the interval polynomials, sign certificates and point values, but it was produced within the same AI-assisted workflow; no unaffiliated reimplementation has been established."
+    },
+    "formalVerification": {
+      "state": "not-assessed",
+      "note": "Nothing in this release has been formalised in a proof assistant."
+    },
+    "specialistReview": {
+      "state": "not-assessed",
+      "note": "Theorems 1 to 4 and Proposition 5 have had AI-assisted internal checking only; this is not external specialist review. The bunkbed conclusions rest on an earlier transfer theorem that has not been refereed."
+    },
+    "editorialPeerReview": {
+      "state": "not-assessed",
+      "note": "No external editorial peer review."
+    },
+    "dataEnvironmentReproducibility": {
+      "state": "passed",
+      "note": "CPython 3.12 with python-flint 0.7.1 through uv, one thread; a C++17 compiler and GMP for the point certificates (README, ENVIRONMENT.txt). Local replay on macOS; CI on Linux. Not a locked container."
+    }
+  },
+  "relatedWorks": [
+    {
+      "citation": "A. Ayyer, S. Linusson and M. Ravichandran. The bunkbed problem and the random cluster model. arXiv:2509.18788v1, 2025.",
+      "url": "https://doi.org/10.48550/arXiv.2509.18788"
+    },
+    {
+      "citation": "S. Beraha, J. Kahane and N. J. Weiss. Limits of zeroes of recursively defined polynomials. Proc. Natl. Acad. Sci. USA 72(11) (1975) 4209.",
+      "url": "https://doi.org/10.1073/pnas.72.11.4209"
+    },
+    {
+      "citation": "S.-C. Chang and R. Shrock. Flow polynomials and their asymptotic limits for lattice strip graphs. J. Stat. Phys. 112 (2003) 815–879.",
+      "url": "https://doi.org/10.1023/A:1023836311251"
+    },
+    {
+      "citation": "T. Correia. Exact uniform counterexamples to the bunkbed conjecture on 54 vertices, 57 planar vertices, and 397 vertices with random posts. Version 1.0, 2026.",
+      "url": "https://doi.org/10.5281/zenodo.25114707"
+    },
+    {
+      "citation": "F. Dong. A survey on the study of real zeros of flow polynomials. J. Graph Theory 92(4) (2019) 361–376.",
+      "url": "https://doi.org/10.1002/jgt.22458"
+    },
+    {
+      "citation": "Anonymous. Flow-polynomial obstructions to the random-cluster bunkbed inequality. Version 0.3.1-candidate, Evidence Press, 30 September 2026. Unrefereed.",
+      "url": "https://doi.org/10.5281/zenodo.23063182"
+    },
+    {
+      "citation": "Anonymous. Negative flow polynomials above six: a certified disproof of the Jacobsen–Salas conjecture, with density and complexity consequences. Version 0.1.0-candidate, Evidence Press, 11 December 2026. Unrefereed.",
+      "url": "https://doi.org/10.5281/zenodo.25091140"
+    },
+    {
+      "citation": "N. Gladkov, I. Pak and A. Zimin. The bunkbed conjecture is false. Proc. Natl. Acad. Sci. USA 122(24) (2025) e2420725122.",
+      "url": "https://doi.org/10.1073/pnas.2420725122"
+    },
+    {
+      "citation": "G. Haggard, D. J. Pearce and G. Royle. Computing Tutte polynomials. ACM Trans. Math. Software 37(3) (2010) Article 24.",
+      "url": "https://doi.org/10.1145/1824801.1824802"
+    },
+    {
+      "citation": "L. Hollom. The bunkbed conjecture is not robust to generalisation. European J. Combin. 128 (2025) 104188.",
+      "url": "https://doi.org/10.1016/j.ejc.2025.104188"
+    },
+    {
+      "citation": "B. Jackson. Zeros of chromatic and flow polynomials of graphs. J. Geom. 76 (2003) 95–109.",
+      "url": "https://doi.org/10.1007/s00022-003-1694-y"
+    },
+    {
+      "citation": "J. L. Jacobsen and J. Salas. Is the five-flow conjecture almost false? J. Combin. Theory Ser. B 103(4) (2013) 532–565.",
+      "url": "https://doi.org/10.1016/j.jctb.2013.06.001"
+    },
+    {
+      "citation": "F. Jaeger, D. L. Vertigan and D. J. A. Welsh. On the computational complexity of the Jones and Tutte polynomials. Math. Proc. Cambridge Philos. Soc. 108 (1990) 35–53.",
+      "url": "https://doi.org/10.1017/S0305004100068936"
+    },
+    {
+      "citation": "T. J. Perrett and C. Thomassen. Density of chromatic roots in minor-closed graph families. Combin. Probab. Comput. 27(6) (2018) 988–998.",
+      "url": "https://doi.org/10.1017/S0963548318000184"
+    },
+    {
+      "citation": "A. Schrijver. Bounds on the number of Eulerian orientations. Combinatorica 3 (1983) 375–380.",
+      "url": "https://doi.org/10.1007/BF02579193"
+    },
+    {
+      "citation": "A. D. Sokal. Chromatic roots are dense in the whole complex plane. Combin. Probab. Comput. 13(2) (2004) 221–261.",
+      "url": "https://doi.org/10.1017/S0963548303006023"
+    },
+    {
+      "citation": "W. T. Tutte. A contribution to the theory of chromatic polynomials. Canad. J. Math. 6 (1954) 80–91.",
+      "url": "https://doi.org/10.4153/CJM-1954-010-9"
+    }
+  ],
+  "operatingModel": {
+    "version": "1.0",
+    "workId": "ep-work:eulerian-flow-witnesses-near-three",
+    "attemptIds": [
+      "ep-attempt:eulerian-flow-witnesses-near-three-publication"
+    ],
+    "aims": [
+      "science"
+    ],
+    "artifactRoles": [
+      "research-output",
+      "communication"
+    ],
+    "lineageId": null,
+    "accelerationPrimitives": [
+      "adversarial-controls",
+      "assurance-vector",
+      "agent-readable-research-object"
+    ],
+    "decisionObject": {
+      "type": "other",
+      "description": "Determine for which cluster weights between 2.75 and 4.05 a 4-regular graph with negative flow polynomial exists, and how large such a graph must be near 2 and 3.",
+      "scope": "Flow polynomials of loopless Eulerian graphs of maximum degree four; bunkbed consequences only through the earlier unrefereed transfer theorem; nothing at q = 3."
+    },
+    "bottleneckTargeted": [
+      "assurance",
+      "publication"
+    ],
+    "semanticBridge": {
+      "state": "explicit",
+      "description": "The paper and page start from the bunkbed inequality and the random-cluster model, explain why flow polynomials enter through the earlier transfer theorem, and mark which statements are conditional on it.",
+      "remainingRisks": [
+        "The bunkbed failures could be read as unconditional; they rest on an unrefereed transfer theorem.",
+        "Nothing is decided at q = 3, and beyond 3.8 only five points are certified.",
+        "The size bounds concern the auxiliary flow graph, not the bunkbed network."
+      ]
+    },
+    "humanJudgmentGates": [
+      "Publication is authorised; scientific endorsement is not inferred.",
+      "External specialist review and independent reproduction remain open."
+    ],
+    "parentLinks": [
+      {
+        "relation": "depends-on-claim",
+        "workId": "ep-work:bunkbed-flow-obstructions",
+        "legacyReleaseSlug": null,
+        "externalUrl": null,
+        "inheritedClaim": "The September 2026 release proved the transfer theorem (a negative flow polynomial of a connected loopless Eulerian graph at q makes the random-cluster bunkbed inequality fail at q) and excluded the window up to 2.764; every bunkbed conclusion here uses that theorem.",
+        "inheritedAssuranceCeiling": "Unrefereed candidate; internal AI-assisted checking only."
+      },
+      {
+        "relation": "reuses-method",
+        "workId": "ep-work:negative-flow-polynomials-above-six",
+        "legacyReleaseSlug": null,
+        "externalUrl": null,
+        "inheritedClaim": "The December 2026 release introduced the socket-sum method on cubic graphs; this release adapts it to 4-regular graphs.",
+        "inheritedAssuranceCeiling": "Unrefereed candidate with exact certificates; internal AI-assisted checking only."
+      }
+    ],
+    "assuranceTarget": {
+      "dimensions": [
+        "specialistReview",
+        "independentRerun"
+      ],
+      "nextAction": "Have a specialist in graph polynomials or random-cluster models referee Theorems 1 to 4 and the earlier transfer theorem, and rerun the certificates outside this workflow.",
+      "claimCeiling": "Proofs with exact rational and integer certificates and an internal second implementation; internal verification is not external assurance."
+    },
+    "impactClaims": [
+      {
+        "id": "eulerian-flow-witnesses-near-three-no-impact",
+        "aim": "science",
+        "outcome": "An openly inspectable certified range of negative Eulerian flow values and logarithmic witness-size bounds near 2 and 3.",
+        "setting": "AI-assisted research in algebraic graph theory and probability",
+        "status": "NO_IMPACT_EVIDENCE",
+        "designClass": "none",
+        "comparator": "None registered.",
+        "estimand": "No research-speed or downstream effect is estimated.",
+        "evidenceRefs": [],
+        "registeredDesignRef": null,
+        "independentAssessment": null
+      }
+    ]
+  }
+}
