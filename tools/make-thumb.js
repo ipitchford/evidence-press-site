@@ -474,6 +474,12 @@ const SPECS = {
     sub: "With one shared K2P ratio, an exact match with a tree of a different ratio forces the tree's ratio strictly between the network's and 1, and needs at least n−1 reticulations.",
     tag: 'UNREFEREED CANDIDATE', hero: require('./k2p-shared-ratio-mimicry-art').thumbnailHero()
   },
+  'eulerian-flow-witnesses-near-three': {
+    palette: 'auto', kicker: ['RESEARCH RELEASE · 17 DECEMBER 2026', "PROBABILITY · GRAPH POLYNOMIALS"],
+    head: ["Near three, obstructions grow", "<em>only logarithmically</em>"], headSize: 44,
+    sub: "The random-cluster bunkbed inequality fails for every cluster weight from 2.75 to 3.8 except 3, if an earlier unrefereed transfer theorem holds. Nothing is proved at 3.",
+    tag: 'UNREFEREED CANDIDATE', hero: require('./eulerian-flow-witnesses-near-three-art').thumbnailHero()
+  },
   'when-discoveries-come-in-groups': {
     palette: 'auto', kicker: ['RESEARCH RELEASE · 11 DECEMBER 2026', 'PROBABILITY · UNSEEN SPECIES'],
     head: ['How many new kinds', '<em>will the next survey find?</em>'], headSize: 44,

@@ -2855,6 +2855,9 @@ palette['douglas-rachford-smooth-residual-bound'] = douglasRachfordSmoothResidua
 const k2pSharedRatioMimicryArt = require('./k2p-shared-ratio-mimicry-art');
 art['k2p-shared-ratio-mimicry'] = k2pSharedRatioMimicryArt.draw;
 palette['k2p-shared-ratio-mimicry'] = k2pSharedRatioMimicryArt.colors;
+const eulerianFlowWitnessesNearThreeArt = require('./eulerian-flow-witnesses-near-three-art');
+art['eulerian-flow-witnesses-near-three'] = eulerianFlowWitnessesNearThreeArt.draw;
+palette['eulerian-flow-witnesses-near-three'] = eulerianFlowWitnessesNearThreeArt.colors;
 const dominationTransferArt = require('./domination-transfer-art');
 art['domination-versus-maximal-matching'] = dominationTransferArt.draw;
 palette['domination-versus-maximal-matching'] = dominationTransferArt.colors;
@@ -3145,6 +3148,7 @@ for (const [slug, fn] of Object.entries(art)) {
     'stellarator-winding-surface-offset',
     'douglas-rachford-smooth-residual-bound',
     'k2p-shared-ratio-mimicry',
+    'eulerian-flow-witnesses-near-three',
   ].includes(slug)) svg = withDescription(svg, require(`./${slug}-art`).description);
   if (motifs[slug]) svg = withDescription(svg, motifs[slug].description);
   if (slug === 'ptolemaic-negative-type') {
