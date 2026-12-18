@@ -65,12 +65,15 @@ Correlation inequalities such as the bunkbed inequality are everyday tools in pe
 
 ## How to inspect or reproduce the recorded checks
 
-Download the archive from Zenodo or GitHub and install [uv](https://docs.astral.sh/uv/). From the top folder:
+Download the archive from Zenodo or GitHub and install [uv](https://docs.astral.sh/uv/). From the top folder, run the default verifier (about 2 minutes, under 1 GB of memory; it rewrites `results/`):
 
 ```sh
-# default verifier (about 2 minutes, under 1 GB); rewrites results/
 uv run --no-project --python 3.12 --with python-flint==0.7.1 python3 -I -B code/verify.py
-# point certificates (needs a C++17 compiler and GMP; a few minutes)
+```
+
+The point certificates need a C++17 compiler and GMP, and take a few minutes:
+
+```sh
 mkdir -p build
 clang++ -O2 -std=c++17 -I/opt/homebrew/include code/point_eval.cpp -L/opt/homebrew/lib -lgmpxx -lgmp -o build/point_eval
 uv run --no-project --python 3.12 --with python-flint==0.7.1 python3 -I -B code/replay_points.py . build/point_eval build/work results/points_replay.json
