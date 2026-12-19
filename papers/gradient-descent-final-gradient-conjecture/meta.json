@@ -1,0 +1,191 @@
+{
+ "slug": "gradient-descent-final-gradient-conjecture",
+ "title": "The Taylor–Hendrickx–Glineur final-gradient conjecture",
+ "subtitle": "gradient descent on smooth convex functions, proved for every step size and every number of steps",
+ "shortTitle": "Gradient descent: the exact final gradient at every step",
+ "oneLine": "For gradient descent with any constant step on smooth convex functions, the exact worst-case final gradient conjectured by Taylor, Hendrickx and Glineur in 2017 holds for every step size and every number of steps; it was known only at the optimal step",
+ "abstract": "Gradient descent with a constant step h/L is the reference method of first-order optimisation, and it is usually stopped when the gradient is small. Taylor, Hendrickx and Glineur conjectured in 2017, from numerical performance-estimation solutions, the exact worst case of the final gradient on L-smooth convex functions (their Conjecture 3; this release treats the smooth convex case). The bound was known only at the single switch step where its two branches meet (Zhao; Chikhi), which settles the optimal constant step. Theorem 1.1 (proved, computer-assisted): for every N ≥ 1, every h ∈ (0,2), every convex L-smooth f and every start, ‖∇f(x_N)‖ ≤ LR·max{1/(1+Nh), |1−h|^N}, with R = ‖x_0 − x_*‖; the bound is attained for every N and h. Even N follows from two known exact rates by restarting halfway. For odd N a rescaling lemma, under which the Huber constant is invariant, reduces every step to a narrow band just above the switch step; there Zhao's interval-mode certificate is deformed by one curvature parameter fixed by a scalar tie equation, and all its weights are proved positive: in closed form with exact polynomial sign certificates for every odd N ≥ 73 (no branch-and-bound), and in rigorous ball arithmetic for odd N ≤ 71. Corollary 9.1: the step h = 2 − ln(2N+1)/N guarantees ‖∇f(x_N)‖ ≤ LR/(2N+1−ln(2N+1)); for large N this is about half the guarantee of the textbook step h = 1, and it is within 0.1% of the optimal constant step for 100 ≤ N ≤ 2000 and at N = 10^4, 10^5, 10^6 (computed). Scope: The strongly convex case of the conjecture, other criteria, proximal, projected and accelerated methods, non-constant schedules, and inexact or stochastic gradients are not covered. The simple step needs the horizon N in advance. Assurance: Computer-assisted proof; AI-assisted; internally checked, including adversarial review by a second AI model and a referee-style AI-assisted review of the manuscript; not peer reviewed; not formalised in a proof assistant. A verification bundle reruns every computational step from source (exact sympy identities, exact Bernstein and coefficient-sign certificates in rational arithmetic, Arb ball arithmetic), regenerates every symbolic input and checks it against the certified hash, refuses to run under python -O, and includes negative controls that must fail.",
+ "datePublished": "2026-12-19",
+ "version": "0.1.0-candidate",
+ "authors": [
+  "Anonymous"
+ ],
+ "status": "unrefereed-candidate",
+ "math": true,
+ "keywords": [
+  "gradient descent",
+  "exact worst-case rate",
+  "performance estimation",
+  "final gradient",
+  "constant stepsize",
+  "computer-assisted proof",
+  "interval arithmetic",
+  "Bernstein certificates"
+ ],
+ "repoUrl": "https://github.com/ipitchford/gradient-descent-final-gradient-conjecture",
+ "releaseUrl": "https://github.com/ipitchford/gradient-descent-final-gradient-conjecture/releases/tag/v0.1.0-candidate",
+ "pdfUrl": "https://github.com/ipitchford/gradient-descent-final-gradient-conjecture/releases/download/v0.1.0-candidate/gradient-descent-final-gradient-conjecture-0.1.0-candidate.pdf",
+ "doi": "10.5281/zenodo.25430945",
+ "conceptDoi": "10.5281/zenodo.25430944",
+ "zenodoUrl": "https://zenodo.org/records/25430945",
+ "citeText": "Anonymous (2026). The Taylor–Hendrickx–Glineur final-gradient conjecture for gradient descent on smooth convex functions. Version 0.1.0-candidate. Evidence Press. https://doi.org/10.5281/zenodo.25430945",
+ "keyResults": [
+  "Theorem 1.1 (proved, computer-assisted): for every N ≥ 1, every h ∈ (0,2), every convex L-smooth f and every start, ‖∇f(x_N)‖ ≤ LR·max{1/(1+Nh), |1−h|^N}, with R = ‖x_0 − x_*‖; the bound is attained for every N and h.",
+  "Even N follows from two known exact rates by restarting halfway. For odd N a rescaling lemma, under which the Huber constant is invariant, reduces every step to a narrow band just above the switch step; there Zhao's interval-mode certificate is deformed by one curvature parameter fixed by a scalar tie equation, and all its weights are proved positive: in closed form with exact polynomial sign certificates for every odd N ≥ 73 (no branch-and-bound), and in rigorous ball arithmetic for odd N ≤ 71.",
+  "Corollary 9.1: the step h = 2 − ln(2N+1)/N guarantees ‖∇f(x_N)‖ ≤ LR/(2N+1−ln(2N+1)); for large N this is about half the guarantee of the textbook step h = 1, and it is within 0.1% of the optimal constant step for 100 ≤ N ≤ 2000 and at N = 10^4, 10^5, 10^6 (computed).",
+  "Not covered: The strongly convex case of the conjecture, other criteria, proximal, projected and accelerated methods, non-constant schedules, and inexact or stochastic gradients are not covered. The simple step needs the horizon N in advance."
+ ],
+ "relatedWorks": [
+  {
+   "citation": "Chikhi, S. R. (2026). Last-iterate performance of gradient descent and relaxed proximal point via s-composability (arXiv:2609.13765).",
+   "url": "https://doi.org/10.48550/arXiv.2609.13765"
+  },
+  {
+   "citation": "Drori, Y., & Teboulle, M. (2013). Performance of first-order methods for smooth convex minimization: a novel approach. Mathematical Programming, 145, 451–482.",
+   "url": "https://doi.org/10.1007/s10107-013-0653-0"
+  },
+  {
+   "citation": "Grimmer, B., Shu, K., & Wang, A. L. (2024). Composing optimized stepsize schedules for gradient descent (arXiv:2410.16249).",
+   "url": "https://doi.org/10.48550/arXiv.2410.16249"
+  },
+  {
+   "citation": "Johansson, F. (2017). Arb: efficient arbitrary-precision midpoint-radius interval arithmetic. IEEE Transactions on Computers, 66(8), 1281–1292.",
+   "url": "https://doi.org/10.1109/TC.2017.2690633"
+  },
+  {
+   "citation": "Kim, J. (2024). A proof of the exact convergence rate of gradient descent (arXiv:2412.04427).",
+   "url": "https://doi.org/10.48550/arXiv.2412.04427"
+  },
+  {
+   "citation": "Rotaru, T., Glineur, F., & Patrinos, P. (2024). Exact worst-case convergence rates of gradient descent: a complete analysis for all constant stepsizes over nonconvex and convex functions (arXiv:2406.17506).",
+   "url": "https://doi.org/10.48550/arXiv.2406.17506"
+  },
+  {
+   "citation": "Taylor, A. B., Hendrickx, J. M., & Glineur, F. (2016). Smooth strongly convex interpolation and exact worst-case performance of first-order methods. Mathematical Programming, 161, 307–345.",
+   "url": "https://doi.org/10.1007/s10107-016-1009-3"
+  },
+  {
+   "citation": "Zhao, J.-Z. (2026). Constant steps are s-composable: an exact interpolation certificate for gradient descent (arXiv:2609.11784).",
+   "url": "https://doi.org/10.48550/arXiv.2609.11784"
+  }
+ ],
+ "evidence": "A 20-page paper with written arguments and a verification bundle (thg3-verify) that reruns every computational step: exact SymPy identities for the closed forms, exact Bernstein and coefficient-sign certificates in rational arithmetic, and Arb ball arithmetic for the 36 small cases. Every symbolic input is regenerated from source and compared with its certified hash; every proof-carrying script refuses to run under python -O; negative controls must fail and do. The release replay ran the complete proof once from a fresh extraction (34 minutes on six cores) and passed; quick mode also passed on Linux and in GitHub CI.",
+ "statusDetail": "Unrefereed, AI-assisted, computer-assisted proof of Conjecture 3 of Taylor, Hendrickx and Glineur (2017) in the smooth convex case: the exact worst-case final gradient of constant-step gradient descent, for every step size and every number of steps. The bound at the optimal step was known (Zhao; Chikhi). The strongly convex case is not addressed. Internal checking was AI-assisted, including adversarial review of each part by a second AI model and a referee-style review of the manuscript. None of this is peer review, and nothing is formalised in a proof assistant.",
+ "pageStructureVersion": "2.0",
+ "pageStructureVariant": "canonical-theorem",
+ "pageStructureWaivers": [],
+ "recordMaturity": "current",
+ "grandfatheredAtSchemaVersion": null,
+ "metadataProvenance": "Prepared from the final manuscript (20 pages, with the release DOI), its verification bundle and recorded outputs, and the frozen release archive. The versioned GitHub and Zenodo research archives were checked against the frozen release assets on 19 December 2026.",
+ "provenance": {
+  "aiGenerated": true,
+  "aiAssisted": true,
+  "generatedBy": [
+   "AI-assisted research, computation and drafting (statement of status in the manuscript)",
+   "AI-assisted internal checking recorded in REVIEW.md",
+   "AI publication agent: packaging, release replay and release"
+  ],
+  "humanRole": "Publication authority only; no human research contribution inferred.",
+  "reviewStatus": "Internal AI-assisted review, not external peer review."
+ },
+ "assurance": {
+  "availability": {
+   "state": "passed",
+   "note": "The versioned research package and paper are publicly archived on GitHub and Zenodo. Provider asset parity was checked against frozen local files; availability does not establish correctness or peer review."
+  },
+  "internalReplay": {
+   "state": "passed",
+   "note": "Before release the candidate package was replayed once from a fresh extraction: ./verify.sh full passed (all 36 small-case certificates, every regenerated input equal to its certified hash, all controls failing as required), all 39 proof scripts refused python -O, and the PDF was rebuilt with identical text. Quick mode passed on Linux in a container and in GitHub CI."
+  },
+  "independentRerun": {
+   "state": "not-assessed",
+   "note": "No unaffiliated rerun has been established."
+  },
+  "independentReimplementation": {
+   "state": "not-assessed",
+   "note": "No unaffiliated reimplementation has been established; the Arb cross-check of the Bernstein certificates is internal."
+  },
+  "formalVerification": {
+   "state": "not-assessed",
+   "note": "Nothing in this release has been formalised in a proof assistant."
+  },
+  "specialistReview": {
+   "state": "not-assessed",
+   "note": "Theorem 1.1 and its certificates have had AI-assisted internal checking only; this is not external specialist review."
+  },
+  "editorialPeerReview": {
+   "state": "not-assessed",
+   "note": "No external editorial peer review."
+  },
+  "dataEnvironmentReproducibility": {
+   "state": "passed",
+   "note": "Python 3.11 with sympy 1.14.0, python-flint 0.9.0 and mpmath 1.3.0 pinned through uv; BLAS threads 1 (README, ENVIRONMENT.txt). Full replay on macOS; quick mode on Linux. Not a locked container."
+  }
+ },
+ "operatingModel": {
+  "version": "1.0",
+  "workId": "ep-work:gradient-descent-final-gradient-conjecture",
+  "attemptIds": [
+   "ep-attempt:gradient-descent-final-gradient-conjecture-publication"
+  ],
+  "aims": [
+   "science"
+  ],
+  "artifactRoles": [
+   "research-output",
+   "communication"
+  ],
+  "lineageId": null,
+  "accelerationPrimitives": [
+   "adversarial-controls",
+   "assurance-vector",
+   "agent-readable-research-object"
+  ],
+  "decisionObject": {
+   "type": "other",
+   "description": "Determine the exact worst-case final gradient of gradient descent with a constant step on smooth convex functions, for every step size and every number of steps.",
+   "scope": "Convex f with L-Lipschitz gradient, constant step h/L with 0 < h < 2, exact gradients, any dimension; worst-case statements only; the strongly convex case is excluded."
+  },
+  "bottleneckTargeted": [
+   "assurance",
+   "publication"
+  ],
+  "semanticBridge": {
+   "state": "explicit",
+   "description": "The paper and page start from the gradient-norm stopping test, state what was known at the optimal step, and separate proved, cited and computed statements (Table 1 of the paper).",
+   "remainingRisks": [
+    "A computer-assisted proof could be misread as formally verified.",
+    "The step rule needs the horizon N and the constant L in advance.",
+    "The strongly convex case remains open."
+   ]
+  },
+  "humanJudgmentGates": [
+   "Publication is authorised; scientific endorsement is not inferred.",
+   "External specialist review and independent reproduction remain open."
+  ],
+  "parentLinks": [],
+  "assuranceTarget": {
+   "dimensions": [
+    "specialistReview",
+    "independentRerun"
+   ],
+   "nextAction": "Have a specialist in performance estimation referee Sections 4 to 8 and Appendix A, and rerun the verification bundle independently.",
+   "claimCeiling": "Computer-assisted proof with written arguments and replayed exact and interval certificates; internal verification is not external assurance."
+  },
+  "impactClaims": [
+   {
+    "id": "gradient-descent-final-gradient-conjecture-no-impact",
+    "aim": "science",
+    "outcome": "An openly inspectable exact worst-case final-gradient bound for constant-step gradient descent at every step size, with a simple near-optimal step.",
+    "setting": "AI-assisted research in convex optimisation",
+    "status": "NO_IMPACT_EVIDENCE",
+    "designClass": "none",
+    "comparator": "None registered.",
+    "estimand": "No research-speed or downstream effect is estimated.",
+    "evidenceRefs": [],
+    "registeredDesignRef": null,
+    "independentAssessment": null
+   }
+  ]
+ }
+}

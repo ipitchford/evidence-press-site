@@ -480,6 +480,12 @@ const SPECS = {
     sub: "The random-cluster bunkbed inequality fails for every cluster weight from 2.75 to 3.8 except 3, if an earlier unrefereed transfer theorem holds. Nothing is proved at 3.",
     tag: 'UNREFEREED CANDIDATE', hero: require('./eulerian-flow-witnesses-near-three-art').thumbnailHero()
   },
+  'gradient-descent-final-gradient-conjecture': {
+    palette: 'auto', kicker: ['RESEARCH RELEASE · 19 DECEMBER 2026', "OPTIMISATION · GRADIENT METHODS"],
+    head: ["Gradient descent’s last gradient,", "<em>exact at every step</em>"], headSize: 44,
+    sub: "The exact worst-case final gradient of constant-step gradient descent on smooth convex functions, for every step size and every number of steps, proving a 2017 conjecture. Computer-assisted.",
+    tag: 'UNREFEREED CANDIDATE', hero: require('./gradient-descent-final-gradient-conjecture-art').thumbnailHero()
+  },
   'when-discoveries-come-in-groups': {
     palette: 'auto', kicker: ['RESEARCH RELEASE · 11 DECEMBER 2026', 'PROBABILITY · UNSEEN SPECIES'],
     head: ['How many new kinds', '<em>will the next survey find?</em>'], headSize: 44,

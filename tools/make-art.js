@@ -2858,6 +2858,9 @@ palette['k2p-shared-ratio-mimicry'] = k2pSharedRatioMimicryArt.colors;
 const eulerianFlowWitnessesNearThreeArt = require('./eulerian-flow-witnesses-near-three-art');
 art['eulerian-flow-witnesses-near-three'] = eulerianFlowWitnessesNearThreeArt.draw;
 palette['eulerian-flow-witnesses-near-three'] = eulerianFlowWitnessesNearThreeArt.colors;
+const gradientDescentFinalGradientConjectureArt = require('./gradient-descent-final-gradient-conjecture-art');
+art['gradient-descent-final-gradient-conjecture'] = gradientDescentFinalGradientConjectureArt.draw;
+palette['gradient-descent-final-gradient-conjecture'] = gradientDescentFinalGradientConjectureArt.colors;
 const dominationTransferArt = require('./domination-transfer-art');
 art['domination-versus-maximal-matching'] = dominationTransferArt.draw;
 palette['domination-versus-maximal-matching'] = dominationTransferArt.colors;
@@ -3149,6 +3152,7 @@ for (const [slug, fn] of Object.entries(art)) {
     'douglas-rachford-smooth-residual-bound',
     'k2p-shared-ratio-mimicry',
     'eulerian-flow-witnesses-near-three',
+    'gradient-descent-final-gradient-conjecture',
   ].includes(slug)) svg = withDescription(svg, require(`./${slug}-art`).description);
   if (motifs[slug]) svg = withDescription(svg, motifs[slug].description);
   if (slug === 'ptolemaic-negative-type') {
