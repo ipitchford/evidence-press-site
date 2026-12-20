@@ -1,0 +1,204 @@
+{
+ "slug": "gradient-descent-averaging-two-steps",
+ "title": "When averaging beats the last gradient iterate",
+ "subtitle": "exact answers for two steps and a one-dimensional obstruction",
+ "shortTitle": "Gradient descent: when averaging beats the last point",
+ "oneLine": "For one and two gradient-descent steps, a fixed average of the iterates beats the last iterate exactly when the last iterate misses the Luner–Grimmer benchmark, with an explicit test and weights; at four steps the answer for the gradient norm depends on the dimension",
+ "abstract": "Gradient descent with prescribed steps on an L-smooth convex function stores its iterates, and any fixed convex combination of them is a legitimate output that costs no further gradient evaluations. Luner and Grimmer proved that when the worst case of the last iterate equals an explicit benchmark (LR^2/(2+4s) for the objective gap, LR/(1+s) for the gradient norm, s the sum of the normalized steps), no such average does better, and asked when averaging helps otherwise. Results: (1) Theorem 1, one step: the unique optimal output shortens the step to min(h, B), with cutoff B = 3/2 (gap) or sqrt(2) (norm); averaging helps exactly when h > B. (2) Theorem 1, two steps (a, b), both metrics, all positive steps with no upper limit: some fixed average has a strictly smaller worst case than the last iterate if and only if the last iterate is strictly above the benchmark H, and this happens if and only if max{(a-1)^2(b-1)^2, (b-1)^2/(1+a)^2, (a-1)^2 H(b)} > H(a+b). Otherwise the last iterate is the unique best average. The improving weights depend only on the steps and are given explicitly. (3) Proposition 6: at (a, b) = (9/5, B) every improving average puts positive weight on all three points, so the gain is not merely a shortened step. (4) Theorem 1 holds in every fixed dimension and in the dimension-free sense, with the same test and the same weights. (5) Theorem 2 (four steps, gradient norm): for the steps (2, 5/2, 1, 7/10), and every longer schedule (2, 5/2, 1, b_1, ..., b_m) with b_1 >= 2/3 and tail sum 7/10, the worst final gradient norm on the real line is 5LR/26, above the benchmark 5LR/36, yet every other fixed average is strictly worse on the line; in every dimension d >= 2 the last iterate is worse (at least LR sqrt(5/23), with equality at four steps) and the fixed average (7x_1 + 8x_2)/15 improves on it (at most 3LR/7). So the fixed-dimension converse is false for d = 1 and every N >= 4. (6) Propositions 1 and 2 (any number of steps, written proofs only): prefix and last-segment reductions, a sufficient condition, and a slack-mixing principle for the gap. Conjecture 1 states the equivalence in the dimension-free sense for every N; numerical performance-estimation tests at three steps found no counterexample. Related work: The question and the benchmark theorem are due to Luner and Grimmer (Math. Oper. Res. 2026). Fithian, Niazadeh and Nuti gave a one-step example against the displayed strict-benchmark form of their conjecture; this release treats the comparison with the actual last-iterate worst case. The one-step curve for steps up to 2 is known (Kim for the gap; the smooth convex case of the Taylor-Hendrickx-Glineur conjecture for the norm, including the Evidence Press release doi:10.5281/zenodo.25430945). The quantities in the two-step test appear for the gap on [0,2]^2 in Eloi’s thesis, attributed to Daccache. No priority claim is made. Scope: The exact answer is proved for one and two steps; the one-dimensional obstruction is proved for the gradient norm at four or more steps (the four-step case is also replayed exactly; longer tails are written proof only). The dimension-free question for three or more steps is conjectured, with numerical support at three steps. The theorem decides whether averaging helps, not the optimal average or its value. Strongly convex classes and affine (extrapolated) outputs are not covered. In the examples tested, choosing shorter steps in advance did better than the best average found. Assurance: Written proofs; AI-assisted; internally checked by exact replay (SymPy identities, 96 Z3 real-arithmetic implications and 2 SymPy-decided identities, exact finite Gram tests, 98 false alternatives that must be satisfiable and 24 negative runs) and by adversarial review from a separate AI model; not peer reviewed; not formalised in a proof assistant. Theorem 2 at four steps is replayed by an exact rational verifier with 17 negative controls. Propositions 1 and 2 are written proofs only. The three-step evidence is numerical.",
+ "datePublished": "2026-12-20",
+ "version": "0.1.0-candidate",
+ "authors": [
+  "Anonymous"
+ ],
+ "status": "unrefereed-candidate",
+ "math": true,
+ "keywords": [
+  "gradient descent",
+  "iterate averaging",
+  "worst-case analysis",
+  "performance estimation",
+  "long steps",
+  "smooth convex optimization",
+  "Luner–Grimmer conjecture",
+  "dimension dependence",
+  "exact real arithmetic"
+ ],
+ "repoUrl": "https://github.com/ipitchford/gradient-descent-averaging-two-steps",
+ "releaseUrl": "https://github.com/ipitchford/gradient-descent-averaging-two-steps/releases/tag/v0.1.0-candidate",
+ "pdfUrl": "https://github.com/ipitchford/gradient-descent-averaging-two-steps/releases/download/v0.1.0-candidate/gradient-descent-averaging-two-steps-0.1.0-candidate.pdf",
+ "doi": "10.5281/zenodo.25459872",
+ "conceptDoi": "10.5281/zenodo.25459871",
+ "zenodoUrl": "https://zenodo.org/records/25459872",
+ "citeText": "Anonymous (2026). When averaging beats the last gradient iterate: exact answers for two steps and a one-dimensional obstruction. Version 0.1.0-candidate. Evidence Press. https://doi.org/10.5281/zenodo.25459872",
+ "keyResults": [
+  "Theorem 1, one step (proved): the unique optimal output shortens the step to min(h, B), with cutoff B = 3/2 for the objective gap and √2 for the gradient norm; averaging helps exactly when h > B.",
+  "Theorem 1, two steps (proved): for every pair of positive steps (a, b) and both measures, some fixed average has a strictly smaller worst case than the last iterate if and only if the last iterate is strictly above the benchmark H, which happens if and only if max{(a−1)²(b−1)², (b−1)²/(1+a)², (a−1)²H(b)} > H(a+b). Otherwise the last iterate is the unique best average. The improving weights are explicit, and the statement holds in every fixed dimension and in the dimension-free sense.",
+  "Proposition 6 (proved): at (a, b) = (9/5, B) every improving average puts positive weight on all three points.",
+  "Theorem 2 (proved, gradient norm): for the steps (2, 5/2, 1, 7/10) and longer schedules of the same form, on the real line the last iterate has worst case 5LR/26, above the benchmark 5LR/36, yet every other fixed average is strictly worse; in every dimension d ≥ 2 the last iterate is worse (at least LR√(5/23)) and the average (7x₁ + 8x₂)/15 improves on it (at most 3LR/7). So the fixed-dimension converse fails in dimension one for every N ≥ 4.",
+  "Not covered: the optimal average and its value, three or more steps in the dimension-free sense (Conjecture 1, numerical evidence at three steps), strongly convex classes and extrapolated outputs."
+ ],
+ "relatedWorks": [
+  {
+   "citation": "Altschuler, J. M., & Parrilo, P. A. (2025). Acceleration by stepsize hedging: silver stepsize schedule for smooth convex optimization. Mathematical Programming, 213, 1105–1118.",
+   "url": "https://doi.org/10.1007/s10107-024-02164-2"
+  },
+  {
+   "citation": "Drori, Y., & Teboulle, M. (2014). Performance of first-order methods for smooth convex minimization: a novel approach. Mathematical Programming, 145, 451–482.",
+   "url": "https://doi.org/10.1007/s10107-013-0653-0"
+  },
+  {
+   "citation": "Eloi, D. (2022). Worst-case functions for the gradient method with fixed variable step sizes. Master's thesis, UCLouvain, Chapter 5.",
+   "url": "https://thesis.dial.uclouvain.be/server/api/core/bitstreams/45ccd8ef-71e0-4895-82fb-d978e7525a61/content"
+  },
+  {
+   "citation": "Anonymous (2026). The Taylor–Hendrickx–Glineur final-gradient conjecture for gradient descent on smooth convex functions. Evidence Press, version 0.1.0-candidate, 19 December 2026.",
+   "url": "https://doi.org/10.5281/zenodo.25430945"
+  },
+  {
+   "citation": "Fithian, E., Niazadeh, R., & Nuti, P. (2026). Solving open problems in operations research using AI. Working draft, 3 June 2026, Appendix C (Problem 24).",
+   "url": "https://ericfithian.com/papers/Solving_Open_Problems_in_Operations_Research_using_AI.pdf"
+  },
+  {
+   "citation": "Grimmer, B. (2023). Provably faster gradient descent via long steps (arXiv:2307.06324).",
+   "url": "https://arxiv.org/abs/2307.06324"
+  },
+  {
+   "citation": "Kim, J. (2025). A proof of the exact convergence rate of gradient descent (arXiv:2412.04427v2).",
+   "url": "https://arxiv.org/abs/2412.04427"
+  },
+  {
+   "citation": "Luner, A., & Grimmer, B. (2026). On averaging and extrapolation for gradient descent. Mathematics of Operations Research, 51, 2158–2188.",
+   "url": "https://doi.org/10.1287/moor.2024.0449"
+  },
+  {
+   "citation": "Progress record: When does averaging improve gradient descent? Repository Luoxiaogan/filtration, commit 0d9e583, 16 December 2026.",
+   "url": "https://github.com/Luoxiaogan/filtration/blob/0d9e583b6d112d60c887fd0e4de3c2071e16e34c/candidates/theory/problems/gradient-descent-averaging-converse/README.md"
+  },
+  {
+   "citation": "Rotaru, T., Glineur, F., & Patrinos, P. (2024). Exact worst-case convergence rates of gradient descent: a complete analysis for all constant stepsizes over nonconvex and convex functions (arXiv:2406.17506).",
+   "url": "https://arxiv.org/abs/2406.17506"
+  },
+  {
+   "citation": "Taylor, A. B., Hendrickx, J. M., & Glineur, F. (2017). Smooth strongly convex interpolation and exact worst-case performance of first-order methods. Mathematical Programming, 161, 307–345.",
+   "url": "https://doi.org/10.1007/s10107-016-1009-3"
+  }
+ ],
+ "evidence": "A 23-page paper with written proofs. The verification bundle checks the algebra and sign conditions of Theorem 1 and Propositions 3 to 6 (SymPy identities, 98 real-algebraic region implications decided by Z3 or SymPy, exact finite Gram tests on 32 schedule–metric pairs); a standard-library verifier checks the four-step case of Theorem 2 in exact rational arithmetic. Negative controls include 98 false alternatives that must be satisfiable, 24 runs with corrupted certificates and 17 corrupted inputs to the obstruction verifier. Propositions 1 and 2 and the longer tails of Theorem 2 are written proofs only; the three-step evidence is numerical. The release replay ran once from a fresh extraction on one thread and passed in full; GitHub CI on Linux runs the quick mode.",
+ "statusDetail": "Unrefereed AI-assisted research on when a fixed average of gradient-descent iterates beats the last iterate in the worst case. Exact answers for one and two steps and a one-dimensional obstruction at four steps for the gradient norm are proved; three or more steps in the dimension-free sense are conjectured with numerical support. Internal checking was AI-assisted, including adversarial review by a separate AI model and a referee-style review. None of this is peer review, and nothing is formalised in a proof assistant.",
+ "pageStructureVersion": "2.0",
+ "pageStructureVariant": "canonical-theorem",
+ "pageStructureWaivers": [],
+ "recordMaturity": "current",
+ "grandfatheredAtSchemaVersion": null,
+ "metadataProvenance": "Prepared from the final manuscript (23 pages, with the release DOI), its verification package and recorded outputs, and the frozen release archive. The versioned GitHub and Zenodo research archives were checked against the frozen release assets on 20 December 2026.",
+ "provenance": {
+  "aiGenerated": true,
+  "aiAssisted": true,
+  "generatedBy": [
+   "AI-assisted research, computation and drafting (statement of status in the manuscript)",
+   "AI-assisted internal checking recorded in REVIEW.md",
+   "AI publication agent: packaging, release replay and release"
+  ],
+  "humanRole": "Publication authority only; no human research contribution inferred.",
+  "reviewStatus": "Internal AI-assisted review, not external peer review."
+ },
+ "assurance": {
+  "availability": {
+   "state": "passed",
+   "note": "The versioned research package and paper are publicly archived on GitHub and Zenodo. Provider asset parity was checked against frozen local files; availability does not establish correctness or peer review."
+  },
+  "internalReplay": {
+   "state": "passed",
+   "note": "Before release the frozen package was replayed once from a fresh extraction on CPython 3.13.5 with one thread: ./verify.sh full passed (98 region checks, 24 negative runs, 17 obstruction controls), the certificate and obstruction scripts gave identical output under -O, and the PDF rebuilt with identical text. GitHub CI on Linux runs the quick mode."
+  },
+  "independentRerun": {
+   "state": "not-assessed",
+   "note": "No unaffiliated rerun has been established."
+  },
+  "independentReimplementation": {
+   "state": "not-assessed",
+   "note": "No unaffiliated reimplementation has been established."
+  },
+  "formalVerification": {
+   "state": "not-assessed",
+   "note": "Nothing in this release has been formalised in a proof assistant."
+  },
+  "specialistReview": {
+   "state": "not-assessed",
+   "note": "Theorems 1 and 2 have had AI-assisted internal checking only; this is not external specialist review."
+  },
+  "editorialPeerReview": {
+   "state": "not-assessed",
+   "note": "No external editorial peer review."
+  },
+  "dataEnvironmentReproducibility": {
+   "state": "passed",
+   "note": "CPython 3.13 with SymPy 1.14.0 and mpmath 1.3.0 and the Z3 5.1.0 executable (digest-checked in CI); one thread (README, REPLAY_RECEIPT.md). Local replay on macOS; quick mode on Linux in CI. Not a locked container."
+  }
+ },
+ "operatingModel": {
+  "version": "1.0",
+  "workId": "ep-work:gradient-descent-averaging-two-steps",
+  "attemptIds": [
+   "ep-attempt:gradient-descent-averaging-two-steps-publication"
+  ],
+  "aims": [
+   "science"
+  ],
+  "artifactRoles": [
+   "research-output",
+   "communication"
+  ],
+  "lineageId": null,
+  "accelerationPrimitives": [
+   "adversarial-controls",
+   "assurance-vector",
+   "agent-readable-research-object"
+  ],
+  "decisionObject": {
+   "type": "other",
+   "description": "Decide when a fixed average of gradient-descent iterates has a strictly better worst-case guarantee than the last iterate, for the objective gap and the gradient norm.",
+   "scope": "Convex f with L-Lipschitz gradient, prescribed positive steps, fixed convex combinations of iterates; exact for one and two steps; obstruction for the gradient norm in dimension one at four or more steps; worst-case statements only."
+  },
+  "bottleneckTargeted": [
+   "assurance",
+   "publication"
+  ],
+  "semanticBridge": {
+   "state": "explicit",
+   "description": "The page starts from the choice of output after long steps, states the Luner–Grimmer benchmark theorem, and separates the proved two-step answer from the conjecture for longer runs.",
+   "remainingRisks": [
+    "The dimension dependence at four steps could be generalised beyond the gradient norm.",
+    "Averaging could be read as a substitute for better steps; in the examples tested shorter steps did better."
+   ]
+  },
+  "humanJudgmentGates": [
+   "Publication is authorised; scientific endorsement is not inferred.",
+   "External specialist review and independent reproduction remain open."
+  ],
+  "parentLinks": [],
+  "assuranceTarget": {
+   "dimensions": [
+    "specialistReview",
+    "independentRerun"
+   ],
+   "nextAction": "Have a specialist in performance estimation referee Theorems 1 and 2, and rerun the verification bundle independently.",
+   "claimCeiling": "Written proofs with replayed exact checks of their algebra and sign conditions; internal verification is not external assurance."
+  },
+  "impactClaims": [
+   {
+    "id": "gradient-descent-averaging-two-steps-no-impact",
+    "aim": "science",
+    "outcome": "An openly inspectable exact answer to when averaging beats the last gradient iterate at one and two steps, with a dimension obstruction at four steps.",
+    "setting": "AI-assisted research in convex optimisation",
+    "status": "NO_IMPACT_EVIDENCE",
+    "designClass": "none",
+    "comparator": "None registered.",
+    "estimand": "No research-speed or downstream effect is estimated.",
+    "evidenceRefs": [],
+    "registeredDesignRef": null,
+    "independentAssessment": null
+   }
+  ]
+ }
+}

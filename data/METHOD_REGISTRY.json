@@ -3723,6 +3723,54 @@
         "gradient-descent-final-gradient-conjecture"
       ],
       "sharedBoundary": "Unrefereed, AI-assisted, computer-assisted proof of Conjecture 3 of Taylor, Hendrickx and Glineur (2017) in the smooth convex case: the exact worst-case final gradient of constant-step gradient descent, for every step size and every number of steps. The bound at the optimal step was known (Zhao; Chikhi). The strongly convex case is not addressed. Internal checking was AI-assisted, including adversarial review of each part by a second AI model and a referee-style review of the manuscript. None of this is peer review, and nothing is formalised in a proof assistant. This supplies no external assurance, acceleration or impact evidence."
+    },
+    {
+      "id": "short-gradient-descent-schedules",
+      "name": "Exact worst case of two-step gradient descent schedules",
+      "members": [
+        "short-gradient-descent-schedules"
+      ],
+      "sharedBoundary": "Unrefereed AI-assisted research on short step-size schedules for gradient descent. The two-step worst case for every pair of steps in [0, 2] and every curvature ratio, the shorter-first order rule, the closed-form best pair and the N-dimension bound on worst cases have written proofs. The three-step results hold without strong convexity on a grid and on certified boxes and are computer-assisted with exact certificates; no formula for the whole three-step cube is given. Internal checking was AI-assisted, including adversarial review by a second AI model and a simulated multi-perspective review. None of this is peer review, and nothing is formalised in a proof assistant."
+    },
+    {
+      "id": "douglas-rachford-exact-parameter-thresholds",
+      "name": "Exact parameter thresholds for the Douglas–Rachford residual bound",
+      "members": [
+        "douglas-rachford-exact-parameter-thresholds"
+      ],
+      "sharedBoundary": "Unrefereed AI-assisted research on the worst-case fixed-point residual of relaxed Douglas–Rachford splitting with a smooth term, continuing the release of 17 December 2026. Two exact points of the boundary of the safe region are proved, computer-assisted: relaxation λ* ≈ 1.39664 for proximal parameters up to the smoothness scale, and proximal ratio θ* ≈ 2.83839 at unit relaxation. The rest of the boundary is numerical only. Internal checking was AI-assisted, including an AI-assisted adversarial review of each theorem. None of this is peer review, and nothing is formalised in a proof assistant."
+    },
+    {
+      "id": "long-proximal-gradient-steps",
+      "name": "Exact worst cases of proximal gradient with long steps",
+      "members": [
+        "long-proximal-gradient-steps"
+      ],
+      "sharedBoundary": "Unrefereed AI-assisted, computer-assisted research on proximal gradient with long constant steps and with two unequal steps. The exact worst case is proved for constant steps up to ten iterations, with the best constant step; for longer runs the middle range is a conjecture. The two-step sum-rule region is proved exactly. Internal checking was AI-assisted, including adversarial review of each headline claim by a second AI model and a referee-style review of the manuscript. None of this is peer review, and nothing is formalised in a proof assistant."
+    },
+    {
+      "id": "rgp-dynamic-step-bound-exact",
+      "name": "Exactness of the Rotaru–Glineur–Patrinos dynamic step bound",
+      "members": [
+        "rgp-dynamic-step-bound-exact"
+      ],
+      "sharedBoundary": "Unrefereed AI-assisted research proving the tightness conjecture of Rotaru, Glineur and Patrinos for their horizon-free schedule of increasing, capped steps on weakly convex functions, with consequences for the choice of cap and an exact closed form. The horizon-dependent comparison in Section 9 is numerical only. Internal checking was AI-assisted, including adversarial review. None of this is peer review, and nothing is formalised in a proof assistant."
+    },
+    {
+      "id": "relatively-inexact-gradient-descent-exact-worst-case",
+      "name": "Exact worst case of relatively inexact gradient descent",
+      "members": [
+        "relatively-inexact-gradient-descent-exact-worst-case"
+      ],
+      "sharedBoundary": "Unrefereed AI-assisted research on gradient descent with relatively inexact gradients. The exact worst case for every horizon, error level and stable constant step has a written proof with exact machine checks of its identities and finite expansions; asymptotic optimality of the explicit step for small error levels is conjectured, and the step tables are floating-point evaluations of the exact formulas. Internal checking was AI-assisted, including an AI-assisted adversarial check of each headline claim. None of this is peer review, and nothing is formalised in a proof assistant."
+    },
+    {
+      "id": "gradient-descent-averaging-two-steps",
+      "name": "Averaging versus the last iterate in short gradient descent",
+      "members": [
+        "gradient-descent-averaging-two-steps"
+      ],
+      "sharedBoundary": "Unrefereed AI-assisted research on when a fixed average of gradient-descent iterates beats the last iterate in the worst case. Exact answers for one and two steps and a one-dimensional obstruction at four steps for the gradient norm are proved; three or more steps in the dimension-free sense are conjectured with numerical support. Internal checking was AI-assisted, including adversarial review by a separate AI model and a referee-style review. None of this is peer review, and nothing is formalised in a proof assistant."
     }
   ],
   "lineages": [
@@ -6318,6 +6366,36 @@
       "adversarial-controls",
       "assurance-vector",
       "agent-readable-research-object"
+    ],
+    "short-gradient-descent-schedules": [
+      "adversarial-controls",
+      "assurance-vector",
+      "agent-readable-research-object"
+    ],
+    "douglas-rachford-exact-parameter-thresholds": [
+      "adversarial-controls",
+      "assurance-vector",
+      "agent-readable-research-object"
+    ],
+    "long-proximal-gradient-steps": [
+      "adversarial-controls",
+      "assurance-vector",
+      "agent-readable-research-object"
+    ],
+    "rgp-dynamic-step-bound-exact": [
+      "adversarial-controls",
+      "assurance-vector",
+      "agent-readable-research-object"
+    ],
+    "relatively-inexact-gradient-descent-exact-worst-case": [
+      "adversarial-controls",
+      "assurance-vector",
+      "agent-readable-research-object"
+    ],
+    "gradient-descent-averaging-two-steps": [
+      "adversarial-controls",
+      "assurance-vector",
+      "agent-readable-research-object"
     ]
   },
   "updatePolicy": {
@@ -7966,6 +8044,30 @@
     {
       "date": "2026-12-19",
       "summary": "Registered the gradient-descent-final-gradient-conjecture release as a singleton method cluster."
+    },
+    {
+      "date": "2026-12-20",
+      "summary": "Registered the short-gradient-descent-schedules release as a singleton method cluster."
+    },
+    {
+      "date": "2026-12-20",
+      "summary": "Registered the douglas-rachford-exact-parameter-thresholds release as a singleton method cluster."
+    },
+    {
+      "date": "2026-12-20",
+      "summary": "Registered the long-proximal-gradient-steps release as a singleton method cluster."
+    },
+    {
+      "date": "2026-12-20",
+      "summary": "Registered the rgp-dynamic-step-bound-exact release as a singleton method cluster."
+    },
+    {
+      "date": "2026-12-20",
+      "summary": "Registered the relatively-inexact-gradient-descent-exact-worst-case release as a singleton method cluster."
+    },
+    {
+      "date": "2026-12-20",
+      "summary": "Registered the gradient-descent-averaging-two-steps release as a singleton method cluster."
     }
   ]
 }

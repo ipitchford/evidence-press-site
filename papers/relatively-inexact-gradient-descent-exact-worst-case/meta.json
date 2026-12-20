@@ -1,0 +1,235 @@
+{
+ "slug": "relatively-inexact-gradient-descent-exact-worst-case",
+ "title": "Relatively inexact gradient descent",
+ "subtitle": "the exact worst case for every horizon and the choice of step",
+ "shortTitle": "Inexact gradients: the exact worst case and the best step",
+ "oneLine": "For gradient descent whose gradients carry relative errors up to δ, the exact worst-case gradient guarantee for every number of steps, every error level and every stable constant step; the best step lies where both classical one-dimensional examples underestimate the worst case",
+ "abstract": "Gradient descent is often run with gradients that are only approximately right: compressed before communication, rounded to low precision, or produced by an inner solver that stops early. A standard model allows the gradient used at each step to be wrong by up to a fraction δ of the true gradient, chosen adversarially. For a convex function with L-Lipschitz gradient and a constant step h/L, the question is how small the true gradient must become among the first N iterates, relative to the initial objective gap, and which step makes that guarantee best. Vernimmen and Glineur found the exact answer for small steps h < 3/(2(1+δ)) and bracketed it for larger steps between two one-dimensional examples, a Huber function and a quadratic. This paper settles the question for every horizon N ≥ 2. Results: (1) Theorem 1 (proved): the exact worst-case value C_N(h,δ) for every N ≥ 2, every 0 < δ < 1 and every step 0 < h < 2/(1+δ). There are four regimes. Two thresholds h_L < h_R bound a window in which both classical one-dimensional examples are strictly beaten; inside it the value is given by small explicit convex programs and a sign test, and the worst functions need two or three dimensions. Each regime is proved by an explicit worst function and a matching certificate built from weighted interpolation inequalities. (2) Proposition 2 (proved): every worst-case-optimal constant step lies in the window [h_L, h_R], so the classical examples are an unreliable guide to tuning. (3) Proposition 3 and Corollary 4 (proved): an explicit two-dimensional family gives C_N ≥ 1/(½ + NΦ(h,δ)) for every N. Over long runs the classical examples therefore understate the worst case by a factor that grows without bound as the step approaches the stability limit, and the step that balances the two examples loses an unbounded factor as N grows. (4) Corollary 6 and Theorem 5: no constant step can guarantee better than 1/(½ + NΦ*(δ)), for every N (proved). For δ above about 0.24 an explicit step attains this asymptotically (proved, with the δ-range located in floating point and checked exactly at three points); for smaller δ this is Conjecture 7. (5) Floating-point tables: the balancing step loses up to a factor 2.84 at N = 32; the step proposed by Vernimmen and Glineur is within about 4% of optimal for δ ≥ 0.2 but up to 12.6% worse at δ = 0.05. Related work: The exact small-step value and the two classical examples are due to Vernimmen and Glineur; a two-dimensional one-step extremizer is due to Zhao. Performance estimation (Drori and Teboulle; Taylor, Hendrickx and Glineur) frames the problem. An earlier Evidence Press release (https://doi.org/10.5281/zenodo.25430945) treats exact gradients and the initial distance and shares no result with this one. The literature search was bounded; no priority claim is made. Scope: Asymptotic optimality of the explicit step for δ below about 0.24, and the full large-N limit for all steps, are conjectured (Conjecture 7), not proved. The δ-range on which the asymptotic result applies is located in floating point. Tables 2 and 3 and Figure 1 are floating-point evaluations of the exact formulas. Only gradients after the start are scored; the denominator is the initial objective gap; steps are constant. Unbiased random compression is covered only in expectation, so the worst-case values do not apply to it directly. Assurance: AI-assisted; internally checked; not peer reviewed; not formalised in a proof assistant. The written arguments for general N are the proof. Exact symbolic and interval verifiers (SymPy and mpmath) check the identities, sign decompositions, the full N = 2, 3, 4 expansions and particular instances, with 58 rejection tests; independent semidefinite computations agree with the formulas to a relative 9.3e-7 on 120 random instances. The internal review included an AI-assisted adversarial check of each headline claim. At release the frozen package was replayed once from a fresh extraction.",
+ "datePublished": "2026-12-20",
+ "version": "0.1.0-candidate",
+ "authors": [
+  "Anonymous"
+ ],
+ "status": "unrefereed-candidate",
+ "math": true,
+ "keywords": [
+  "gradient descent",
+  "inexact gradients",
+  "relative inexactness",
+  "performance estimation",
+  "exact worst-case bounds",
+  "step-size selection",
+  "smooth convex optimization",
+  "interpolation certificates"
+ ],
+ "repoUrl": "https://github.com/ipitchford/relatively-inexact-gradient-descent-exact-worst-case",
+ "releaseUrl": "https://github.com/ipitchford/relatively-inexact-gradient-descent-exact-worst-case/releases/tag/v0.1.0-candidate",
+ "pdfUrl": "https://github.com/ipitchford/relatively-inexact-gradient-descent-exact-worst-case/releases/download/v0.1.0-candidate/relatively-inexact-gradient-descent-exact-worst-case-0.1.0-candidate.pdf",
+ "doi": "10.5281/zenodo.25459820",
+ "conceptDoi": "10.5281/zenodo.25459819",
+ "zenodoUrl": "https://zenodo.org/records/25459820",
+ "citeText": "Anonymous (2026). Relatively inexact gradient descent: the exact worst case for every horizon and the choice of step. Version 0.1.0-candidate. Evidence Press. https://doi.org/10.5281/zenodo.25459820",
+ "keyResults": [
+  "Theorem 1 (proved): the exact worst-case value C_N(h, δ) of min_{1≤i≤N} ‖∇f(x_i)‖²/(LΔ) for every N ≥ 2, every relative error level 0 < δ < 1 and every step 0 < h < 2/(1+δ). There are four regimes; two thresholds h_L < h_R bound a window in which both classical one-dimensional examples are strictly beaten, and there the worst functions need two or three dimensions. Each regime is proved by an explicit worst function and a matching certificate.",
+  "Proposition 2 (proved): every worst-case-optimal constant step lies in the window [h_L, h_R], as does the step that balances the two classical examples.",
+  "Proposition 3 and Corollary 4 (proved): an explicit two-dimensional family gives C_N ≥ 1/(½ + NΦ(h, δ)) for every N, so over long runs the classical examples understate the worst case by a factor that grows without bound near the stability limit, and the balancing step loses an unbounded factor as N grows.",
+  "Corollary 6 and Theorem 5: no constant step can guarantee better than 1/(½ + NΦ*(δ)) for every N (proved); for δ above about 0.24 an explicit step attains this asymptotically (proved, with the δ-range located in floating point and checked exactly at δ = 0.3, 0.4 and 0.5); for smaller δ this is Conjecture 7.",
+  "Not covered: asymptotic optimality for δ below about 0.24, varying steps, other error models in the worst case (unbiased random compression only in expectation), and a distance-based denominator."
+ ],
+ "relatedWorks": [
+  {
+   "citation": "d'Aspremont, A. (2008). Smooth optimization with approximate gradient. SIAM Journal on Optimization, 19, 1171–1183.",
+   "url": "https://doi.org/10.1137/060676386"
+  },
+  {
+   "citation": "de Klerk, E., Glineur, F., & Taylor, A. B. (2020). Worst-case convergence analysis of inexact gradient and Newton methods through semidefinite programming performance estimation. SIAM Journal on Optimization, 30, 2053–2082.",
+   "url": "https://doi.org/10.1137/19M1281368"
+  },
+  {
+   "citation": "Devolder, O., Glineur, F., & Nesterov, Yu. (2014). First-order methods of smooth convex optimization with inexact oracle. Mathematical Programming, 146, 37–75.",
+   "url": "https://doi.org/10.1007/s10107-013-0677-5"
+  },
+  {
+   "citation": "Drori, Y., & Teboulle, M. (2014). Performance of first-order methods for smooth convex minimization: a novel approach. Mathematical Programming, 145, 451–482.",
+   "url": "https://doi.org/10.1007/s10107-013-0653-0"
+  },
+  {
+   "citation": "Anonymous (2026). The Taylor–Hendrickx–Glineur final-gradient conjecture for gradient descent on smooth convex functions. Evidence Press, 19 December 2026.",
+   "url": "https://doi.org/10.5281/zenodo.25430945"
+  },
+  {
+   "citation": "Gannot, O. (2022). A frequency-domain analysis of inexact gradient methods. Mathematical Programming, 194, 975–1016.",
+   "url": "https://doi.org/10.1007/s10107-021-01665-8"
+  },
+  {
+   "citation": "Hu, B., Seiler, P., & Lessard, L. (2021). Analysis of biased stochastic gradient descent using sequential semidefinite programs. Mathematical Programming, 187, 383–408.",
+   "url": "https://doi.org/10.1007/s10107-020-01486-1"
+  },
+  {
+   "citation": "Kim, D., & Fessler, J. A. (2021). Optimizing the efficiency of first-order methods for decreasing the gradient of smooth convex functions. Journal of Optimization Theory and Applications, 188, 192–219.",
+   "url": "https://doi.org/10.1007/s10957-020-01770-2"
+  },
+  {
+   "citation": "Kornilov, N., Gorbunov, E., Alkousa, M., Stonyakin, F., Dvurechensky, P., & Gasnikov, A. (2023). Intermediate gradient methods with relative inexactness (arXiv:2310.00506).",
+   "url": "https://arxiv.org/abs/2310.00506"
+  },
+  {
+   "citation": "Lessard, L., Recht, B., & Packard, A. (2016). Analysis and design of optimization algorithms via integral quadratic constraints. SIAM Journal on Optimization, 26, 57–95.",
+   "url": "https://doi.org/10.1137/15M1009597"
+  },
+  {
+   "citation": "Rotaru, T., Glineur, F., & Patrinos, P. (2024). Exact worst-case convergence rates of gradient descent: a complete analysis for all constant stepsizes over nonconvex and convex functions (arXiv:2406.17506).",
+   "url": "https://arxiv.org/abs/2406.17506"
+  },
+  {
+   "citation": "Taylor, A. B., Hendrickx, J. M., & Glineur, F. (2017). Smooth strongly convex interpolation and exact worst-case performance of first-order methods. Mathematical Programming, 161, 307–345.",
+   "url": "https://doi.org/10.1007/s10107-016-1009-3"
+  },
+  {
+   "citation": "Taylor, A. B., Hendrickx, J. M., & Glineur, F. (2017). Exact worst-case performance of first-order methods for composite convex optimization. SIAM Journal on Optimization, 27, 1283–1313.",
+   "url": "https://doi.org/10.1137/16M108104X"
+  },
+  {
+   "citation": "Teboulle, M., & Vaisbourd, Y. (2023). An elementary approach to tight worst case complexity analysis of gradient based methods. Mathematical Programming, 201, 63–96.",
+   "url": "https://doi.org/10.1007/s10107-022-01899-0"
+  },
+  {
+   "citation": "Vasin, A. (2024). Gradient directions and relative inexactness in optimization and machine learning (arXiv:2407.00667).",
+   "url": "https://arxiv.org/abs/2407.00667"
+  },
+  {
+   "citation": "Vernimmen, P., & Glineur, F. (2025). Worst-case convergence analysis of relatively inexact gradient descent on smooth convex functions (arXiv:2506.17145v2).",
+   "url": "https://arxiv.org/abs/2506.17145v2"
+  },
+  {
+   "citation": "Vernimmen, P., & Glineur, F. (2026). Worst-case convergence analysis of relatively inexact gradient descent on smooth convex functions. Neurocomputing, 660, 131883.",
+   "url": "https://doi.org/10.1016/j.neucom.2025.131883"
+  },
+  {
+   "citation": "Vernimmen, P., & Glineur, F. (2025). Empirical and computer-aided robustness analysis of long-step and accelerated methods in smooth convex optimization (arXiv:2506.09730).",
+   "url": "https://arxiv.org/abs/2506.09730"
+  },
+  {
+   "citation": "Zhao, J. (2026). A two-dimensional extremizer for relatively inexact gradient descent (arXiv:2610.00156v1).",
+   "url": "https://arxiv.org/abs/2610.00156v1"
+  }
+ ],
+ "evidence": "A 31-page paper whose written arguments for general N are the proof. Exact symbolic and interval verifiers (SymPy and mpmath) check the identities and sign decompositions (including 714 positive coefficients), the full expansions for N = 2, 3 and 4, five threshold pairs and eight interval-certified instances; the full mode adds 58 rejection tests and an exact audit of 8,054 archived semidefinite comparisons. A separately written semidefinite program agrees with the formulas on 120 random instances to a relative 9.3×10⁻⁷; it is not a proof. The release replay ran once from a fresh extraction on one thread and reproduced the recorded full output line for line; GitHub CI on Linux repeats the full verification.",
+ "statusDetail": "Unrefereed AI-assisted research on gradient descent with relatively inexact gradients. The exact worst case for every horizon, error level and stable constant step has a written proof with exact machine checks of its identities and finite expansions; asymptotic optimality of the explicit step for small error levels is conjectured, and the step tables are floating-point evaluations of the exact formulas. Internal checking was AI-assisted, including an AI-assisted adversarial check of each headline claim. None of this is peer review, and nothing is formalised in a proof assistant.",
+ "pageStructureVersion": "2.0",
+ "pageStructureVariant": "canonical-theorem",
+ "pageStructureWaivers": [],
+ "recordMaturity": "current",
+ "grandfatheredAtSchemaVersion": null,
+ "metadataProvenance": "Prepared from the final manuscript (31 pages, with the release DOI), its verification package and recorded outputs, and the frozen release archive. The versioned GitHub and Zenodo research archives were checked against the frozen release assets on 20 December 2026.",
+ "provenance": {
+  "aiGenerated": true,
+  "aiAssisted": true,
+  "generatedBy": [
+   "AI-assisted research, computation and drafting (statement of status in the manuscript)",
+   "AI-assisted internal checking recorded in REVIEW.md",
+   "AI publication agent: packaging, release replay and release"
+  ],
+  "humanRole": "Publication authority only; no human research contribution inferred.",
+  "reviewStatus": "Internal AI-assisted review, not external peer review."
+ },
+ "assurance": {
+  "availability": {
+   "state": "passed",
+   "note": "The versioned research package and paper are publicly archived on GitHub and Zenodo. Provider asset parity was checked against frozen local files; availability does not establish correctness or peer review."
+  },
+  "internalReplay": {
+   "state": "passed",
+   "note": "Before release the frozen package was replayed once from a fresh extraction on CPython 3.13.5 with one thread: verify.sh full passed with output identical to the recorded log, the step-size tables and figure were byte-identical, the PDF rebuilt with the same text, and altered copies of the archived data were rejected. GitHub CI on Linux repeats the full verification."
+  },
+  "independentRerun": {
+   "state": "not-assessed",
+   "note": "No unaffiliated rerun has been established."
+  },
+  "independentReimplementation": {
+   "state": "not-assessed",
+   "note": "No unaffiliated reimplementation has been established."
+  },
+  "formalVerification": {
+   "state": "not-assessed",
+   "note": "Nothing in this release has been formalised in a proof assistant."
+  },
+  "specialistReview": {
+   "state": "not-assessed",
+   "note": "Theorem 1 and its certificates have had AI-assisted internal checking only; this is not external specialist review."
+  },
+  "editorialPeerReview": {
+   "state": "not-assessed",
+   "note": "No external editorial peer review."
+  },
+  "dataEnvironmentReproducibility": {
+   "state": "passed",
+   "note": "CPython 3.13 with SymPy 1.14.0 and mpmath 1.3.0 from verify/requirements.txt; the optional numerics pin NumPy, SciPy, CVXPY and Clarabel separately; one thread (README, ENVIRONMENT.txt). Local replay on macOS; CI on Linux. Not a locked container."
+  }
+ },
+ "operatingModel": {
+  "version": "1.0",
+  "workId": "ep-work:relatively-inexact-gradient-descent-exact-worst-case",
+  "attemptIds": [
+   "ep-attempt:relatively-inexact-gradient-descent-exact-worst-case-publication"
+  ],
+  "aims": [
+   "science"
+  ],
+  "artifactRoles": [
+   "research-output",
+   "communication"
+  ],
+  "lineageId": null,
+  "accelerationPrimitives": [
+   "adversarial-controls",
+   "assurance-vector",
+   "agent-readable-research-object"
+  ],
+  "decisionObject": {
+   "type": "other",
+   "description": "Determine the exact worst-case gradient guarantee of constant-step gradient descent with relatively inexact gradients for every horizon, and which constant step is best.",
+   "scope": "Convex f with L-Lipschitz gradient, gradient errors bounded by δ times the true gradient, constant steps 0 < h < 2/(1+δ), initial objective-gap budget; worst-case statements only."
+  },
+  "bottleneckTargeted": [
+   "assurance",
+   "publication"
+  ],
+  "semanticBridge": {
+   "state": "explicit",
+   "description": "The page starts from compressed and low-precision gradients, states the earlier exact small-step result and bracket, and separates proved values, floating-point tables and Conjecture 7.",
+   "remainingRisks": [
+    "The step tables are floating-point evaluations and could be read as certified values.",
+    "Unbiased random compression is covered only in expectation."
+   ]
+  },
+  "humanJudgmentGates": [
+   "Publication is authorised; scientific endorsement is not inferred.",
+   "External specialist review and independent reproduction remain open."
+  ],
+  "parentLinks": [],
+  "assuranceTarget": {
+   "dimensions": [
+    "specialistReview",
+    "independentRerun"
+   ],
+   "nextAction": "Have a specialist in performance estimation referee the certificates of Sections 4 to 8, and rerun the verifiers independently.",
+   "claimCeiling": "Written proof with replayed exact checks of its identities and finite cases; internal verification is not external assurance."
+  },
+  "impactClaims": [
+   {
+    "id": "relatively-inexact-gradient-descent-exact-worst-case-no-impact",
+    "aim": "science",
+    "outcome": "An openly inspectable exact worst case for relatively inexact gradient descent at every horizon, with guidance on the choice of constant step.",
+    "setting": "AI-assisted research in convex optimisation",
+    "status": "NO_IMPACT_EVIDENCE",
+    "designClass": "none",
+    "comparator": "None registered.",
+    "estimand": "No research-speed or downstream effect is estimated.",
+    "evidenceRefs": [],
+    "registeredDesignRef": null,
+    "independentAssessment": null
+   }
+  ]
+ }
+}

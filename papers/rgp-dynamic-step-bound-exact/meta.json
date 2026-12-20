@@ -1,0 +1,207 @@
+{
+ "slug": "rgp-dynamic-step-bound-exact",
+ "title": "The dynamic step-size bound of Rotaru, Glineur and Patrinos is exact",
+ "subtitle": "worst-case gradient norms for gradient descent with capped increasing steps",
+ "shortTitle": "Capped increasing steps: the exact worst case",
+ "oneLine": "The gradient-norm bound of Rotaru, Glineur and Patrinos for gradient descent with their horizon-free increasing, capped steps is attained for every number of iterations, as they conjectured; their cap is the best cap for the schedule",
+ "abstract": "Rotaru, Glineur and Patrinos (RGP) introduced a horizon-free schedule of increasing steps for gradient descent, capped for weakly convex functions, proved the gradient-norm bound (2.16) min_i ‖∇f(x_i)‖² ≤ 2L(f(x_0) − f_*)/D_N, and conjectured from numerical evidence that it is tight. Theorem 1 (proved): for every number of steps N, every curvature ratio κ = μ/L < 1 and, when κ < 0, every cap in (1, 2), some function in the class attains the bound exactly; the worst case is a quadratic envelope over one simplex in dimension T + 1, where T is the number of capped steps. The substantive case is κ < 0 with growing steps followed by capped steps: the gradient at the switch is split into two orthogonal components, propagated backwards through the growing steps and kept at unit norm forwards. Consequences: among caps of this schedule RGP's cap is optimal at every horizon (Corollary 4); the closed form printed in RGP's Corollary 2.21 is valid but not tight once two steps are capped, and the exact closed form is given (Proposition 5); a Lipschitz subclass and clipping are treated (Propositions 7, 8). Numerical experiments, not proofs, suggest horizon-dependent schedules about 1 to 2 per cent better when κ is close to 0. Scope: worst-case statements for one class with known curvature bounds; optimality among all schedules, the case 0 < κ < 1 with a cap reached after growing steps, and RGP's Conjecture 1 are open. Assurance: AI-assisted; internally checked, including adversarial review by AI models; exact and high-precision checks with negative controls; not peer reviewed; not formalised.",
+ "datePublished": "2026-12-20",
+ "version": "0.1.0-candidate",
+ "authors": [
+  "Anonymous"
+ ],
+ "status": "unrefereed-candidate",
+ "math": true,
+ "keywords": [
+  "gradient descent",
+  "step-size schedules",
+  "weakly convex functions",
+  "hypoconvex functions",
+  "exact worst-case bounds",
+  "performance estimation",
+  "tightness",
+  "nonconvex optimization"
+ ],
+ "repoUrl": "https://github.com/ipitchford/rgp-dynamic-step-bound-exact",
+ "releaseUrl": "https://github.com/ipitchford/rgp-dynamic-step-bound-exact/releases/tag/v0.1.0-candidate",
+ "pdfUrl": "https://github.com/ipitchford/rgp-dynamic-step-bound-exact/releases/download/v0.1.0-candidate/rgp-dynamic-step-bound-exact-0.1.0-candidate.pdf",
+ "doi": "10.5281/zenodo.25459848",
+ "conceptDoi": "10.5281/zenodo.25459847",
+ "zenodoUrl": "https://zenodo.org/records/25459848",
+ "citeText": "Anonymous (2026). The dynamic step-size bound of Rotaru, Glineur and Patrinos is exact: worst-case gradient norms for gradient descent with capped increasing steps. Version 0.1.0-candidate. Evidence Press. https://doi.org/10.5281/zenodo.25459848",
+ "keyResults": [
+  "Theorem 1 (proved): for every horizon N, every curvature ratio κ < 1 and, when κ < 0, every cap c in (1, 2), the worst case of min_i ‖∇f(x_i)‖²/(2L(f(x_0) − f_*)) over RGP's function class equals 1/D_N, where D_N = 1 + Σ_{i<N} P(h_i) is the denominator of (2.16). With RGP's cap this is their bound, so the conjecture holds. The worst case is an explicit quadratic envelope over one simplex in dimension T + 1, where T is the number of capped steps; the substantive case is a run of increasing steps followed by capped steps.",
+  "Lemma 2 and Corollary 4 (proved): RGP's cap maximises the per-step weight, and among caps c in (1, 2) of the schedule it gives the best exact guarantee at every horizon. The cap exceeds the first step exactly when κ̄ < κ < 0, with κ̄ = (−9 − 5√5 + √(190 + 90√5))/4 ≈ −0.1001.",
+  "Proposition 5 (proved): the closed form printed in RGP's Corollary 2.21 is a valid but weaker bound, not attained once two or more steps are capped, because a factor of the cap is dropped in its derivation; with the factor restored the merged expression would not be a valid bound when κ̄ < κ < 0. The exact closed form is given. RGP's tabulated values agree with (2.16) and are unaffected, and their Table 4 comparisons with constant steps become comparisons of exact worst cases.",
+  "Propositions 7 and 8 (proved): the exact value for the smaller class with a globally L-Lipschitz gradient when κ < −1; clipping is tight at κ = 0 and not tight for 0 < κ < 1 with a cap below the first step.",
+  "Numerical only (Section 9): relaxed performance-estimation programs and local searches suggest that horizon-dependent schedules beat the RGP schedule by about 0.8 to 2 per cent at small horizons when κ is close to 0; none was found for κ ≤ −0.05 at the horizons tested."
+ ],
+ "relatedWorks": [
+  {
+   "citation": "Rotaru, T., Glineur, F., & Patrinos, P. (2025), Exact worst-case convergence rates of gradient descent: a complete analysis for all constant stepsizes over nonconvex and convex functions. Mathematical Programming (cited from arXiv:2406.17506v2). The source of the schedule, the bound (2.16) and the conjecture.",
+   "url": "https://doi.org/10.1007/s10107-025-02313-1"
+  },
+  {
+   "citation": "Rotaru, T. (2026), Exact Performance Analysis of Fundamental First-Order Optimization Methods. PhD thesis, KU Leuven and UCLouvain. Repeats the conjecture (Theorem 3.3.1 and the remark after it).",
+   "url": "https://research.dial.uclouvain.be/bitstreams/6c5905d6-b046-4c33-8aa6-fca6f455e6f7/download"
+  },
+  {
+   "citation": "Rotaru, T., Glineur, F., & Patrinos, P. (2022), Tight convergence rates of the gradient method on smooth hypoconvex functions. arXiv:2203.00775.",
+   "url": "https://arxiv.org/abs/2203.00775"
+  },
+  {
+   "citation": "Abbaszadehpeivasti, H., de Klerk, E., & Zamani, M. (2022), The exact worst-case convergence rate of the gradient method with fixed step lengths for L-smooth functions. Optimization Letters 16, 1649–1661.",
+   "url": "https://doi.org/10.1007/s11590-021-01821-1"
+  },
+  {
+   "citation": "Drori, Y., & Teboulle, M. (2014), Performance of first-order methods for smooth convex minimization: a novel approach. Mathematical Programming 145, 451–482.",
+   "url": "https://doi.org/10.1007/s10107-013-0653-0"
+  },
+  {
+   "citation": "Taylor, A. B., Hendrickx, J. M., & Glineur, F. (2017), Smooth strongly convex interpolation and exact worst-case performance of first-order methods. Mathematical Programming 161, 307–345.",
+   "url": "https://doi.org/10.1007/s10107-016-1009-3"
+  },
+  {
+   "citation": "Teboulle, M., & Vaisbourd, Y. (2023), An elementary approach to tight worst case complexity analysis of gradient based methods. Mathematical Programming 201, 63–96.",
+   "url": "https://doi.org/10.1007/s10107-022-01899-0"
+  },
+  {
+   "citation": "Altschuler, J. M., & Parrilo, P. A. (2024), Acceleration by stepsize hedging: Silver Stepsize Schedule for smooth convex optimization. Mathematical Programming.",
+   "url": "https://doi.org/10.1007/s10107-024-02164-2"
+  },
+  {
+   "citation": "Grimmer, B., Shu, K., & Wang, A. L. (2023), Accelerated gradient descent via long steps. arXiv:2309.09961.",
+   "url": "https://arxiv.org/abs/2309.09961"
+  },
+  {
+   "citation": "omar7550 (2026), All-N interior tightness, minimum-dimension bounds, and mixed-schedule obstruction for Theorem 2.5 of Rotaru, Glineur, and Patrinos. Unrefereed public research archive, revision 8ee3a31; cited, not audited.",
+   "url": "https://github.com/omar7550/ml-optimization-frontiers/tree/8ee3a3105c91b115d3b2c46d43fc8ad528ded6a0/rotaru-glineur-patrinos-thm25-all-n-tightness"
+  },
+  {
+   "citation": "Evidence Press (2026), Exact gradient-mapping rates for the difference-of-convex algorithm and proximal gradient: a proof of the Rotaru–Patrinos–Glineur conjecture. Earlier Evidence Press release on a neighbouring question.",
+   "url": "https://doi.org/10.5281/zenodo.24525074"
+  },
+  {
+   "citation": "Evidence Press (2026), The Taylor–Hendrickx–Glineur final-gradient conjecture for gradient descent on smooth convex functions. Earlier Evidence Press release on a neighbouring question.",
+   "url": "https://doi.org/10.5281/zenodo.25430945"
+  }
+ ],
+ "evidence": "An 18-page paper with written proofs. The verification driver runs symbolic and exact checks of the construction, a high-precision check of the attaining trajectories and two required mutation controls, every check under python -B -O with explicit tests rather than assert. A relaxed performance-estimation comparison reproduces the exact value in 85 cases to a relative 4×10⁻⁸; it and the schedule search are numerical only. The release replay ran once from fresh extractions on one thread: quick and full modes passed, the figure was byte-identical and the PDF rebuilt byte-identically. GitHub CI on Linux repeats the quick mode and the numerical comparison with a declared tolerance.",
+ "statusDetail": "Unrefereed AI-assisted research proving the tightness conjecture of Rotaru, Glineur and Patrinos for their horizon-free schedule of increasing, capped steps on weakly convex functions, with consequences for the choice of cap and an exact closed form. The horizon-dependent comparison in Section 9 is numerical only. Internal checking was AI-assisted, including adversarial review. None of this is peer review, and nothing is formalised in a proof assistant.",
+ "pageStructureVersion": "2.0",
+ "pageStructureVariant": "canonical-theorem",
+ "pageStructureWaivers": [],
+ "recordMaturity": "current",
+ "grandfatheredAtSchemaVersion": null,
+ "metadataProvenance": "Prepared from the final manuscript (18 pages, with the release DOI), its verification package and recorded outputs, and the frozen release archive. The versioned GitHub and Zenodo research archives were checked against the frozen release assets on 20 December 2026.",
+ "provenance": {
+  "aiGenerated": true,
+  "aiAssisted": true,
+  "generatedBy": [
+   "AI-assisted research, computation and drafting (statement of status in the manuscript)",
+   "AI-assisted internal checking recorded in REVIEW.md",
+   "AI publication agent: packaging, release replay and release"
+  ],
+  "humanRole": "Publication authority only; no human research contribution inferred.",
+  "reviewStatus": "Internal AI-assisted review, not external peer review."
+ },
+ "assurance": {
+  "availability": {
+   "state": "passed",
+   "note": "The versioned research package and paper are publicly archived on GitHub and Zenodo. Provider asset parity was checked against frozen local files; availability does not establish correctness or peer review."
+  },
+  "internalReplay": {
+   "state": "passed",
+   "note": "Before release the frozen package was replayed once from fresh extractions on CPython 3.14.7 with one thread: verify.sh quick and full passed with both mutation controls, the figure was byte-identical, pep.py reproduced the exact value in 85 cases (largest relative difference 3.96×10⁻⁸), the schedule search matched the recorded run, and the PDF rebuilt byte-identically. GitHub CI on Linux repeats the quick mode."
+  },
+  "independentRerun": {
+   "state": "not-assessed",
+   "note": "No unaffiliated rerun has been established."
+  },
+  "independentReimplementation": {
+   "state": "not-assessed",
+   "note": "No unaffiliated reimplementation has been established."
+  },
+  "formalVerification": {
+   "state": "not-assessed",
+   "note": "Nothing in this release has been formalised in a proof assistant."
+  },
+  "specialistReview": {
+   "state": "not-assessed",
+   "note": "Theorem 1 and its construction have had AI-assisted internal checking only; this is not external specialist review."
+  },
+  "editorialPeerReview": {
+   "state": "not-assessed",
+   "note": "No external editorial peer review."
+  },
+  "dataEnvironmentReproducibility": {
+   "state": "passed",
+   "note": "Main checks: Python with mpmath 1.3.0, NumPy 2.4.2 and SymPy 1.14.0; numerical comparison with cvxpy, Clarabel and SCS pinned separately; one thread (README, ENVIRONMENT.txt). Local replay on macOS; CI on Linux with a declared tolerance for the numerical comparison. Not a locked container."
+  }
+ },
+ "operatingModel": {
+  "version": "1.0",
+  "workId": "ep-work:rgp-dynamic-step-bound-exact",
+  "attemptIds": [
+   "ep-attempt:rgp-dynamic-step-bound-exact-publication"
+  ],
+  "aims": [
+   "science"
+  ],
+  "artifactRoles": [
+   "research-output",
+   "communication"
+  ],
+  "lineageId": null,
+  "accelerationPrimitives": [
+   "adversarial-controls",
+   "assurance-vector",
+   "agent-readable-research-object"
+  ],
+  "decisionObject": {
+   "type": "other",
+   "description": "Decide whether the gradient-norm bound (2.16) of Rotaru, Glineur and Patrinos for their horizon-free capped increasing steps is attained, and which cap is best.",
+   "scope": "Functions with curvature between μ and L (κ = μ/L < 1), the RGP schedule with caps in (1, 2), every horizon; worst-case statements only."
+  },
+  "bottleneckTargeted": [
+   "assurance",
+   "publication"
+  ],
+  "semanticBridge": {
+   "state": "explicit",
+   "description": "The page starts from the gradient-norm stopping test on nonconvex problems, states RGP’s schedule and conjecture, and separates the proved tightness from the numerical schedule comparison.",
+   "remainingRisks": [
+    "The numerical comparison with horizon-dependent schedules could be read as a proof of non-optimality.",
+    "The closed-form remark on RGP’s Corollary 2.21 could be overread; their tables are unaffected."
+   ]
+  },
+  "humanJudgmentGates": [
+   "Publication is authorised; scientific endorsement is not inferred.",
+   "External specialist review and independent reproduction remain open."
+  ],
+  "parentLinks": [],
+  "assuranceTarget": {
+   "dimensions": [
+    "specialistReview",
+    "independentRerun"
+   ],
+   "nextAction": "Have a specialist in performance estimation referee the construction of Section 4, and rerun the verification driver independently.",
+   "claimCeiling": "Written proof of exactness with replayed exact and high-precision checks; internal verification is not external assurance."
+  },
+  "impactClaims": [
+   {
+    "id": "rgp-dynamic-step-bound-exact-no-impact",
+    "aim": "science",
+    "outcome": "An openly inspectable proof that the RGP dynamic step bound is exact at every horizon, with the optimal cap and an exact closed form.",
+    "setting": "AI-assisted research in convex optimisation",
+    "status": "NO_IMPACT_EVIDENCE",
+    "designClass": "none",
+    "comparator": "None registered.",
+    "estimand": "No research-speed or downstream effect is estimated.",
+    "evidenceRefs": [],
+    "registeredDesignRef": null,
+    "independentAssessment": null
+   }
+  ]
+ }
+}

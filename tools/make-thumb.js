@@ -486,6 +486,42 @@ const SPECS = {
     sub: "The exact worst-case final gradient of constant-step gradient descent on smooth convex functions, for every step size and every number of steps: the smooth convex case of a 2017 conjecture. Computer-assisted.",
     tag: 'UNREFEREED CANDIDATE', hero: require('./gradient-descent-final-gradient-conjecture-art').thumbnailHero()
   },
+  'short-gradient-descent-schedules': {
+    palette: 'auto', kicker: ['RESEARCH RELEASE · 20 DECEMBER 2026', "OPTIMISATION · STEP-SIZE SCHEDULES"],
+    head: ["Two gradient steps, exactly:", "<em>take the shorter one first</em>"], headSize: 44,
+    sub: "The exact worst case of two gradient-descent steps for every pair of step lengths, the cost of the wrong order, the best pair of steps, and a bound on the dimension of worst cases.",
+    tag: 'UNREFEREED CANDIDATE', hero: require('./short-gradient-descent-schedules-art').thumbnailHero()
+  },
+  'douglas-rachford-exact-parameter-thresholds': {
+    palette: 'auto', kicker: ['RESEARCH RELEASE · 20 DECEMBER 2026', "OPTIMISATION · OPERATOR SPLITTING"],
+    head: ["Douglas–Rachford:", "<em>exact relaxation and step limits</em>"], headSize: 44,
+    sub: "With a smooth term, the sharp proximal-point residual bound holds exactly up to relaxation 1.39664… and, at unit relaxation, up to a proximal step 2.83839… times the smoothness scale.",
+    tag: 'UNREFEREED CANDIDATE', hero: require('./douglas-rachford-exact-parameter-thresholds-art').thumbnailHero()
+  },
+  'long-proximal-gradient-steps': {
+    palette: 'auto', kicker: ['RESEARCH RELEASE · 20 DECEMBER 2026', "OPTIMISATION · PROXIMAL GRADIENT"],
+    head: ["A third worst case", "<em>for long proximal steps</em>"], headSize: 44,
+    sub: "For long constant steps a two-dimensional example beats both classical ones; the exact worst case is proved up to ten steps, and the best constant step follows.",
+    tag: 'UNREFEREED CANDIDATE', hero: require('./long-proximal-gradient-steps-art').thumbnailHero()
+  },
+  'rgp-dynamic-step-bound-exact': {
+    palette: 'auto', kicker: ['RESEARCH RELEASE · 20 DECEMBER 2026', "OPTIMISATION · NONCONVEX GRADIENT METHODS"],
+    head: ["Capped increasing steps:", "<em>the bound is exact</em>"], headSize: 44,
+    sub: "The gradient-norm bound of Rotaru, Glineur and Patrinos for their horizon-free capped schedule is attained at every horizon, as they conjectured; their cap is the best cap.",
+    tag: 'UNREFEREED CANDIDATE', hero: require('./rgp-dynamic-step-bound-exact-art').thumbnailHero()
+  },
+  'relatively-inexact-gradient-descent-exact-worst-case': {
+    palette: 'auto', kicker: ['RESEARCH RELEASE · 20 DECEMBER 2026', "OPTIMISATION · INEXACT GRADIENTS"],
+    head: ["Inexact gradient descent:", "<em>the exact worst case</em>"], headSize: 44,
+    sub: "With relative gradient errors up to δ, the exact worst case for every horizon and every stable constant step; the best step lies where both classical examples underestimate it.",
+    tag: 'UNREFEREED CANDIDATE', hero: require('./relatively-inexact-gradient-descent-exact-worst-case-art').thumbnailHero()
+  },
+  'gradient-descent-averaging-two-steps': {
+    palette: 'auto', kicker: ['RESEARCH RELEASE · 20 DECEMBER 2026', "OPTIMISATION · ITERATE AVERAGING"],
+    head: ["When averaging beats", "<em>the last gradient step</em>"], headSize: 44,
+    sub: "For one and two steps a fixed average beats the last iterate exactly when the last iterate misses the Luner–Grimmer benchmark; at four steps the answer depends on the dimension.",
+    tag: 'UNREFEREED CANDIDATE', hero: require('./gradient-descent-averaging-two-steps-art').thumbnailHero()
+  },
   'when-discoveries-come-in-groups': {
     palette: 'auto', kicker: ['RESEARCH RELEASE · 11 DECEMBER 2026', 'PROBABILITY · UNSEEN SPECIES'],
     head: ['How many new kinds', '<em>will the next survey find?</em>'], headSize: 44,
