@@ -2,15 +2,15 @@
 
 **The problem in practice.** Gradient descent with a fixed step is the reference method of continuous optimisation, and the usual way to stop it is to check that the gradient has become small. For that test to mean anything, a user needs to know how small the gradient is guaranteed to be after a given number of steps, and which step size makes the guarantee strongest. For smooth convex functions with gradient Lipschitz constant $L$, the step is written $h/L$ with $0<h<2$, and $R$ is the starting distance to a minimiser.
 
-**What was known.** In 2017 Taylor, Hendrickx and Glineur computed the exact worst cases numerically and conjectured a formula for every $N$ and every $h$ (their Conjecture 3). The formula has two branches: a "Huber" branch $1/(1+Nh)$ that governs short steps and a "quadratic" branch $|1-h|^N$ that governs long ones. In 2026 Zhao and Chikhi proved it at the single step $\bar h_N$ where the two branches meet, which settles the best constant step. The rest of the curve stayed open.
+**What was known.** In 2017 Taylor, Hendrickx and Glineur computed the exact worst cases numerically and conjectured a formula for every $N$ and every $h$ (their Conjecture 3). The formula has two branches: a "Huber" branch $1/(1+Nh)$ that governs short steps and a "quadratic" branch $|1-h|^N$ that governs long ones. In 2026 Zhao and Chikhi proved it at the single step $\bar h_N$ where the two branches meet, which settles the best constant step. In October 2026, before this release, J. D. Jones proved the whole curve for smooth convex functions, with a Lean formalisation. This release, prepared without knowledge of that work, gives an independent and longer computer-assisted proof. In December 2026 a note by S. Thirumal also claimed the strongly convex case.
 
 **The answer in words.** The conjecture holds for every number of steps and every step size: after $N$ steps the gradient is at most $LR\cdot\max\{1/(1+Nh),\,|1-h|^N\}$, and some convex function reaches this bound. The proof is computer-assisted: exact symbolic identities, exact sign certificates in rational arithmetic, and rigorous interval arithmetic for the smallest cases.
 
-| Step size $h$ | Worst-case final gradient (divided by $LR$) | Status before this release |
+| Step size $h$ | Worst-case final gradient (divided by $LR$) | Earlier status |
 |---|---|---|
-| $0<h<\bar h_N$ | $1/(1+Nh)$ | conjectured |
+| $0<h<\bar h_N$ | $1/(1+Nh)$ | proved by Jones (October 2026) |
 | $h=\bar h_N$ (best constant step) | $1/(1+N\bar h_N)$ | proved (Zhao; Chikhi) |
-| $\bar h_N<h<2$ | $(h-1)^N$ | conjectured |
+| $\bar h_N<h<2$ | $(h-1)^N$ | proved by Jones (October 2026) |
 
 **Why practitioners should notice.** A one-line rule follows: the step
 
@@ -22,7 +22,7 @@ $$\|\nabla f(x_N)\|\le\frac{LR}{2N+1-\ln(2N+1)}.$$
 
 For long runs this is about half the guarantee of the textbook step $h=1$, and the rule is within 0.1% of the best constant step from $N=100$ (computed up to $N=2000$ and at $N=10^4,10^5,10^6$). The step depends on the horizon $N$, which must be fixed in advance. These are worst-case guarantees; they say nothing about typical performance.
 
-**What is not claimed.** The strongly convex form of the conjecture, other stopping criteria, other methods and schedules, and inexact gradients are not covered. The work is AI-assisted and internally checked; it is not peer reviewed and not formalised in a proof assistant.
+**What is not claimed.** The strongly convex form of the conjecture, other stopping criteria, other methods and schedules, and inexact gradients are not covered; Thirumal's December 2026 note claims the strongly convex case. The work is AI-assisted and internally checked; it is not peer reviewed and not formalised in a proof assistant, although Jones's earlier proof of the same theorem is.
 
 ## Summary for specialists
 
@@ -62,14 +62,14 @@ The conjecture is due to [Taylor, Hendrickx and Glineur](https://doi.org/10.1007
 
 | Audience | Potential use | Required caution |
 |---|---|---|
-| Optimisation theorists | A complete exact worst case for the final gradient of constant-step gradient descent, and a deformed-certificate method that may transfer to other methods | Computer-assisted and not refereed; the strongly convex case is open |
+| Optimisation theorists | A complete exact worst case for the final gradient of constant-step gradient descent, and a deformed-certificate method that may transfer to other methods | Computer-assisted and not refereed; an independent proof of a theorem first proved by Jones in October 2026 |
 | Performance-estimation researchers | A worked case where a certificate known at one parameter is continued across a range by a tie equation and closed forms | Some closed forms are machine-generated and checked by machine only |
 | Practitioners and library authors | A simple horizon-dependent step with a proved gradient guarantee, for gradient-norm stopping rules | Worst-case only; needs $L$ and the horizon $N$ in advance |
 | Teachers | A short, exact answer to "what does a gradient-norm stopping test guarantee?" | The proof itself is long and technical |
 
 ## Why the problem matters
 
-Gradient descent with a constant step is the baseline against which accelerated and adaptive methods are measured, and the size of the last gradient is the quantity most stopping rules inspect. Exact worst-case rates make that baseline precise: they say which step is best and what a small gradient certifies. The objective-gap rate was settled in 2024; the final gradient measured against the initial distance was the remaining one of the conjectured rates, and the method used here, continuing an exact certificate across a range of steps, is a candidate tool for related open rates.
+Gradient descent with a constant step is the baseline against which accelerated and adaptive methods are measured, and the size of the last gradient is the quantity most stopping rules inspect. Exact worst-case rates make that baseline precise: they say which step is best and what a small gradient certifies. The objective-gap rate was settled in 2024; the final gradient measured against the initial distance was the last of the conjectured rates to be proved (by Jones in October 2026 for smooth convex functions), and the method used here, continuing an exact certificate across a range of steps, is a candidate tool for related open rates.
 
 ## How to inspect or reproduce the recorded checks
 
