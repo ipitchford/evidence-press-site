@@ -2861,6 +2861,24 @@ palette['eulerian-flow-witnesses-near-three'] = eulerianFlowWitnessesNearThreeAr
 const gradientDescentFinalGradientConjectureArt = require('./gradient-descent-final-gradient-conjecture-art');
 art['gradient-descent-final-gradient-conjecture'] = gradientDescentFinalGradientConjectureArt.draw;
 palette['gradient-descent-final-gradient-conjecture'] = gradientDescentFinalGradientConjectureArt.colors;
+const shortGradientDescentSchedulesArt = require('./short-gradient-descent-schedules-art');
+art['short-gradient-descent-schedules'] = shortGradientDescentSchedulesArt.draw;
+palette['short-gradient-descent-schedules'] = shortGradientDescentSchedulesArt.colors;
+const douglasRachfordExactParameterThresholdsArt = require('./douglas-rachford-exact-parameter-thresholds-art');
+art['douglas-rachford-exact-parameter-thresholds'] = douglasRachfordExactParameterThresholdsArt.draw;
+palette['douglas-rachford-exact-parameter-thresholds'] = douglasRachfordExactParameterThresholdsArt.colors;
+const longProximalGradientStepsArt = require('./long-proximal-gradient-steps-art');
+art['long-proximal-gradient-steps'] = longProximalGradientStepsArt.draw;
+palette['long-proximal-gradient-steps'] = longProximalGradientStepsArt.colors;
+const rgpDynamicStepBoundExactArt = require('./rgp-dynamic-step-bound-exact-art');
+art['rgp-dynamic-step-bound-exact'] = rgpDynamicStepBoundExactArt.draw;
+palette['rgp-dynamic-step-bound-exact'] = rgpDynamicStepBoundExactArt.colors;
+const relativelyInexactGradientDescentExactWorstCaseArt = require('./relatively-inexact-gradient-descent-exact-worst-case-art');
+art['relatively-inexact-gradient-descent-exact-worst-case'] = relativelyInexactGradientDescentExactWorstCaseArt.draw;
+palette['relatively-inexact-gradient-descent-exact-worst-case'] = relativelyInexactGradientDescentExactWorstCaseArt.colors;
+const gradientDescentAveragingTwoStepsArt = require('./gradient-descent-averaging-two-steps-art');
+art['gradient-descent-averaging-two-steps'] = gradientDescentAveragingTwoStepsArt.draw;
+palette['gradient-descent-averaging-two-steps'] = gradientDescentAveragingTwoStepsArt.colors;
 const dominationTransferArt = require('./domination-transfer-art');
 art['domination-versus-maximal-matching'] = dominationTransferArt.draw;
 palette['domination-versus-maximal-matching'] = dominationTransferArt.colors;
@@ -3153,6 +3171,12 @@ for (const [slug, fn] of Object.entries(art)) {
     'k2p-shared-ratio-mimicry',
     'eulerian-flow-witnesses-near-three',
     'gradient-descent-final-gradient-conjecture',
+    'short-gradient-descent-schedules',
+    'douglas-rachford-exact-parameter-thresholds',
+    'long-proximal-gradient-steps',
+    'rgp-dynamic-step-bound-exact',
+    'relatively-inexact-gradient-descent-exact-worst-case',
+    'gradient-descent-averaging-two-steps',
   ].includes(slug)) svg = withDescription(svg, require(`./${slug}-art`).description);
   if (motifs[slug]) svg = withDescription(svg, motifs[slug].description);
   if (slug === 'ptolemaic-negative-type') {

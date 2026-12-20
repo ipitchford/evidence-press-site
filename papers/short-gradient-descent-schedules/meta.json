@@ -1,0 +1,230 @@
+{
+ "slug": "short-gradient-descent-schedules",
+ "title": "Short gradient-descent schedules",
+ "subtitle": "the exact worst case of two steps, the order of the steps, and the dimension of worst cases",
+ "shortTitle": "Two gradient steps, exactly: take the shorter one first",
+ "oneLine": "The exact worst case of two gradient-descent steps for every pair of step lengths; the shorter step should come first, and the best pair is √2 then about 1.877",
+ "abstract": "Unrefereed research candidate. Gradient descent with a prescribed list of step lengths is the simplest method whose worst case over smooth convex functions depends on the whole schedule rather than on a single number. Recent work shows that occasional long steps, well above the classical safe length 1/L, provably speed the method up, yet even for two steps the exact worst case had been proved only in special regions. A four-term formula for two steps was conjectured in two Louvain master's theses (Daccache 2019; Eloi 2022). For smooth convex functions it was known on the square [0, 3/2]² of normalised steps, where it reduces to the Huber value. This paper proves it everywhere and asks two further questions: does the order of the steps matter, and how many dimensions does a worst-case function need? Results: (1) Theorem 2 (proved): for every pair of normalised steps (a, b) in [0, 2]² and every curvature ratio κ = μ/L in [0, 1), the worst doubled objective gap 2(f(x₂) − f*)/(LR²) equals max{H, Q, M, m}, four explicit rational functions of (a, b, κ), one for each worst-case mechanism: a nearly flat Huber-type function (H), the quadratic that the steps overshoot (Q), and two one-kink functions that punish a short step followed by a long one (M) or the reverse (m). A one-dimensional function attains the maximum in every dimension. This proves the Daccache–Eloi conjecture. (2) Corollary 3 (proved): taking the shorter step first is never worse, for every κ. For smooth convex functions (κ = 0) the reverse order is worse by a factor of at most (5+4√2)/7 ≈ 1.522, and the bound is attained. (3) Proposition 4 (proved): for κ = 0 the best pair of steps is (√2, (3+√(9+8√2))/4) ≈ (1.414, 1.877). Its doubled worst case ≈ 0.1318920 is a root of 16x⁴ + 8x³ + 17x² − 10x + 1. The schedule had been located numerically by branch-and-bound performance estimation; the closed form and the analytic proof are given here. (4) Theorem 6 (proved): for any number N of steps the worst case is attained, and whenever it exceeds the value Q = ∏(1 − hᵢ)² of the unit quadratic, every worst-case history spans at most N dimensions; some worst case always uses at most N. Remark 5 shows that the hypothesis cannot be dropped. (5) Theorem 8 (proved): for three steps at κ = 0 the best one-dimensional worst case is the maximum of seven explicit rates. (6) Theorem 9 (computer-assisted, exact certificates): planar worst cases beat every one-dimensional one on sixteen closed boxes of three-step schedules; the exact worst case is determined at all 9,261 points of the grid with spacing 1/10; five schedules, two of them strictly inside the cube, need three dimensions. (7) Corollary 11 (computer-assisted): the shorter-first rule fails for three steps. V(0.1, 0.1, 1.6) = 1/8 is larger than V(0.1, 1.6, 0.1) = 15/121; on the grid the increasing order is strictly beaten for 267 of 1,750 multisets of steps, by a factor of up to 32/25. Related work: The two-step formula was conjectured by Daccache (2019) and Eloi (2022). Grimmer and Shen give the bound on [0, 3/2]^N at κ = 0, and Kim and Rotaru, Glineur and Patrinos treat constant steps. The optimal two-step schedule was found and certified numerically by Das Gupta, Van Parys and Ryu. Performance estimation is due to Drori and Teboulle and to Taylor, Hendrickx and Glineur; long-step schedules to Grimmer, Shu and Wang and to Altschuler and Parrilo. Generic rank bounds for semidefinite programs (Barvinok; Pataki) concern some optimiser, not every one. A companion Evidence Press release (https://doi.org/10.5281/zenodo.25430945) treats the final gradient of constant-step gradient descent, a different quantity. The literature search was bounded; no priority claim is made. Scope: A formula for the whole three-step cube is open; the three-step results hold at κ = 0 on the stated boxes, grid points and neighbourhoods (whose sizes are not quantified), and three of the five rank-three schedules have a step equal to 2. Whether the rank bound N is attained for N ≥ 4, the best order of three or more steps and optimal two-step schedules for κ > 0 are open; rank counts for N = 4 and 5 and optimal schedules for κ > 0 are numerical observations only. Worst-case statements say nothing about typical performance. Assurance: AI-assisted; internally checked with exact verifiers, an independently written floating-point semidefinite formulation, a simulated multi-perspective review and an adversarial review by a second AI model; not peer reviewed; not formalised in a proof assistant. The two-step theorem, the corollaries, the rank bound and the three-step scalar envelope have analytic proofs; the symbolic scripts expand the identities the text states. The three-step values (Theorem 9, Corollary 11) are computer-assisted with exact rational and interval certificates. At release the frozen package was replayed once from a fresh extraction: every exact check passed and reproduced its recorded output, and altered copies of the certificate data were rejected.",
+ "datePublished": "2026-12-20",
+ "version": "0.1.0-candidate",
+ "authors": [
+  "Anonymous"
+ ],
+ "status": "unrefereed-candidate",
+ "math": true,
+ "keywords": [
+  "gradient descent",
+  "step-size schedules",
+  "long steps",
+  "performance estimation",
+  "exact worst-case rates",
+  "smooth convex optimization",
+  "semidefinite programming",
+  "computer-assisted proof"
+ ],
+ "repoUrl": "https://github.com/ipitchford/short-gradient-descent-schedules",
+ "releaseUrl": "https://github.com/ipitchford/short-gradient-descent-schedules/releases/tag/v0.1.0-candidate",
+ "pdfUrl": "https://github.com/ipitchford/short-gradient-descent-schedules/releases/download/v0.1.0-candidate/short-gradient-descent-schedules-0.1.0-candidate.pdf",
+ "doi": "10.5281/zenodo.25459838",
+ "conceptDoi": "10.5281/zenodo.25459837",
+ "zenodoUrl": "https://zenodo.org/records/25459838",
+ "citeText": "Anonymous (2026). Short gradient-descent schedules: the exact worst case of two steps, the order of the steps, and the dimension of worst cases. Version 0.1.0-candidate. Evidence Press. https://doi.org/10.5281/zenodo.25459838",
+ "keyResults": [
+  "Theorem 2 (proved): for every pair of normalised steps (a, b) in [0, 2]² and every curvature ratio κ = μ/L in [0, 1), the worst doubled objective gap 2(f(x₂) − f*)/(LR²) equals max{H, Q, M, m}, four explicit rational functions of (a, b, κ), one for each worst-case mechanism: a nearly flat Huber-type function (H), the quadratic that the steps overshoot (Q), and two one-kink functions that punish a short step followed by a long one (M) or the reverse (m). A one-dimensional function attains the maximum in every dimension. This proves the Daccache–Eloi conjecture.",
+  "Corollary 3 (proved): taking the shorter step first is never worse, for every κ. For smooth convex functions (κ = 0) the reverse order is worse by a factor of at most (5+4√2)/7 ≈ 1.522, and the bound is attained.",
+  "Proposition 4 (proved): for κ = 0 the best pair of steps is (√2, (3+√(9+8√2))/4) ≈ (1.414, 1.877). Its doubled worst case ≈ 0.1318920 is a root of 16x⁴ + 8x³ + 17x² − 10x + 1. The schedule had been located numerically by branch-and-bound performance estimation; the closed form and the analytic proof are given here.",
+  "Theorem 6 (proved): for any number N of steps the worst case is attained, and whenever it exceeds the value Q = ∏(1 − hᵢ)² of the unit quadratic, every worst-case history spans at most N dimensions; some worst case always uses at most N. Remark 5 shows that the hypothesis cannot be dropped."
+ ],
+ "relatedWorks": [
+  {
+   "citation": "Altschuler, J. M., & Parrilo, P. A. (2025). Acceleration by stepsize hedging: multi-step descent and the silver stepsize schedule. Journal of the ACM, 72.",
+   "url": "https://doi.org/10.1145/3708502"
+  },
+  {
+   "citation": "Altschuler, J. M., & Parrilo, P. A. (2025). Acceleration by stepsize hedging: silver stepsize schedule for smooth convex optimization. Mathematical Programming, 213, 1105–1118.",
+   "url": "https://doi.org/10.1007/s10107-024-02164-2"
+  },
+  {
+   "citation": "Anonymous (2026). The Taylor–Hendrickx–Glineur final-gradient conjecture for gradient descent on smooth convex functions. Evidence Press.",
+   "url": "https://doi.org/10.5281/zenodo.25430945"
+  },
+  {
+   "citation": "Basu, S., Pollack, R., & Roy, M.-F. (2006). Algorithms in Real Algebraic Geometry (2nd ed.). Springer.",
+   "url": "https://doi.org/10.1007/3-540-33099-2"
+  },
+  {
+   "citation": "Das Gupta, S., Van Parys, B. P. G., & Ryu, E. K. (2024). Branch-and-bound performance estimation programming: a unified methodology for constructing optimal optimization methods. Mathematical Programming, 204, 567–639.",
+   "url": "https://doi.org/10.1007/s10107-023-01973-1"
+  },
+  {
+   "citation": "Drori, Y., & Teboulle, M. (2014). Performance of first-order methods for smooth convex minimization: a novel approach. Mathematical Programming, 145, 451–482.",
+   "url": "https://doi.org/10.1007/s10107-013-0653-0"
+  },
+  {
+   "citation": "Grimmer, B., Shu, K., & Wang, A. L. (2025). Accelerated objective gap and gradient norm convergence for gradient descent via long steps. INFORMS Journal on Optimization, 7, 156–169.",
+   "url": "https://doi.org/10.1287/ijoo.2024.0057"
+  },
+  {
+   "citation": "Taylor, A. B., Hendrickx, J. M., & Glineur, F. (2017). Smooth strongly convex interpolation and exact worst-case performance of first-order methods. Mathematical Programming, 161, 307–345.",
+   "url": "https://doi.org/10.1007/s10107-016-1009-3"
+  },
+  {
+   "citation": "Daccache, A. (2019). Performance estimation of the gradient method with fixed arbitrary step sizes. Master's thesis, Université catholique de Louvain.",
+   "url": "https://thesis.dial.uclouvain.be/bitstreams/3b678973-29c4-44ba-acc8-a6ebf77d0d84/download"
+  },
+  {
+   "citation": "Eloi, D. (2022). Worst-case functions for the gradient method with fixed variable step sizes. Master's thesis, Université catholique de Louvain.",
+   "url": "https://thesis.dial.uclouvain.be/server/api/core/bitstreams/45ccd8ef-71e0-4895-82fb-d978e7525a61/content"
+  },
+  {
+   "citation": "Taylor, A. B., Hendrickx, J. M., & Glineur, F. (2017). Exact worst-case performance of first-order methods for composite convex optimization. SIAM Journal on Optimization, 27(3), 1283–1313 (numbering as in arXiv:1512.07516v4).",
+   "url": "https://arxiv.org/abs/1512.07516v4"
+  },
+  {
+   "citation": "Grimmer, B., & Shen, Q. (2026). Exact theory and optimal stepsizes for stochastic gradient descent in smooth convex minimization (arXiv:2610.42048v1).",
+   "url": "https://arxiv.org/abs/2610.42048v1"
+  },
+  {
+   "citation": "Kim, J. (2025). A proof of the exact convergence rate of gradient descent (arXiv:2412.04427v2).",
+   "url": "https://arxiv.org/abs/2412.04427v2"
+  },
+  {
+   "citation": "Rotaru, T., Glineur, F., & Patrinos, P. (2024). Exact worst-case convergence rates of gradient descent: a complete analysis for all constant stepsizes over nonconvex and convex functions (arXiv:2406.17506).",
+   "url": "https://arxiv.org/abs/2406.17506"
+  },
+  {
+   "citation": "Grimmer, B. (2024). Provably faster gradient descent via long steps. SIAM Journal on Optimization (arXiv:2307.06324).",
+   "url": "https://arxiv.org/abs/2307.06324"
+  },
+  {
+   "citation": "Three-step dimension gaps for gradient descent (2026). Archived manuscript, September 2026, revision 13939ee.",
+   "url": "https://github.com/epicycloids/gradient-descent-dimension-gaps/blob/13939ee2b15bc0c969d97612a24c15e5d2e96111/notes/three-step-dimension-gaps/three-step-dimension-gaps.tex"
+  },
+  {
+   "citation": "Dimension gaps in gradient descent (2026). Project statement and main theorem, December 2026.",
+   "url": "https://www.primalspace.me/projects/gradient-descent-dimension-gaps/"
+  },
+  {
+   "citation": "PEPit documentation (version 0.2.1). Low dimensional worst-cases scenarios, examples, section 10.",
+   "url": "https://pepit.readthedocs.io/en/0.2.1/examples/j.html"
+  }
+ ],
+ "evidence": "A 40-page paper with written proofs and a verification package. Exact verifiers expand the symbolic identities stated in the text (73 for two steps) and check the three-step certificates in rational and certified interval arithmetic (8,205 rational upper certificates, 25 isolated roots, sign tests on sixteen boxes). An independently written floating-point semidefinite formulation agrees with the two-step theorem at 2,999 of 3,000 random inputs and with the three-step grid at 466 points; these cross-checks are not proofs. The release replay ran once from a fresh extraction on one thread: every exact check reproduced its recorded output, both figures were pixel-identical, the paper rebuilt to identical text, and three altered copies of the certificate data were rejected. GitHub CI on Linux repeats the exact checks and the negative controls.",
+ "statusDetail": "Unrefereed AI-assisted research on short step-size schedules for gradient descent. The two-step worst case for every pair of steps in [0, 2] and every curvature ratio, the shorter-first order rule, the closed-form best pair and the N-dimension bound on worst cases have written proofs. The three-step results hold without strong convexity on a grid and on certified boxes and are computer-assisted with exact certificates; no formula for the whole three-step cube is given. Internal checking was AI-assisted, including adversarial review by a second AI model and a simulated multi-perspective review. None of this is peer review, and nothing is formalised in a proof assistant.",
+ "pageStructureVersion": "2.0",
+ "pageStructureVariant": "canonical-theorem",
+ "pageStructureWaivers": [],
+ "recordMaturity": "current",
+ "grandfatheredAtSchemaVersion": null,
+ "metadataProvenance": "Prepared from the final manuscript (40 pages, with the release DOI), its verification package and recorded outputs, and the frozen release archive. The versioned GitHub and Zenodo research archives were checked against the frozen release assets on 20 December 2026.",
+ "provenance": {
+  "aiGenerated": true,
+  "aiAssisted": true,
+  "generatedBy": [
+   "AI-assisted research, computation and drafting (statement of status in the manuscript)",
+   "AI-assisted internal checking recorded in REVIEW.md",
+   "AI publication agent: packaging, release replay and release"
+  ],
+  "humanRole": "Publication authority only; no human research contribution inferred.",
+  "reviewStatus": "Internal AI-assisted review, not external peer review."
+ },
+ "assurance": {
+  "availability": {
+   "state": "passed",
+   "note": "The versioned research package and paper are publicly archived on GitHub and Zenodo. Provider asset parity was checked against frozen local files; availability does not establish correctness or peer review."
+  },
+  "internalReplay": {
+   "state": "passed",
+   "note": "Before release the frozen package was replayed once from a fresh extraction on CPython 3.14.7 with one thread: the two-step and three-step verifiers, the corollary and order scripts and the exploration reproduced verify/RECEIPTS.md exactly, the semidefinite cross-checks agreed within the declared tolerance, both figures were pixel-identical, the PDF rebuilt with identical text, and three altered-data controls fired. GitHub CI on Linux repeats the exact checks."
+  },
+  "independentRerun": {
+   "state": "not-assessed",
+   "note": "No unaffiliated rerun has been established."
+  },
+  "independentReimplementation": {
+   "state": "not-assessed",
+   "note": "No unaffiliated reimplementation has been established."
+  },
+  "formalVerification": {
+   "state": "not-assessed",
+   "note": "Nothing in this release has been formalised in a proof assistant."
+  },
+  "specialistReview": {
+   "state": "not-assessed",
+   "note": "Theorem 2, the corollaries, the rank bound and the three-step certificates have had AI-assisted internal checking only; this is not external specialist review."
+  },
+  "editorialPeerReview": {
+   "state": "not-assessed",
+   "note": "No external editorial peer review."
+  },
+  "dataEnvironmentReproducibility": {
+   "state": "passed",
+   "note": "CPython 3.14 with SymPy 1.14.0, mpmath 1.3.0 and python-flint 0.9.0 pinned through uv; one thread (README, ENVIRONMENT.txt). Local replay on macOS; CI on Linux with a declared tolerance for the floating-point cross-checks. Not a locked container."
+  }
+ },
+ "operatingModel": {
+  "version": "1.0",
+  "workId": "ep-work:short-gradient-descent-schedules",
+  "attemptIds": [
+   "ep-attempt:short-gradient-descent-schedules-publication"
+  ],
+  "aims": [
+   "science"
+  ],
+  "artifactRoles": [
+   "research-output",
+   "communication"
+  ],
+  "lineageId": null,
+  "accelerationPrimitives": [
+   "adversarial-controls",
+   "assurance-vector",
+   "agent-readable-research-object"
+  ],
+  "decisionObject": {
+   "type": "other",
+   "description": "Determine the exact worst-case objective gap of two gradient-descent steps for every pair of step lengths, the effect of their order, and how many dimensions worst-case functions need.",
+   "scope": "Smooth (strongly) convex functions, prescribed steps in [0, 2], exact gradients; three-step results only at κ = 0 on a grid and certified boxes; worst-case statements only."
+  },
+  "bottleneckTargeted": [
+   "assurance",
+   "publication"
+  ],
+  "semanticBridge": {
+   "state": "explicit",
+   "description": "The paper and page start from long-step schedules and the two-step question, state what was known on [0, 3/2]², and separate analytic, exact computer-assisted and floating-point statements.",
+   "remainingRisks": [
+    "Three-step results could be read as covering the whole cube; they hold on a grid and on sixteen boxes only.",
+    "Worst-case statements could be read as statements about typical performance."
+   ]
+  },
+  "humanJudgmentGates": [
+   "Publication is authorised; scientific endorsement is not inferred.",
+   "External specialist review and independent reproduction remain open."
+  ],
+  "parentLinks": [],
+  "assuranceTarget": {
+   "dimensions": [
+    "specialistReview",
+    "independentRerun"
+   ],
+   "nextAction": "Have a specialist in performance estimation referee the two-step certificates and the rank bound, and rerun the verification package independently.",
+   "claimCeiling": "Written proofs for the two-step theorem and rank bound, with exact computer-assisted certificates for the three-step results; internal verification is not external assurance."
+  },
+  "impactClaims": [
+   {
+    "id": "short-gradient-descent-schedules-no-impact",
+    "aim": "science",
+    "outcome": "An openly inspectable exact two-step worst case for gradient descent, with the order rule, the best pair of steps and a dimension bound for worst cases.",
+    "setting": "AI-assisted research in convex optimisation",
+    "status": "NO_IMPACT_EVIDENCE",
+    "designClass": "none",
+    "comparator": "None registered.",
+    "estimand": "No research-speed or downstream effect is estimated.",
+    "evidenceRefs": [],
+    "registeredDesignRef": null,
+    "independentAssessment": null
+   }
+  ]
+ }
+}

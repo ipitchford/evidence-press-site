@@ -1751,6 +1751,36 @@
    "classification": "Research use",
    "label": "Optimisation solvers",
    "application": "People who stop gradient descent when the gradient is small can use the exact worst case to fix in advance how many constant-step iterations guarantee that the test passes, for any step size. The simple step 2 − ln(2N+1)/N gives a gradient guarantee about twice as strong as the textbook step 1/L for long runs and is within 0.1% of the best constant step from about 100 iterations (computed). The guarantee needs the smoothness constant and the horizon in advance and covers smooth convex functions only, not the strongly convex case. This remains an unrefereed, computer-assisted candidate."
+  },
+  "short-gradient-descent-schedules": {
+   "classification": "Research use",
+   "label": "Optimisation solvers",
+   "application": "Researchers who design step-size schedules for gradient descent, or who compute worst cases numerically, can use the exact two-step formula, the rule that the shorter step should come first, the exact best pair of steps, and the bound of N dimensions on worst cases to check and narrow their searches. The paper also warns that one-dimensional stress tests can miss the worst case from three steps on. The three-step results hold only on a grid and on certified boxes, and the work remains an unrefereed candidate."
+  },
+  "douglas-rachford-exact-parameter-thresholds": {
+   "classification": "Research use",
+   "label": "Optimisation solvers",
+   "application": "People who run ADMM or Douglas–Rachford solvers on problems with a smooth term can use the two exact limits to know when the clean proximal-point iteration count still applies: relaxation up to 1.39664 when the proximal parameter is at most the smoothness scale, and a proximal parameter up to 2.83839 times that scale at unit relaxation. Beyond either limit the worst case is only slightly worse at first and the method still converges. Common overrelaxation defaults of 1.5 to 1.8 lie outside these limits, and the limit for the proximal parameter is not a recommended stepsize. The boundary between the two exact points is known only numerically. This remains an unrefereed candidate."
+  },
+  "long-proximal-gradient-steps": {
+   "classification": "Research use",
+   "label": "Optimisation solvers",
+   "application": "People who run proximal gradient for a fixed number of iterations with a constant step can use the step a_n*/L, where (1+2na)(a−1)^{2n} = 1, which for up to ten iterations is proved to be the best constant step and improves the textbook guarantee of the step 1/L by a factor between 1.61 and 1.83. The exact worst case also shows that overestimating the step is far costlier than underestimating it. The guarantee assumes a known smoothness constant and a bound on the initial distance only; optimality for longer runs rests on a conjecture. This remains an unrefereed, computer-assisted candidate."
+  },
+  "rgp-dynamic-step-bound-exact": {
+   "classification": "Research use",
+   "label": "Optimisation solvers",
+   "application": "People who run gradient descent on weakly convex problems with the horizon-free increasing steps of Rotaru, Glineur and Patrinos now know that the gradient-norm guarantee of that rule is exact: no better worst-case bound holds for it, so the number of iterations needed for a gradient test can be read off directly. Among caps for the rule, its own cap gives the best guarantee at every horizon, and a closed form printed in the source paper understates the guarantee once two steps are capped. Numerical experiments suggest schedules tuned to the horizon can be about 1 to 2 per cent better when the function is close to convex. The guarantee needs the curvature bounds in advance and is worst-case only. This remains an unrefereed, AI-assisted candidate."
+  },
+  "relatively-inexact-gradient-descent-exact-worst-case": {
+   "classification": "Research use",
+   "label": "Optimisation solvers",
+   "application": "People who run gradient descent with compressed, low-precision or approximately computed gradients can use the exact worst case to choose a constant step and to read a gradient-norm stopping test. The release shows that the best step always lies in a window where the two classical worst-case examples fall short of the true worst case, and that tuning the step so that those examples balance loses a factor that grows without bound on long runs. For moderate and large error levels the step proposed by Vernimmen and Glineur is within about 4% of optimal at the horizons tabulated; for small errors it is too short. The guarantees need the smoothness constant and the relative error level in advance, are worst-case only, and do not cover unbiased random compression in the worst case. This remains an unrefereed, AI-assisted candidate."
+  },
+  "gradient-descent-averaging-two-steps": {
+   "classification": "Research use",
+   "label": "Optimisation solvers",
+   "application": "People who run gradient descent with long or irregular steps can check, before running two steps, whether reporting a fixed average of the stored points instead of the last point gives a better worst-case guarantee, and with which weights: a closed-form test decides it for both the objective gap and the gradient norm. The result also warns that worst-case answers computed over all dimensions need not hold on a line: at four steps, averaging helps in two or more dimensions but not in one. Worst-case guarantees only; in the examples tested, choosing shorter steps in advance did better than averaging. This remains an unrefereed candidate."
   }
  }
 }

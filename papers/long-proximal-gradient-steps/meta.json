@@ -1,0 +1,222 @@
+{
+ "slug": "long-proximal-gradient-steps",
+ "title": "Long proximal-gradient steps",
+ "subtitle": "the best constant step, a third worst-case regime and the exact two-step sum-rule region",
+ "shortTitle": "Proximal gradient: the best long constant step",
+ "oneLine": "For proximal gradient with long constant steps a third, two-dimensional worst case beats both classical examples; the exact worst case is proved for up to ten steps, the best constant step follows, and the two-step sum-rule region is bounded by four algebraic arcs",
+ "abstract": "Proximal gradient minimizes a smooth convex function (gradient Lipschitz with constant L) plus a possibly nonsmooth convex one, and its only tuning parameter is the step length. This release measures its worst final objective error after n steps, relative to LR^2, where R bounds the initial distance to a minimizer and no bound on the initial objective is assumed. For gradient descent with constant steps the worst case is conjectured to be the larger of two one-dimensional examples; long proximal-gradient steps (between 3/(2L) and 2/L) and steps of different lengths were open questions posed by J. Li. Results: (1) Theorem 1 (constant steps a/L, 3/2 < a < 2): on an interval of steps between the two classical examples, a two-dimensional example (a quadratic plus a hinge) does strictly worse than both, by up to 8.7% at n = 2. Its value H_n/2 is given through one scalar equation and is a lower bound for every horizon n ≥ 2. It is the exact worst case on the whole interval for 2 ≤ n ≤ 10 (written proof with rational identities and 37,022 outward-rounded interval certificates). For n ≥ 11 the exact value is proved in two explicit outer regions; the part in between is Conjecture 2. (2) Corollary 4 (best constant step): for every n ≥ 2 no constant step guarantees less than LR^2/(4n a_n*), where a_n* is the root in (3/2, 2) of (1+2na)(a−1)^{2n} = 1; for 2 ≤ n ≤ 10 the step a_n*/L attains this value and is the unique optimal constant step. It is the same step that balances the two gradient-descent examples. (3) Theorem 13 (two steps (a, b)/L of any positive lengths): the worst case equals the sum rule 1/(4(a+b)) exactly on a region bounded by four algebraic arcs, and strictly exceeds it outside, with examples in at most three dimensions. The order of the steps matters: (1.2, 1.8) obeys the sum rule and (1.8, 1.2) does not. An exact classifier resolves every node of the numerical grid posted by Li and identifies three borderline nodes labelled as obeying the sum rule that lie strictly outside the region. Related work: Li posed both questions and found the exact one-step rate and silver-schedule results; Condat and Richtárik prove the sum rule for constant steps up to 3/(2L). The method is performance estimation (Drori and Teboulle; Taylor, Hendrickx and Glineur). An earlier Evidence Press release on exact gradient-mapping rates (doi:10.5281/zenodo.24525074) measures a different quantity; its optimal constant step solves the same equation. No priority claim is made. Scope: Exactness of the constant-step formula is proved for 2 ≤ n ≤ 10; for n ≥ 11 only the lower bound and the two outer regions are proved, so optimality of a_n* for n ≥ 11 is conditional on Conjecture 2. Outside the two-step region the worst case is not computed; three or more steps of different lengths and other criteria are not covered. Assurance: Computer-assisted proof; AI-assisted; internally checked, including independent re-implementations of the examples and of the numerical performance-estimation problems, adversarial review of each headline claim by a second AI model and a referee-style AI-assisted review of the manuscript; not peer reviewed; not formalised in a proof assistant. Two verifiers rerun every computer-assisted step in exact rational, symbolic and outward-rounded interval arithmetic, and include deliberately altered inputs that must be rejected.",
+ "datePublished": "2026-12-20",
+ "version": "0.1.0-candidate",
+ "authors": [
+  "Anonymous"
+ ],
+ "status": "unrefereed-candidate",
+ "math": true,
+ "keywords": [
+  "proximal gradient",
+  "exact worst-case rate",
+  "performance estimation",
+  "constant stepsize",
+  "long steps",
+  "sum rule",
+  "computer-assisted proof",
+  "interval arithmetic"
+ ],
+ "repoUrl": "https://github.com/ipitchford/long-proximal-gradient-steps",
+ "releaseUrl": "https://github.com/ipitchford/long-proximal-gradient-steps/releases/tag/v0.1.0-candidate",
+ "pdfUrl": "https://github.com/ipitchford/long-proximal-gradient-steps/releases/download/v0.1.0-candidate/long-proximal-gradient-steps-0.1.0-candidate.pdf",
+ "doi": "10.5281/zenodo.25459830",
+ "conceptDoi": "10.5281/zenodo.25459829",
+ "zenodoUrl": "https://zenodo.org/records/25459830",
+ "citeText": "Anonymous (2026). Long proximal-gradient steps: the best constant step, a third worst-case regime and the exact two-step sum-rule region. Version 0.1.0-candidate. Evidence Press. https://doi.org/10.5281/zenodo.25459830",
+ "keyResults": [
+  "Theorem 1 (proved): for constant steps a/L with 3/2 < a < 2, a two-dimensional example (a quadratic plus a hinge) does strictly worse than both classical one-dimensional examples on an interval of steps, by up to 8.7% at n = 2. Its value H_n/2 is a lower bound for every horizon n ≥ 2 and is the exact worst case on the whole interval for 2 ≤ n ≤ 10 (written proof with rational identities and 37,022 outward-rounded interval certificates). For n ≥ 11 the exact value is proved in two explicit outer regions; the part in between is Conjecture 2.",
+  "Corollary 4 (proved): for every n ≥ 2 no constant step guarantees less than LR²/(4n a_n*), where a_n* is the root in (3/2, 2) of (1+2na)(a−1)^{2n} = 1; for 2 ≤ n ≤ 10 the step a_n*/L attains this value and is the unique optimal constant step, improving the textbook step 1/L by a factor from 1.61 to 1.83.",
+  "Theorem 13 (proved): for two steps (a, b)/L of any positive lengths the worst case equals the sum rule 1/(4(a+b)) exactly on a region bounded by four algebraic arcs, and strictly exceeds it outside, with examples in at most three dimensions. The order matters: (1.2, 1.8) obeys the sum rule and (1.8, 1.2) does not.",
+  "Not covered: exactness of the constant-step formula for n ≥ 11 in the middle range (Conjecture 2, numerical evidence at 45 points), the worst case outside the two-step region, three or more unequal steps, and other criteria."
+ ],
+ "relatedWorks": [
+  {
+   "citation": "Altschuler, J. M., & Parrilo, P. A. (2025). Acceleration by stepsize hedging: silver stepsize schedule for smooth convex optimization. Mathematical Programming, 213, 1105–1118.",
+   "url": "https://doi.org/10.1007/s10107-024-02164-2"
+  },
+  {
+   "citation": "Bok, J., & Altschuler, J. M. (2025). Accelerating proximal gradient descent via silver stepsizes. Proceedings of Machine Learning Research, 291, 421–453.",
+   "url": "https://proceedings.mlr.press/v291/bok25a.html"
+  },
+  {
+   "citation": "Condat, L., & Richtárik, P. (2026). Exact last-iterate bounds and optimal stepsizes for proximal stochastic gradient descent (arXiv:2611.32428v1).",
+   "url": "https://arxiv.org/abs/2611.32428"
+  },
+  {
+   "citation": "Das Gupta, S., Van Parys, B. P. G., & Ryu, E. K. (2024). Branch-and-bound performance estimation programming: a unified methodology for constructing optimal optimization methods. Mathematical Programming, 204, 567–639.",
+   "url": "https://doi.org/10.1007/s10107-023-01973-1"
+  },
+  {
+   "citation": "Drori, Y. (2014). Contributions to the complexity analysis of optimization algorithms. Doctoral dissertation, Tel Aviv University.",
+   "url": "https://www.math.tau.ac.il/~teboulle/students/yoelthesis.pdf"
+  },
+  {
+   "citation": "Drori, Y., & Teboulle, M. (2014). Performance of first-order methods for smooth convex minimization: a novel approach. Mathematical Programming, 145, 451–482.",
+   "url": "https://doi.org/10.1007/s10107-013-0653-0"
+  },
+  {
+   "citation": "Anonymous (2026). Exact gradient-mapping rates for the difference-of-convex algorithm and proximal gradient: a proof of the Rotaru–Patrinos–Glineur conjecture. Evidence Press, 25 November 2026.",
+   "url": "https://doi.org/10.5281/zenodo.24525074"
+  },
+  {
+   "citation": "Goujaud, B., Moucer, C., Glineur, F., Hendrickx, J. M., Taylor, A. B., & Dieuleveut, A. (2024). PEPit: computer-assisted worst-case analyses of first-order optimization methods in Python. Mathematical Programming Computation, 16, 337–367.",
+   "url": "https://doi.org/10.1007/s12532-024-00259-7"
+  },
+  {
+   "citation": "Grimmer, B. (2023). Provably faster gradient descent via long steps (arXiv:2307.06324).",
+   "url": "https://arxiv.org/abs/2307.06324"
+  },
+  {
+   "citation": "Grimmer, B., Shu, K., & Wang, A. L. (2024). A strengthened conjecture on the minimax optimal constant stepsize for gradient descent (arXiv:2407.11739).",
+   "url": "https://arxiv.org/abs/2407.11739"
+  },
+  {
+   "citation": "Li, J. (2026). Exact worst-case rates of proximal gradient descent with long stepsizes: a dimension-dependent one-step rate and silver schedules up to 31 steps. Repository prox-exact-rates, revision b9395357.",
+   "url": "https://github.com/lijunqian0818-ai/prox-exact-rates/blob/b9395357eecbd45baf0259e0d815cb65590ab6bb/paper/main.tex"
+  },
+  {
+   "citation": "Taylor, A. B., Hendrickx, J. M., & Glineur, F. (2017). Smooth strongly convex interpolation and exact worst-case performance of first-order methods. Mathematical Programming, 161, 307–345.",
+   "url": "https://doi.org/10.1007/s10107-016-1009-3"
+  },
+  {
+   "citation": "Taylor, A. B., Hendrickx, J. M., & Glineur, F. (2017). Exact worst-case performance of first-order methods for composite convex optimization. SIAM Journal on Optimization, 27, 1283–1313.",
+   "url": "https://doi.org/10.1137/16M108104X"
+  },
+  {
+   "citation": "Taylor, A. B., Hendrickx, J. M., & Glineur, F. (2018). Exact worst-case convergence rates of the proximal gradient method for composite convex minimization. Journal of Optimization Theory and Applications, 178, 455–476.",
+   "url": "https://doi.org/10.1007/s10957-018-1298-1"
+  },
+  {
+   "citation": "Teboulle, M., & Vaisbourd, Y. (2023). An elementary approach to tight worst case complexity analysis of gradient based methods. Mathematical Programming, 201, 63–96.",
+   "url": "https://doi.org/10.1007/s10107-022-01899-0"
+  },
+  {
+   "citation": "Zhang, L. (2026). The Grimmer–Shu–Wang certificate and the Drori–Teboulle minimax constant-stepsize bound for N ≥ 3 (arXiv:2605.11421v2).",
+   "url": "https://arxiv.org/abs/2605.11421"
+  }
+ ],
+ "evidence": "A 33-page paper with written arguments and two verifiers that rerun every computer-assisted step in exact rational and symbolic arithmetic and outward-rounded interval arithmetic: Part I checks the constant-step certificates on 37,022 boxes with 98 altered inputs that must be rejected; Part II checks the two-step region and its witnesses with 31 targeted mutations in ordinary and optimised Python. No check uses assert. Independent re-implementations made during review (an exact simulation of the hinge example and an independent performance-estimation solver) agree but are not packaged. The release replay ran once from a fresh extraction on one thread and passed both verifiers in full; GitHub CI on Linux runs the quick checks.",
+ "statusDetail": "Unrefereed AI-assisted, computer-assisted research on proximal gradient with long constant steps and with two unequal steps. The exact worst case is proved for constant steps up to ten iterations, with the best constant step; for longer runs the middle range is a conjecture. The two-step sum-rule region is proved exactly. Internal checking was AI-assisted, including adversarial review of each headline claim by a second AI model and a referee-style review of the manuscript. None of this is peer review, and nothing is formalised in a proof assistant.",
+ "pageStructureVersion": "2.0",
+ "pageStructureVariant": "canonical-theorem",
+ "pageStructureWaivers": [],
+ "recordMaturity": "current",
+ "grandfatheredAtSchemaVersion": null,
+ "metadataProvenance": "Prepared from the final manuscript (33 pages, with the release DOI), its verification package and recorded outputs, and the frozen release archive. The versioned GitHub and Zenodo research archives were checked against the frozen release assets on 20 December 2026.",
+ "provenance": {
+  "aiGenerated": true,
+  "aiAssisted": true,
+  "generatedBy": [
+   "AI-assisted research, computation and drafting (statement of status in the manuscript)",
+   "AI-assisted internal checking recorded in REVIEW.md",
+   "AI publication agent: packaging, release replay and release"
+  ],
+  "humanRole": "Publication authority only; no human research contribution inferred.",
+  "reviewStatus": "Internal AI-assisted review, not external peer review."
+ },
+ "assurance": {
+  "availability": {
+   "state": "passed",
+   "note": "The versioned research package and paper are publicly archived on GitHub and Zenodo. Provider asset parity was checked against frozen local files; availability does not establish correctness or peer review."
+  },
+  "internalReplay": {
+   "state": "passed",
+   "note": "Before release the frozen package was replayed once from a fresh extraction on CPython 3.14.7 with one thread: verify-constant passed in full (37,022 boxes, 98 of 98 rejections, run under -O) and verify-pairs passed in full (31 of 31 controls in both modes); the PDF rebuilt with identical text. GitHub CI on Linux runs the quick checks."
+  },
+  "independentRerun": {
+   "state": "not-assessed",
+   "note": "No unaffiliated rerun has been established."
+  },
+  "independentReimplementation": {
+   "state": "not-assessed",
+   "note": "No unaffiliated reimplementation has been established; the re-implementations made during internal review are not packaged."
+  },
+  "formalVerification": {
+   "state": "not-assessed",
+   "note": "Nothing in this release has been formalised in a proof assistant."
+  },
+  "specialistReview": {
+   "state": "not-assessed",
+   "note": "Theorems 1 and 13 and their certificates have had AI-assisted internal checking only; this is not external specialist review."
+  },
+  "editorialPeerReview": {
+   "state": "not-assessed",
+   "note": "No external editorial peer review."
+  },
+  "dataEnvironmentReproducibility": {
+   "state": "passed",
+   "note": "CPython 3.11 or later with SymPy 1.14.0, mpmath 1.3.0 and python-flint 0.9.0; the replay used CPython 3.14.7 with one thread (README, REPLAY_RECEIPT.md). Local replay on macOS; quick checks on Linux in CI. Not a locked container."
+  }
+ },
+ "operatingModel": {
+  "version": "1.0",
+  "workId": "ep-work:long-proximal-gradient-steps",
+  "attemptIds": [
+   "ep-attempt:long-proximal-gradient-steps-publication"
+  ],
+  "aims": [
+   "science"
+  ],
+  "artifactRoles": [
+   "research-output",
+   "communication"
+  ],
+  "lineageId": null,
+  "accelerationPrimitives": [
+   "adversarial-controls",
+   "assurance-vector",
+   "agent-readable-research-object"
+  ],
+  "decisionObject": {
+   "type": "other",
+   "description": "Determine the exact worst-case final objective error of proximal gradient with long constant steps, the best constant step, and which pairs of unequal steps obey the sum rule.",
+   "scope": "Convex f with L-Lipschitz gradient plus closed convex r, initial-distance budget only, constant steps in (3/2, 2)/L and two unequal positive steps; exact for up to ten constant steps; worst-case statements only."
+  },
+  "bottleneckTargeted": [
+   "assurance",
+   "publication"
+  ],
+  "semanticBridge": {
+   "state": "explicit",
+   "description": "The page starts from the step-length choice in proximal gradient, states the two classical examples and the questions posed by J. Li, and separates proved ranges from Conjecture 2.",
+   "remainingRisks": [
+    "Optimality of the best constant step beyond ten iterations is conditional on Conjecture 2.",
+    "The guarantee needs L and the horizon in advance."
+   ]
+  },
+  "humanJudgmentGates": [
+   "Publication is authorised; scientific endorsement is not inferred.",
+   "External specialist review and independent reproduction remain open."
+  ],
+  "parentLinks": [],
+  "assuranceTarget": {
+   "dimensions": [
+    "specialistReview",
+    "independentRerun"
+   ],
+   "nextAction": "Have a specialist in performance estimation referee the hinge certificate and the two-step region, and rerun both verifiers independently.",
+   "claimCeiling": "Computer-assisted proof with written arguments and replayed exact and interval certificates; internal verification is not external assurance."
+  },
+  "impactClaims": [
+   {
+    "id": "long-proximal-gradient-steps-no-impact",
+    "aim": "science",
+    "outcome": "An openly inspectable exact worst case for long constant proximal-gradient steps up to ten iterations, the best constant step, and the exact two-step sum-rule region.",
+    "setting": "AI-assisted research in convex optimisation",
+    "status": "NO_IMPACT_EVIDENCE",
+    "designClass": "none",
+    "comparator": "None registered.",
+    "estimand": "No research-speed or downstream effect is estimated.",
+    "evidenceRefs": [],
+    "registeredDesignRef": null,
+    "independentAssessment": null
+   }
+  ]
+ }
+}
