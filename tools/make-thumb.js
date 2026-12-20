@@ -522,6 +522,12 @@ const SPECS = {
     sub: "For one and two steps a fixed average beats the last iterate exactly when the last iterate misses the Luner–Grimmer benchmark; at four steps the answer depends on the dimension.",
     tag: 'UNREFEREED CANDIDATE', hero: require('./gradient-descent-averaging-two-steps-art').thumbnailHero()
   },
+  'proximal-gradient-constant-step-every-horizon': {
+    palette: 'auto', kicker: ['RESEARCH RELEASE · 20 DECEMBER 2026', "OPTIMISATION · PROXIMAL GRADIENT"],
+    head: ["One step length,", "<em>every horizon</em>"], headSize: 44,
+    sub: "The exact worst case of constant-step proximal gradient for every number of iterations, and the unique best constant step: it balances the two textbook examples for gradient descent.",
+    tag: 'UNREFEREED CANDIDATE', hero: require('./proximal-gradient-constant-step-every-horizon-art').thumbnailHero()
+  },
   'when-discoveries-come-in-groups': {
     palette: 'auto', kicker: ['RESEARCH RELEASE · 11 DECEMBER 2026', 'PROBABILITY · UNSEEN SPECIES'],
     head: ['How many new kinds', '<em>will the next survey find?</em>'], headSize: 44,
