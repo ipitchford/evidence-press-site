@@ -1,0 +1,192 @@
+{
+ "slug": "nelder-mead-converges-in-the-plane",
+ "title": "The Nelder–Mead method converges to the minimizer in the plane for smooth functions with positive definite Hessian",
+ "subtitle": "a computer-assisted proof for the standard rules with expansion",
+ "shortTitle": "Nelder–Mead converges in the plane",
+ "oneLine": "In exact arithmetic, the standard Nelder–Mead method with expansion drives all three vertices of every noncollinear starting triangle to the minimizer of every strictly convex function of two variables that has bounded sublevel sets and is twice continuously differentiable with positive definite Hessian away from its minimizer",
+ "abstract": "The Nelder–Mead simplex method is one of the most widely used derivative-free optimizers, yet it has had no general guarantee that it finds a minimizer, even in two dimensions. McKinnon (1998) gave smooth strictly convex functions of two variables on which it stalls at a point that is not a minimizer. Results: (1) Theorem 1: in exact arithmetic the standard method of Lagarias, Reeds, Wright and Wright, with coefficients 1, 2, 1/2, 1/2 and an expansion point accepted only when it beats the reflection point, drives all three vertices of every noncollinear starting triangle to the minimizer of every strictly convex function on the plane that has bounded sublevel sets and is twice continuously differentiable with positive definite Hessian away from its minimizer. This includes every C² function with everywhere positive definite Hessian and bounded sublevel sets. (2) Corollary 2: the conclusion is unchanged by strictly increasing changes of the objective and invertible affine changes of variable. (3) McKinnon's examples show that the two conditions on nonminimizing points cannot simply be dropped, while the theorem shows that both may fail at the minimizer. Previously the conclusion was known for the variant without expansion (Lagarias, Poonen and Wright, 2012) and, for the full method, for positive definite quadratics (Mack, 2026), whose potential and recovery argument this paper uses. The proof reduces a hypothetical failure to a finite system of linear inequalities, which two separate programs exclude in exact integer arithmetic. Scope: two variables, the standard rules and exact arithmetic only; no convergence rate, and nothing about three or more variables, floating-point arithmetic, stopping tests, the literal 1965 expansion rule or other coefficients. No priority claim is made. Assurance: Computer-assisted proof; AI-assisted; internally checked by two exact traversals, nine deliberately defective runs that must be rejected, independent probes and adversarial review by AI models; not peer reviewed; not formalised in a proof assistant.",
+ "datePublished": "2026-12-21",
+ "version": "0.1.0-candidate",
+ "authors": [
+  "Anonymous"
+ ],
+ "status": "unrefereed-candidate",
+ "math": true,
+ "keywords": [
+  "Nelder–Mead method",
+  "simplex method",
+  "derivative-free optimization",
+  "convergence proof",
+  "strictly convex functions",
+  "McKinnon examples",
+  "computer-assisted proof",
+  "polyhedral cones",
+  "exact integer arithmetic"
+ ],
+ "repoUrl": "https://github.com/ipitchford/nelder-mead-converges-in-the-plane",
+ "releaseUrl": "https://github.com/ipitchford/nelder-mead-converges-in-the-plane/releases/tag/v0.1.0-candidate",
+ "pdfUrl": "https://github.com/ipitchford/nelder-mead-converges-in-the-plane/releases/download/v0.1.0-candidate/nelder-mead-plane.pdf",
+ "doi": "10.5281/zenodo.25503877",
+ "conceptDoi": "10.5281/zenodo.25503876",
+ "zenodoUrl": "https://zenodo.org/records/25503877",
+ "citeText": "Anonymous (2026). The Nelder–Mead method converges to the minimizer in the plane for smooth functions with positive definite Hessian. Version 0.1.0-candidate. Evidence Press. https://doi.org/10.5281/zenodo.25503877",
+ "keyResults": [
+  "Theorem 1 (proved, computer-assisted): in exact arithmetic the standard Nelder–Mead method with expansion takes all three vertices of every noncollinear starting triangle to the minimizer of every strictly convex function on the plane with bounded sublevel sets that is C² with positive definite Hessian away from its minimizer.",
+  "Corollary 2: the same holds after any strictly increasing change of the objective and any invertible affine change of variables, which covers some objectives that are neither convex nor differentiable.",
+  "Sharpness: McKinnon's 1998 examples (one C¹ but not C², one C² with a Hessian singular along a line) show that neither condition can simply be dropped at nonminimizing points; the theorem shows that both may fail at the minimizer.",
+  "Lemma 7 (exact integer calculation): no path of the limiting system survives 56 ordinary steps without recovering the shape score; two programs in different coordinates close every branch (87,841 and 87,870 branching nodes).",
+  "Not covered: three or more variables, convergence rates, floating-point arithmetic and stopping tests, the literal 1965 expansion rule, other or adaptive coefficients, and other tie-breaking rules."
+ ],
+ "relatedWorks": [
+  {
+   "citation": "J. C. Lagarias, J. A. Reeds, M. H. Wright and P. E. Wright (1998), Convergence properties of the Nelder–Mead simplex method in low dimensions. SIAM Journal on Optimization 9, 112–147.",
+   "url": "https://doi.org/10.1137/S1052623496303470"
+  },
+  {
+   "citation": "K. I. M. McKinnon (1998), Convergence of the Nelder–Mead simplex method to a nonstationary point. SIAM Journal on Optimization 9, 148–158.",
+   "url": "https://doi.org/10.1137/S1052623496303482"
+  },
+  {
+   "citation": "J. C. Lagarias, B. Poonen and M. H. Wright (2012), Convergence of the restricted Nelder–Mead algorithm in two dimensions. SIAM Journal on Optimization 22, 501–532.",
+   "url": "https://doi.org/10.1137/110830150"
+  },
+  {
+   "citation": "G. A. Mack (2026), Nelder–Mead converges on x²+y²: a Lean-verified answer to McKinnon's question. Zenodo.",
+   "url": "https://doi.org/10.5281/zenodo.23680640"
+  },
+  {
+   "citation": "A. Galántai (2022), Convergence of the Nelder–Mead method. Numerical Algorithms 90, 1043–1072.",
+   "url": "https://doi.org/10.1007/s11075-021-01221-7"
+  },
+  {
+   "citation": "A. Galántai (2024), Convergence of the Nelder–Mead method for convex functions. Acta Polytechnica Hungarica 21(10), 185–203.",
+   "url": "https://doi.org/10.12700/aph.21.10.2024.10.12"
+  },
+  {
+   "citation": "A. Galántai (2024), The Nelder–Mead simplex algorithm is sixty years old: new convergence results and open questions. Algorithms 17(11), 523.",
+   "url": "https://doi.org/10.3390/a17110523"
+  },
+  {
+   "citation": "J. A. Nelder and R. Mead (1965), A simplex method for function minimization. The Computer Journal 7, 308–313.",
+   "url": "https://doi.org/10.1093/comjnl/7.4.308"
+  }
+ ],
+ "evidence": "A 19-page paper with a written proof and an exact verifier: verify.sh full runs two complete traversals of the finite exclusion in integer arithmetic, using only the Python standard library, after checking the manifest, direct trials, clipping against an independent enumeration for shallow cases, and nine deliberately defective runs that must be rejected. No check uses assert. The two programs use different coordinates and starting covers but implement one finite statement from one analytic reduction, so they do not guard against an error in the reduction. Four further scripts check 19 hand identities, replay McKinnon's two examples exactly for 300 steps and probe the true iteration numerically; they are not part of the proof. The release replay ran once from a fresh extraction on one thread and passed; GitHub CI on Linux runs the quick checks.",
+ "statusDetail": "Unrefereed AI-assisted, computer-assisted research proving that the standard Nelder–Mead method with expansion converges to the minimizer, in exact arithmetic and two variables, for strictly convex functions with bounded sublevel sets that are twice continuously differentiable with positive definite Hessian away from the minimizer. Internal checking was AI-assisted, including repeated adversarial review of the written proof by AI models and a simulated five-role manuscript review. None of this is peer review, and nothing in this release is formalised in a proof assistant.",
+ "pageStructureVersion": "2.0",
+ "pageStructureVariant": "canonical-theorem",
+ "pageStructureWaivers": [],
+ "recordMaturity": "current",
+ "grandfatheredAtSchemaVersion": null,
+ "metadataProvenance": "Prepared from the final manuscript (19 pages, with the release DOI), its verification package and recorded outputs, and the frozen release archive. The versioned GitHub and Zenodo research archives were checked against the frozen release assets on 21 December 2026.",
+ "provenance": {
+  "aiGenerated": true,
+  "aiAssisted": true,
+  "generatedBy": [
+   "AI-assisted research, computation and drafting (statement of status in the manuscript)",
+   "AI-assisted internal checking, including adversarial review of the written proof by AI models and independent symbolic and numerical probes",
+   "AI publication agent: packaging, release replay and release"
+  ],
+  "humanRole": "Publication authority only; no human research contribution inferred.",
+  "reviewStatus": "Internal AI-assisted review, not external peer review."
+ },
+ "assurance": {
+  "availability": {
+   "state": "passed",
+   "note": "The versioned research package and paper are publicly archived on GitHub and Zenodo. Provider asset parity was checked against frozen local files; availability does not establish correctness or peer review."
+  },
+  "internalReplay": {
+   "state": "passed",
+   "note": "Before release the frozen package was replayed once from a fresh extraction on CPython 3.14.7 with one thread: verify.sh full closed both complete traversals, the nine defective runs were rejected and the four probes passed; the PDF rebuilt with identical text. GitHub CI on Linux runs the quick checks."
+  },
+  "independentRerun": {
+   "state": "not-assessed",
+   "note": "No unaffiliated rerun has been established."
+  },
+  "independentReimplementation": {
+   "state": "not-assessed",
+   "note": "No unaffiliated reimplementation has been established; the two traversals and the probes were produced within the same AI-assisted workflow."
+  },
+  "formalVerification": {
+   "state": "not-assessed",
+   "note": "Nothing in this release has been formalised in a proof assistant. Mack's Lean proof for x² + y² is separate work and does not cover this theorem."
+  },
+  "specialistReview": {
+   "state": "not-assessed",
+   "note": "The proof and programs have had AI-assisted internal checking only; this is not external specialist review."
+  },
+  "editorialPeerReview": {
+   "state": "not-assessed",
+   "note": "No external editorial peer review."
+  },
+  "dataEnvironmentReproducibility": {
+   "state": "passed",
+   "note": "CPython 3.14.7, pinned in .python-version, standard library only for the verifier; two optional probes need mpmath 1.3.0 and one needs SymPy 1.14.0 (README, REPLAY_RECEIPT.md). Local replay on macOS; quick checks on Linux in CI. Not a locked container."
+  }
+ },
+ "operatingModel": {
+  "version": "1.0",
+  "workId": "ep-work:nelder-mead-converges-in-the-plane",
+  "attemptIds": [
+   "ep-attempt:nelder-mead-converges-in-the-plane-publication"
+  ],
+  "aims": [
+   "science"
+  ],
+  "artifactRoles": [
+   "research-output",
+   "communication"
+  ],
+  "lineageId": null,
+  "accelerationPrimitives": [
+   "adversarial-controls",
+   "assurance-vector",
+   "agent-readable-research-object"
+  ],
+  "decisionObject": {
+   "type": "other",
+   "description": "Decide whether the standard Nelder–Mead method with expansion converges to the minimizer for smooth strictly convex functions of two variables with positive definite Hessian away from the minimizer.",
+   "scope": "Exact arithmetic, two variables, the standard rules of Lagarias, Reeds, Wright and Wright with coefficients 1, 2, 1/2, 1/2; strictly convex functions with bounded sublevel sets."
+  },
+  "bottleneckTargeted": [
+   "assurance",
+   "publication"
+  ],
+  "semanticBridge": {
+   "state": "explicit",
+   "description": "The page starts from how the method moves a triangle, states what was known, gives the theorem in plain words, and separates the written reduction from the finite exact calculation and from the numerical illustrations.",
+   "remainingRisks": [
+    "Readers may carry the theorem over to software, where rounding and stopping tests are not covered.",
+    "The two programs share one analytic reduction, so its written proof has to be read."
+   ]
+  },
+  "humanJudgmentGates": [
+   "Publication is authorised; scientific endorsement is not inferred.",
+   "External specialist review and independent reproduction remain open."
+  ],
+  "parentLinks": [],
+  "assuranceTarget": {
+   "dimensions": [
+    "specialistReview",
+    "independentRerun"
+   ],
+   "nextAction": "Have a specialist in derivative-free optimization referee the reduction to the limiting system and the estimate for long reflection runs, and rerun the verifier independently.",
+   "claimCeiling": "Computer-assisted proof with written arguments and replayed exact integer traversals; internal verification is not external assurance."
+  },
+  "impactClaims": [
+   {
+    "id": "nelder-mead-converges-in-the-plane-no-impact",
+    "aim": "science",
+    "outcome": "An openly inspectable convergence proof for the standard Nelder–Mead method on a natural class of functions of two variables.",
+    "setting": "AI-assisted research in derivative-free optimization",
+    "status": "NO_IMPACT_EVIDENCE",
+    "designClass": "none",
+    "comparator": "None registered.",
+    "estimand": "No research-speed or downstream effect is estimated.",
+    "evidenceRefs": [],
+    "registeredDesignRef": null,
+    "independentAssessment": null
+   }
+  ]
+ }
+}

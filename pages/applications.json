@@ -1796,6 +1796,11 @@
    "classification": "Research use",
    "label": "Eigenvalue software",
    "application": "Code that calls LAPACK's auxiliary routine DLAHQR directly should check its INFO flag and fall back to the driver DHSEQR: near a certified example in size three, three current DLAHQR builds stop with INFO=3 even with thousands of sweeps, while DHSEQR and the NumPy and SciPy eigenvalue calls tested returned accurate eigenvalues in every test. The underlying theorems are in exact arithmetic: the pure Francis double-shift rule, and four practical rules including DLAHQR's exact exceptional schedule, can fail to split on open sets of Hessenberg matrices. The sets can be tiny, no failure of a user-facing eigenvalue routine was found, and this remains an unrefereed, computer-assisted candidate."
+  },
+  "nelder-mead-converges-in-the-plane": {
+   "classification": "Research use",
+   "label": "Derivative-free optimization",
+   "application": "For two-parameter problems, the theorem identifies when the standard Nelder–Mead method can be expected to find the minimum in principle: in exact arithmetic it does so for every strictly convex function with bounded sublevel sets that is twice continuously differentiable with positive definite Hessian away from its minimum. SciPy's default rules match the rules studied. The theorem gives no rate, does not cover rounding, stopping tests, adaptive coefficients or three or more variables, and remains an unrefereed, computer-assisted candidate."
   }
  }
 }
