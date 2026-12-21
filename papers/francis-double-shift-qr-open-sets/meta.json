@@ -1,0 +1,216 @@
+{
+ "slug": "francis-double-shift-qr-open-sets",
+ "title": "Pure Francis double-shift QR can fail on open sets in every dimension from three",
+ "subtitle": "and so can four practical shift rules in dimension three, including the exceptional schedule of LAPACK's DLAHQR",
+ "shortTitle": "Francis double-shift QR fails on open sets",
+ "oneLine": "Answering a question of Beltrán and Shub: for every n ≥ 3 there is a nonempty open set of real n × n Hessenberg matrices on which pure Francis double-shift QR, in exact arithmetic, keeps every subdiagonal entry away from zero forever; in dimension three, open sets also defeat four practical shift rules, including LAPACK's DLAHQR schedule, which settles into an attracting 20-sweep cycle",
+ "abstract": "The QR algorithm computes the eigenvalues of a general real matrix by reducing it to upper Hessenberg form and applying sweeps that should drive an entry just below the diagonal to zero, so that the matrix splits. Francis's double shift uses both eigenvalues of the trailing 2 × 2 block. Finely balanced matrices were known to stop it, but such examples vanish under small perturbations. In 2012 Beltrán and Shub asked whether the double-shift iteration can fail on an open set of Hessenberg matrices. Results: (1) Theorem 1: for every n ≥ 3 there are c_n > 0 and a nonempty open set of unreduced real n × n Hessenberg matrices on which every pure double-shift step is defined and every subdiagonal entry stays above c_n‖H₀‖₂ at every sweep, in exact arithmetic without exceptional shifts; c_n depends on n. The mechanism is a hidden attracting cycle of one line of the changing basis, not of the matrix. (2) Explicit pure examples in dimension three: a certified cube of radius 10⁻⁵ in all eight free entries with relative subdiagonal bound 100/1313, and cubes around cycles of certified least periods 2 and 4. (3) Theorem 2: in dimension three, open sets also defeat four practical rules: the nearer-real-root rule of DLAHQR without exceptions (period 2), the exact DLAHQR schedule with both exceptional shifts (rule L: cube radius 8·10⁻¹⁸, both subdiagonals above 0.037, attracting cycle of period 20), EISPACK HQR (period 2) and a single nearer complex root (period 3). (4) Floating point, empirical only: the L cube contains exactly one binary64 matrix; there and under perturbations of relative size 10⁻¹³, three current DLAHQR builds stop with INFO=3, also with budgets of thousands of sweeps, while the LAPACK driver DHSEQR and the NumPy and SciPy calls tested returned accurate eigenvalues in every case. The proof combines an analytic induction that adds two dimensions at a time with finite lemmas certified in exact rational and outward-rounded interval arithmetic. Scope: existence of open failure sets in exact arithmetic for the first split; no bound on their size, no uniformity of c_n, no failure of DHSEQR or of user-facing eigenvalue routines, and companion matrices are not covered. Day's 1996 Sandia report on QR failures is described from its abstract and later accounts; no priority claim is made. Assurance: Computer-assisted proof; AI-assisted; internally checked by exact and interval verifiers with 52 deliberately corrupted inputs that must be rejected, independent high-precision simulations and adversarial review by a second AI model; not peer reviewed; not formalised in a proof assistant.",
+ "datePublished": "2026-12-21",
+ "version": "0.1.0-candidate",
+ "authors": [
+  "Anonymous"
+ ],
+ "status": "unrefereed-candidate",
+ "math": true,
+ "keywords": [
+  "QR algorithm",
+  "Francis double shift",
+  "Hessenberg matrices",
+  "eigenvalue algorithms",
+  "convergence failure",
+  "LAPACK DLAHQR",
+  "exceptional shifts",
+  "computer-assisted proof",
+  "interval arithmetic"
+ ],
+ "repoUrl": "https://github.com/ipitchford/francis-double-shift-qr-open-sets",
+ "releaseUrl": "https://github.com/ipitchford/francis-double-shift-qr-open-sets/releases/tag/v0.1.0-candidate",
+ "pdfUrl": "https://github.com/ipitchford/francis-double-shift-qr-open-sets/releases/download/v0.1.0-candidate/francisqr2.pdf",
+ "doi": "10.5281/zenodo.25501102",
+ "conceptDoi": "10.5281/zenodo.25501101",
+ "zenodoUrl": "https://zenodo.org/records/25501102",
+ "citeText": "Anonymous (2026). Pure Francis double-shift QR can fail on open sets in every dimension from three. Version 0.1.0-candidate. Evidence Press. https://doi.org/10.5281/zenodo.25501102",
+ "keyResults": [
+  "Theorem 1 (proved, computer-assisted): for every n ≥ 3 there are c_n > 0 and a nonempty open set of unreduced real n × n upper Hessenberg matrices on which pure Francis double-shift QR, in exact arithmetic without exceptional shifts, keeps every subdiagonal entry above c_n‖H₀‖₂ at every sweep; c_n depends on n.",
+  "Explicit pure examples in dimension three (certified): a cube of radius 10⁻⁵ in all eight free entries with relative subdiagonal bound 100/1313, and cubes of radii 10⁻¹⁰ and 10⁻¹³ around cycles of certified least periods 2 and 4.",
+  "Theorem 2 (certified, dimension three): open sets defeat four practical rules: DLAHQR's nearer real root without exceptions (radius 10⁻⁷, bound 1.8, period 2), DLAHQR's exact schedule with both exceptional shifts (radius 8·10⁻¹⁸, bound 0.037, period 20), EISPACK HQR (radius 10⁻¹⁶, bound 0.35, period 2) and a single nearer complex root (bound 0.1, period 3).",
+  "Floating point (empirical only): near the DLAHQR example three current DLAHQR builds stop with INFO=3, also with budgets of thousands of sweeps; the driver DHSEQR and the NumPy and SciPy calls tested returned accurate eigenvalues in every test.",
+  "Not covered: the size of the failure sets, uniformity of c_n in n, any failure of DHSEQR or of user-facing eigenvalue routines, a proof that rounded DLAHQR is captured by the exact cycle, and companion matrices."
+ ],
+ "relatedWorks": [
+  {
+   "citation": "C. Beltrán and M. Shub (2012), The complexity and geometry of numerically solving polynomial systems (arXiv:1211.1528). Problem 8 of the preprint (Problem 9.2 of the 2013 published version) asks the open-set question answered here.",
+   "url": "https://arxiv.org/abs/1211.1528"
+  },
+  {
+   "citation": "D. S. Watkins (2011), Francis's algorithm. American Mathematical Monthly 118, 387–403.",
+   "url": "https://doi.org/10.4169/amer.math.monthly.118.05.387"
+  },
+  {
+   "citation": "B. N. Parlett (1968), Global convergence of the basic QR algorithm on Hessenberg matrices. Mathematics of Computation 22, 803–817.",
+   "url": "https://doi.org/10.1090/S0025-5718-1968-0247759-4"
+  },
+  {
+   "citation": "S. Batterson (1994), Convergence of the Francis shifted QR algorithm on normal matrices. Linear Algebra and its Applications 207, 181–195.",
+   "url": "https://doi.org/10.1016/0024-3795(94)90010-8"
+  },
+  {
+   "citation": "S. Batterson (1990), Convergence of the shifted QR algorithm on 3×3 normal matrices. Numerische Mathematik 58, 341–352.",
+   "url": "https://doi.org/10.1007/BF01385629"
+  },
+  {
+   "citation": "S. Batterson and J. Smillie (1989), Rayleigh quotient iteration fails for nonsymmetric matrices. Applied Mathematics Letters 2, 19–20.",
+   "url": "https://doi.org/10.1016/0893-9659(89)90107-9"
+  },
+  {
+   "citation": "S. Batterson and J. Smillie (1989), The dynamics of Rayleigh quotient iteration. SIAM Journal on Numerical Analysis 26, 624–636.",
+   "url": "https://doi.org/10.1137/0726037"
+  },
+  {
+   "citation": "S. Batterson and J. Smillie (1990), Rayleigh quotient iteration for nonsymmetric matrices. Mathematics of Computation 55, 169–178.",
+   "url": "https://doi.org/10.1090/S0025-5718-1990-1023041-4"
+  },
+  {
+   "citation": "D. Kressner (2005), Numerical Methods for General and Structured Eigenvalue Problems. Lecture Notes in Computational Science and Engineering 46, Springer.",
+   "url": "https://doi.org/10.1007/3-540-28502-4"
+  },
+  {
+   "citation": "D. S. Watkins (2007), The Matrix Eigenvalue Problem: GR and Krylov Subspace Methods. SIAM.",
+   "url": "https://doi.org/10.1137/1.9780898717808"
+  },
+  {
+   "citation": "K. Braman, R. Byers and R. Mathias (2002), The multishift QR algorithm. Part II: Aggressive early deflation. SIAM Journal on Matrix Analysis and Applications 23, 948–973.",
+   "url": "https://doi.org/10.1137/S0895479801384585"
+  },
+  {
+   "citation": "J. Banks, J. Garza-Vargas and N. Srivastava (2025), Global convergence of Hessenberg shifted QR I: Exact arithmetic. Foundations of Computational Mathematics 25, 1561–1594.",
+   "url": "https://doi.org/10.1007/s10208-024-09658-7"
+  },
+  {
+   "citation": "J. Banks, J. Garza-Vargas and N. Srivastava (2025), Global convergence of Hessenberg shifted QR II: Finite arithmetic. SIAM Journal on Matrix Analysis and Applications 46, 1168–1211.",
+   "url": "https://doi.org/10.1137/23M1557532"
+  },
+  {
+   "citation": "J. Banks, J. Garza-Vargas and N. Srivastava (2025), Global convergence of Hessenberg shifted QR III: Approximate Ritz values via shifted inverse iteration. SIAM Journal on Matrix Analysis and Applications 46, 1212–1246.",
+   "url": "https://doi.org/10.1137/23M1557556"
+  }
+ ],
+ "evidence": "A 30-page paper with written proofs and an exact verifier: verify.sh full checks the verifier manifest and runtime, then runs every positive certificate under optimized and ordinary Python: the interval-certified charts in dimensions three and four and the rational seed metrics in dimensions five and six, the explicit pure cubes, the certificates for the four practical shift rules, and a supplement that checks the printed binary64 centres, that the DLAHQR cube holds exactly one binary64 matrix, and the rational cycle of the complex rule (python-flint 0.9.0, FLINT 3.6.0, Arb). 52 deliberately corrupted inputs are each rejected with a specified diagnostic, and no check uses assert. Floating-point experiments with LAPACK, Accelerate and OpenBLAS are packaged separately and are not part of the pass/fail result. The release replay ran once from a fresh extraction on one thread and its output was byte-identical to the shipped verification.txt; GitHub CI on Linux runs the quick checks.",
+ "statusDetail": "Unrefereed AI-assisted, computer-assisted research answering the open-set question of Beltrán and Shub for pure Francis double-shift QR in every dimension from three, with certified open failure sets for four practical shift rules in dimension three, including LAPACK's DLAHQR schedule. Internal checking was AI-assisted, including adversarial review of each research round by a second AI model, a simulated five-role manuscript review and independent high-precision simulations. None of this is peer review, and nothing is formalised in a proof assistant.",
+ "pageStructureVersion": "2.0",
+ "pageStructureVariant": "canonical-theorem",
+ "pageStructureWaivers": [],
+ "recordMaturity": "current",
+ "grandfatheredAtSchemaVersion": null,
+ "metadataProvenance": "Prepared from the final manuscript (30 pages, with the release DOI), its verification package and recorded outputs, and the frozen release archive. The versioned GitHub and Zenodo research archives were checked against the frozen release assets on 21 December 2026.",
+ "provenance": {
+  "aiGenerated": true,
+  "aiAssisted": true,
+  "generatedBy": [
+   "AI-assisted research, computation and drafting (statement of status in the manuscript)",
+   "AI-assisted internal checking, including adversarial review by a second AI model and high-precision simulations written from the paper text",
+   "AI publication agent: packaging, release replay and release"
+  ],
+  "humanRole": "Publication authority only; no human research contribution inferred.",
+  "reviewStatus": "Internal AI-assisted review, not external peer review."
+ },
+ "assurance": {
+  "availability": {
+   "state": "passed",
+   "note": "The versioned research package and paper are publicly archived on GitHub and Zenodo. Provider asset parity was checked against frozen local files; availability does not establish correctness or peer review."
+  },
+  "internalReplay": {
+   "state": "passed",
+   "note": "Before release the frozen package was replayed once from a fresh extraction on CPython 3.14.7 with python-flint 0.9.0 and one thread: verify.sh full printed PASS with 52 required rejections, and its output was byte-identical to the shipped verification.txt; the PDF rebuilt with identical text. GitHub CI on Linux runs the quick checks."
+  },
+  "independentRerun": {
+   "state": "not-assessed",
+   "note": "No unaffiliated rerun has been established."
+  },
+  "independentReimplementation": {
+   "state": "not-assessed",
+   "note": "No unaffiliated reimplementation has been established; the high-precision simulations written from the paper text were produced within the same AI-assisted workflow."
+  },
+  "formalVerification": {
+   "state": "not-assessed",
+   "note": "Nothing in this release has been formalised in a proof assistant."
+  },
+  "specialistReview": {
+   "state": "not-assessed",
+   "note": "The theorems and certificates have had AI-assisted internal checking only; this is not external specialist review."
+  },
+  "editorialPeerReview": {
+   "state": "not-assessed",
+   "note": "No external editorial peer review."
+  },
+  "dataEnvironmentReproducibility": {
+   "state": "passed",
+   "note": "CPython 3.14.7 with python-flint 0.9.0 (FLINT 3.6.0), pinned in verify/requirements.txt; the optional floating-point experiments need pinned LAPACK builds (experiments/README.md). The replay used one thread (README, REPLAY_RECEIPT.md). Local replay on macOS; quick checks on Linux in CI. Not a locked container."
+  }
+ },
+ "operatingModel": {
+  "version": "1.0",
+  "workId": "ep-work:francis-double-shift-qr-open-sets",
+  "attemptIds": [
+   "ep-attempt:francis-double-shift-qr-open-sets-publication"
+  ],
+  "aims": [
+   "science"
+  ],
+  "artifactRoles": [
+   "research-output",
+   "communication"
+  ],
+  "lineageId": null,
+  "accelerationPrimitives": [
+   "adversarial-controls",
+   "assurance-vector",
+   "agent-readable-research-object"
+  ],
+  "decisionObject": {
+   "type": "other",
+   "description": "Decide whether Francis double-shift QR, and practical shift rules including LAPACK's DLAHQR schedule, can fail to split on an open set of real upper Hessenberg matrices.",
+   "scope": "Exact arithmetic, the first split, real unreduced upper Hessenberg matrices; the pure rule in every dimension n ≥ 3 and four practical rules in dimension three; floating-point behaviour reported empirically only."
+  },
+  "bottleneckTargeted": [
+   "assurance",
+   "publication"
+  ],
+  "semanticBridge": {
+   "state": "explicit",
+   "description": "The page starts from what the QR algorithm does, states the Beltrán–Shub question, gives the answer and the DLAHQR cycle, and separates the exact-arithmetic theorems from the floating-point observations, where the driver DHSEQR recovered.",
+   "remainingRisks": [
+    "The failure sets can be very small; no size is given.",
+    "The floating-point failures of DLAHQR are observations, not proved consequences of the exact cycle."
+   ]
+  },
+  "humanJudgmentGates": [
+   "Publication is authorised; scientific endorsement is not inferred.",
+   "External specialist review and independent reproduction remain open."
+  ],
+  "parentLinks": [],
+  "assuranceTarget": {
+   "dimensions": [
+    "specialistReview",
+    "independentRerun"
+   ],
+   "nextAction": "Have a specialist in QR convergence referee the dimension induction and the translation of the shift rules into return maps, and rerun the verifier independently.",
+   "claimCeiling": "Computer-assisted proof with written arguments and replayed exact and interval certificates; internal verification is not external assurance."
+  },
+  "impactClaims": [
+   {
+    "id": "francis-double-shift-qr-open-sets-no-impact",
+    "aim": "science",
+    "outcome": "An openly inspectable answer to the open-set question for Francis double-shift QR, with certified failure sets for practical shift rules.",
+    "setting": "AI-assisted research in numerical linear algebra",
+    "status": "NO_IMPACT_EVIDENCE",
+    "designClass": "none",
+    "comparator": "None registered.",
+    "estimand": "No research-speed or downstream effect is estimated.",
+    "evidenceRefs": [],
+    "registeredDesignRef": null,
+    "independentAssessment": null
+   }
+  ]
+ }
+}
