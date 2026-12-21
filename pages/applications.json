@@ -1786,6 +1786,11 @@
    "classification": "Research use",
    "label": "Optimisation solvers",
    "application": "People who run proximal gradient for a fixed number of iterations with a constant step can use the step a_n*/L, where (1+2na)(a−1)^{2n} = 1, which is now proved to be the unique best constant step for every number of iterations; it guarantees LR²/(4n a_n*), about 0.62 times the guarantee of the textbook step 1/L at two iterations and close to half of it for long runs. The exact worst case also shows that overestimating the step costs more than underestimating it. The guarantee is a worst case that assumes a known smoothness constant and a bound on the initial distance only. This remains an unrefereed, computer-assisted candidate."
+  },
+  "proximal-gradient-silver-stepsizes-exact": {
+   "classification": "Research use",
+   "label": "Optimisation solvers",
+   "application": "People who run proximal gradient with the silver stepsize schedule, for example for lasso, constrained or total-variation problems, now have an exact guarantee: stopped after 2^k − 1 steps, the final objective error is at most LR²/[4((1+√2)^k − 1)], about 1.7 times smaller for long runs than the best bound proved before, and better than the best constant step from seven steps on. The guarantee holds only at the end of complete blocks (stopping right after a long step is worse), needs a valid smoothness bound L (underestimating it by more than 2.6% can break the guarantee at 15 steps) and a bound R on the initial distance. This remains an unrefereed, computer-assisted candidate."
   }
  }
 }
