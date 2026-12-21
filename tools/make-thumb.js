@@ -534,6 +534,12 @@ const SPECS = {
     sub: "After every complete block of the silver schedule, the worst error of proximal gradient is exactly LR²/(4T): the error of a one-dimensional absolute-value penalty.",
     tag: 'UNREFEREED CANDIDATE', hero: require('./proximal-gradient-silver-stepsizes-exact-art').thumbnailHero()
   },
+  'francis-double-shift-qr-open-sets': {
+    palette: 'auto', kicker: ['RESEARCH RELEASE · 21 DECEMBER 2026', 'NUMERICAL LINEAR ALGEBRA · QR ALGORITHM'],
+    head: ['A hidden cycle that', '<em>QR never escapes</em>'], headSize: 44,
+    sub: "Pure Francis double-shift QR can fail on open sets of matrices in every dimension from three; in size three, LAPACK's DLAHQR shift rule has an attracting 20-sweep cycle.",
+    tag: 'UNREFEREED CANDIDATE', hero: require('./francis-double-shift-qr-open-sets-art').thumbnailHero()
+  },
   'when-discoveries-come-in-groups': {
     palette: 'auto', kicker: ['RESEARCH RELEASE · 11 DECEMBER 2026', 'PROBABILITY · UNSEEN SPECIES'],
     head: ['How many new kinds', '<em>will the next survey find?</em>'], headSize: 44,

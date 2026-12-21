@@ -1791,6 +1791,11 @@
    "classification": "Research use",
    "label": "Optimisation solvers",
    "application": "People who run proximal gradient with the silver stepsize schedule, for example for lasso, constrained or total-variation problems, now have an exact guarantee: stopped after 2^k − 1 steps, the final objective error is at most LR²/[4((1+√2)^k − 1)], about 1.7 times smaller for long runs than the best bound proved before, and better than the best constant step from seven steps on. The guarantee holds only at the end of complete blocks (stopping right after a long step is worse), needs a valid smoothness bound L (underestimating it by more than 2.6% can break the guarantee at 15 steps) and a bound R on the initial distance. This remains an unrefereed, computer-assisted candidate."
+  },
+  "francis-double-shift-qr-open-sets": {
+   "classification": "Research use",
+   "label": "Eigenvalue software",
+   "application": "Code that calls LAPACK's auxiliary routine DLAHQR directly should check its INFO flag and fall back to the driver DHSEQR: near a certified example in size three, three current DLAHQR builds stop with INFO=3 even with thousands of sweeps, while DHSEQR and the NumPy and SciPy eigenvalue calls tested returned accurate eigenvalues in every test. The underlying theorems are in exact arithmetic: the pure Francis double-shift rule, and four practical rules including DLAHQR's exact exceptional schedule, can fail to split on open sets of Hessenberg matrices. The sets can be tiny, no failure of a user-facing eigenvalue routine was found, and this remains an unrefereed, computer-assisted candidate."
   }
  }
 }
