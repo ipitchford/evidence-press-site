@@ -540,6 +540,12 @@ const SPECS = {
     sub: "Pure Francis double-shift QR can fail on open sets of matrices in every dimension from three; in size three, LAPACK's DLAHQR shift rule has an attracting 20-sweep cycle.",
     tag: 'UNREFEREED CANDIDATE', hero: require('./francis-double-shift-qr-open-sets-art').thumbnailHero()
   },
+  'nelder-mead-converges-in-the-plane': {
+    palette: 'auto', kicker: ['RESEARCH RELEASE · 21 DECEMBER 2026', 'DERIVATIVE-FREE OPTIMIZATION · NELDER–MEAD'],
+    head: ['The triangle', '<em>finds the bottom</em>'], headSize: 44,
+    sub: 'In two dimensions and exact arithmetic, the standard Nelder–Mead method reaches the minimum of every smooth strictly convex function with bounded sublevel sets and positive definite Hessian.',
+    tag: 'UNREFEREED CANDIDATE', hero: require('./nelder-mead-converges-in-the-plane-art').thumbnailHero()
+  },
   'when-discoveries-come-in-groups': {
     palette: 'auto', kicker: ['RESEARCH RELEASE · 11 DECEMBER 2026', 'PROBABILITY · UNSEEN SPECIES'],
     head: ['How many new kinds', '<em>will the next survey find?</em>'], headSize: 44,

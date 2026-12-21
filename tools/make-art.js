@@ -2888,6 +2888,9 @@ palette['proximal-gradient-silver-stepsizes-exact'] = proximalGradientSilverStep
 const francisDoubleShiftQrOpenSetsArt = require('./francis-double-shift-qr-open-sets-art');
 art['francis-double-shift-qr-open-sets'] = francisDoubleShiftQrOpenSetsArt.draw;
 palette['francis-double-shift-qr-open-sets'] = francisDoubleShiftQrOpenSetsArt.colors;
+const nelderMeadConvergesInThePlaneArt = require('./nelder-mead-converges-in-the-plane-art');
+art['nelder-mead-converges-in-the-plane'] = nelderMeadConvergesInThePlaneArt.draw;
+palette['nelder-mead-converges-in-the-plane'] = nelderMeadConvergesInThePlaneArt.colors;
 const dominationTransferArt = require('./domination-transfer-art');
 art['domination-versus-maximal-matching'] = dominationTransferArt.draw;
 palette['domination-versus-maximal-matching'] = dominationTransferArt.colors;
@@ -3189,6 +3192,7 @@ for (const [slug, fn] of Object.entries(art)) {
     'proximal-gradient-constant-step-every-horizon',
     'proximal-gradient-silver-stepsizes-exact',
     'francis-double-shift-qr-open-sets',
+    'nelder-mead-converges-in-the-plane',
   ].includes(slug)) svg = withDescription(svg, require(`./${slug}-art`).description);
   if (motifs[slug]) svg = withDescription(svg, motifs[slug].description);
   if (slug === 'ptolemaic-negative-type') {
