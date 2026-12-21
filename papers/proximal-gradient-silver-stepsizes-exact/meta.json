@@ -1,0 +1,208 @@
+{
+ "slug": "proximal-gradient-silver-stepsizes-exact",
+ "title": "The exact worst-case gap of proximal gradient with silver stepsizes",
+ "subtitle": "a one-dimensional absolute-value example is the worst case after every complete block of the schedule",
+ "shortTitle": "Proximal gradient with silver steps: the exact worst case",
+ "oneLine": "After every complete block of n = 2ᵏ − 1 silver steps, the worst final objective gap of proximal gradient is exactly LR²/[4((1+√2)ᵏ − 1)], attained by a one-dimensional absolute-value penalty; this was predicted numerically and certified up to 31 steps, and is now proved at every level",
+ "abstract": "Proximal gradient (forward–backward splitting) minimizes a smooth convex function, whose gradient is Lipschitz with constant L, plus a closed convex penalty that may be nonsmooth or encode a constraint. With the silver stepsize schedule of Altschuler and Parrilo it converges at an accelerated rate without momentum. This release determines the exact constant. Results: (1) Theorem 1: for every level k ≥ 1, after the n = 2ᵏ − 1 silver steps the worst final objective gap is exactly LR^2/[4(ρ^k − 1)], ρ = 1 + √2, where R bounds the initial distance to a minimizer; this equals LR^2/(4T) for the total step length T, and a one-dimensional absolute-value penalty with no smooth part attains it. This confirms at every level the value predicted numerically by Bok and Altschuler and answers the all-level question posed by Li, who had certified levels up to five (31 steps); the best previously proved all-level bound is larger by a factor rising from 1.26 at one step towards ρ/√2 ≈ 1.71. (2) Theorem 2: for any finite list of positive steps, the step-sum inequality 4T(F(x_n) − F_*) ≤ LR^2 fails somewhere if and only if it fails for instances arbitrarily close to the absolute-value example, which gives an exact finite test. (3) Theorems 3 and 4: the exact uniform enlargements at which the silver list loses the inequality at levels 1 to 4 are 3/(2√2), 1.0686, 1.0541 and 1.0256; at levels 3 and 4 the loss starts quadratically and, sufficiently close above the thresholds, the smallest violating dimensions are 8 and 10. (4) Proposition 1: stopping after 2^j steps, immediately after a long bridge step, always breaks the inequality, so the sharp constant is a property of complete levels. The proof doubles a certificate from one level to the next and reduces an infinite family of matrix inequalities to three fixed one-parameter families, checked in outward-rounded interval arithmetic. It completes the long-step study of the Evidence Press release Long proximal-gradient steps (doi:10.5281/zenodo.25459830); the constant-step release doi:10.5281/zenodo.25465397 supplies a comparison column only. The method is performance estimation (Drori and Teboulle; Taylor, Hendrickx and Glineur). No priority claim is made. Scope: the fixed silver list at complete levels; optimality among all step lists, exact worst cases at truncated horizons and strongly convex problems are not covered. Assurance: Computer-assisted proof; AI-assisted; internally checked by exact replay on two interpreters with 23 deliberately altered inputs that must be rejected, an independent exact re-proof of the repeating transition and adversarial review of each headline claim by a second AI model; not peer reviewed; not formalised in a proof assistant.",
+ "datePublished": "2026-12-21",
+ "version": "0.1.0-candidate",
+ "authors": [
+  "Anonymous"
+ ],
+ "status": "unrefereed-candidate",
+ "math": true,
+ "keywords": [
+  "proximal gradient",
+  "silver stepsize schedule",
+  "exact worst-case rate",
+  "performance estimation",
+  "long steps",
+  "computer-assisted proof",
+  "interval arithmetic",
+  "forward-backward splitting"
+ ],
+ "repoUrl": "https://github.com/ipitchford/proximal-gradient-silver-stepsizes-exact",
+ "releaseUrl": "https://github.com/ipitchford/proximal-gradient-silver-stepsizes-exact/releases/tag/v0.1.0-candidate",
+ "pdfUrl": "https://github.com/ipitchford/proximal-gradient-silver-stepsizes-exact/releases/download/v0.1.0-candidate/proximal-gradient-silver-stepsizes-exact-0.1.0-candidate.pdf",
+ "doi": "10.5281/zenodo.25491691",
+ "conceptDoi": "10.5281/zenodo.25491690",
+ "zenodoUrl": "https://zenodo.org/records/25491691",
+ "citeText": "Anonymous (2026). The exact worst-case gap of proximal gradient with silver stepsizes. Version 0.1.0-candidate. Evidence Press. https://doi.org/10.5281/zenodo.25491691",
+ "keyResults": [
+  "Theorem 1 (proved): for every level k ≥ 1, after the n = 2ᵏ − 1 silver steps h_i = 1 + ρ^(ν₂(i)−1), ρ = 1 + √2, the worst final objective gap over all smooth convex losses, closed convex penalties and dimensions is exactly LR²/[4(ρ^k − 1)] = LR²/(4T), attained by f = 0 and an absolute-value penalty on the line; the best earlier proved all-level bound was up to about 1.71 times larger.",
+  "Theorem 2 (proved): for any finite list of positive steps and any uniform enlargement, the step-sum inequality 4T(F(x_n) − F_*) ≤ LR² fails in some Hilbert space if and only if it fails for instances arbitrarily close to the absolute-value example, giving exact finite semidefinite, shortest-path and dual-weight tests.",
+  "Theorems 3 and 4 (proved): the largest uniform enlargements of the silver steps that keep the inequality at levels 1–4 are 3/(2√2) ≈ 1.0607, 1.0686, 1.0541 and 1.0256; at levels 3 and 4 the excess grows quadratically just above the threshold, with smallest violating dimensions 8 and 10 in unspecified right neighbourhoods.",
+  "Proposition 1 (proved): stopping after 2^j steps, immediately after a bridge step, violates the inequality for every j ≥ 1. Worst cases at other truncations are reported numerically only.",
+  "Not covered: optimality of the silver list among all step lists, exact worst cases at truncated horizons, and strongly convex problems."
+ ],
+ "relatedWorks": [
+  {
+   "citation": "Anonymous (2026). Long proximal-gradient steps: the best constant step, a third worst-case regime and the exact two-step sum-rule region. Evidence Press, version 0.1.0-candidate, 20 December 2026. The earlier release whose long-step study this one completes.",
+   "url": "https://doi.org/10.5281/zenodo.25459830"
+  },
+  {
+   "citation": "Anonymous (2026). The exact worst-case error of proximal gradient with a constant step, for every number of iterations. Evidence Press, version 0.1.0-candidate, 20 December 2026. Companion release; supplies the best-constant-step comparison column.",
+   "url": "https://doi.org/10.5281/zenodo.25465397"
+  },
+  {
+   "citation": "Bok, J., & Altschuler, J. M. (2026). Optimized methods for composite optimization: a reduction perspective. Mathematical Programming. Source of the earlier all-level bound used for comparison.",
+   "url": "https://doi.org/10.1007/s10107-026-02377-7"
+  },
+  {
+   "citation": "Bok, J., & Altschuler, J. M. (2025). Accelerating proximal gradient descent via silver stepsizes. Proceedings of Machine Learning Research, 291, 421–453.",
+   "url": "https://proceedings.mlr.press/v291/bok25a.html"
+  },
+  {
+   "citation": "Altschuler, J. M., & Parrilo, P. A. (2023). Acceleration by stepsize hedging II: silver stepsize schedule for smooth convex optimization (arXiv:2309.16530).",
+   "url": "https://arxiv.org/abs/2309.16530"
+  },
+  {
+   "citation": "Altschuler, J. M., & Parrilo, P. A. (2023). Acceleration by stepsize hedging I: multi-step descent and the silver stepsize schedule (arXiv:2309.07879).",
+   "url": "https://arxiv.org/abs/2309.07879"
+  },
+  {
+   "citation": "Li, J. (2026). Exact worst-case rates of proximal gradient descent with long stepsizes: a dimension-dependent one-step rate and silver schedules up to 31 steps. Manuscript, discussion and open problems.",
+   "url": "https://github.com/lijunqian0818-ai/prox-exact-rates/blob/main/paper/main.tex#L1779-L1813"
+  },
+  {
+   "citation": "Condat, L., & Richtárik, P. (2026). Exact last-iterate bounds and optimal stepsizes for proximal stochastic gradient descent (arXiv:2611.32428).",
+   "url": "https://arxiv.org/abs/2611.32428"
+  },
+  {
+   "citation": "Grimmer, B., Shu, K., & Wang, A. L. (2024). Composing optimized stepsize schedules for gradient descent (arXiv:2410.16249).",
+   "url": "https://arxiv.org/abs/2410.16249"
+  },
+  {
+   "citation": "Jeong, Y., & Hong, Y. (2026). Silver rate is sharp for gradient descent (arXiv:2611.30100).",
+   "url": "https://arxiv.org/abs/2611.30100"
+  }
+ ],
+ "evidence": "A 26-page paper with written arguments and an exact verifier: verify/verify.sh full checks the one-step base, the finite joins for children 1–5, the explicit forms for children 6–8 and the interval coverage of three one-parameter families for every later level (python-flint 0.9.0, FLINT 3.6.0, Arb at 320 bits), the threshold certificates for levels 1–4 and the exact prefix test up to 63 steps; 23 deliberately altered inputs are each rejected at a designated check, and no check uses assert. A separate SymPy program written from the paper text re-proves the repeating transition by Sturm counting; it is supplementary, not part of the proof. The release replay ran once from a fresh extraction on one thread and passed with output byte-identical to the shipped logs; GitHub CI on Linux runs the quick checks.",
+ "statusDetail": "Unrefereed AI-assisted, computer-assisted research completing the long-step study of the release long-proximal-gradient-steps for the silver schedule: the exact worst case after every complete block, a local-to-global test for any step list, enlargement thresholds at levels 1–4 and a truncation result. Internal checking was AI-assisted, including adversarial review of each headline claim by a second AI model and a simulated referee panel. None of this is peer review, and nothing is formalised in a proof assistant.",
+ "pageStructureVersion": "2.0",
+ "pageStructureVariant": "canonical-theorem",
+ "pageStructureWaivers": [],
+ "recordMaturity": "current",
+ "grandfatheredAtSchemaVersion": null,
+ "metadataProvenance": "Prepared from the final manuscript (26 pages, with the release DOI), its verification package and recorded outputs, and the frozen release archive. The versioned GitHub and Zenodo research archives were checked against the frozen release assets on 21 December 2026.",
+ "provenance": {
+  "aiGenerated": true,
+  "aiAssisted": true,
+  "generatedBy": [
+   "AI-assisted research, computation and drafting (statement of status in the manuscript)",
+   "AI-assisted internal checking recorded in REVIEW.md",
+   "AI publication agent: packaging, release replay and release"
+  ],
+  "humanRole": "Publication authority only; no human research contribution inferred.",
+  "reviewStatus": "Internal AI-assisted review, not external peer review."
+ },
+ "assurance": {
+  "availability": {
+   "state": "passed",
+   "note": "The versioned research package and paper are publicly archived on GitHub and Zenodo. Provider asset parity was checked against frozen local files; availability does not establish correctness or peer review."
+  },
+  "internalReplay": {
+   "state": "passed",
+   "note": "Before release the frozen package was replayed once from a fresh extraction on CPython 3.14.7 with one thread: verify.sh full printed PASS with 23 required rejections, and the verifier and supplementary outputs were byte-identical to the shipped logs; the PDF rebuilt with identical text. The verifier also passed on CPython 3.11.14. GitHub CI on Linux runs the quick checks."
+  },
+  "independentRerun": {
+   "state": "not-assessed",
+   "note": "No unaffiliated rerun has been established."
+  },
+  "independentReimplementation": {
+   "state": "not-assessed",
+   "note": "No unaffiliated reimplementation has been established; the packaged SymPy re-proof of the repeating transition was produced within the same AI-assisted workflow."
+  },
+  "formalVerification": {
+   "state": "not-assessed",
+   "note": "Nothing in this release has been formalised in a proof assistant."
+  },
+  "specialistReview": {
+   "state": "not-assessed",
+   "note": "The theorems and certificates have had AI-assisted internal checking only; this is not external specialist review."
+  },
+  "editorialPeerReview": {
+   "state": "not-assessed",
+   "note": "No external editorial peer review."
+  },
+  "dataEnvironmentReproducibility": {
+   "state": "passed",
+   "note": "CPython 3.11 or later with python-flint 0.9.0 (FLINT 3.6.0); the supplementary re-proof uses SymPy 1.14.0 and mpmath 1.3.0. The replay used CPython 3.14.7 with one thread (README, REPLAY_RECEIPT.md). Local replay on macOS; quick checks on Linux in CI. Not a locked container."
+  }
+ },
+ "operatingModel": {
+  "version": "1.0",
+  "workId": "ep-work:proximal-gradient-silver-stepsizes-exact",
+  "attemptIds": [
+   "ep-attempt:proximal-gradient-silver-stepsizes-exact-publication"
+  ],
+  "aims": [
+   "science"
+  ],
+  "artifactRoles": [
+   "research-output",
+   "communication"
+  ],
+  "lineageId": null,
+  "accelerationPrimitives": [
+   "adversarial-controls",
+   "assurance-vector",
+   "agent-readable-research-object"
+  ],
+  "decisionObject": {
+   "type": "other",
+   "description": "Determine the exact worst-case final objective gap of proximal gradient with the silver stepsize schedule after every complete block.",
+   "scope": "Convex f with L-Lipschitz gradient plus closed convex penalty on a real Hilbert space, initial-distance budget only, the fixed silver list at complete levels n = 2^k − 1; worst-case statements only."
+  },
+  "bottleneckTargeted": [
+   "assurance",
+   "publication"
+  ],
+  "semanticBridge": {
+   "state": "explicit",
+   "description": "The page starts from step-length choice in proximal gradient, explains the silver schedule, gives the exact value with a comparison table against the earlier bound and the best constant step, and states where the guarantee stops.",
+   "remainingRisks": [
+    "The guarantee holds at complete blocks only; stopping right after a long step is worse.",
+    "Strongly convex problems and optimality among all step lists are not covered."
+   ]
+  },
+  "humanJudgmentGates": [
+   "Publication is authorised; scientific endorsement is not inferred.",
+   "External specialist review and independent reproduction remain open."
+  ],
+  "parentLinks": [
+   {
+    "relation": "extends-result",
+    "workId": "ep-work:long-proximal-gradient-steps",
+    "legacyReleaseSlug": null,
+    "externalUrl": null,
+    "inheritedClaim": "The release of 20 December 2026 treated constant proximal-gradient steps up to horizon ten and two-step lists; this release completes that long-step study for the silver schedule, proving its exact worst case at every complete level and a local-to-global test that applies to the earlier lists.",
+    "inheritedAssuranceCeiling": "Unrefereed candidate with written proofs and replayed exact and interval certificates; internal AI-assisted checking only."
+   }
+  ],
+  "assuranceTarget": {
+   "dimensions": [
+    "specialistReview",
+    "independentRerun"
+   ],
+   "nextAction": "Have a specialist in performance estimation referee the doubling certificate and the interval coverage, and rerun the verifier independently.",
+   "claimCeiling": "Computer-assisted proof with written arguments and replayed exact and interval certificates; internal verification is not external assurance."
+  },
+  "impactClaims": [
+   {
+    "id": "proximal-gradient-silver-stepsizes-exact-no-impact",
+    "aim": "science",
+    "outcome": "An openly inspectable exact worst-case constant for proximal gradient with silver stepsizes at every complete level.",
+    "setting": "AI-assisted research in convex optimisation",
+    "status": "NO_IMPACT_EVIDENCE",
+    "designClass": "none",
+    "comparator": "None registered.",
+    "estimand": "No research-speed or downstream effect is estimated.",
+    "evidenceRefs": [],
+    "registeredDesignRef": null,
+    "independentAssessment": null
+   }
+  ]
+ }
+}

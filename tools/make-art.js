@@ -2882,6 +2882,9 @@ palette['gradient-descent-averaging-two-steps'] = gradientDescentAveragingTwoSte
 const proximalGradientConstantStepEveryHorizonArt = require('./proximal-gradient-constant-step-every-horizon-art');
 art['proximal-gradient-constant-step-every-horizon'] = proximalGradientConstantStepEveryHorizonArt.draw;
 palette['proximal-gradient-constant-step-every-horizon'] = proximalGradientConstantStepEveryHorizonArt.colors;
+const proximalGradientSilverStepsizesExactArt = require('./proximal-gradient-silver-stepsizes-exact-art');
+art['proximal-gradient-silver-stepsizes-exact'] = proximalGradientSilverStepsizesExactArt.draw;
+palette['proximal-gradient-silver-stepsizes-exact'] = proximalGradientSilverStepsizesExactArt.colors;
 const dominationTransferArt = require('./domination-transfer-art');
 art['domination-versus-maximal-matching'] = dominationTransferArt.draw;
 palette['domination-versus-maximal-matching'] = dominationTransferArt.colors;
@@ -3181,6 +3184,7 @@ for (const [slug, fn] of Object.entries(art)) {
     'relatively-inexact-gradient-descent-exact-worst-case',
     'gradient-descent-averaging-two-steps',
     'proximal-gradient-constant-step-every-horizon',
+    'proximal-gradient-silver-stepsizes-exact',
   ].includes(slug)) svg = withDescription(svg, require(`./${slug}-art`).description);
   if (motifs[slug]) svg = withDescription(svg, motifs[slug].description);
   if (slug === 'ptolemaic-negative-type') {

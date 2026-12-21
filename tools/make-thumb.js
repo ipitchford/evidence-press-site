@@ -528,6 +528,12 @@ const SPECS = {
     sub: "The exact worst case of constant-step proximal gradient for every number of iterations, and the unique best constant step: it balances the two textbook examples for gradient descent.",
     tag: 'UNREFEREED CANDIDATE', hero: require('./proximal-gradient-constant-step-every-horizon-art').thumbnailHero()
   },
+  'proximal-gradient-silver-stepsizes-exact': {
+    palette: 'auto', kicker: ['RESEARCH RELEASE · 21 DECEMBER 2026', "OPTIMISATION · PROXIMAL GRADIENT"],
+    head: ["Silver steps,", "<em>exact at every level</em>"], headSize: 44,
+    sub: "After every complete block of the silver schedule, the worst error of proximal gradient is exactly LR²/(4T): the error of a one-dimensional absolute-value penalty.",
+    tag: 'UNREFEREED CANDIDATE', hero: require('./proximal-gradient-silver-stepsizes-exact-art').thumbnailHero()
+  },
   'when-discoveries-come-in-groups': {
     palette: 'auto', kicker: ['RESEARCH RELEASE · 11 DECEMBER 2026', 'PROBABILITY · UNSEEN SPECIES'],
     head: ['How many new kinds', '<em>will the next survey find?</em>'], headSize: 44,
