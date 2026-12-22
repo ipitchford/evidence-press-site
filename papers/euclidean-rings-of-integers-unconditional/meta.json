@@ -1,0 +1,208 @@
+{
+ "slug": "euclidean-rings-of-integers-unconditional",
+ "title": "Euclidean rings of integers and Euclidean ideal classes from the Lean-verified extended Riemann hypothesis",
+ "subtitle": "Weinberger's Euclidean theorem, unconditionally",
+ "shortTitle": "Weinberger's Euclidean theorem, unconditionally",
+ "oneLine": "Relative to the December 2026 Lean proof of the extended Riemann hypothesis, the ring of integers of every number field with infinitely many units is Euclidean exactly when it is a principal ideal domain, and Lenstra's extensions to S-integers and Euclidean ideal classes hold unconditionally",
+ "abstract": "Weinberger (1973) proved, assuming generalized Riemann hypotheses, that the ring of integers of a number field with infinitely many units is Euclidean if and only if it is a principal ideal domain. Lenstra (1977) extended this to rings of S-integers with at least two places in S and determined the smallest Euclidean algorithm, and stated (1979) the analogue for Euclidean ideal classes. Each result assumes the Riemann hypothesis for the Dedekind zeta functions of the Kummer fields K(ζ_n, W^(1/n)). In December 2026 Alpöge, an anonymous collaborator and Claude released a Lean proof of the extended Riemann hypothesis (ERH) for the Dedekind zeta function of every number field. Results: (1) Theorem A (Weinberger; Lenstra 9.1): if #S ≥ 2 and R_S is a principal ideal domain, then R_S is Euclidean, with smallest algorithm θ(x) = Σ ord_p(x) n_p; in particular, if O_K has infinitely many units, O_K is Euclidean if and only if it is a principal ideal domain. (2) Theorem B (Lenstra 2.2, for S = S_∞): if O_K has infinitely many units, a nonzero ideal is Euclidean if and only if its class generates the class group. (3) Theorem 1: the generalized Artin primitive-root density over a number field, proved directly from the Lean statement by Hooley's argument over K. All three hold relative to the Lean proof. Scope: unconditional only relative to the correctness of the external Lean development (commit d4095ece07abc1a29b3b774a14932f72dc158b13), which was not rebuilt here, and the fidelity of its statement to the classical ERH; Weinberger 1973 and Cooke–Weinberger 1975 were not read and the note does not depend on them; Theorem B for S = S_∞ only. No new idea and no priority are claimed. Assurance: AI-assisted; internally checked; not peer reviewed; the deduction is not formalised.",
+ "datePublished": "2026-12-22",
+ "version": "0.1.0-candidate",
+ "authors": [
+  "Anonymous"
+ ],
+ "status": "unrefereed-candidate",
+ "math": true,
+ "keywords": [
+  "Euclidean ring",
+  "Euclidean algorithm",
+  "ring of integers",
+  "principal ideal domain",
+  "Euclidean ideal class",
+  "extended Riemann hypothesis",
+  "Artin primitive root conjecture",
+  "Kummer fields",
+  "Lean",
+  "algebraic number theory"
+ ],
+ "repoUrl": "https://github.com/ipitchford/euclidean-rings-of-integers-unconditional",
+ "releaseUrl": "https://github.com/ipitchford/euclidean-rings-of-integers-unconditional/releases/tag/v0.1.0-candidate",
+ "pdfUrl": "https://github.com/ipitchford/euclidean-rings-of-integers-unconditional/releases/download/v0.1.0-candidate/weinberger.pdf",
+ "doi": "10.5281/zenodo.25540640",
+ "conceptDoi": "10.5281/zenodo.25540639",
+ "zenodoUrl": "https://zenodo.org/records/25540640",
+ "citeText": "Anonymous (2026). Euclidean rings of integers and Euclidean ideal classes from the Lean-verified extended Riemann hypothesis. Version 0.1.0-candidate. Evidence Press. https://doi.org/10.5281/zenodo.25540640",
+ "keyResults": [
+  "Theorem A (Weinberger; Lenstra 9.1), relative to the Lean ERH: if #S ≥ 2 and R_S is a principal ideal domain, R_S is Euclidean with smallest algorithm θ(x) = Σ ord_p(x) n_p; if O_K has infinitely many units, O_K is Euclidean if and only if it is a principal ideal domain.",
+  "Theorem B (Lenstra 2.2, S = S_∞), relative to the Lean ERH: for O_K with infinitely many units, a nonzero ideal is Euclidean if and only if its class generates the class group, so O_K has a Euclidean ideal if and only if the class group is cyclic.",
+  "Theorem 1, relative to the Lean ERH: the primes with Frobenius in C at which W generates (O_K/p)^× have Lenstra's natural density a, with error O_{K,W}(x log log x / log² x) when F = K and C = {id}; proved from the Lean statement by Hooley's argument over K.",
+  "Corollary 7: a UFD O_K with infinitely many units is Euclidean; O_K[1/m] is Euclidean for every imaginary quadratic K of class number one and every m > 1; if the class group is cyclic, every generator class is Euclidean.",
+  "Dependency: Lean statement ExtendedRiemannHypothesis.Statement at commit d4095ece07abc1a29b3b774a14932f72dc158b13 of github.com/AndrewVSutherland/alpoge-anon-claude (file digests in the package README), not rebuilt here. Not claimed: the Cooke–Weinberger division-chain theorems, Theorem B for general S, any new idea or priority."
+ ],
+ "relatedWorks": [
+  {
+   "citation": "P. J. Weinberger (1973), On Euclidean rings of algebraic integers. Analytic Number Theory, Proceedings of Symposia in Pure Mathematics 24, 321–332. The conditional theorem made unconditional here; not read for this note.",
+   "url": "https://doi.org/10.1090/pspum/024/0337902"
+  },
+  {
+   "citation": "G. Cooke and P. J. Weinberger (1975), On the construction of division chains in algebraic number rings, with applications to SL2. Communications in Algebra 3, 481–524. Source of the conditional Artin density over number fields; not read for this note, which re-proves the input it needs.",
+   "url": "https://doi.org/10.1080/00927877508822057"
+  },
+  {
+   "citation": "H. W. Lenstra, Jr. (1977), On Artin's conjecture and Euclid's algorithm in global fields. Inventiones Mathematicae 42, 201–224. Theorem (9.1) and the unconditional algebra used throughout.",
+   "url": "https://doi.org/10.1007/BF01389788"
+  },
+  {
+   "citation": "H. Graves (2013), Growth results and Euclidean ideals. Journal of Number Theory 133, 2756–2769. The unconditional criterion used for Theorem B.",
+   "url": "https://doi.org/10.1016/j.jnt.2012.12.016"
+  },
+  {
+   "citation": "M. Harper and M. R. Murty (2004), Euclidean rings of algebraic integers. Canadian Journal of Mathematics 56, 71–76. Unconditional results for unit rank at least four under Galois conditions.",
+   "url": "https://doi.org/10.4153/CJM-2004-004-5"
+  },
+  {
+   "citation": "M. Harper (2004), Z[√14] is Euclidean. Canadian Journal of Mathematics 56, 55–70.",
+   "url": "https://doi.org/10.4153/CJM-2004-003-9"
+  },
+  {
+   "citation": "M. R. Murty and K. L. Petersen (2013), The Euclidean algorithm for number fields and primitive roots. Proceedings of the American Mathematical Society 141, 181–190.",
+   "url": "https://doi.org/10.1090/S0002-9939-2012-11327-9"
+  },
+  {
+   "citation": "M. Blem (2026), The Euclidean algorithm in solvable number fields of prime degree. Zenodo preprint.",
+   "url": "https://doi.org/10.5281/zenodo.23373238"
+  },
+  {
+   "citation": "W. Narkiewicz (2007), Euclidean algorithm in small Abelian fields. Functiones et Approximatio Commentarii Mathematici 37, 337–340.",
+   "url": "https://doi.org/10.7169/facm/1229619657"
+  },
+  {
+   "citation": "P. Samuel (1971), About Euclidean rings. Journal of Algebra 19, 282–301.",
+   "url": "https://doi.org/10.1016/0021-8693(71)90110-4"
+  },
+  {
+   "citation": "J.-P. Serre (1981), Quelques applications du théorème de densité de Chebotarev. Publications Mathématiques de l'IHÉS 54, 123–201.",
+   "url": "https://doi.org/10.1007/BF02698692"
+  },
+  {
+   "citation": "H. L. Montgomery and R. C. Vaughan (1973), The large sieve. Mathematika 20, 119–134.",
+   "url": "https://doi.org/10.1112/S0025579300004708"
+  }
+ ],
+ "evidence": "A 6-page note with written proofs. Its single external dependency is stated exactly: the Lean statement ExtendedRiemannHypothesis.Statement at commit d4095ece07abc1a29b3b774a14932f72dc158b13 of github.com/AndrewVSutherland/alpoge-anon-claude, with the SHA-256 digests of the statement and proof files in the package README; the Lean project was not rebuilt here. CLAIM_BINDING.md maps every claim to its hypotheses, proof location and inputs. The only program, verify/check.py (standard library, run with -O, no assert), reproduces the numerical illustration of Section 6 for Q(√14); it is not evidence for any theorem. The release replay of verify.sh full ran once from a fresh extraction on one thread and reproduced both recorded outputs; GitHub CI on Linux runs the quick mode.",
+ "statusDetail": "Unrefereed AI-assisted research showing that Weinberger's theorem (a ring of integers with infinitely many units is Euclidean exactly when it is a principal ideal domain), Lenstra's S-integer extension with its smallest algorithm, and Lenstra's Euclidean ideal class theorem for S = S_∞ hold unconditionally relative to the December 2026 Lean proof of the extended Riemann hypothesis. The Lean development was not rebuilt here. Internal checking was AI-assisted, including adversarial review of the written proofs by a separate AI model. None of this is peer review, and the deduction in this note is not formalised in a proof assistant.",
+ "pageStructureVersion": "2.0",
+ "pageStructureVariant": "canonical-theorem",
+ "pageStructureWaivers": [],
+ "recordMaturity": "current",
+ "grandfatheredAtSchemaVersion": null,
+ "metadataProvenance": "Prepared from the final manuscript (6 pages, with the release DOI), its claim binding, prior-art record and recorded outputs, and the frozen release archive. The versioned GitHub and Zenodo research archives were checked against the frozen release assets on 22 December 2026.",
+ "provenance": {
+  "aiGenerated": true,
+  "aiAssisted": true,
+  "generatedBy": [
+   "AI-assisted research, reading of the cited sources and drafting (statement of status in the manuscript)",
+   "AI-assisted internal checking, including adversarial review of the written proofs by a separate AI model",
+   "AI publication agent: packaging, release replay and release"
+  ],
+  "humanRole": "Publication authority only; no human research contribution inferred.",
+  "reviewStatus": "Internal AI-assisted review, not external peer review."
+ },
+ "assurance": {
+  "availability": {
+   "state": "passed",
+   "note": "The versioned research package and paper are publicly archived on GitHub and Zenodo. Provider asset parity was checked against frozen local files; availability does not establish correctness or peer review."
+  },
+  "internalReplay": {
+   "state": "passed",
+   "note": "Before release the frozen package was replayed once from a fresh extraction on CPython 3.14.7 with one thread: verify.sh full reproduced both recorded outputs of the illustration exactly, and the PDF rebuilt with identical text. The replay concerns the illustration only; the theorems rest on the written proofs and the external Lean statement."
+  },
+  "independentRerun": {
+   "state": "not-assessed",
+   "note": "No unaffiliated rerun has been established."
+  },
+  "independentReimplementation": {
+   "state": "not-assessed",
+   "note": "No unaffiliated reimplementation has been established."
+  },
+  "formalVerification": {
+   "state": "not-assessed",
+   "note": "The external input (ERH) is a Lean theorem, which was not rebuilt for this release; the deduction in this note from that statement is on paper and has not been formalised."
+  },
+  "specialistReview": {
+   "state": "not-assessed",
+   "note": "The written proofs have had AI-assisted internal checking only; this is not external specialist review."
+  },
+  "editorialPeerReview": {
+   "state": "not-assessed",
+   "note": "No external editorial peer review."
+  },
+  "dataEnvironmentReproducibility": {
+   "state": "passed",
+   "note": "verify/check.py needs only the Python standard library (ENVIRONMENT.md, REPLAY_RECEIPT.md). Local replay on macOS with CPython 3.14.7; quick mode on Linux in CI. Not a locked container."
+  }
+ },
+ "operatingModel": {
+  "version": "1.0",
+  "workId": "ep-work:euclidean-rings-of-integers-unconditional",
+  "attemptIds": [
+   "ep-attempt:euclidean-rings-of-integers-unconditional-publication"
+  ],
+  "aims": [
+   "science"
+  ],
+  "artifactRoles": [
+   "research-output",
+   "communication"
+  ],
+  "lineageId": null,
+  "accelerationPrimitives": [
+   "assurance-vector",
+   "agent-readable-research-object"
+  ],
+  "decisionObject": {
+   "type": "other",
+   "description": "Decide whether Weinberger's and Lenstra's GRH-conditional theorems on Euclidean rings of integers hold unconditionally, relative to the December 2026 Lean proof of the extended Riemann hypothesis.",
+   "scope": "Rings of integers and S-integers of number fields with infinitely many units; Theorem B for S = S_∞; relative to the Lean statement at commit d4095ece07abc1a29b3b774a14932f72dc158b13."
+  },
+  "bottleneckTargeted": [
+   "assurance",
+   "publication"
+  ],
+  "semanticBridge": {
+   "state": "explicit",
+   "description": "The page starts from division with remainder, states the classical conditional theorem and its exact hypothesis, names the formal statement that now supplies it, and separates the external Lean dependency, the written deduction and the numerical illustration.",
+   "remainingRisks": [
+    "Readers may treat the theorems as unconditional in an absolute sense; they rest on the external Lean development, which was not rebuilt here.",
+    "Readers may carry the conclusion over to other GRH-conditional results whose hypotheses involve Hecke or Artin L-functions, which need a separate check."
+   ]
+  },
+  "humanJudgmentGates": [
+   "Publication is authorised; scientific endorsement is not inferred.",
+   "External specialist review and independent reproduction remain open."
+  ],
+  "parentLinks": [],
+  "assuranceTarget": {
+   "dimensions": [
+    "specialistReview",
+    "formalVerification"
+   ],
+   "nextAction": "Have a specialist in algebraic number theory referee the Hooley argument over K and the reduction to Lenstra's and Graves's criteria, and formalise Theorem A in Lean from the ERH statement.",
+   "claimCeiling": "Written proofs relative to an external formal statement that was not rebuilt here; internal verification is not external assurance."
+  },
+  "impactClaims": [
+   {
+    "id": "euclidean-rings-of-integers-unconditional-no-impact",
+    "aim": "science",
+    "outcome": "An openly inspectable account of which classical conditional results on Euclidean rings the Lean ERH proof makes unconditional, and why.",
+    "setting": "AI-assisted research in algebraic number theory",
+    "status": "NO_IMPACT_EVIDENCE",
+    "designClass": "none",
+    "comparator": "None registered.",
+    "estimand": "No research-speed or downstream effect is estimated.",
+    "evidenceRefs": [],
+    "registeredDesignRef": null,
+    "independentAssessment": null
+   }
+  ]
+ }
+}
