@@ -552,6 +552,12 @@ const SPECS = {
     sub: 'With a two-generation delay, the Ricker population model settles to its steady level for every growth rate up to (√5−1)/2 ≈ 0.618, exactly where local stability is lost.',
     tag: 'UNREFEREED CANDIDATE', hero: require('./levin-may-conjecture-delay-two-art').thumbnailHero()
   },
+  'euclidean-rings-of-integers-unconditional': {
+    palette: 'auto', kicker: ['RESEARCH RELEASE · 22 DECEMBER 2026', 'ALGEBRAIC NUMBER THEORY · EUCLIDEAN RINGS'],
+    head: ['Principal means', '<em>Euclidean</em>'], headSize: 44,
+    sub: 'Relative to the Lean proof of the extended Riemann hypothesis, a ring of integers with infinitely many units is Euclidean exactly when it is a principal ideal domain.',
+    tag: 'UNREFEREED CANDIDATE', hero: require('./euclidean-rings-of-integers-unconditional-art').thumbnailHero()
+  },
   'when-discoveries-come-in-groups': {
     palette: 'auto', kicker: ['RESEARCH RELEASE · 11 DECEMBER 2026', 'PROBABILITY · UNSEEN SPECIES'],
     head: ['How many new kinds', '<em>will the next survey find?</em>'], headSize: 44,
