@@ -1,0 +1,197 @@
+{
+ "slug": "levin-may-conjecture-delay-two",
+ "title": "Local stability implies global stability for the delayed Ricker map with delay two",
+ "subtitle": "the Levin–May conjecture for a two-generation delay, up to the sharp threshold",
+ "shortTitle": "The Levin–May conjecture for delay two",
+ "oneLine": "For the delayed Ricker population model x(n+1) = x(n) exp(α − x(n−2)), every positive solution converges to the steady level α for every growth rate 0 < α ≤ (√5 − 1)/2, the exact value at which local stability is lost, so local stability implies global stability for a delay of two generations",
+ "abstract": "In 1976 Levin and May asked whether, for the delayed Ricker population model x(n+1) = x(n) exp(α − x(n−d)), the positive equilibrium attracts every positive solution whenever it is locally stable. For delay d = 1 this was proved by Bartha, Garab and Krisztin in 2013. Results: (1) Theorem 1.1: for delay d = 2, every 0 < α ≤ α* = (√5 − 1)/2 and every positive initial triple, the solution of x(n+1) = x(n) exp(α − x(n−2)) converges to α, and the equilibrium is Lyapunov stable; for α > α* it is unstable. The sharp endpoint α = α*, where a Neimark–Sacker bifurcation occurs and the linearisation is neutral, is included. Previously published bounds reached α < 5/9. (2) Method: in logarithmic coordinates an elementary argument confines every orbit to an explicit box, and a single quartic polynomial, depending linearly on the parameter, decreases strictly along the map on that box for the whole parameter interval [1/3, α*]. The decrease inequality is reduced, with a rigorous Taylor remainder bound, to the nonnegativity of finitely many polynomials, certified in exact rational arithmetic by Bernstein expansion and de Casteljau subdivision on 2,750 rectangles. A second implementation with a different encoding and positivity test reproduces the certificate, and six deliberately broken inputs are rejected. Small parameters 0 < α ≤ 1/3 are handled by hand. Scope: delay two only; no convergence rate at α*. No priority claim is made: related unpublished work is described in the paper. Assurance: Computer-assisted proof; AI-assisted; internally checked; not peer reviewed; not formalised in a proof assistant.",
+ "datePublished": "2026-12-22",
+ "version": "0.1.0-candidate",
+ "authors": [
+  "Anonymous"
+ ],
+ "status": "unrefereed-candidate",
+ "math": true,
+ "keywords": [
+  "Levin–May conjecture",
+  "delayed Ricker map",
+  "difference equations with delay",
+  "global stability",
+  "Lyapunov function",
+  "Neimark–Sacker bifurcation",
+  "computer-assisted proof",
+  "Bernstein polynomials",
+  "exact rational arithmetic",
+  "population dynamics"
+ ],
+ "repoUrl": "https://github.com/ipitchford/levin-may-conjecture-delay-two",
+ "releaseUrl": "https://github.com/ipitchford/levin-may-conjecture-delay-two/releases/tag/v0.1.0-candidate",
+ "pdfUrl": "https://github.com/ipitchford/levin-may-conjecture-delay-two/releases/download/v0.1.0-candidate/levin-may-delay-two.pdf",
+ "doi": "10.5281/zenodo.25522565",
+ "conceptDoi": "10.5281/zenodo.25522564",
+ "zenodoUrl": "https://zenodo.org/records/25522565",
+ "citeText": "Anonymous (2026). Local stability implies global stability for the delayed Ricker map with delay two. Version 0.1.0-candidate. Evidence Press. https://doi.org/10.5281/zenodo.25522565",
+ "keyResults": [
+  "Theorem 1.1 (proved, computer-assisted): for x(n+1) = x(n) exp(α − x(n−2)) and every 0 < α ≤ α* = (√5 − 1)/2, every positive initial triple gives x(n) → α, and the equilibrium is Lyapunov stable in the positive octant; for α > α* it is unstable. Global asymptotic stability therefore holds exactly for α in (0, α*].",
+  "The endpoint α* = 2 cos(2π/5), a Neimark–Sacker point where the linearisation has eigenvalues e^(±iπ/5) and −α*, is included; previously published bounds reached α < 5/9.",
+  "Lemma 3.1 and Proposition 5.2: one explicit quartic Lyapunov polynomial, linear in the parameter, decreases on the box [−7/5, 3/4]³ for all α in [1/3, α*]; the inequality is certified in exact rational arithmetic on 2,750 Bernstein rectangles and reproduced by a second implementation.",
+  "Proposition 3.3: an explicit stability neighbourhood, ‖X(n)‖∞⁴ ≤ 11000 δ² for initial log-deviation δ ≤ 10⁻³ and 1/3 ≤ α ≤ α*.",
+  "Not covered: delays of three or more generations, and any convergence rate at α*."
+ ],
+ "relatedWorks": [
+  {
+   "citation": "S. A. Levin and R. M. May (1976), A note on difference-delay equations. Theoretical Population Biology 9(2), 178–187.",
+   "url": "https://doi.org/10.1016/0040-5809(76)90043-5"
+  },
+  {
+   "citation": "V. L. Kocić and G. Ladas (1992), Global attractivity in nonlinear delay difference equations. Proceedings of the American Mathematical Society 115(4), 1083–1088.",
+   "url": "https://doi.org/10.1090/S0002-9939-1992-1100657-1"
+  },
+  {
+   "citation": "E. Liz, V. Tkachenko and S. Trofimchuk (2006), Global stability in discrete population models with delayed-density dependence. Mathematical Biosciences 199(1), 26–37.",
+   "url": "https://doi.org/10.1016/j.mbs.2005.03.016"
+  },
+  {
+   "citation": "V. Tkachenko and S. Trofimchuk (2006), A global attractivity criterion for nonlinear non-autonomous difference equations. Journal of Mathematical Analysis and Applications 322(2), 901–912.",
+   "url": "https://doi.org/10.1016/j.jmaa.2005.09.052"
+  },
+  {
+   "citation": "F. A. Bartha, Á. Garab and T. Krisztin (2013), Local stability implies global stability for the 2-dimensional Ricker map. Journal of Difference Equations and Applications 19(12), 2043–2078.",
+   "url": "https://doi.org/10.1080/10236198.2013.804916"
+  },
+  {
+   "citation": "J. Dudás (2019), Global stability for the 2-dimensional logistic map. Journal of Difference Equations and Applications 25(2), 179–201.",
+   "url": "https://doi.org/10.1080/10236198.2018.1563600"
+  },
+  {
+   "citation": "J. Dudás and T. Krisztin (2021), Global stability for the three-dimensional logistic map. Nonlinearity 34(2), 894–938.",
+   "url": "https://doi.org/10.1088/1361-6544/abcd05"
+  },
+  {
+   "citation": "R. T. Farouki (2012), The Bernstein polynomial basis: a centennial retrospective. Computer Aided Geometric Design 29(6), 379–419.",
+   "url": "https://doi.org/10.1016/j.cagd.2012.03.001"
+  },
+  {
+   "citation": "Y. A. Kuznetsov (2004), Elements of Applied Bifurcation Theory, third edition. Springer, Applied Mathematical Sciences 112.",
+   "url": "https://doi.org/10.1007/978-1-4757-3978-7"
+  }
+ ],
+ "evidence": "A 14-page paper with a written proof and an exact certificate: verify.sh full runs verify.py (standard library, exact rational arithmetic: box inequalities, Taylor remainder bound, the cancellation identity and all 816 Bernstein grids on 2,750 leaves), crosscheck.py (a second encoding with python-flint and a different positivity test), compare.py (the coefficient table printed in the paper equals both programs in all 1,402 nonzero terms), six negative controls that must be rejected, and radial.py for the supplementary Lyapunov-coefficient identity. No check uses assert. The two implementations share one written reduction, so they do not guard against an error in it. Three floating-point illustration scripts are not part of the proof. The release replay ran once from a fresh extraction on one thread and passed; GitHub CI on Linux runs the standard-library checks.",
+ "statusDetail": "Unrefereed AI-assisted, computer-assisted research proving that the positive equilibrium of the delayed Ricker map x(n+1) = x(n) exp(α − x(n−2)) attracts every positive solution and is Lyapunov stable for every growth rate 0 < α ≤ α* = (√5 − 1)/2, the sharp threshold of local stability, endpoint included. Internal checking was AI-assisted, including adversarial review of the proof and code by a separate AI model, a second implementation of the certificate and six negative controls. None of this is peer review, and nothing in this release is formalised in a proof assistant.",
+ "pageStructureVersion": "2.0",
+ "pageStructureVariant": "canonical-theorem",
+ "pageStructureWaivers": [],
+ "recordMaturity": "current",
+ "grandfatheredAtSchemaVersion": null,
+ "metadataProvenance": "Prepared from the final manuscript (14 pages, with the release DOI), its verification package and recorded outputs, and the frozen release archive. The versioned GitHub and Zenodo research archives were checked against the frozen release assets on 22 December 2026.",
+ "provenance": {
+  "aiGenerated": true,
+  "aiAssisted": true,
+  "generatedBy": [
+   "AI-assisted research, computation and drafting (statement of status in the manuscript)",
+   "AI-assisted internal checking, including adversarial review of the proof and code by a separate AI model, a second implementation and negative controls",
+   "AI publication agent: packaging, release replay and release"
+  ],
+  "humanRole": "Publication authority only; no human research contribution inferred.",
+  "reviewStatus": "Internal AI-assisted review, not external peer review."
+ },
+ "assurance": {
+  "availability": {
+   "state": "passed",
+   "note": "The versioned research package and paper are publicly archived on GitHub and Zenodo. Provider asset parity was checked against frozen local files; availability does not establish correctness or peer review."
+  },
+  "internalReplay": {
+   "state": "passed",
+   "note": "Before release the frozen package was replayed once from a fresh extraction on CPython 3.14.7 with python-flint 0.9.0 and one thread: verify.sh full reproduced all five recorded outputs exactly, and the PDF rebuilt with identical text. GitHub CI on Linux runs the standard-library checks."
+  },
+  "independentRerun": {
+   "state": "not-assessed",
+   "note": "No unaffiliated rerun has been established."
+  },
+  "independentReimplementation": {
+   "state": "not-assessed",
+   "note": "No unaffiliated reimplementation has been established; the second implementation was produced within the same AI-assisted workflow."
+  },
+  "formalVerification": {
+   "state": "not-assessed",
+   "note": "Nothing in this release has been formalised in a proof assistant."
+  },
+  "specialistReview": {
+   "state": "not-assessed",
+   "note": "The proof and programs have had AI-assisted internal checking only; this is not external specialist review."
+  },
+  "editorialPeerReview": {
+   "state": "not-assessed",
+   "note": "No external editorial peer review."
+  },
+  "dataEnvironmentReproducibility": {
+   "state": "passed",
+   "note": "CPython 3.14.7 with python-flint 0.9.0 (FLINT 3.6.0) and mpmath 1.3.0 through uv, pinned in verify/requirements.txt (ENVIRONMENT.md, REPLAY_RECEIPT.md); verify.py, controls.py and radial.py need only the standard library. Local replay on macOS; standard-library checks on Linux in CI. Not a locked container."
+  }
+ },
+ "operatingModel": {
+  "version": "1.0",
+  "workId": "ep-work:levin-may-conjecture-delay-two",
+  "attemptIds": [
+   "ep-attempt:levin-may-conjecture-delay-two-publication"
+  ],
+  "aims": [
+   "science"
+  ],
+  "artifactRoles": [
+   "research-output",
+   "communication"
+  ],
+  "lineageId": null,
+  "accelerationPrimitives": [
+   "adversarial-controls",
+   "assurance-vector",
+   "agent-readable-research-object"
+  ],
+  "decisionObject": {
+   "type": "other",
+   "description": "Decide whether local stability of the positive equilibrium implies its global stability for the delayed Ricker map with a delay of two generations.",
+   "scope": "The map x(n+1) = x(n) exp(α − x(n−2)) with positive initial values and 0 < α ≤ (√5 − 1)/2; delay two only."
+  },
+  "bottleneckTargeted": [
+   "assurance",
+   "publication"
+  ],
+  "semanticBridge": {
+   "state": "explicit",
+   "description": "The page starts from the population model and the 1976 question, states what was known, gives the theorem in plain words, and separates the written reduction from the exact finite certificate and from the numerical illustrations.",
+   "remainingRisks": [
+    "Readers may carry the theorem over to delays of three or more generations, which are not covered.",
+    "The two implementations share one written reduction, so its proof has to be read."
+   ]
+  },
+  "humanJudgmentGates": [
+   "Publication is authorised; scientific endorsement is not inferred.",
+   "External specialist review and independent reproduction remain open."
+  ],
+  "parentLinks": [],
+  "assuranceTarget": {
+   "dimensions": [
+    "specialistReview",
+    "formalVerification"
+   ],
+   "nextAction": "Have a specialist in discrete dynamical systems referee the absorbing-box argument and the Taylor-remainder reduction, and formalise the certificate in a proof assistant.",
+   "claimCeiling": "Computer-assisted proof with written arguments and replayed exact rational certificates; internal verification is not external assurance."
+  },
+  "impactClaims": [
+   {
+    "id": "levin-may-conjecture-delay-two-no-impact",
+    "aim": "science",
+    "outcome": "An openly inspectable proof of the Levin–May conjecture for delay two, up to the sharp threshold.",
+    "setting": "AI-assisted research in discrete dynamical systems",
+    "status": "NO_IMPACT_EVIDENCE",
+    "designClass": "none",
+    "comparator": "None registered.",
+    "estimand": "No research-speed or downstream effect is estimated.",
+    "evidenceRefs": [],
+    "registeredDesignRef": null,
+    "independentAssessment": null
+   }
+  ]
+ }
+}
