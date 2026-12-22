@@ -2897,6 +2897,9 @@ palette['levin-may-conjecture-delay-two'] = levinMayConjectureDelayTwoArt.colors
 const euclideanRingsOfIntegersUnconditionalArt = require('./euclidean-rings-of-integers-unconditional-art');
 art['euclidean-rings-of-integers-unconditional'] = euclideanRingsOfIntegersUnconditionalArt.draw;
 palette['euclidean-rings-of-integers-unconditional'] = euclideanRingsOfIntegersUnconditionalArt.colors;
+const levinMayConjectureAllDelaysArt = require('./levin-may-conjecture-all-delays-art');
+art['levin-may-conjecture-all-delays'] = levinMayConjectureAllDelaysArt.draw;
+palette['levin-may-conjecture-all-delays'] = levinMayConjectureAllDelaysArt.colors;
 const dominationTransferArt = require('./domination-transfer-art');
 art['domination-versus-maximal-matching'] = dominationTransferArt.draw;
 palette['domination-versus-maximal-matching'] = dominationTransferArt.colors;
@@ -3201,6 +3204,7 @@ for (const [slug, fn] of Object.entries(art)) {
     'nelder-mead-converges-in-the-plane',
     'levin-may-conjecture-delay-two',
     'euclidean-rings-of-integers-unconditional',
+    'levin-may-conjecture-all-delays',
   ].includes(slug)) svg = withDescription(svg, require(`./${slug}-art`).description);
   if (motifs[slug]) svg = withDescription(svg, motifs[slug].description);
   if (slug === 'ptolemaic-negative-type') {

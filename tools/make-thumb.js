@@ -558,6 +558,12 @@ const SPECS = {
     sub: 'Relative to the Lean proof of the extended Riemann hypothesis, a ring of integers with infinitely many units is Euclidean exactly when it is a principal ideal domain.',
     tag: 'UNREFEREED CANDIDATE', hero: require('./euclidean-rings-of-integers-unconditional-art').thumbnailHero()
   },
+  'levin-may-conjecture-all-delays': {
+    palette: 'auto', kicker: ['RESEARCH RELEASE · 22 DECEMBER 2026', 'POPULATION DYNAMICS · DELAY EQUATIONS'],
+    head: ['Locally stable means', '<em>globally stable</em>'], headSize: 44,
+    sub: 'For the delayed Ricker, logistic and Pielou models, every history settles to the steady level exactly up to the threshold where local stability is lost, at every delay.',
+    tag: 'UNREFEREED CANDIDATE', hero: require('./levin-may-conjecture-all-delays-art').thumbnailHero()
+  },
   'when-discoveries-come-in-groups': {
     palette: 'auto', kicker: ['RESEARCH RELEASE · 11 DECEMBER 2026', 'PROBABILITY · UNSEEN SPECIES'],
     head: ['How many new kinds', '<em>will the next survey find?</em>'], headSize: 44,

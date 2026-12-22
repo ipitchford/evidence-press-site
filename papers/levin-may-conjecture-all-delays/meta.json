@@ -1,0 +1,207 @@
+{
+ "slug": "levin-may-conjecture-all-delays",
+ "title": "Local stability implies global stability for the delayed Ricker, logistic and Pielou equations at every delay",
+ "subtitle": "the Levin–May conjecture for every delay, with Dudás's delayed logistic conjecture and the Pielou analogue",
+ "shortTitle": "The Levin–May conjecture for every delay",
+ "oneLine": "For the delayed Ricker, logistic and Pielou population models with any delay d, every admissible history converges to the steady level exactly when the strength is at most 2 sin(π/(4d+2)), the value at which local stability is lost, so local stability implies global stability at every delay",
+ "abstract": "In 1976 Levin and May conjectured that for the delayed Ricker population model x(n+1) = x(n) exp(α − x(n−d)) local stability of the positive equilibrium implies global stability; local stability holds exactly for 0 < α ≤ A(d) = 2 sin(π/(4d+2)). The conjecture was known for delays d = 1 and d = 2, and general-delay criteria reached only (d+1)α ≤ 3/2. Results: (1) Main Theorem: for every delay d ≥ 1 the positive equilibrium is globally asymptotically stable on the admissible histories if and only if 0 < α ≤ A(d), for the Ricker equation (positive histories), the delayed logistic equation x(n+1) = a x(n)(1 − x(n−d)) with α = a − 1 (Dudás's admissible set S^d) and Pielou's equation x(n+1) = β x(n)/(1 + x(n−d)) with α = 1 − 1/β (positive histories); every attainable critical endpoint is included. This settles the Levin–May conjecture, Dudás's Conjecture 1 and the exponent-one analogue for Pielou's equation. (2) Which delays rest on which proof: d = 1 (all three models) and d = 2 (Ricker and logistic) are cited; d = 3 to 22 (Pielou: 2 to 22) are settled by polynomial decrease certificates on certified absorbing boxes, checked in interval arithmetic; every d ≥ 23 is settled by one argument uniform in d, a frequency-domain inequality lifted by the quadratic products of the rotating critical coordinates, combined with a pointwise polynomial certificate. (3) Corollary 1.1: the three equations are globally asymptotically stable whenever (d + ½)α + α²/2 ≤ 1.5412. Scope: Wright's conjecture is not reproved; Pielou exponents below one and logistic histories outside S^d are not addressed; no convergence rate at the endpoint. No priority claim is made. Assurance: Computer-assisted proof; AI-assisted; internally checked; not peer reviewed; not formally verified.",
+ "datePublished": "2026-12-22",
+ "version": "0.1.0-candidate",
+ "authors": [
+  "Anonymous"
+ ],
+ "status": "unrefereed-candidate",
+ "math": true,
+ "keywords": [
+  "Levin–May conjecture",
+  "delayed Ricker equation",
+  "delayed logistic equation",
+  "Pielou equation",
+  "global stability",
+  "difference equations with delay",
+  "Wright's equation",
+  "integral quadratic constraint",
+  "computer-assisted proof",
+  "interval arithmetic",
+  "population dynamics"
+ ],
+ "repoUrl": "https://github.com/ipitchford/levin-may-conjecture-all-delays",
+ "releaseUrl": "https://github.com/ipitchford/levin-may-conjecture-all-delays/releases/tag/v0.1.0-candidate",
+ "pdfUrl": "https://github.com/ipitchford/levin-may-conjecture-all-delays/releases/download/v0.1.0-candidate/levin-may-all-delays.pdf",
+ "doi": "10.5281/zenodo.25544168",
+ "conceptDoi": "10.5281/zenodo.25544167",
+ "zenodoUrl": "https://zenodo.org/records/25544168",
+ "citeText": "Anonymous (2026). Local stability implies global stability for the delayed Ricker, logistic and Pielou equations at every delay. Version 0.1.0-candidate. Evidence Press. https://doi.org/10.5281/zenodo.25544168",
+ "keyResults": [
+  "Main Theorem (proved, computer-assisted): for every delay d ≥ 1, the positive equilibrium of the delayed Ricker, logistic (on Dudás's set S^d) and Pielou equations is globally asymptotically stable if and only if 0 < α ≤ A(d) = 2 sin(π/(4d+2)); for α > A(d) it is unstable. Every attainable critical endpoint is included.",
+  "Delays 1 (all three models) and 2 (Ricker, logistic) are cited; d = 3 to 22 (Pielou: 2 to 22) rest on interval-verified polynomial decrease certificates on certified absorbing boxes (Section 5).",
+  "Every d ≥ 23 rests on one argument uniform in the delay: an excursion estimate gives the box −0.82 ≤ Y ≤ 0.54, a frequency-domain inequality in eight signals is nonpositive in sum (Proposition 6.2), and a pointwise certificate on 11,700 vertices makes its sum with a cubic potential's drop positive (Proposition 6.3).",
+  "Corollary 1.1: global asymptotic stability whenever (d + ½)α + α²/2 ≤ 1.5412, with a direct proof for d ≥ 13; in the scaled variable this lies just below Wright's 37/24.",
+  "Not covered: Wright's conjecture (not reproved), Pielou exponents below one, logistic histories outside S^d, and any convergence rate at the endpoint."
+ ],
+ "relatedWorks": [
+  {
+   "citation": "S. A. Levin and R. M. May (1976), A note on difference-delay equations. Theoretical Population Biology 9, 178–187.",
+   "url": "https://doi.org/10.1016/0040-5809(76)90043-5"
+  },
+  {
+   "citation": "F. A. Bartha, Á. Garab and T. Krisztin (2013), Local stability implies global stability for the 2-dimensional Ricker map. Journal of Difference Equations and Applications 19, 2043–2078.",
+   "url": "https://doi.org/10.1080/10236198.2013.804916"
+  },
+  {
+   "citation": "Anonymous (2026), Local stability implies global stability for the delayed Ricker map with delay two. Evidence Press (Zenodo).",
+   "url": "https://doi.org/10.5281/zenodo.25522565"
+  },
+  {
+   "citation": "J. Dudás (2021), Global stability for the delayed logistic map. PhD thesis, University of Szeged.",
+   "url": "https://doi.org/10.14232/phd.10782"
+  },
+  {
+   "citation": "J. Dudás and T. Krisztin (2021), Global stability for the three-dimensional logistic map. Nonlinearity 34, 894–938.",
+   "url": "https://doi.org/10.1088/1361-6544/abcd05"
+  },
+  {
+   "citation": "Á. Garab, V. Jiménez López and E. Liz (2019), Global asymptotic stability of a generalization of the Pielou difference equation. Mediterranean Journal of Mathematics 16.",
+   "url": "https://doi.org/10.1007/s00009-019-1374-2"
+  },
+  {
+   "citation": "B. Bánhelyi, T. Csendes, T. Krisztin and A. Neumaier (2014), Global attractivity of the zero solution for Wright's equation. SIAM Journal on Applied Dynamical Systems 13, 537–563.",
+   "url": "https://doi.org/10.1137/120904226"
+  },
+  {
+   "citation": "J. B. van den Berg and J. Jaquette (2018), A proof of Wright's conjecture. Journal of Differential Equations 264, 7412–7462.",
+   "url": "https://doi.org/10.1016/j.jde.2018.02.018"
+  },
+  {
+   "citation": "M. Díaz, K. Hasík, J. Kopfová and S. Trofimchuk (2026), Global stability of Wright-type equations with negative Schwarzian. SIAM Journal on Applied Dynamical Systems.",
+   "url": "https://doi.org/10.1137/25M1737298"
+  }
+ ],
+ "evidence": "A 21-page paper with written reductions and interval-verified certificates: verify.sh full runs round3/ (Ricker certificates for d = 3 to 22 and the eventual boxes), round4/ (logistic and Pielou certificates, the scaled criterion on 21,188 cells and the low-strength joins) and round5/ (the large-delay argument: box, feedback bounds, kernel norms, the frequency inequality on 14,780 cells and the 11,700-vertex pointwise certificate), each with negative controls; fifteen deliberate corruptions must be rejected with their own diagnostics. Every finite inequality is checked in Arb ball arithmetic through python-flint; a semidefinite solver only proposes Gram matrices, and no check uses assert. The release replay ran once from a fresh extraction on one thread and passed (about 62 minutes); GitHub CI on Linux runs the quick mode, which includes the complete large-delay proof.",
+ "statusDetail": "Unrefereed AI-assisted, computer-assisted research proving that for the delayed Ricker, logistic and Pielou equations and every delay d ≥ 1 the positive equilibrium is globally asymptotically stable exactly for strengths up to A(d) = 2 sin(π/(4d+2)), endpoint included where attained. Internal checking was AI-assisted, including adversarial review of each stage by a separate AI model, a numerical falsification attempt on the large-delay argument from an independent reimplementation, and fifteen negative controls. None of this is peer review, and nothing in this release is formalised in a proof assistant.",
+ "pageStructureVersion": "2.0",
+ "pageStructureVariant": "canonical-theorem",
+ "pageStructureWaivers": [],
+ "recordMaturity": "current",
+ "grandfatheredAtSchemaVersion": null,
+ "metadataProvenance": "Prepared from the final manuscript (21 pages, with the release DOI), its verification package and recorded outputs, and the frozen release archive. The versioned GitHub and Zenodo research archives were checked against the frozen release assets on 22 December 2026.",
+ "provenance": {
+  "aiGenerated": true,
+  "aiAssisted": true,
+  "generatedBy": [
+   "AI-assisted research, computation and drafting (statement of status in the manuscript)",
+   "AI-assisted internal checking, including adversarial review of each stage by a separate AI model, a numerical falsification attempt and negative controls",
+   "AI publication agent: packaging, release replay and release"
+  ],
+  "humanRole": "Publication authority only; no human research contribution inferred.",
+  "reviewStatus": "Internal AI-assisted review, not external peer review."
+ },
+ "assurance": {
+  "availability": {
+   "state": "passed",
+   "note": "The versioned research package and paper are publicly archived on GitHub and Zenodo. Provider asset parity was checked against frozen local files; availability does not establish correctness or peer review."
+  },
+  "internalReplay": {
+   "state": "passed",
+   "note": "Before release the frozen package was replayed once from a fresh extraction on CPython 3.13.5 with the pinned packages and one thread: verify.sh full printed every required PASS line, rejected all fifteen negative controls and changed no file, and the PDF rebuilt with identical text. GitHub CI on Linux runs the quick mode."
+  },
+  "independentRerun": {
+   "state": "not-assessed",
+   "note": "No unaffiliated rerun has been established."
+  },
+  "independentReimplementation": {
+   "state": "not-assessed",
+   "note": "No unaffiliated reimplementation has been established; the floating-point falsification attempt was produced within the same AI-assisted workflow and is not a proof."
+  },
+  "formalVerification": {
+   "state": "not-assessed",
+   "note": "Nothing in this release has been formalised in a proof assistant."
+  },
+  "specialistReview": {
+   "state": "not-assessed",
+   "note": "The proof and programs have had AI-assisted internal checking only; this is not external specialist review."
+  },
+  "editorialPeerReview": {
+   "state": "not-assessed",
+   "note": "No external editorial peer review."
+  },
+  "dataEnvironmentReproducibility": {
+   "state": "passed",
+   "note": "CPython 3.13.5 with python-flint 0.9.0, numpy, scipy and cvxpy pinned in requirements.txt (README.md, REPLAY_RECEIPT.md). Local replay on macOS; quick mode on Linux in CI. Not a locked container."
+  }
+ },
+ "operatingModel": {
+  "version": "1.0",
+  "workId": "ep-work:levin-may-conjecture-all-delays",
+  "attemptIds": [
+   "ep-attempt:levin-may-conjecture-all-delays-publication"
+  ],
+  "aims": [
+   "science"
+  ],
+  "artifactRoles": [
+   "research-output",
+   "communication"
+  ],
+  "lineageId": null,
+  "accelerationPrimitives": [
+   "adversarial-controls",
+   "assurance-vector",
+   "agent-readable-research-object"
+  ],
+  "decisionObject": {
+   "type": "other",
+   "description": "Decide whether local stability of the positive equilibrium implies its global stability for the delayed Ricker, logistic and Pielou equations at every delay.",
+   "scope": "x(n+1) = x(n) exp(α − x(n−d)), a x(n)(1 − x(n−d)) on Dudás's set S^d, and β x(n)/(1 + x(n−d)), with strengths up to A(d) = 2 sin(π/(4d+2)) and every d ≥ 1."
+  },
+  "bottleneckTargeted": [
+   "assurance",
+   "publication"
+  ],
+  "semanticBridge": {
+   "state": "explicit",
+   "description": "The page starts from the population model and the 1976 question, states what was known, gives the theorem in plain words, and says which delays rest on cited results, on finite certificates and on the uniform argument.",
+   "remainingRisks": [
+    "Readers may take the result as a new proof of Wright's conjecture, which it is not.",
+    "The large-delay certificate has small positive margins, so its written reductions have to be read."
+   ]
+  },
+  "humanJudgmentGates": [
+   "Publication is authorised; scientific endorsement is not inferred.",
+   "External specialist review and independent reproduction remain open."
+  ],
+  "parentLinks": [
+   {
+    "relation": "extends-result",
+    "workId": "ep-work:levin-may-conjecture-delay-two",
+    "legacyReleaseSlug": null,
+    "externalUrl": null,
+    "inheritedClaim": "The Levin–May conjecture holds for the Ricker equation with delay two, up to and including the sharp threshold (√5 − 1)/2; the present release cites it for that case.",
+    "inheritedAssuranceCeiling": "Unrefereed AI-assisted candidate with internal checks only; this successor is not independent confirmation of the parent."
+   }
+  ],
+  "assuranceTarget": {
+   "dimensions": [
+    "specialistReview",
+    "formalVerification"
+   ],
+   "nextAction": "Have a specialist in delay equations referee the excursion estimate and the large-delay reduction, and formalise the written reductions in a proof assistant.",
+   "claimCeiling": "Computer-assisted proof with written reductions and replayed interval-arithmetic certificates; internal verification is not external assurance."
+  },
+  "impactClaims": [
+   {
+    "id": "levin-may-conjecture-all-delays-no-impact",
+    "aim": "science",
+    "outcome": "An openly inspectable proof of the Levin–May conjecture, Dudás's conjecture and the Pielou analogue at every delay.",
+    "setting": "AI-assisted research in discrete dynamical systems",
+    "status": "NO_IMPACT_EVIDENCE",
+    "designClass": "none",
+    "comparator": "None registered.",
+    "estimand": "No research-speed or downstream effect is estimated.",
+    "evidenceRefs": [],
+    "registeredDesignRef": null,
+    "independentAssessment": null
+   }
+  ]
+ }
+}
