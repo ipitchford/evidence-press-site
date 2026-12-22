@@ -48,8 +48,8 @@ done
 # seconds before every custom-domain edge serves the same bytes.  Retry only
 # the read-only post-deploy gates; build, review, authentication and upload
 # failures still stop immediately.  A persistent mismatch remains fatal.
-POST_DEPLOY_READBACK_ATTEMPTS="${EP_POST_DEPLOY_READBACK_ATTEMPTS:-6}"
-POST_DEPLOY_READBACK_DELAY_SECONDS="${EP_POST_DEPLOY_READBACK_DELAY_SECONDS:-5}"
+POST_DEPLOY_READBACK_ATTEMPTS="${EP_POST_DEPLOY_READBACK_ATTEMPTS:-24}"
+POST_DEPLOY_READBACK_DELAY_SECONDS="${EP_POST_DEPLOY_READBACK_DELAY_SECONDS:-15}"
 if [[ ! "$POST_DEPLOY_READBACK_ATTEMPTS" =~ ^[1-9][0-9]*$ ]]; then
   echo "REFUSING DEPLOY: EP_POST_DEPLOY_READBACK_ATTEMPTS must be a positive integer" >&2
   exit 1

@@ -546,6 +546,12 @@ const SPECS = {
     sub: 'In two dimensions and exact arithmetic, the standard Nelder–Mead method reaches the minimum of every smooth strictly convex function with bounded sublevel sets and positive definite Hessian.',
     tag: 'UNREFEREED CANDIDATE', hero: require('./nelder-mead-converges-in-the-plane-art').thumbnailHero()
   },
+  'levin-may-conjecture-delay-two': {
+    palette: 'auto', kicker: ['RESEARCH RELEASE · 22 DECEMBER 2026', 'POPULATION DYNAMICS · DELAYED RICKER MAP'],
+    head: ['Steady at the', '<em>golden threshold</em>'], headSize: 44,
+    sub: 'With a two-generation delay, the Ricker population model settles to its steady level for every growth rate up to (√5−1)/2 ≈ 0.618, exactly where local stability is lost.',
+    tag: 'UNREFEREED CANDIDATE', hero: require('./levin-may-conjecture-delay-two-art').thumbnailHero()
+  },
   'when-discoveries-come-in-groups': {
     palette: 'auto', kicker: ['RESEARCH RELEASE · 11 DECEMBER 2026', 'PROBABILITY · UNSEEN SPECIES'],
     head: ['How many new kinds', '<em>will the next survey find?</em>'], headSize: 44,

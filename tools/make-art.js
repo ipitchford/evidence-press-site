@@ -2891,6 +2891,9 @@ palette['francis-double-shift-qr-open-sets'] = francisDoubleShiftQrOpenSetsArt.c
 const nelderMeadConvergesInThePlaneArt = require('./nelder-mead-converges-in-the-plane-art');
 art['nelder-mead-converges-in-the-plane'] = nelderMeadConvergesInThePlaneArt.draw;
 palette['nelder-mead-converges-in-the-plane'] = nelderMeadConvergesInThePlaneArt.colors;
+const levinMayConjectureDelayTwoArt = require('./levin-may-conjecture-delay-two-art');
+art['levin-may-conjecture-delay-two'] = levinMayConjectureDelayTwoArt.draw;
+palette['levin-may-conjecture-delay-two'] = levinMayConjectureDelayTwoArt.colors;
 const dominationTransferArt = require('./domination-transfer-art');
 art['domination-versus-maximal-matching'] = dominationTransferArt.draw;
 palette['domination-versus-maximal-matching'] = dominationTransferArt.colors;
@@ -3193,6 +3196,7 @@ for (const [slug, fn] of Object.entries(art)) {
     'proximal-gradient-silver-stepsizes-exact',
     'francis-double-shift-qr-open-sets',
     'nelder-mead-converges-in-the-plane',
+    'levin-may-conjecture-delay-two',
   ].includes(slug)) svg = withDescription(svg, require(`./${slug}-art`).description);
   if (motifs[slug]) svg = withDescription(svg, motifs[slug].description);
   if (slug === 'ptolemaic-negative-type') {
