@@ -237,6 +237,13 @@ function undoEdgeRewrites(rel, buf) {
 /* Pages serves _headers as configuration, not as a file. It is produced only by
    the full build and is carried unchanged; its effect is spot-checked below. */
 const NOT_SERVED = new Set(['_headers', '_redirects']);
+/* A unique query string is a new edge-cache key, so Pages answers with the deployed file. */
+async function originServes(url, want, get = fetchRetry) {
+  const res = await get(`${url}?page-fix=${crypto.randomUUID()}`, { method: 'HEAD', redirect: 'follow', headers: { 'cache-control': 'no-cache' } });
+  const state = (res.headers.get('cf-cache-status') || '').toUpperCase();
+  const etag = (res.headers.get('etag') || '').replace(/^W\//, '').replace(/"/g, '');
+  return res.ok && !['HIT', 'STALE', 'UPDATING', 'REVALIDATED'].includes(state) && etag === want;
+}
 async function liveMismatches(dir, files, { concurrency = 32 } = {}) {
   const hasher = pagesHasher();
   const bad = [];
@@ -248,7 +255,14 @@ async function liveMismatches(dir, files, { concurrency = 32 } = {}) {
     if (hasher && !rel.endsWith('.html')) {
       const res = await fetchRetry(url, { method: 'HEAD', redirect: 'follow', headers: { 'cache-control': 'no-cache' } });
       const etag = (res.headers.get('etag') || '').replace(/^W\//, '').replace(/"/g, '');
-      if (res.ok && etag) { etags++; if (etag !== hasher(local, rel)) bad.push(`${rel} (etag)`); return; }
+      if (res.ok && etag) {
+        etags++;
+        const want = hasher(local, rel);
+        // Assets may be edge-cached for a week, so an older ETag can outlive a deployment.
+        // Decide a mismatch on what Pages itself serves, asked for past that cache.
+        if (etag !== want && !(await originServes(url, want))) bad.push(`${rel} (etag)`);
+        return;
+      }
     }
     const res = await fetchRetry(url, { redirect: 'follow', headers: { 'cache-control': 'no-cache' } });
     const body = undoEdgeRewrites(rel, Buffer.from(await res.arrayBuffer()));
@@ -510,4 +524,4 @@ async function main() {
 if (require.main === module) {
   main().then(code => { process.exitCode = code; }, e => { console.error(`page-fix: ${e.message}`); process.exitCode = 1; });
 }
-module.exports = { undoEdgeRewrites, cfDecodeHex, guardMeta, correctionSummary, addCorrection, normalize, dependencyPattern, releaseRenderScope, liveUrl, PDF_SLIP_SENTENCE, ALLOWED_SOURCE };
+module.exports = { originServes, undoEdgeRewrites, cfDecodeHex, guardMeta, correctionSummary, addCorrection, normalize, dependencyPattern, releaseRenderScope, liveUrl, PDF_SLIP_SENTENCE, ALLOWED_SOURCE };

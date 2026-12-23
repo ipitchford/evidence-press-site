@@ -120,6 +120,8 @@ smaller side bound, so the valley is real but shallow.
 
 ## Relationship to earlier work
 
+**Smaller examples (note added 23 December 2026).** Using the same ring construction with unequal block sizes, GitHub user wanli1145 found a 68,172-vertex example, smaller than the 70,949-vertex pair given here, and two bipartite examples with maximum degrees 99 and 97 (80,131 and 98,826 vertices), below the 106 given here. Evidence Press confirmed all three with a separate exact calculation. No example is claimed to be the smallest possible. [The examples and their certificate](https://github.com/ipitchford/bounded-degree-domination-peaks/issues/1).
+
 This is a follow-up to the Evidence Press release
 [Domination polynomials with many peaks](https://doi.org/10.5281/zenodo.24511988), which disproved the Alikhani–Peng
 conjecture with 317,440-vertex graphs, gave $c\sqrt n/\log n$ peaks with degree $O(\log n)$, and built a linear

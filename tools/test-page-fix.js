@@ -132,4 +132,17 @@ if (process.argv.includes('--built')) {
     fs.rmSync(out, { recursive: true });
   });
 }
-console.log(`page-fix: ${n} checks passed`);
+/* A stale edge copy is not a mismatch; a genuinely different deployed file still is. */
+async function originTests() {
+  const reply = (etag, state, ok = true) => async url => {
+    assert.match(url, /^https:\/\/x\/a\.svg\?page-fix=[0-9a-f-]{36}$/);
+    return { ok, headers: new Headers({ etag, ...(state ? { 'cf-cache-status': state } : {}) }) };
+  };
+  for (const [name, get, expected] of [
+    ['deployed file matches past the edge cache', reply('W/"new"', 'MISS'), true],
+    ['deployed file really differs', reply('"old"', 'MISS'), false],
+    ['answer still came from the edge cache', reply('"new"', 'HIT'), false],
+    ['request failed', reply('"new"', 'MISS', false), false]
+  ]) { const got = await pf.originServes('https://x/a.svg', 'new', get); t(name, () => assert.strictEqual(got, expected)); }
+}
+originTests().then(() => console.log(`page-fix: ${n} checks passed`), e => { console.error(e); process.exitCode = 1; });
