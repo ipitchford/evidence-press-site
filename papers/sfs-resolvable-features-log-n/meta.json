@@ -1,0 +1,217 @@
+{
+ "slug": "sfs-resolvable-features-log-n",
+ "title": "How many features of population history can a site-frequency spectrum resolve? A logarithmic counting law for the log-time Fisher information",
+ "subtitle": "The number of resolvable features of population history grows like the logarithm of the sample size, with an explicit slope",
+ "shortTitle": "SFS features grow like ln n",
+ "oneLine": "The number of features of past population size that a site-frequency spectrum of n genomes can resolve above a noise level grows like (ω/π) ln n, about one more feature per doubling of the sample at practical noise levels",
+ "abstract": "The expected site-frequency spectrum (SFS) of n sampled genomes is linearised around a constant population, with Poisson noise and perturbations of relative population size measured per unit of log-time. Let N(η, n) be the number of eigenvalues above η of the resulting Fisher information matrix. For every fixed η in (0, 2) it is proved that N(η, n) = (ω_η/π) ln n + O((ln n)^(2/3)), where 2πω_η/sinh(πω_η) = η; for η > 2, N(η, n) is bounded. The proof rests on two exact facts: the Fisher matrix is the Gram matrix of the expected lineage-occupation densities of the coalescent, and through Kingman's paintbox these densities take the form E[h_b(K(r))], where K(r) is the block-counting process. Concentration bounds for K(r) place the Fisher matrix within a Hilbert–Schmidt distance, bounded uniformly in n, of the explicit matrix 2√(bb′)/(b+b′)², a discretised truncated convolution on an interval of length ln n with symbol 2πω/sinh(πω); a circulant comparison completes the count. The continuum counting law is classical (McWhirter and Pike; Bertero, Boccacci and Pike); new is the exact reduction of the SFS to it, and hence the theorem for the SFS with its constant. At η = 10⁻⁴ the law gives 1.335 resolvable features per unit of ln n, about 0.93 per doubling of the sample; exact counts up to n = 6400 exceed the leading term by 0.8 to 2.8. The absolute constant is not evaluated and the exponent 2/3 is not believed to be sharp. Assurance: AI-assisted; internally checked, including an adversarial review by a separate AI model; not peer reviewed; not formalised.",
+ "datePublished": "2026-12-23",
+ "version": "0.1.0-candidate",
+ "authors": [
+  "Anonymous"
+ ],
+ "status": "unrefereed-candidate",
+ "math": true,
+ "keywords": [
+  "site frequency spectrum",
+  "population genetics",
+  "demographic inference",
+  "Fisher information",
+  "Kingman coalescent",
+  "finite Laplace transform",
+  "Szegő theorem",
+  "eigenvalue counting",
+  "identifiability",
+  "inverse problems"
+ ],
+ "repoUrl": "https://github.com/ipitchford/sfs-resolvable-features-log-n",
+ "releaseUrl": "https://github.com/ipitchford/sfs-resolvable-features-log-n/releases/tag/v0.1.0-candidate",
+ "pdfUrl": "https://github.com/ipitchford/sfs-resolvable-features-log-n/releases/download/v0.1.0-candidate/sfs-features.pdf",
+ "doi": "10.5281/zenodo.25551231",
+ "conceptDoi": "10.5281/zenodo.25551230",
+ "zenodoUrl": "https://zenodo.org/records/25551231",
+ "citeText": "Anonymous (2026). How many features of population history can a site-frequency spectrum resolve? A logarithmic counting law for the log-time Fisher information. Version 0.1.0-candidate. Evidence Press. https://doi.org/10.5281/zenodo.25551231",
+ "keyResults": [
+  "Theorem 1: for every fixed η in (0, 2), the number of eigenvalues above η of the log-time Fisher matrix of the expected SFS around a constant population is (ω_η/π) ln n + O((ln n)^(2/3)), where 2πω_η/sinh(πω_η) = η; for η > 2 the count is bounded. The implied constant deteriorates as η approaches 2.",
+  "Slopes ω_η/π = 0.819, 1.335 and 1.834 at η = 10⁻², 10⁻⁴ and 10⁻⁶: about 0.57, 0.93 and 1.27 more resolvable features per doubling of the sample.",
+  "Exact reduction (Lemmas 2–3, Proposition 9): the Fisher matrix is the Gram matrix of the expected lineage-occupation densities, which equal E[h_b(K(r))] through Kingman's paintbox, and it lies within a uniformly bounded Hilbert–Schmidt distance of 2√(bb′)/(b+b′)².",
+  "The continuum counting law is classical (McWhirter–Pike symbol; Bertero–Boccacci–Pike, Appendix B); new is the SFS reduction and hence the theorem for the SFS with its constant. No priority is claimed.",
+  "Numerics (finite-size sanity checks): a stable double-precision assembly, validated against exact multiprecision arithmetic up to n = 400, gives counts up to n = 6400 that exceed the leading term by 0.8 to 2.8. Not claimed: the value of the error constant, a sharp error exponent, anything at η = 2."
+ ],
+ "relatedWorks": [
+  {
+   "citation": "Anonymous (2026), What a finite expected spectrum can identify (sfs-identifiability-audit). Evidence Press. Earlier release: identifiability fibres of the expected SFS; its Proposition 1 (ξ = W_n c) is used in Lemma 2.",
+   "url": "https://doi.org/10.5281/zenodo.22029532"
+  },
+  {
+   "citation": "Anonymous (2026), How fast do the singular values of the integrated Hausdorff moment operator decay? A sharp counting law for weighted Cauchy matrices and their finite sections. Evidence Press. Earlier release: a counting law for Cauchy-type matrices whose method served as a model.",
+   "url": "https://doi.org/10.5281/zenodo.24734348"
+  },
+  {
+   "citation": "J. G. McWhirter and E. R. Pike (1978), On the numerical inversion of the Laplace transform and similar Fredholm integral equations of the first kind. Journal of Physics A 11, 1729–1745. Mellin diagonalisation giving the symbol 2πω/sinh(πω).",
+   "url": "https://doi.org/10.1088/0305-4470/11/9/007"
+  },
+  {
+   "citation": "M. Bertero, P. Boccacci and E. R. Pike (1982), On the recovery and resolution of exponential relaxation rates from experimental data: a singular-value analysis of the Laplace transform inversion in the presence of noise. Proceedings of the Royal Society A 383, 15–29. Appendix B: the classical continuum counting law.",
+   "url": "https://doi.org/10.1098/rspa.1982.0117"
+  },
+  {
+   "citation": "M. Kac, W. L. Murdock and G. Szegő (1953), On the eigen-values of certain Hermitian forms. Journal of Rational Mechanics and Analysis 2, 767–800. Szegő-type eigenvalue distribution for truncated convolutions.",
+   "url": "https://doi.org/10.1512/iumj.1953.2.52034"
+  },
+  {
+   "citation": "M. Bertero and F. A. Grünbaum (1985), Commuting differential operators for the finite Laplace transform. Inverse Problems 1, 181–192. Singular system of the finite Laplace transform.",
+   "url": "https://doi.org/10.1088/0266-5611/1/3/004"
+  },
+  {
+   "citation": "R. R. Lederman and V. Rokhlin (2015), On the analytical and numerical properties of the truncated Laplace transform I. SIAM Journal on Numerical Analysis 53, 1214–1235. Singular system of the truncated Laplace transform.",
+   "url": "https://doi.org/10.1137/140990681"
+  },
+  {
+   "citation": "H. J. Landau and H. Widom (1980), Eigenvalue distribution of time and frequency limiting. Journal of Mathematical Analysis and Applications 77, 469–481. A related counting law for a discontinuous symbol.",
+   "url": "https://doi.org/10.1016/0022-247x(80)90241-3"
+  },
+  {
+   "citation": "J. F. C. Kingman (1982), The coalescent. Stochastic Processes and their Applications 13, 235–248. The coalescent and its paintbox, used in Lemma 3.",
+   "url": "https://doi.org/10.1016/0304-4149(82)90011-4"
+  },
+  {
+   "citation": "A. Polanski and M. Kimmel (2003), New explicit expressions for relative frequencies of single-nucleotide polymorphisms with application to statistical inference on population growth. Genetics 165, 427–436. The matrix W_n with ξ = W_n c.",
+   "url": "https://doi.org/10.1093/genetics/165.1.427"
+  },
+  {
+   "citation": "J. Terhorst and Y. S. Song (2015), Fundamental limits on the accuracy of demographic inference based on the sample frequency spectrum. PNAS 112, 7677–7682. Minimax bounds of order 1/log s, independent of n.",
+   "url": "https://doi.org/10.1073/pnas.1503717112"
+  },
+  {
+   "citation": "S. Baharian and S. Gravel (2018), On the decidability of population size histories from finite allele frequency spectra. Theoretical Population Biology 120, 42–51. Fisher information along single directions.",
+   "url": "https://doi.org/10.1016/j.tpb.2017.12.008"
+  },
+  {
+   "citation": "Z. Rosen, A. Bhaskar, S. Roch and Y. S. Song (2018), Geometry of the sample frequency spectrum and the perils of demographic inference. Genetics 210, 665–682. Exact fitting needs between n/2 and 2n − 1 epochs.",
+   "url": "https://doi.org/10.1534/genetics.118.300733"
+  },
+  {
+   "citation": "A. Bhaskar and Y. S. Song (2014), Descartes' rule of signs and the identifiability of population demographic models from genomic variation data. Annals of Statistics 42, 2469–2493. The SFS as Laplace-transform values at the lineage rates.",
+   "url": "https://doi.org/10.1214/14-aos1264"
+  }
+ ],
+ "evidence": "A 13-page paper with a complete written proof, and a verification bundle that reproduces every number in it: verify.py checks the numerical content of each lemma under python -O; scripts/ assemble the Fisher matrix stably, compare it with exact multiprecision arithmetic, count eigenvalues against the law and compute the Part 1 sums and the plain-guide table; compare.py checks every output against expected/ (integers exactly, floats to a relative 1e-6). CLAIM_BINDING.md maps each claim to its proof or computation. The release replay of verify.sh full ran once from a fresh extraction and matched every recorded output; GitHub CI on Linux runs the quick mode. The computations are sanity checks; the theorem rests on the written proof.",
+ "statusDetail": "Unrefereed AI-assisted theorem paper proving that the number of features of population history a site-frequency spectrum can resolve grows like (ω_η/π) ln n, by an exact reduction of the SFS Fisher matrix to the classical finite Laplace transform counting law. Internal checking was AI-assisted, including adversarial review by a separate AI model whose fixes were all applied. None of this is peer review, and nothing here is formalised.",
+ "pageStructureVersion": "2.0",
+ "pageStructureVariant": "canonical-theorem",
+ "pageStructureWaivers": [],
+ "recordMaturity": "current",
+ "grandfatheredAtSchemaVersion": null,
+ "metadataProvenance": "Prepared from the final manuscript (13 pages, with the release DOI), its claim binding, prior-art record and recorded outputs, and the frozen release archive. The versioned GitHub and Zenodo research archives were checked against the frozen release assets on 23 December 2026.",
+ "provenance": {
+  "aiGenerated": true,
+  "aiAssisted": true,
+  "generatedBy": [
+   "AI-assisted research, proof and drafting (statement of status in the manuscript)",
+   "AI-assisted internal checking, including adversarial review of the paper by a separate AI model",
+   "AI publication agent: packaging, release replay and release"
+  ],
+  "humanRole": "Publication authority only; no human research contribution inferred.",
+  "reviewStatus": "Internal AI-assisted review, not external peer review."
+ },
+ "assurance": {
+  "availability": {
+   "state": "passed",
+   "note": "The versioned research package and paper are publicly archived on GitHub and Zenodo. Provider asset parity was checked against frozen local files; availability does not establish correctness or peer review."
+  },
+  "internalReplay": {
+   "state": "passed",
+   "note": "Before release the frozen package was replayed once from a fresh extraction on one thread: verify.sh full reproduced every recorded output (integers exactly, floats to a relative 1e-6), and the PDF rebuilt with identical text. The computations are finite-size sanity checks; the theorem rests on the written proof."
+  },
+  "independentRerun": {
+   "state": "not-assessed",
+   "note": "No unaffiliated rerun has been established."
+  },
+  "independentReimplementation": {
+   "state": "not-assessed",
+   "note": "No unaffiliated reimplementation has been established."
+  },
+  "formalVerification": {
+   "state": "not-assessed",
+   "note": "Nothing is formalised; no Lean or other proof-assistant development exists for this release."
+  },
+  "specialistReview": {
+   "state": "not-assessed",
+   "note": "The proof has had AI-assisted internal checking only, including an adversarial review by a separate AI model; this is not external specialist review."
+  },
+  "editorialPeerReview": {
+   "state": "not-assessed",
+   "note": "No external editorial peer review."
+  },
+  "dataEnvironmentReproducibility": {
+   "state": "passed",
+   "note": "Needs Python 3.11 or later with numpy, scipy, mpmath and numba (README.md, REPLAY_RECEIPT.md; the replay used CPython 3.13.5 with pinned versions). Local replay on macOS; quick mode on Linux in CI. Not a locked container."
+  }
+ },
+ "operatingModel": {
+  "version": "1.0",
+  "workId": "ep-work:sfs-resolvable-features-log-n",
+  "attemptIds": [
+   "ep-attempt:sfs-resolvable-features-log-n-publication"
+  ],
+  "aims": [
+   "science"
+  ],
+  "artifactRoles": [
+   "research-output",
+   "communication"
+  ],
+  "lineageId": null,
+  "accelerationPrimitives": [
+   "assurance-vector",
+   "agent-readable-research-object"
+  ],
+  "decisionObject": {
+   "type": "other",
+   "description": "Decide how many features of population history a site-frequency spectrum of n genomes can resolve at a given noise level, and so how resolution scales with sample size.",
+   "scope": "Linearisation of the expected SFS around a constant population with Poisson noise and log-time L2 geometry; fixed noise thresholds η in (0, 2), and boundedness for η > 2."
+  },
+  "bottleneckTargeted": [
+   "assurance",
+   "publication"
+  ],
+  "semanticBridge": {
+   "state": "explicit",
+   "description": "The page starts from the practical question of how much population history a sample can reveal, states the law and its slopes, separates the classical continuum counting law from the new SFS reduction, and keeps the proof, the numerical sanity checks and the limitations apart.",
+   "remainingRisks": [
+    "Readers may apply the law far from a constant population or outside the Poisson model; it is a local statement.",
+    "Readers may treat the leading term as an exact count; the error constant is not evaluated and observed counts run 0.8 to 2.8 above it.",
+    "Readers may credit the continuum counting law to this paper; it is classical."
+   ]
+  },
+  "humanJudgmentGates": [
+   "Publication is authorised; scientific endorsement is not inferred.",
+   "External specialist review and independent reproduction remain open."
+  ],
+  "parentLinks": [],
+  "assuranceTarget": {
+   "dimensions": [
+    "specialistReview",
+    "formalVerification"
+   ],
+   "nextAction": "Have a specialist check the concentration lemmas and the Hilbert–Schmidt comparison, and evaluate the constant or prove an O(1) error term.",
+   "claimCeiling": "A written proof with AI-assisted internal checking; internal verification is not external assurance."
+  },
+  "impactClaims": [
+   {
+    "id": "sfs-resolvable-features-log-n-no-impact",
+    "aim": "science",
+    "outcome": "An openly inspectable theorem on how the resolving power of the site-frequency spectrum scales with sample size.",
+    "setting": "AI-assisted research in population genetics and inverse problems",
+    "status": "NO_IMPACT_EVIDENCE",
+    "designClass": "none",
+    "comparator": "None registered.",
+    "estimand": "No research-speed or downstream effect is estimated.",
+    "evidenceRefs": [],
+    "registeredDesignRef": null,
+    "independentAssessment": null
+   }
+  ]
+ }
+}
