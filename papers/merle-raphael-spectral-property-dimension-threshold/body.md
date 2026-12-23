@@ -36,9 +36,9 @@ for every $\varepsilon\in H^1$ with $(\varepsilon_1,Q)=(\varepsilon_1,\Lambda Q)
 |---|---|---|
 | 2 | $0.16328$ | holds |
 | 5 | $0.01413$ | holds |
-| 10 | $2.10714\times10^{-5}$ | holds |
-| 11 | $-2.94790\times10^{-5}$ | fails; radial data hold |
-| $\ge11$ | — | fails (exact certificate) |
+| 10 | ${2.10714\times10^{-5}}$ | holds |
+| 11 | ${-2.94790\times10^{-5}}$ | fails; radial data hold |
+| ${\ge11}$ | — | fails (exact certificate) |
 
 The coefficient $\alpha_d(\infty)$ of the growing mode of the zero-energy solution in the unconstrained degree-two sector of $L_1$ falls from $0.163$ at $d=2$ to $2.107\times10^{-5}$ at $d=10$ and is negative at $d=11$: a zero-energy resonance crosses between $10$ and $11$.
 
