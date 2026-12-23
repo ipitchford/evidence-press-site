@@ -38,6 +38,8 @@ This is an **unrefereed computer-assisted proof candidate**. A separately implem
 
 ## Relationship to earlier work
 
+**Earlier independent proof (note added 23 December 2026).** A complete proof of the Hou–Sun conjecture by Yukai Zhao was public on GitHub on 5 October 2026, a week before this release. The search made for this release missed it. That proof is a uniform construction, does not rely on the computed cycles used here, and also bounds the number of distinct adjacent sums. This release remains a separate, computer-assisted route to the existence result. [Primitive Adjacent Sums in Finite Fields](https://github.com/A-rlong/hou-sun-conjecture-proof).
+
 The finite closure must not obscure what was already known. Sun’s cited version places the problem at Conjecture 3.5(i), and Remark 3.5(a) already reports prime checks below $545$ and an explicit $\mathbb F_9$ example. The $53$ certificates are not $53$ wholly new cases. She supplies the asymptotic range; the sieve draws on established work by Cohen, Oliveira e Silva and Trudgian. The contribution is a complete, auditable finite remainder with an improved sufficient criterion.
 
 ## Who should care, and why
