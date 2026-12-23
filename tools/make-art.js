@@ -2903,6 +2903,9 @@ palette['levin-may-conjecture-all-delays'] = levinMayConjectureAllDelaysArt.colo
 const continuousSkolemSchanuelUnconditionalArt = require('./continuous-skolem-schanuel-unconditional-art');
 art['continuous-skolem-schanuel-unconditional'] = continuousSkolemSchanuelUnconditionalArt.draw;
 palette['continuous-skolem-schanuel-unconditional'] = continuousSkolemSchanuelUnconditionalArt.colors;
+const sfsResolvableFeaturesLogNArt = require('./sfs-resolvable-features-log-n-art');
+art['sfs-resolvable-features-log-n'] = sfsResolvableFeaturesLogNArt.draw;
+palette['sfs-resolvable-features-log-n'] = sfsResolvableFeaturesLogNArt.colors;
 const dominationTransferArt = require('./domination-transfer-art');
 art['domination-versus-maximal-matching'] = dominationTransferArt.draw;
 palette['domination-versus-maximal-matching'] = dominationTransferArt.colors;
@@ -3209,6 +3212,7 @@ for (const [slug, fn] of Object.entries(art)) {
     'euclidean-rings-of-integers-unconditional',
     'levin-may-conjecture-all-delays',
     'continuous-skolem-schanuel-unconditional',
+    'sfs-resolvable-features-log-n',
   ].includes(slug)) svg = withDescription(svg, require(`./${slug}-art`).description);
   if (motifs[slug]) svg = withDescription(svg, motifs[slug].description);
   if (slug === 'ptolemaic-negative-type') {

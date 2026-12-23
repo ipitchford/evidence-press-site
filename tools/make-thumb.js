@@ -570,6 +570,12 @@ const SPECS = {
     sub: 'If an unrefereed December 2026 claimed proof of Schanuel’s conjecture is correct, it is decidable whether a linear system’s solution vanishes in a bounded time window.',
     tag: 'UNREFEREED CANDIDATE', hero: require('./continuous-skolem-schanuel-unconditional-art').thumbnailHero()
   },
+  'sfs-resolvable-features-log-n': {
+    palette: 'auto', kicker: ['RESEARCH RELEASE · 23 DECEMBER 2026', 'POPULATION GENETICS · INVERSE PROBLEMS'],
+    head: ['Twice the genomes,', '<em>about one more feature</em>'], headSize: 40,
+    sub: 'The features of population history a site-frequency spectrum can resolve grow like the logarithm of the sample size, with an explicit slope set by the noise level.',
+    tag: 'UNREFEREED CANDIDATE', hero: require('./sfs-resolvable-features-log-n-art').thumbnailHero()
+  },
   'when-discoveries-come-in-groups': {
     palette: 'auto', kicker: ['RESEARCH RELEASE · 11 DECEMBER 2026', 'PROBABILITY · UNSEEN SPECIES'],
     head: ['How many new kinds', '<em>will the next survey find?</em>'], headSize: 44,
