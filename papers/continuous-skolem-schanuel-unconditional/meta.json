@@ -1,0 +1,237 @@
+{
+ "slug": "continuous-skolem-schanuel-unconditional",
+ "title": "The bounded continuous Skolem problem and other Schanuel-conditional decision problems, conditional on the December 2026 unrefereed claimed proof of Schanuel's conjecture",
+ "subtitle": "Chonev, Ouaknine and Worrell's bounded continuous Skolem procedure, with its hypothesis supplied by a claimed proof",
+ "shortTitle": "Continuous Skolem, if Schanuel holds",
+ "oneLine": "If the December 2026 unrefereed claimed proof of Schanuel's conjecture is correct, it is decidable whether a solution of a linear differential equation with algebraic data vanishes in a bounded time window, two unbounded cases follow, and sixteen published Schanuel-conditional decision results sort into three tiers by what they still need",
+ "abstract": "Chonev, Ouaknine and Worrell (COW) proved in 2016 that the Bounded Continuous Skolem Problem is decidable if Schanuel's conjecture holds: given a linear differential equation with real algebraic coefficients and initial values and a bounded interval with rational endpoints, decide whether the solution has a zero in the interval. On 11 December 2026 the OpenAI mathematics release (openai/math, family 382) posted a claimed proof of Schanuel's conjecture over the complex numbers for every number of arguments (OAI-S). That proof has not been refereed and was not checked here; the Lean file consulted states the theorem and ends in sorry, so it is not a proof artifact. Results, each conditional on OAI-S: (1) Theorem 2: the bounded problem is decidable; OAI-S supplies exactly the instance used by COW's Proposition 5, the only conditional step, and Remark 3 repairs two steps of COW's proof (the dimension argument of Proposition 5, and endpoints and algebraic zeros). (2) Theorem 5: the problem on [c, ∞), c rational, is decidable when the frequencies span a rational space of dimension at most one, or of dimension two with simple characteristic roots. (3) Theorem 6 and Table 1: sixteen published Schanuel-conditional decidability results, mostly in probabilistic and quantitative verification, fall into three tiers: five use the conjecture directly and seven through the Macintyre–Wilkie theorem for the real exponential field, and all twelve become decidable; four need the decidability of the real exponential field with restricted sine and cosine, an unpublished result, as well. Nothing here is new mathematics beyond the bookkeeping and the two repairs; no priority is claimed, and an unrefereed claim by Goel contains Theorem 2 implicitly. Assurance: AI-assisted; internally checked; not peer reviewed; not formalised; conditional on an unrefereed claimed proof.",
+ "datePublished": "2026-12-23",
+ "version": "0.1.0-candidate",
+ "authors": [
+  "Anonymous"
+ ],
+ "status": "unrefereed-candidate",
+ "math": true,
+ "keywords": [
+  "continuous Skolem problem",
+  "Schanuel's conjecture",
+  "linear dynamical systems",
+  "exponential polynomials",
+  "decidability",
+  "real exponential field",
+  "probabilistic verification",
+  "continuous-time Markov chains",
+  "transcendental number theory",
+  "conditional results"
+ ],
+ "repoUrl": "https://github.com/ipitchford/continuous-skolem-schanuel-unconditional",
+ "releaseUrl": "https://github.com/ipitchford/continuous-skolem-schanuel-unconditional/releases/tag/v0.1.0-candidate",
+ "pdfUrl": "https://github.com/ipitchford/continuous-skolem-schanuel-unconditional/releases/download/v0.1.0-candidate/skolem.pdf",
+ "doi": "10.5281/zenodo.25548129",
+ "conceptDoi": "10.5281/zenodo.25548127",
+ "zenodoUrl": "https://zenodo.org/records/25548129",
+ "citeText": "Anonymous (2026). The bounded continuous Skolem problem and other Schanuel-conditional decision problems, conditional on the December 2026 unrefereed claimed proof of Schanuel's conjecture. Version 0.1.0-candidate. Evidence Press. https://doi.org/10.5281/zenodo.25548129",
+ "keyResults": [
+  "Theorem 2, conditional on OAI-S (the December 2026 unrefereed claimed proof of Schanuel's conjecture): the Bounded Continuous Skolem Problem is decidable. This is COW Theorem 7 with its hypothesis discharged; Schanuel's conjecture enters only through COW Proposition 5, and z = t(a_1, …, a_r, i b_1, …, i b_s) has rank r + s, so OAI-S gives exactly the inequality needed.",
+  "Remark 3: two repairs to COW's proof: a written dimension argument for Proposition 5, and the endpoint and algebraic-zero step (zeros need not be transcendental when the polynomial prefactors share a positive real root; Bell et al. Theorem 9).",
+  "Theorem 5, conditional on OAI-S: the Continuous Skolem Problem on [c, ∞), c rational, is decidable when the frequencies span a rational space of dimension at most one, or of dimension two with all characteristic roots simple (COW Theorems 17 and 10, then Theorem 2). The general unbounded problem stays open.",
+  "Theorem 6 and Table 1, conditional on OAI-S: of sixteen published Schanuel-conditional decision results, the five Tier I (direct) and seven Tier R (real exponential field) results are decidable; the four Tier T results also need the unpublished decidability of the real exponential field with restricted sine and cosine. A checked sample, not a census.",
+  "Dependency: Theorem 1.1 of OpenAI, Schanuel's conjecture, openai/math family 382 (paper.pdf blob fa235ab4, added in commit 2c4c41bc28c6, unchanged at 25d68c071b48); unrefereed and not checked here; its Lean comparator statement ends in sorry. Not claimed: new mathematics beyond the bookkeeping and two repairs, any priority, the general unbounded problem, p-adic results."
+ ],
+ "relatedWorks": [
+  {
+   "citation": "V. Chonev, J. Ouaknine and J. Worrell (2016), On the Skolem problem for continuous linear dynamical systems. ICALP 2016, LIPIcs 55, 100:1–100:13. The conditional decision procedure whose hypothesis is discharged here (Theorem 7, Proposition 5).",
+   "url": "https://doi.org/10.4230/LIPIcs.ICALP.2016.100"
+  },
+  {
+   "citation": "P. C. Bell, J.-C. Delvenne, R. M. Jungers and V. D. Blondel (2010), The continuous Skolem-Pisot problem. Theoretical Computer Science 411, 3625–3634. Poses the bounded problem and states the exception for algebraic zeros used in the repair.",
+   "url": "https://doi.org/10.1016/j.tcs.2010.06.005"
+  },
+  {
+   "citation": "A. K. Lenstra (1987), Factoring multivariate polynomials over algebraic number fields. SIAM Journal on Computing 16, 591–598. Unconditional factorisation step of the procedure.",
+   "url": "https://doi.org/10.1137/0216040"
+  },
+  {
+   "citation": "A. Macintyre (2008), Model theory of exponentials on Lie algebras. Mathematical Structures in Computer Science 18, 189–204. Cited by Tier T papers for the restricted-trigonometric route.",
+   "url": "https://doi.org/10.1017/S0960129508006622"
+  },
+  {
+   "citation": "A. Macintyre (2016), Turing meets Schanuel. Annals of Pure and Applied Logic 167, 901–938. Mentions the unpublished restricted sine and cosine result; not read for this note.",
+   "url": "https://doi.org/10.1016/j.apal.2015.10.003"
+  },
+  {
+   "citation": "T. Karimov, J. Nieuwveld, J. Ouaknine, M. Vahanwala and J. Worrell (2025), Algorithmic applications of Schanuel’s conjecture. LNCS (Festschrift for C. Baier), 118–138. Survey used to cross-check Table 1.",
+   "url": "https://doi.org/10.1007/978-3-031-97439-7_5"
+  },
+  {
+   "citation": "D. Goel (2026), The real exponential field expanded by semialgebraic integrals and restricted periods is decidable. Zenodo, unrefereed. Its claim contains the bounded result implicitly without stating it.",
+   "url": "https://doi.org/10.5281/zenodo.25450865"
+  },
+  {
+   "citation": "R. Majumdar, M. Salamati and S. Soudjani (2020), On decidability of time-bounded reachability in CTMDPs. ICALP 2020, LIPIcs 168. Tier I (Theorem 1(2)) and Tier T (Theorem 1(1)).",
+   "url": "https://doi.org/10.4230/LIPIcs.ICALP.2020.133"
+  },
+  {
+   "citation": "M. Xu, J. Mei, J. Guan and N. Yu (2021), Model checking quantum continuous-time Markov chains. CONCUR 2021, LIPIcs 203. Tier I (Theorem 19).",
+   "url": "https://doi.org/10.4230/LIPIcs.CONCUR.2021.13"
+  },
+  {
+   "citation": "J. Guan and N. Yu (2022), A probabilistic logic for verifying continuous-time Markov chains. TACAS 2022, LNCS 13244, 3–21. Tier I (Theorem 2).",
+   "url": "https://doi.org/10.1007/978-3-030-99527-0_1"
+  },
+  {
+   "citation": "H. Jiang, J. Fu, M. Xu, Y. Deng and Z.-B. Li (2024), A sample-driven solving procedure for the repeated reachability of quantum continuous-time Markov chains. HSCC 2024. Tier I (Theorem 1, finite horizon).",
+   "url": "https://doi.org/10.1145/3641513.3650126"
+  },
+  {
+   "citation": "L. Daviaud, M. Jurdziński, R. Lazić, F. Mazowiecki, G. A. Pérez and J. Worrell (2021), When are emptiness and containment decidable for probabilistic automata? Journal of Computer and System Sciences 119, 78–96. Tier R (Theorem 17).",
+   "url": "https://doi.org/10.1016/j.jcss.2021.01.006"
+  },
+  {
+   "citation": "G. Barthe, R. Chadha, P. Krogmeier, A. P. Sistla and M. Viswanathan (2021), Deciding accuracy of differential privacy schemes. Proceedings of the ACM on Programming Languages 5 (POPL), Article 8. Tier R (Theorem 12, Corollary 13).",
+   "url": "https://doi.org/10.1145/3434289"
+  },
+  {
+   "citation": "D. Chistikov, S. Kiefer, A. S. Murawski and D. Purser (2022), The big-O problem. Logical Methods in Computer Science 18(1), 40:1–40:50. Tier R (Theorems 8.1 and 9.2).",
+   "url": "https://doi.org/10.46298/lmcs-18(1:40)2022"
+  },
+  {
+   "citation": "W. Czerwiński, E. Lefaucheux, F. Mazowiecki, D. Purser and M. A. Whiteland (2022), The boundedness and zero isolation problems for weighted automata over nonnegative rationals. LICS 2022. Tier R (Theorem 3.4).",
+   "url": "https://doi.org/10.1145/3531130.3533336"
+  },
+  {
+   "citation": "M. Dantam and A. Pouly (2021), On the decidability of reachability in continuous time linear time-invariant systems. HSCC 2021. Tier R (Proposition 5.4) and Tier T (Propositions 5.5, 5.7).",
+   "url": "https://doi.org/10.1145/3447928.3456705"
+  },
+  {
+   "citation": "E. Blanchard and P. Hieronymi (2024), Decidability bounds for Presburger arithmetic extended by sine. Annals of Pure and Applied Logic 175, 103487. Tier T (Theorem B).",
+   "url": "https://doi.org/10.1016/j.apal.2024.103487"
+  },
+  {
+   "citation": "P. Bacik, J. Ouaknine, D. Purser and J. Worrell (2025), On the p-adic Skolem problem. arXiv:2504.14413 (STACS 2026). p-adic results, not included.",
+   "url": "https://doi.org/10.48550/arXiv.2504.14413"
+  },
+  {
+   "citation": "Y. Bilu, F. Luca, J. Nieuwveld, J. Ouaknine, D. Purser and J. Worrell (2022), Skolem meets Schanuel. MFCS 2022. Needs a further conjecture; not included.",
+   "url": "https://doi.org/10.4230/LIPIcs.MFCS.2022.20"
+  }
+ ],
+ "evidence": "An 8-page corollary note with written arguments. Its single external dependency is stated exactly: Theorem 1.1 of the OpenAI release Schanuel's conjecture (openai/math, family 382, commits 2c4c41bc28c6 and 25d68c071b48), which is unrefereed and was not checked; the Lean comparator statement OAI.NumberTheory.Transcendence.schanuel ends in sorry and is not a proof artifact. CLAIM_BINDING.md maps every claim to its hypotheses and source theorem numbers; PRIOR_ART.md records the dated sweep. The only program, illustration/cow_illustration.py (standard library), runs COW's sampling step and Type-3 transformation in floating point on two examples; it is an illustration, not evidence. The release replay of verify.sh full ran once from a fresh extraction and reproduced the recorded output; GitHub CI on Linux runs the quick mode.",
+ "statusDetail": "Unrefereed AI-assisted corollary note showing that, if the December 2026 unrefereed claimed proof of Schanuel's conjecture (openai/math, family 382) is correct, the bounded continuous Skolem problem is decidable, two unbounded cases follow, and twelve of sixteen tabulated Schanuel-conditional decision results become decidable, with four needing a further unpublished theorem. The claimed proof was not checked; the Lean file consulted ends in sorry. Internal checking was AI-assisted, including adversarial review by a separate AI model. None of this is peer review, and nothing here is formalised.",
+ "pageStructureVersion": "2.0",
+ "pageStructureVariant": "canonical-theorem",
+ "pageStructureWaivers": [],
+ "recordMaturity": "current",
+ "grandfatheredAtSchemaVersion": null,
+ "metadataProvenance": "Prepared from the final manuscript (8 pages, with the release DOI), its claim binding, prior-art record and recorded outputs, and the frozen release archive. The versioned GitHub and Zenodo research archives were checked against the frozen release assets on 23 December 2026.",
+ "provenance": {
+  "aiGenerated": true,
+  "aiAssisted": true,
+  "generatedBy": [
+   "AI-assisted research, reading of the cited sources and drafting (statement of status in the manuscript)",
+   "AI-assisted internal checking, including adversarial review of the note by a separate AI model",
+   "AI publication agent: packaging, release replay and release"
+  ],
+  "humanRole": "Publication authority only; no human research contribution inferred.",
+  "reviewStatus": "Internal AI-assisted review, not external peer review."
+ },
+ "assurance": {
+  "availability": {
+   "state": "passed",
+   "note": "The versioned research package and paper are publicly archived on GitHub and Zenodo. Provider asset parity was checked against frozen local files; availability does not establish correctness or peer review."
+  },
+  "internalReplay": {
+   "state": "passed",
+   "note": "Before release the frozen package was replayed once from a fresh extraction on one thread: verify.sh full reproduced the recorded output of the floating-point illustration exactly, and the PDF rebuilt with identical text. The replay concerns the illustration only; the theorems rest on the written arguments and the external, unrefereed claimed proof."
+  },
+  "independentRerun": {
+   "state": "not-assessed",
+   "note": "No unaffiliated rerun has been established."
+  },
+  "independentReimplementation": {
+   "state": "not-assessed",
+   "note": "No unaffiliated reimplementation has been established."
+  },
+  "formalVerification": {
+   "state": "not-assessed",
+   "note": "Nothing is formalised. The external input is stated in Lean in the OpenAI release, but the comparator file consulted ends in sorry and is not a proof; no Lean development was built for this release."
+  },
+  "specialistReview": {
+   "state": "not-assessed",
+   "note": "The written arguments have had AI-assisted internal checking only, and the claimed proof of Schanuel's conjecture they rest on is unrefereed; this is not external specialist review."
+  },
+  "editorialPeerReview": {
+   "state": "not-assessed",
+   "note": "No external editorial peer review."
+  },
+  "dataEnvironmentReproducibility": {
+   "state": "passed",
+   "note": "illustration/cow_illustration.py needs only the Python standard library (ENVIRONMENT.md, REPLAY_RECEIPT.md). Local replay on macOS; quick mode on Linux in CI. Not a locked container."
+  }
+ },
+ "operatingModel": {
+  "version": "1.0",
+  "workId": "ep-work:continuous-skolem-schanuel-unconditional",
+  "attemptIds": [
+   "ep-attempt:continuous-skolem-schanuel-unconditional-publication"
+  ],
+  "aims": [
+   "science"
+  ],
+  "artifactRoles": [
+   "research-output",
+   "communication"
+  ],
+  "lineageId": null,
+  "accelerationPrimitives": [
+   "assurance-vector",
+   "agent-readable-research-object"
+  ],
+  "decisionObject": {
+   "type": "other",
+   "description": "Decide which Schanuel-conditional decision results, starting with the bounded continuous Skolem problem, would become unconditional if the December 2026 unrefereed claimed proof of Schanuel's conjecture is correct, and which still need a further unpublished theorem.",
+   "scope": "Real algebraic data; bounded intervals with rational endpoints, plus two unbounded cases; the sixteen theorem-level results of Table 1; conditional on Theorem 1.1 of openai/math family 382 at commit 25d68c071b4859f800ddbe07a3d51f37830104d2."
+  },
+  "bottleneckTargeted": [
+   "assurance",
+   "publication"
+  ],
+  "semanticBridge": {
+   "state": "explicit",
+   "description": "The page starts from the question whether a solution of a linear differential equation vanishes in a time window, states the classical conditional theorem and the one place the conjecture enters, names the unrefereed claimed proof that would supply it, and separates the external dependency, the written deduction, the tiered table and the floating-point illustration.",
+   "remainingRisks": [
+    "Readers may read the results as unconditional; every one depends on an unrefereed claimed proof that was not checked here.",
+    "Readers may treat the Lean statement as a formal proof; the comparator file consulted ends in sorry.",
+    "Readers may treat Table 1 as complete or the tier assignments as checked against the papers' proofs; it is a sample, built from the theorem statements and declared routes."
+   ]
+  },
+  "humanJudgmentGates": [
+   "Publication is authorised; scientific endorsement is not inferred.",
+   "External specialist review and independent reproduction remain open."
+  ],
+  "parentLinks": [],
+  "assuranceTarget": {
+   "dimensions": [
+    "specialistReview",
+    "formalVerification"
+   ],
+   "nextAction": "Referee or formally verify the claimed proof of Schanuel's conjecture, and have a specialist check Remark 3 and the tier assignments of Table 1 against the cited proofs.",
+   "claimCeiling": "Written deductions conditional on an unrefereed external claim that was not checked; internal verification is not external assurance."
+  },
+  "impactClaims": [
+   {
+    "id": "continuous-skolem-schanuel-unconditional-no-impact",
+    "aim": "science",
+    "outcome": "An openly inspectable account of which Schanuel-conditional decision results the claimed proof would make unconditional, and which still need a further unpublished theorem.",
+    "setting": "AI-assisted research in decidability and transcendental number theory",
+    "status": "NO_IMPACT_EVIDENCE",
+    "designClass": "none",
+    "comparator": "None registered.",
+    "estimand": "No research-speed or downstream effect is estimated.",
+    "evidenceRefs": [],
+    "registeredDesignRef": null,
+    "independentAssessment": null
+   }
+  ]
+ }
+}
