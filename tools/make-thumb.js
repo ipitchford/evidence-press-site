@@ -564,6 +564,12 @@ const SPECS = {
     sub: 'For the delayed Ricker, logistic and Pielou models, every history settles to the steady level exactly up to the threshold where local stability is lost, at every delay.',
     tag: 'UNREFEREED CANDIDATE', hero: require('./levin-may-conjecture-all-delays-art').thumbnailHero()
   },
+  'continuous-skolem-schanuel-unconditional': {
+    palette: 'auto', kicker: ['RESEARCH RELEASE · 23 DECEMBER 2026', 'DECIDABILITY · TRANSCENDENCE'],
+    head: ['Zeros in a window,', '<em>decided if Schanuel holds</em>'], headSize: 40,
+    sub: 'If an unrefereed December 2026 claimed proof of Schanuel’s conjecture is correct, it is decidable whether a linear system’s solution vanishes in a bounded time window.',
+    tag: 'UNREFEREED CANDIDATE', hero: require('./continuous-skolem-schanuel-unconditional-art').thumbnailHero()
+  },
   'when-discoveries-come-in-groups': {
     palette: 'auto', kicker: ['RESEARCH RELEASE · 11 DECEMBER 2026', 'PROBABILITY · UNSEEN SPECIES'],
     head: ['How many new kinds', '<em>will the next survey find?</em>'], headSize: 44,
