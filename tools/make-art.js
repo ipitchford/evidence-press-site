@@ -2912,6 +2912,9 @@ palette['generalised-wright-conjecture-band'] = generalisedWrightConjectureBandA
 const merleRaphaelSpectralPropertyArt = require('./merle-raphael-spectral-property-dimension-threshold-art');
 art['merle-raphael-spectral-property-dimension-threshold'] = merleRaphaelSpectralPropertyArt.draw;
 palette['merle-raphael-spectral-property-dimension-threshold'] = merleRaphaelSpectralPropertyArt.colors;
+const cyclicJacobiConvergenceThresholdArt = require('./cyclic-jacobi-convergence-threshold-art');
+art['cyclic-jacobi-convergence-threshold'] = cyclicJacobiConvergenceThresholdArt.draw;
+palette['cyclic-jacobi-convergence-threshold'] = cyclicJacobiConvergenceThresholdArt.colors;
 const dominationTransferArt = require('./domination-transfer-art');
 art['domination-versus-maximal-matching'] = dominationTransferArt.draw;
 palette['domination-versus-maximal-matching'] = dominationTransferArt.colors;
@@ -3221,6 +3224,7 @@ for (const [slug, fn] of Object.entries(art)) {
     'sfs-resolvable-features-log-n',
     'generalised-wright-conjecture-band',
     'merle-raphael-spectral-property-dimension-threshold',
+    'cyclic-jacobi-convergence-threshold',
   ].includes(slug)) svg = withDescription(svg, require(`./${slug}-art`).description);
   if (motifs[slug]) svg = withDescription(svg, motifs[slug].description);
   if (slug === 'ptolemaic-negative-type') {
