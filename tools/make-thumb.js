@@ -582,6 +582,12 @@ const SPECS = {
     sub: 'Delayed population feedback settles to equilibrium wherever linear theory says it is stable, giving new cases of the generalised Wright conjecture and a sharp food-limited threshold.',
     tag: 'UNREFEREED CANDIDATE', hero: require('./generalised-wright-conjecture-band-art').thumbnailHero()
   },
+  'merle-raphael-spectral-property-dimension-threshold': {
+    palette: 'auto', kicker: ['RESEARCH RELEASE · 23 DECEMBER 2026', 'NONLINEAR SCHRÖDINGER · BLOW-UP'],
+    head: ['Ten dimensions,', '<em>and no further</em>'], headSize: 40,
+    sub: 'The coercivity hypothesis behind log–log blow-up for the mass-critical NLS holds in every dimension up to ten and fails in every dimension from eleven on.',
+    tag: 'UNREFEREED CANDIDATE', hero: require('./merle-raphael-spectral-property-dimension-threshold-art').thumbnailHero()
+  },
   'when-discoveries-come-in-groups': {
     palette: 'auto', kicker: ['RESEARCH RELEASE · 11 DECEMBER 2026', 'PROBABILITY · UNSEEN SPECIES'],
     head: ['How many new kinds', '<em>will the next survey find?</em>'], headSize: 44,
