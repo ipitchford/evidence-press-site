@@ -2906,6 +2906,9 @@ palette['continuous-skolem-schanuel-unconditional'] = continuousSkolemSchanuelUn
 const sfsResolvableFeaturesLogNArt = require('./sfs-resolvable-features-log-n-art');
 art['sfs-resolvable-features-log-n'] = sfsResolvableFeaturesLogNArt.draw;
 palette['sfs-resolvable-features-log-n'] = sfsResolvableFeaturesLogNArt.colors;
+const generalisedWrightConjectureBandArt = require('./generalised-wright-conjecture-band-art');
+art['generalised-wright-conjecture-band'] = generalisedWrightConjectureBandArt.draw;
+palette['generalised-wright-conjecture-band'] = generalisedWrightConjectureBandArt.colors;
 const dominationTransferArt = require('./domination-transfer-art');
 art['domination-versus-maximal-matching'] = dominationTransferArt.draw;
 palette['domination-versus-maximal-matching'] = dominationTransferArt.colors;
@@ -3213,6 +3216,7 @@ for (const [slug, fn] of Object.entries(art)) {
     'levin-may-conjecture-all-delays',
     'continuous-skolem-schanuel-unconditional',
     'sfs-resolvable-features-log-n',
+    'generalised-wright-conjecture-band',
   ].includes(slug)) svg = withDescription(svg, require(`./${slug}-art`).description);
   if (motifs[slug]) svg = withDescription(svg, motifs[slug].description);
   if (slug === 'ptolemaic-negative-type') {
