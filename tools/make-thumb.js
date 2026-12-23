@@ -588,6 +588,12 @@ const SPECS = {
     sub: 'The coercivity hypothesis behind log–log blow-up for the mass-critical NLS holds in every dimension up to ten and fails in every dimension from eleven on.',
     tag: 'UNREFEREED CANDIDATE', hero: require('./merle-raphael-spectral-property-dimension-threshold-art').thumbnailHero()
   },
+  'cyclic-jacobi-convergence-threshold': {
+    palette: 'auto', kicker: ['RESEARCH RELEASE · 23 DECEMBER 2026', 'NUMERICAL LINEAR ALGEBRA · JACOBI METHOD'],
+    head: ['Every ordering converges', '<em>until the matrix is 6×6</em>'], headSize: 40,
+    sub: 'Every cyclic ordering of the Jacobi eigenvalue method converges for symmetric matrices up to 5×5; at 6×6 an explicit ordering fails from some starting matrix, so six is the threshold.',
+    tag: 'UNREFEREED CANDIDATE', hero: require('./cyclic-jacobi-convergence-threshold-art').thumbnailHero()
+  },
   'when-discoveries-come-in-groups': {
     palette: 'auto', kicker: ['RESEARCH RELEASE · 11 DECEMBER 2026', 'PROBABILITY · UNSEEN SPECIES'],
     head: ['How many new kinds', '<em>will the next survey find?</em>'], headSize: 44,

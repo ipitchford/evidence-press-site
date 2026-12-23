@@ -1,0 +1,210 @@
+{
+ "slug": "cyclic-jacobi-convergence-threshold",
+ "title": "Cyclic Jacobi orderings: convergence through order five and failure from order six",
+ "subtitle": "Every cyclic ordering converges for real symmetric matrices of order at most five; an explicit ordering of order six fails from some starting matrix",
+ "shortTitle": "Cyclic Jacobi orderings: the threshold six",
+ "oneLine": "Every cyclic ordering of the Jacobi method converges for real symmetric matrices of order at most five, and an explicit ordering of order six fails to converge from some starting matrix, so six is the smallest failing order",
+ "abstract": "Forsythe and Henrici asked in 1960 whether the cyclic Jacobi method for real symmetric matrices converges for every cyclic ordering of the off-diagonal pairs. In exact arithmetic, with each pivot annihilated by a rotation with |φ| ≤ π/4, the identity at a zero pivot and either sign allowed at a nonzero pivot whose two diagonal entries are equal, every cyclic ordering converges for every real symmetric matrix of order at most five. For order six an explicit ordering of the fifteen pairs fails to converge from some real symmetric initial matrix: the off-diagonal sum of squares tends to 4, and the matrices at even and odd sweep starts tend to two different limits, each with five equal diagonal entries. A diagonal direct summand carries the failure to every order n ≥ 6, so six is the smallest order at which a cyclic ordering can fail. Both proofs are computer-assisted, the first by exact polynomial elimination and the second by an interval enclosure followed by an implicit-function argument on sequence spaces. Nonconvergent orderings were announced earlier by Mascarenhas, from his 1991 thesis; the order-six example is not presented as the first. A computer-assisted necessary condition holds in every dimension: a nonconvergent trajectory has at least four diagonal entries with a common limit. Assurance: AI-assisted; internally checked, including AI-assisted adversarial review; not peer reviewed; not formally verified.",
+ "datePublished": "2026-12-23",
+ "version": "0.1.0-candidate",
+ "authors": [
+  "Anonymous"
+ ],
+ "status": "unrefereed-candidate",
+ "math": true,
+ "keywords": [
+  "Jacobi eigenvalue method",
+  "cyclic Jacobi method",
+  "cyclic ordering",
+  "pivot strategy",
+  "symmetric eigenvalue problem",
+  "global convergence",
+  "nonconvergence",
+  "computer-assisted proof",
+  "interval arithmetic",
+  "exact polynomial elimination"
+ ],
+ "repoUrl": "https://github.com/ipitchford/cyclic-jacobi-convergence-threshold",
+ "releaseUrl": "https://github.com/ipitchford/cyclic-jacobi-convergence-threshold/releases/tag/v0.1.0-candidate",
+ "pdfUrl": "https://github.com/ipitchford/cyclic-jacobi-convergence-threshold/releases/download/v0.1.0-candidate/cyclic-jacobi.pdf",
+ "doi": "10.5281/zenodo.25581020",
+ "conceptDoi": "10.5281/zenodo.25581019",
+ "zenodoUrl": "https://zenodo.org/records/25581020",
+ "citeText": "Anonymous (2026). Cyclic Jacobi orderings: convergence through order five and failure from order six. Version 0.1.0-candidate. Evidence Press. https://doi.org/10.5281/zenodo.25581020",
+ "keyResults": [
+  "Theorem A: for n ≤ 5, every cyclic ordering, every real symmetric initial matrix and every admissible choice of signs at ties, the iterates converge to a diagonal matrix of the eigenvalues. The new case n = 5 (3,628,800 orderings in 356 oriented classes) is proved by zero propagation and exact polynomial elimination in 2,752 sign branches.",
+  "Theorem B: for n = 6 and the ordering 01 02 45 15 05 35 03 13 14 04 24 25 12 23 34 there are s in (5, 6) and a real symmetric A0 whose even and odd sweep starts tend to B = K ⊕ [s] and DBD, D = diag(1, −1, −1, −1, −1, 1); the off-diagonal sum of squares tends to 4, diagonal entries 0 to 4 tend to 0, every rotation has |φ| < π/4 and no tie occurs, and the eigenvalues of A0 are −2, −1, 1, 1, 1, s. The proof is an interval enclosure followed by an implicit-function argument on sequence spaces; A0 is defined by the construction.",
+  "Corollary 1: a diagonal direct summand carries the failure to every n ≥ 6, so six is the smallest order at which a cyclic ordering can fail under this rule.",
+  "Proposition C (every dimension): a nonconvergent trajectory has at least four diagonal entries with a common limit; if one group of four equal limits occurs and every other group has at most two, the ordering on those four indices consists of three successive perfect matchings and A0 has two distinct eigenvalues, each of multiplicity at least two (exhaustive C++ limiting-block test).",
+  "Credit and scope: nonconvergent orderings were announced earlier by Mascarenhas (1995), from his 1991 thesis, whose matrices he recalls to be of order larger than six; no priority is claimed. n = 4 is due to Begović Kovač and Hari and n ≤ 3 follows from Forsythe and Henrici. Not claimed: a classification of the failing orderings of order six, or any statement for other rotation rules."
+ ],
+ "relatedWorks": [
+  {
+   "citation": "G. E. Forsythe and P. Henrici (1960), The cyclic Jacobi method for computing the principal values of a complex matrix. Transactions of the American Mathematical Society 94, 1–23. Convergence for the orderings by rows and by columns, and the question whether every cyclic ordering can be used.",
+   "url": "https://doi.org/10.1090/S0002-9947-1960-0109825-2"
+  },
+  {
+   "citation": "E. R. Hansen (1963), On cyclic Jacobi methods. Journal of the Society for Industrial and Applied Mathematics 11, 448–459. The order-four example with rotations through ±π/4 at zero pivots (Theorem 3), equivalences between orderings and the three-matching structure.",
+   "url": "https://doi.org/10.1137/0111032"
+  },
+  {
+   "citation": "W. F. Mascarenhas (1995), On the convergence of the Jacobi method for arbitrary orderings. SIAM Journal on Matrix Analysis and Applications 16, 1197–1209. Diagonal convergence for every ordering, and the earlier announcement of nonconvergent orderings from his 1991 thesis.",
+   "url": "https://doi.org/10.1137/S0895479890179631"
+  },
+  {
+   "citation": "W. F. Mascarenhas (1997), The affine scaling algorithm fails for stepsize 0.999. SIAM Journal on Optimization 7, 34–46. The same stable-manifold technique for a nonsmooth iteration map (Remark 3 of the paper).",
+   "url": "https://doi.org/10.1137/S1052623493258404"
+  },
+  {
+   "citation": "E. Begović Kovač and V. Hari (2017), Jacobi method for symmetric 4×4 matrices converges for every cyclic pivot strategy. arXiv:1701.02387. Convergence for every cyclic ordering at n = 4; the paper cites this arXiv version (journal version: Numerical Algorithms 78, 2018).",
+   "url": "https://arxiv.org/abs/1701.02387v2"
+  },
+  {
+   "citation": "E. Begović Kovač and V. Hari (2017), On the global convergence of the Jacobi method for symmetric matrices of order 4 under parallel strategies. arXiv:1701.02334. For parallel orderings of order four a single sweep can give arbitrarily small relative progress.",
+   "url": "https://arxiv.org/abs/1701.02334v2"
+  },
+  {
+   "citation": "E. Begović Kovač and V. Hari (2024), Convergence of the complex block Jacobi methods under the generalized serial pivot strategies. arXiv:2401.00533. Generalized serial strategies; at n = 5 they cover 165 of the 356 oriented classes (Remark 2 of the paper).",
+   "url": "https://arxiv.org/abs/2401.00533v2"
+  },
+  {
+   "citation": "V. Hari and E. Begović Kovač (2017), Convergence of the cyclic and quasi-cyclic block Jacobi methods. arXiv:1604.05825. Convergence for block methods under generalized serial strategies.",
+   "url": "https://arxiv.org/abs/1604.05825v3"
+  },
+  {
+   "citation": "L. Nazareth (1975), On the convergence of the cyclic Jacobi method. Linear Algebra and its Applications 12, 151–164. Convergence for a recursively defined class of orderings; Procedure P reaches 174 of the 356 oriented classes at n = 5.",
+   "url": "https://doi.org/10.1016/0024-3795(75)90063-4"
+  },
+  {
+   "citation": "G. Shroff and R. Schreiber (1989), On the convergence of the cyclic Jacobi method for parallel block orderings. SIAM Journal on Matrix Analysis and Applications 10, 326–346. Cyclic wavefront orderings identified with orderings equivalent to the row ordering.",
+   "url": "https://doi.org/10.1137/0610025"
+  },
+  {
+   "citation": "K. W. Brodlie and M. J. D. Powell (1975), On the convergence of cyclic Jacobi methods. IMA Journal of Applied Mathematics 15, 279–287. A failure observed in a computation, traced to rounding errors.",
+   "url": "https://doi.org/10.1093/imamat/15.3.279"
+  },
+  {
+   "citation": "J. Demmel, H. Luo, R. Schneider and Y. Wang (2026), Minimizing the arithmetic and communication complexity of Jacobi's method for eigenvalues and singular values: part one—serial algorithms. IMA Journal of Numerical Analysis, advance article. A recent cost analysis using column-cyclic orderings, referring to the failure examples of Forsythe and Henrici and of Hansen.",
+   "url": "https://doi.org/10.1093/imanum/drag104"
+  }
+ ],
+ "evidence": "A 26-page paper with the proofs, and a verification bundle that replays every computer-assisted step: the exact census, bounds and rank certificates for Theorem A at n = 5 with a second derivation (python-flint 0.9.0); the exact identities and interval certificate for Theorem B, with a physical check of one sweep at 130 digits; the exhaustive C++ limiting-block test for Proposition C, shipped as source with the receipt of the paper's build; negative controls for all three parts; and the finite-precision experiments of Section 6.3. CLAIM_BINDING.md maps each statement and finite computation to the program that checks it. The release replay built the C++ program from source and ran verify.sh full once on a fresh extraction of the frozen candidate; every check passed. GitHub CI on Linux builds the program from source and runs the quick mode.",
+ "statusDetail": "Unrefereed AI-assisted proof that every cyclic ordering of the Jacobi method converges for real symmetric matrices of order at most five and that an explicit ordering of order six fails from some starting matrix; both proofs are computer-assisted (exact polynomial elimination; interval arithmetic with an implicit-function argument). Internal checking was AI-assisted, including adversarial review of each part with all findings applied and a final review round of the merged manuscript. None of this is peer review, and nothing here is formalised.",
+ "pageStructureVersion": "2.0",
+ "pageStructureVariant": "canonical-theorem",
+ "pageStructureWaivers": [],
+ "recordMaturity": "current",
+ "grandfatheredAtSchemaVersion": null,
+ "metadataProvenance": "Prepared from the final manuscript (26 pages, with the release DOI), its claim binding, prior-art record and recorded outputs, and the frozen release archive. The versioned GitHub and Zenodo research archives were checked against the frozen release assets on 23 December 2026.",
+ "provenance": {
+  "aiGenerated": true,
+  "aiAssisted": true,
+  "generatedBy": [
+   "AI-assisted research, computation and drafting (statement of status in the manuscript)",
+   "AI-assisted internal checking, including adversarial review of each part with all findings applied, a final review round of the merged manuscript, and negative controls",
+   "AI publication agent: packaging, release replay and release"
+  ],
+  "humanRole": "Publication authority only; no human research contribution inferred.",
+  "reviewStatus": "Internal AI-assisted review, not external peer review."
+ },
+ "assurance": {
+  "availability": {
+   "state": "passed",
+   "note": "The versioned research package and paper are publicly archived on GitHub and Zenodo. Provider asset parity was checked against frozen local files; availability does not establish correctness or peer review."
+  },
+  "internalReplay": {
+   "state": "passed",
+   "note": "Before release the frozen package was replayed once from a fresh extraction on CPython 3.13.5 with python-flint 0.9.0 and mpmath 1.3.0, one thread: the C++ program for Proposition C was built from source, with a binary hash equal to the receipt of the paper's build, then verify.sh full passed every check, including the negative controls, and wrote no file; the PDF rebuilt byte for byte. GitHub CI on Linux builds the program from source and runs the quick mode."
+  },
+  "independentRerun": {
+   "state": "not-assessed",
+   "note": "No unaffiliated rerun has been established."
+  },
+  "independentReimplementation": {
+   "state": "not-assessed",
+   "note": "No unaffiliated reimplementation has been established; the second derivation for Theorem A and the physical check of one sweep for Theorem B were produced within the same AI-assisted workflow."
+  },
+  "formalVerification": {
+   "state": "not-assessed",
+   "note": "Nothing in this release has been formalised in a proof assistant."
+  },
+  "specialistReview": {
+   "state": "not-assessed",
+   "note": "The proof and programs have had AI-assisted internal checking only; this is not external specialist review."
+  },
+  "editorialPeerReview": {
+   "state": "not-assessed",
+   "note": "No external editorial peer review."
+  },
+  "dataEnvironmentReproducibility": {
+   "state": "passed",
+   "note": "CPython 3.13.5 with python-flint 0.9.0 and mpmath 1.3.0 (requirements.txt, REPLAY_RECEIPT.md) and a C++17 compiler for the one build step (the paper's build used Apple clang 21.0.0); CI installs these exact Python packages and builds with the Linux system compiler. Local replay on macOS; quick mode on Linux in CI. Not a locked container."
+  }
+ },
+ "operatingModel": {
+  "version": "1.0",
+  "workId": "ep-work:cyclic-jacobi-convergence-threshold",
+  "attemptIds": [
+   "ep-attempt:cyclic-jacobi-convergence-threshold-publication"
+  ],
+  "aims": [
+   "science"
+  ],
+  "artifactRoles": [
+   "research-output",
+   "communication"
+  ],
+  "lineageId": null,
+  "accelerationPrimitives": [
+   "adversarial-controls",
+   "assurance-vector",
+   "agent-readable-research-object"
+  ],
+  "decisionObject": {
+   "type": "other",
+   "description": "Decide for which matrix orders every cyclic ordering of the Jacobi method converges for real symmetric matrices under the standard rotation rule.",
+   "scope": "Real symmetric matrices of every order n in exact arithmetic, with rotations |φ| ≤ π/4, the identity at a zero pivot and either sign at a tied nonzero pivot; one explicit failing ordering at n = 6."
+  },
+  "bottleneckTargeted": [
+   "assurance",
+   "publication"
+  ],
+  "semanticBridge": {
+   "state": "explicit",
+   "description": "The page starts from what the Jacobi method does and the 1960 Forsythe–Henrici question, states the rule, the convergence for n ≤ 5, the explicit failure at n = 6 and the threshold, credits Mascarenhas's earlier announcement and Hansen's order-four example as the paper words them, and states the limits of the computer-assisted proofs and of finite-precision runs.",
+   "remainingRisks": [
+    "Readers may take Theorem B as the first nonconvergent example; nonconvergent orderings were announced by Mascarenhas in 1995.",
+    "Readers may expect the failing orbit to be reproducible in floating point; finite-precision runs follow it only for a limited number of sweeps.",
+    "Readers may treat the computer-assisted proofs as formally verified; they are exact and interval computations with written analytic arguments."
+   ]
+  },
+  "humanJudgmentGates": [
+   "Publication is authorised; scientific endorsement is not inferred.",
+   "External specialist review and independent reproduction remain open."
+  ],
+  "parentLinks": [],
+  "assuranceTarget": {
+   "dimensions": [
+    "specialistReview",
+    "independentRerun"
+   ],
+   "nextAction": "Have a specialist in numerical linear algebra check the analytic arguments that connect the finite computations to the infinite iteration, and rerun the bundle independently.",
+   "claimCeiling": "Computer-assisted proofs with written analytic arguments and replayed exact and interval certificates; internal verification is not external assurance."
+  },
+  "impactClaims": [
+   {
+    "id": "cyclic-jacobi-convergence-threshold-no-impact",
+    "aim": "science",
+    "outcome": "An openly inspectable proof of the matrix orders for which every cyclic Jacobi ordering converges.",
+    "setting": "AI-assisted research in numerical linear algebra",
+    "status": "NO_IMPACT_EVIDENCE",
+    "designClass": "none",
+    "comparator": "None registered.",
+    "estimand": "No research-speed or downstream effect is estimated.",
+    "evidenceRefs": [],
+    "registeredDesignRef": null,
+    "independentAssessment": null
+   }
+  ]
+ }
+}
