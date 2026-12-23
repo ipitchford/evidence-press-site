@@ -226,6 +226,11 @@ th { background: #f3efe8; font-family: var(--sans); font-size: .82rem; }
 @media (max-width: 560px) {
   .table-wrap th, .table-wrap td { padding: .45rem .5rem; }
   .table-wrap table:not(:has(tr > :nth-child(4))) :is(th, td) { hyphens: auto; overflow-wrap: anywhere; }
+  /* The first column (labels such as "Audience") keeps whole words, so it is never narrower than its longest
+     word. Left to the rule above: cells with code (long paths may wrap anywhere) and, except in the "Who should
+     care, and why" table, tables with a formula outside the first column (a long formula may need the room). */
+  .table-wrap table:not(:has(tr > :nth-child(4))):not(:has(th:not(:first-child) .katex, td:not(:first-child) .katex)) :is(th, td):first-child:not(:has(code)),
+  #who-should-care-and-why + .table-wrap table:not(:has(tr > :nth-child(4))) :is(th, td):first-child:not(:has(code)) { hyphens: manual; overflow-wrap: break-word; }
 }
 
 .math { overflow-x: auto; padding: .3rem 0; }
