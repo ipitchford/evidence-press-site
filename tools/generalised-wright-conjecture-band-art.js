@@ -59,7 +59,7 @@ function plane(w = 1, labels = true) {
     o += text(PX0 - 6, f(py(KPI) - 2), 'π/2', 11, ink, 'end', 'bold', 'R');
     o += text(PX0, 34, 'Strength κ = −g′(0) up to which every solution', 13, ink, 'start', 'bold', 'R');
     o += text(PX0, 52, 'tends to equilibrium (continuous time)', 13, ink, 'start', 'bold', 'R');
-    o += text(f(px(-0.15)), f(py((K3724 + KPI) / 2) + 4), 'new', 11.5, GROUND, 'middle', 'bold', 'R');
+    o += text(f(px(-0.15)), f(py((K3724 + KPI) / 2) + 4), 'this release', 11.5, GROUND, 'middle', 'bold', 'R');
     o += text(f(px(-0.15)), f(py(1.47) + 4), 'known (37/24)', 11, ink, 'middle', 'normal', 'R');
     o += text(f(px(0.075)), f(py(1.47) + 4), 'band', 11, ink, 'middle', 'normal', 'R');
     o += text(f(px(0) + 5), f(py(1.425) + 4), 'Wright, c = 0', 10.5, WRIGHT, 'start', 'bold', 'R');
@@ -115,25 +115,26 @@ function render() {
   s += text(40, 150, 'Populations pushed back by a delayed feedback settle to', 15, ink);
   s += text(40, 171, 'equilibrium wherever linear theory says they are stable:', 15, ink);
   s += text(40, 192, 'for every delay d ≥ 23 in discrete time, and up to κ = π/2', 15, ink);
-  s += text(40, 213, 'in continuous time. This gives new cases of the generalised', 15, ink);
+  s += text(40, 213, 'in continuous time. This gives cases of the generalised', 15, ink);
   s += text(40, 234, 'Wright conjecture beyond 37/24, and the exact threshold', 15, ink);
   s += text(40, 255, 'for the food-limited equation when cα ≤ 0.1.', 15, ink);
-  s += text(40, 306, 'Only the certified band; the full conjectures remain open.', 12, dim);
-  s += text(40, 322, 'Wright (c = 0) was proved by van den Berg and Jaquette. At π/2', 12, dim);
-  s += text(40, 338, 'attractivity only. Computer-assisted, AI-assisted, internally', 12, dim);
-  s += text(40, 354, 'checked; not peer reviewed.', 12, dim);
+  s += text(40, 306, 'Only the certified band. A proposed proof of the strict range κ &lt; π/2 for the', 12, dim);
+  s += text(40, 322, 'whole class was posted publicly on 3 December 2026; not assessed here.', 12, dim);
+  s += text(40, 338, 'Wright (c = 0) was proved by van den Berg and Jaquette. At π/2', 12, dim);
+  s += text(40, 354, 'attractivity only. Computer-assisted, AI-assisted, internally', 12, dim);
+  s += text(40, 370, 'checked; not peer reviewed.', 12, dim);
   s += plane();
   s += panelC();
   return s;
 }
 const draw = () => { check(); TEXTS.length = 0; const s = render(); checkLabels(); return s; };
 
-const description = 'Banner for a release on global stability of delayed feedback equations. Headline: Stable right up to the edge, for a whole band of feedbacks. Text: populations pushed back by a delayed feedback settle to equilibrium wherever linear theory says they are stable: for every delay d of at least 23 in discrete time, and up to kappa = pi/2 in continuous time. This gives new cases of the generalised Wright conjecture beyond 37/24, and the exact threshold for the food-limited equation when c alpha is at most 0.1. A note says that only the certified band is covered and the full conjectures remain open, that Wright\'s case c = 0 was proved by van den Berg and Jaquette, that at pi/2 only attractivity is proved, and that the work is computer-assisted, AI-assisted, internally checked and not peer reviewed. Centre, a chart of the feedback parameter c from -0.3 to 0.15 against the strength kappa = -g\'(0), with dashed levels at 3/2, 37/24 and pi/2: a pale band for -0.3 to 0.15 reaches pi/2; for negative c the part below 37/24 is grey (known) and the strip from 37/24 to pi/2 is orange (new); a yellow vertical line marks Wright\'s case c = 0. Right, a small chart for the food-limited equation over c alpha from 0 to 0.1: a green line at (pi/2)(1 + c alpha), sharp and new, above grey lines for the earlier 3/2 and 37/24 criteria. Below, discrete time: for d at least 23, stable if and only if alpha is at most A(d) = 2 sin(pi/(4d+2)) in the band.';
+const description = 'Banner for a release on global stability of delayed feedback equations. Headline: Stable right up to the edge, for a whole band of feedbacks. Text: populations pushed back by a delayed feedback settle to equilibrium wherever linear theory says they are stable: for every delay d of at least 23 in discrete time, and up to kappa = pi/2 in continuous time. This gives cases of the generalised Wright conjecture beyond 37/24, and the exact threshold for the food-limited equation when c alpha is at most 0.1. A note says that only the certified band is covered, that a proposed proof of the strict range for the whole class was posted publicly on 3 December 2026 and is not assessed here, that Wright\'s case c = 0 was proved by van den Berg and Jaquette, that at pi/2 only attractivity is proved, and that the work is computer-assisted, AI-assisted, internally checked and not peer reviewed. Centre, a chart of the feedback parameter c from -0.3 to 0.15 against the strength kappa = -g\'(0), with dashed levels at 3/2, 37/24 and pi/2: a pale band for -0.3 to 0.15 reaches pi/2; for negative c the part below 37/24 is grey (known) and the strip from 37/24 to pi/2 is orange (this release); a yellow vertical line marks Wright\'s case c = 0. Right, a small chart for the food-limited equation over c alpha from 0 to 0.1: a green line at (pi/2)(1 + c alpha), sharp, above grey lines for the earlier 3/2 and 37/24 criteria. Below, discrete time: for d at least 23, stable if and only if alpha is at most A(d) = 2 sin(pi/(4d+2)) in the band.';
 
 const thumbnailHero = () => {
   check();
   return `<div class="eq-label">DELAY EQUATIONS · GENERALISED WRIGHT CONJECTURE</div>
-  <svg viewBox="560 20 400 330" style="width:100%;height:200px" aria-label="The band of feedbacks reaches the stability boundary pi/2; for negative c the strip between 37/24 and pi/2 is new, and Wright's case c = 0 is marked."><rect x="560" y="20" width="400" height="330" fill="${GROUND}"/>${plane(1.4, false)}</svg>
+  <svg viewBox="560 20 400 330" style="width:100%;height:200px" aria-label="The band of feedbacks reaches the stability boundary pi/2; for negative c the strip between 37/24 and pi/2 is proved in this release, and Wright's case c = 0 is marked."><rect x="560" y="20" width="400" height="330" fill="${GROUND}"/>${plane(1.4, false)}</svg>
   <div class="eq" style="font-size:28px;line-height:1.3">attractive for κ ≤ π/2</div>
   <div class="note">computer-assisted proof · AI-assisted · not peer reviewed</div>`;
 };
