@@ -60,6 +60,12 @@
   {
    "citation": "F. Johansson (2018), Numerical integration in arbitrary-precision ball arithmetic. Mathematical Software – ICMS 2018, Lecture Notes in Computer Science 10931, 255–263; arXiv:1802.07942. The integration of analytic functions in ball arithmetic that encloses the curve integrals in the certificate of Proposition 5.3.",
    "url": "https://arxiv.org/abs/1802.07942"
+  },
+  {
+   "citation": "Anonymous (2026), Multi-periodic and modulational instability of Kelvin–Stuart magnetic islands, and spectral stability of the Harris sheet. Evidence Press. Companion release: it treats Section 7 of Liao, Lin and Zhu, on the magnetic islands of ideal magnetohydrodynamics.",
+   "url": "https://doi.org/10.5281/zenodo.25605511",
+   "pageOnly": true,
+   "pageOnlyReason": "Companion release published after this paper; it treats Section 7 of Liao, Lin and Zhu (the magnetic islands), which this release did not audit."
   }
  ],
  "evidence": "An 18-page paper with its source and a verification bundle: the ball-arithmetic certificate of Proposition 5.3 (gap A) in Arb through python-flint 0.9.0, with controls that make it fail when the factor 2 is removed or the target is raised; the cross-check of Remark 5.9 on 805 boxes; ball-arithmetic and SymPy checks of the constants, integrals and identities that the analytic proofs use, each with negative controls, and floating-point checks that no proof uses; reference outputs for every run; and the dated prior-art record with its re-screen before release. CLAIM_BINDING.md maps each claim that a program checks to its run and output lines. The release replay of verify.sh full ran once from a fresh extraction and all 12 runs matched the reference outputs in 890 seconds; GitHub CI on Linux runs the quick mode at every push to main.",
