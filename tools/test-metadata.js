@@ -23,6 +23,7 @@ const path = require('path');
 const crypto = require('crypto');
 const { loadArtifacts, loadPaperMetadata } = require('./operating-model');
 const { sameAudioAsset, withBriefingAudio } = require('./audio-media');
+const { openProblems } = require('./open-problems');
 
 const ROOT = path.join(__dirname, '..');
 const DIST = path.join(ROOT, 'dist');
@@ -630,13 +631,15 @@ for (const paper of papersDoc.papers) {
   if (hasAuthored && generated) followupDuplicates.push(paper.slug);
   if (!hasAuthored && (authored.openProblems || []).length && !generated) followupMissing.push(paper.slug);
   const perRelease = JSON.parse(fs.readFileSync(path.join(DIST, 'releases', paper.slug, 'paper.json'), 'utf8'));
-  if (!sameJson(perRelease.openProblems || [], authored.openProblems || [])) openProblemsLoss.push(paper.slug);
+  if (!sameJson(perRelease.openProblems || [], openProblems(authored, fs.existsSync(bodyPath) ? fs.readFileSync(bodyPath, 'utf8') : '')))
+    openProblemsLoss.push(paper.slug);
 }
 check('no release renders both authored next work and generated open directions',
   followupDuplicates.length === 0, followupDuplicates.join(', '));
 check('releases without authored next work still render their open directions',
   followupMissing.length === 0, followupMissing.join(', '));
 check('per-release paper.json keeps every open direction', openProblemsLoss.length === 0, openProblemsLoss.join(', '));
+require('./test-open-problems');
 
 const operatingPageFiles = ['operating-model/index.html', 'operating-model/index.md', 'operating-model/index.json',
   'research-metrics/index.html', 'research-metrics/index.md', 'research-metrics/index.json'];
@@ -737,8 +740,8 @@ const uniqueAnswerVideo = uniqueAnswer && uniqueAnswer.media
 check('unique-answer video is API-visible, privacy-enhanced and claim-calibrated',
   uniqueAnswerVideo && uniqueAnswerVideo.url === 'https://youtu.be/l_r0fMvFbBQ' &&
   uniqueAnswerVideo.description.includes('not additional scientific or mathematical evidence') &&
-  (uniqueAnswerHtml.match(/<iframe\b/g) || []).length === 1 &&
-  uniqueAnswerHtml.includes('src="https://www.youtube-nocookie.com/embed/l_r0fMvFbBQ?rel=0"') &&
+  (uniqueAnswerHtml.match(/class=\"video-load\"/g) || []).length === 1 &&
+  uniqueAnswerHtml.includes('data-video="l_r0fMvFbBQ"') &&
   uniqueAnswerHtml.includes('"thumbnailUrl": "https://i.ytimg.com/vi/l_r0fMvFbBQ/hqdefault.jpg"'),
   `video=${uniqueAnswerVideo && uniqueAnswerVideo.url}`);
 
@@ -772,8 +775,8 @@ const franklVideo = frankl && frankl.media.find(item => item.type === 'video');
 check('Frankl video is API-visible, privacy-enhanced and evidence-calibrated',
   franklVideo && franklVideo.url === 'https://youtu.be/-3yX-m73yKs' &&
   franklVideo.description.includes('not additional mathematical evidence') &&
-  (franklHtml.match(/<iframe\b/g) || []).length === 1 &&
-  franklHtml.includes('src="https://www.youtube-nocookie.com/embed/-3yX-m73yKs?rel=0"') &&
+  (franklHtml.match(/class=\"video-load\"/g) || []).length === 1 &&
+  franklHtml.includes('data-video="-3yX-m73yKs"') &&
   franklHtml.includes('"thumbnailUrl": "https://i.ytimg.com/vi/-3yX-m73yKs/hqdefault.jpg"'),
   `video=${franklVideo && franklVideo.url}`);
 
@@ -783,8 +786,8 @@ const furterR3Html = fs.readFileSync(path.join(DIST, 'releases', 'furter-r3-thro
 check('Furter R(3) video is API-visible, privacy-enhanced and evidence-calibrated',
   furterR3Video && furterR3Video.url === 'https://youtu.be/AJhfMzSglR4' &&
   furterR3Video.description.includes('not additional mathematical evidence') &&
-  (furterR3Html.match(/<iframe\b/g) || []).length === 1 &&
-  furterR3Html.includes('src="https://www.youtube-nocookie.com/embed/AJhfMzSglR4?rel=0"') &&
+  (furterR3Html.match(/class=\"video-load\"/g) || []).length === 1 &&
+  furterR3Html.includes('data-video="AJhfMzSglR4"') &&
   furterR3Html.includes('"thumbnailUrl": "https://i.ytimg.com/vi/AJhfMzSglR4/hqdefault.jpg"'),
   `video=${furterR3Video && furterR3Video.url}`);
 
@@ -794,8 +797,8 @@ const txgraffitiHtml = fs.readFileSync(path.join(DIST, 'releases', 'txgraffiti-c
 check('TxGraffiti video is API-visible, privacy-enhanced and evidence-calibrated',
   txgraffitiVideo && txgraffitiVideo.url === 'https://youtu.be/VgOeBSDjOZU' &&
   txgraffitiVideo.description.includes('not additional mathematical evidence') &&
-  (txgraffitiHtml.match(/<iframe\b/g) || []).length === 1 &&
-  txgraffitiHtml.includes('src="https://www.youtube-nocookie.com/embed/VgOeBSDjOZU?rel=0"') &&
+  (txgraffitiHtml.match(/class=\"video-load\"/g) || []).length === 1 &&
+  txgraffitiHtml.includes('data-video="VgOeBSDjOZU"') &&
   txgraffitiHtml.includes('"thumbnailUrl": "https://i.ytimg.com/vi/VgOeBSDjOZU/hqdefault.jpg"'),
   `video=${txgraffitiVideo && txgraffitiVideo.url}`);
 
@@ -807,8 +810,8 @@ const borderedJacobianHtml = fs.readFileSync(
 check('bordered-Jacobian video is API-visible, privacy-enhanced and evidence-calibrated',
   borderedJacobianVideo && borderedJacobianVideo.url === 'https://youtu.be/0rthBUyVsJY' &&
   borderedJacobianVideo.description.includes('not additional mathematical evidence') &&
-  (borderedJacobianHtml.match(/<iframe\b/g) || []).length === 1 &&
-  borderedJacobianHtml.includes('src="https://www.youtube-nocookie.com/embed/0rthBUyVsJY?rel=0"') &&
+  (borderedJacobianHtml.match(/class=\"video-load\"/g) || []).length === 1 &&
+  borderedJacobianHtml.includes('data-video="0rthBUyVsJY"') &&
   borderedJacobianHtml.includes('"thumbnailUrl": "https://i.ytimg.com/vi/0rthBUyVsJY/hqdefault.jpg"'),
   `video=${borderedJacobianVideo && borderedJacobianVideo.url}`);
 
@@ -818,8 +821,8 @@ const walesHtml = fs.readFileSync(path.join(DIST, 'releases', 'wales-20mph-casua
 check('Wales video is API-visible, privacy-enhanced and evidence-calibrated',
   walesVideo && walesVideo.url === 'https://www.youtube.com/watch?v=mnSKP305xCY' &&
   walesVideo.description.includes('not additional policy evidence') &&
-  (walesHtml.match(/<iframe\b/g) || []).length === 1 &&
-  walesHtml.includes('src="https://www.youtube-nocookie.com/embed/mnSKP305xCY?rel=0"') &&
+  (walesHtml.match(/class=\"video-load\"/g) || []).length === 1 &&
+  walesHtml.includes('data-video="mnSKP305xCY"') &&
   walesHtml.includes('"thumbnailUrl": "https://i.ytimg.com/vi/mnSKP305xCY/hqdefault.jpg"') &&
   !walesHtml.includes('embed/a5bUnv22Sns'),
   `video=${walesVideo && walesVideo.url}`);
@@ -830,8 +833,8 @@ const fullE3Html = fs.readFileSync(path.join(DIST, 'releases', 'full-e3-column-p
 check('full e=3 video is API-visible, privacy-enhanced and evidence-calibrated',
   fullE3Video && fullE3Video.url === 'https://youtu.be/P3Ozi6Dp9hQ' &&
   fullE3Video.description.includes('not additional mathematical evidence') &&
-  (fullE3Html.match(/<iframe\b/g) || []).length === 1 &&
-  fullE3Html.includes('src="https://www.youtube-nocookie.com/embed/P3Ozi6Dp9hQ?rel=0"') &&
+  (fullE3Html.match(/class=\"video-load\"/g) || []).length === 1 &&
+  fullE3Html.includes('data-video="P3Ozi6Dp9hQ"') &&
   fullE3Html.includes('"thumbnailUrl": "https://i.ytimg.com/vi/P3Ozi6Dp9hQ/hqdefault.jpg"'),
   `video=${fullE3Video && fullE3Video.url}`);
 
@@ -841,8 +844,8 @@ const bilateralHtml = fs.readFileSync(path.join(DIST, 'releases', 'bilateral-def
 check('bilateral-deficiency video is API-visible, privacy-enhanced and evidence-calibrated',
   bilateralVideo && bilateralVideo.url === 'https://youtu.be/kPqHgEkKEY8' &&
   bilateralVideo.description.includes('not additional mathematical evidence') &&
-  (bilateralHtml.match(/<iframe\b/g) || []).length === 1 &&
-  bilateralHtml.includes('src="https://www.youtube-nocookie.com/embed/kPqHgEkKEY8?rel=0"') &&
+  (bilateralHtml.match(/class=\"video-load\"/g) || []).length === 1 &&
+  bilateralHtml.includes('data-video="kPqHgEkKEY8"') &&
   bilateralHtml.includes('"thumbnailUrl": "https://i.ytimg.com/vi/kPqHgEkKEY8/hqdefault.jpg"'),
   `video=${bilateralVideo && bilateralVideo.url}`);
 
@@ -852,8 +855,8 @@ const cyclicityRootSpanHtml = fs.readFileSync(path.join(DIST, 'releases', 'cycli
 check('cyclicity-root-span video is API-visible, privacy-enhanced and evidence-calibrated',
   cyclicityRootSpanVideo && cyclicityRootSpanVideo.url === 'https://youtu.be/ZFPFIWHWihs' &&
   cyclicityRootSpanVideo.description.includes('not additional mathematical evidence') &&
-  (cyclicityRootSpanHtml.match(/<iframe\b/g) || []).length === 1 &&
-  cyclicityRootSpanHtml.includes('src="https://www.youtube-nocookie.com/embed/ZFPFIWHWihs?rel=0"') &&
+  (cyclicityRootSpanHtml.match(/class=\"video-load\"/g) || []).length === 1 &&
+  cyclicityRootSpanHtml.includes('data-video="ZFPFIWHWihs"') &&
   cyclicityRootSpanHtml.includes('"thumbnailUrl": "https://i.ytimg.com/vi/ZFPFIWHWihs/hqdefault.jpg"'),
   `video=${cyclicityRootSpanVideo && cyclicityRootSpanVideo.url}`);
 
@@ -907,8 +910,8 @@ check('cyclicity fusion atlas video is API-visible, privacy-enhanced and evidenc
   cyclicityAtlasVideo.name === 'The Fingerprint Coordinate System' &&
   cyclicityAtlasVideo.description.includes('communication aid') &&
   cyclicityAtlasVideo.description.includes('not additional scientific or mathematical evidence') &&
-  (cyclicityAtlasHtml.match(/<iframe\b/g) || []).length === 1 &&
-  cyclicityAtlasHtml.includes('src="https://www.youtube-nocookie.com/embed/FXZpYP9KJ9I?rel=0"') &&
+  (cyclicityAtlasHtml.match(/class=\"video-load\"/g) || []).length === 1 &&
+  cyclicityAtlasHtml.includes('data-video="FXZpYP9KJ9I"') &&
   cyclicityAtlasHtml.includes('"thumbnailUrl": "https://i.ytimg.com/vi/FXZpYP9KJ9I/hqdefault.jpg"'),
   `video=${cyclicityAtlasVideo && cyclicityAtlasVideo.url}`);
 
@@ -918,8 +921,8 @@ const exactSmithHtml = fs.readFileSync(path.join(DIST, 'releases', 'exact-smith-
 check('exact-Smith video is API-visible, privacy-enhanced and evidence-calibrated',
   exactSmithVideo && exactSmithVideo.url === 'https://youtu.be/G16zwDUq2gs' &&
   exactSmithVideo.description.includes('not additional mathematical evidence') &&
-  (exactSmithHtml.match(/<iframe\b/g) || []).length === 1 &&
-  exactSmithHtml.includes('src="https://www.youtube-nocookie.com/embed/G16zwDUq2gs?rel=0"') &&
+  (exactSmithHtml.match(/class=\"video-load\"/g) || []).length === 1 &&
+  exactSmithHtml.includes('data-video="G16zwDUq2gs"') &&
   exactSmithHtml.includes('"thumbnailUrl": "https://i.ytimg.com/vi/G16zwDUq2gs/hqdefault.jpg"'),
   `video=${exactSmithVideo && exactSmithVideo.url}`);
 
@@ -929,8 +932,8 @@ const hahnEwensHtml = fs.readFileSync(path.join(DIST, 'releases', 'hahn-ewens-mi
 check('Hahn--Ewens video is API-visible, privacy-enhanced and evidence-calibrated',
   hahnEwensVideo && hahnEwensVideo.url === 'https://youtu.be/J87UfVWyIhM' &&
   hahnEwensVideo.description.includes('not additional mathematical evidence') &&
-  (hahnEwensHtml.match(/<iframe\b/g) || []).length === 1 &&
-  hahnEwensHtml.includes('src="https://www.youtube-nocookie.com/embed/J87UfVWyIhM?rel=0"') &&
+  (hahnEwensHtml.match(/class=\"video-load\"/g) || []).length === 1 &&
+  hahnEwensHtml.includes('data-video="J87UfVWyIhM"') &&
   hahnEwensHtml.includes('"thumbnailUrl": "https://i.ytimg.com/vi/J87UfVWyIhM/hqdefault.jpg"'),
   `video=${hahnEwensVideo && hahnEwensVideo.url}`);
 
@@ -940,8 +943,8 @@ const smoothPointHtml = fs.readFileSync(path.join(DIST, 'releases', 'smooth-poin
 check('smooth-point video is API-visible, privacy-enhanced and evidence-calibrated',
   smoothPointVideo && smoothPointVideo.url === 'https://youtu.be/Ce24enjIdTQ' &&
   smoothPointVideo.description.includes('not additional mathematical evidence') &&
-  (smoothPointHtml.match(/<iframe\b/g) || []).length === 1 &&
-  smoothPointHtml.includes('src="https://www.youtube-nocookie.com/embed/Ce24enjIdTQ?rel=0"') &&
+  (smoothPointHtml.match(/class=\"video-load\"/g) || []).length === 1 &&
+  smoothPointHtml.includes('data-video="Ce24enjIdTQ"') &&
   smoothPointHtml.includes('"thumbnailUrl": "https://i.ytimg.com/vi/Ce24enjIdTQ/hqdefault.jpg"'),
   `video=${smoothPointVideo && smoothPointVideo.url}`);
 
@@ -951,8 +954,8 @@ const cyclicityLociHtml = fs.readFileSync(path.join(DIST, 'releases', 'cyclicity
 check('cyclicity-loci video is API-visible, privacy-enhanced and evidence-calibrated',
   cyclicityLociVideo && cyclicityLociVideo.url === 'https://youtu.be/NJkN1mfuhJ4' &&
   cyclicityLociVideo.description.includes('not additional mathematical evidence') &&
-  (cyclicityLociHtml.match(/<iframe\b/g) || []).length === 1 &&
-  cyclicityLociHtml.includes('src="https://www.youtube-nocookie.com/embed/NJkN1mfuhJ4?rel=0"') &&
+  (cyclicityLociHtml.match(/class=\"video-load\"/g) || []).length === 1 &&
+  cyclicityLociHtml.includes('data-video="NJkN1mfuhJ4"') &&
   cyclicityLociHtml.includes('"thumbnailUrl": "https://i.ytimg.com/vi/NJkN1mfuhJ4/hqdefault.jpg"'),
   `video=${cyclicityLociVideo && cyclicityLociVideo.url}`);
 
@@ -985,8 +988,8 @@ check('SFS current video is API-visible, privacy-enhanced and evidence-calibrate
   sfsVideo.name === 'The Mathematical Collision of Genetic History' &&
   sfsVideo.description.includes('communication aid') &&
   sfsVideo.description.includes('not additional scientific evidence') &&
-  (sfsHtml.match(/<iframe\b/g) || []).length === 1 &&
-  sfsHtml.includes('src="https://www.youtube-nocookie.com/embed/5_cYy6CoGas?rel=0"') &&
+  (sfsHtml.match(/class=\"video-load\"/g) || []).length === 1 &&
+  sfsHtml.includes('data-video="5_cYy6CoGas"') &&
   sfsHtml.includes('"thumbnailUrl": "https://i.ytimg.com/vi/5_cYy6CoGas/hqdefault.jpg"') &&
   !sfsHtml.includes('iBTcQ1Qjl_g') && !sfsHtml.includes('QgBD6f_EGDo'),
   `media=${JSON.stringify(sfsAudit && sfsAudit.media)}`);
@@ -1047,9 +1050,9 @@ check('Recht–Ré current media are provenance-bound and the old video remains 
   rechtReCurrentVideo && rechtReCurrentVideo.url === 'https://youtu.be/cqAHOnQwpFE' &&
   rechtReCurrentVideo.description.includes('not additional scientific or mathematical evidence') &&
   rechtReHistoricalVideo && rechtReHistoricalVideo.url === 'https://youtu.be/PXBlZLk753g' &&
-  (rechtReHtml.match(/<iframe\b/g) || []).length === 2 &&
-  rechtReHtml.includes('src="https://www.youtube-nocookie.com/embed/cqAHOnQwpFE?rel=0"') &&
-  rechtReHtml.includes('src="https://www.youtube-nocookie.com/embed/PXBlZLk753g?rel=0"') &&
+  (rechtReHtml.match(/class=\"video-load\"/g) || []).length === 2 &&
+  rechtReHtml.includes('data-video="cqAHOnQwpFE"') &&
+  rechtReHtml.includes('data-video="PXBlZLk753g"') &&
   rechtReHtml.includes('<strong>Watch this briefing</strong>') &&
   rechtReHtml.includes('Video briefing — The Metric Reversal: exact boundaries of the Recht–Ré inequality') &&
   rechtReHtml.includes('Superseded briefing:') &&

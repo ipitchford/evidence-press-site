@@ -130,8 +130,9 @@ optional `video` object to `meta.json`:
 }
 ```
 
-The page shows it in a privacy-enhanced (`youtube-nocookie.com`) player under
-"Watch the film", after the audio; the article record, Markdown export and
+The page shows a still image and a play button under "Watch the film", after
+the audio, and loads the privacy-enhanced (`youtube-nocookie.com`) player only
+when a reader presses play; the article record, Markdown export and
 structured data (`VideoObject`) include it. The film is presentation, not
 additional evidence. Adding it changes only `meta.json`, so it does not
 invalidate the full-text narration, which is bound to `body.md`.

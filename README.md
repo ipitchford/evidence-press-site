@@ -223,6 +223,6 @@ URLs it can confirm live; do not run record mode before publication.
 
 ## Licensing
 
-The publishing software — `build.js`, `tools/`, `assets/style.css` and `assets/js/` — is MIT licensed (see `LICENSE`). The published research, article and institutional content — `papers/`, `articles/`, `pages/`, `docs/OPERATING_MODEL.md`, `data/` and everything rendered from them — is dedicated to the public domain under CC0 1.0, as stated on every page of the site. Third-party sources retain their own rights. Vendored KaTeX keeps its own MIT licence.
+The publishing software — `build.js`, `tools/`, `assets/style.css` and `assets/js/` — is MIT licensed (see `LICENSE`). The published research, article and institutional content — `papers/`, `articles/`, `pages/`, `docs/OPERATING_MODEL.md`, `data/` and everything rendered from them — is dedicated to the public domain under CC0 1.0, as stated on every page of the site, apart from the works listed in `LICENSING.md`. Third-party sources retain their own rights. Vendored KaTeX keeps its own MIT licence.
 
 Cite the software with `CITATION.cff`; cite a research release with its own DOI.

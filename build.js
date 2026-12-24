@@ -8,6 +8,7 @@ const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
 const releaseLicense = require('./tools/license-scope');
+const { openProblems } = require('./tools/open-problems');
 const { releaseStatusText } = require('./tools/release-status');
 const {
   loadArtifacts: loadOperatingArtifacts,
@@ -402,7 +403,7 @@ const papers = fs.readdirSync(papersDir)
   .filter(d => !d.startsWith('_') && fs.existsSync(path.join(papersDir, d, 'meta.json')))
   .map(d => {
     const meta = JSON.parse(fs.readFileSync(path.join(papersDir, d, 'meta.json'), 'utf8'));
-    releaseLicense.scope(meta);
+    releaseLicense.fields(meta);
     withLinkSuccessors(meta);
     const bodySource = bodyWithLinkSuccessors(fs.readFileSync(path.join(papersDir, d, 'body.md'), 'utf8'));
     if (!meta.slug) meta.slug = d;
@@ -422,6 +423,7 @@ const papers = fs.readdirSync(papersDir)
     const ogPath = `/assets/og/${meta.slug}.png`;
     // Like banners, changed social previews must not reuse a week-cached URL.
     meta.og = fs.existsSync(ogFile) ? `${ogPath}?v=${fileVersion(ogFile)}` : null;
+    meta.openProblems = openProblems(meta, body);
     return { ...meta, body };
   })
   .sort((a, b) => b.datePublished.localeCompare(a.datePublished) || a.slug.localeCompare(b.slug));
@@ -1128,6 +1130,15 @@ function youtubeId(u) {
   return m ? m[1] : null;
 }
 
+/* A YouTube film starts as a still image served from this site (owner
+   decision, 24 December 2026). assets/js/site.js swaps in the player when a
+   reader presses play, so no page contacts YouTube before then. Without
+   JavaScript the still is an ordinary link to the film. */
+function videoPlayer(id, title, still) {
+  if (!id) throw new Error(`no YouTube id for video: ${title}`);
+  return `<div class="video-embed"><a class="video-load" href="https://www.youtube.com/watch?v=${id}" rel="noopener" data-video="${id}" data-title="${escAttr(title)}" aria-label="Play video: ${escAttr(title)}"><img src="${escAttr(still)}" alt="" width="1200" height="630" loading="lazy" decoding="async"><span class="video-play" aria-hidden="true">▶ Play video</span></a></div>`;
+}
+
 function sameAssetPath(left, right) {
   try {
     const a = new URL(left, BASE);
@@ -1157,7 +1168,7 @@ function citationMeta(p) {
     ['DC.identifier', `https://doi.org/${p.doi}`],
     ['DC.date', p.datePublished],
     ['DC.language', 'en'],
-    ['DC.rights', 'CC0-1.0'],
+    ['DC.rights', releaseLicense.textId(p)],
     ['og:type', 'article'],
     ['og:site_name', CONFIG.siteName],
     ['og:title', p.title],
@@ -1282,7 +1293,7 @@ function paperPage(p, api = paperApi(p)) {
       const note = `<p class="media-note"><strong>Superseded briefing:</strong> <a href="${escAttr(m.url)}" rel="noopener">${esc(m.name)}</a>. ${inline(m.description || 'Retained as part of the correction history; do not use as the current summary.')}</p>`;
       const yt = m.type === 'video' && youtubeId(m.url);
       if (yt) {
-        return `${note}<figure class="media superseded-media"><div class="video-embed"><iframe src="https://www.youtube-nocookie.com/embed/${yt}?rel=0" title="Superseded historical briefing: ${escAttr(m.name)}" loading="lazy" allow="encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe></div><figcaption>Historical predecessor briefing · <a href="${escAttr(m.url)}" rel="noopener">Watch on YouTube</a> · not the current release summary</figcaption></figure>`;
+        return `${note}<figure class="media superseded-media">${videoPlayer(yt, `Superseded historical briefing: ${m.name}`, `/assets/og/${p.slug}.png`)}<figcaption>Historical predecessor briefing · <a href="${escAttr(m.url)}" rel="noopener">Watch on YouTube</a> · not the current release summary</figcaption></figure>`;
       }
       return note;
     }
@@ -1293,7 +1304,7 @@ function paperPage(p, api = paperApi(p)) {
     }
     if (m.type === 'video') {
       const yt = youtubeId(m.url);
-      if (yt) return `<figure class="media"><div class="video-embed"><iframe src="https://www.youtube-nocookie.com/embed/${yt}?rel=0" title="${escAttr(m.name)}" loading="lazy" allow="encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe></div><figcaption>${esc(m.name)} · <a href="${escAttr(m.url)}" rel="noopener">Watch on YouTube</a></figcaption></figure>`;
+      if (yt) return `<figure class="media">${videoPlayer(yt, m.name, `/assets/og/${p.slug}.png`)}<figcaption>${esc(m.name)} · <a href="${escAttr(m.url)}" rel="noopener">Watch on YouTube</a></figcaption></figure>`;
       return `<figure class="media"><video controls preload="metadata" src="${escAttr(m.url)}"></video><figcaption>${esc(m.name)}</figcaption></figure>`;
     }
     return `<figure class="media"><audio controls preload="metadata" src="${escAttr(m.url)}"></audio><figcaption>${esc(m.name)}</figcaption></figure>`;
@@ -1866,7 +1877,7 @@ function generatedArticlePage(article) {
     </section>` : ''}
     ${article.video ? `<section class="article-video" aria-labelledby="article-video-title">
       <h2 id="article-video-title">Watch the film</h2>
-      <figure class="media"><div class="video-embed"><iframe src="https://www.youtube-nocookie.com/embed/${youtubeId(article.video.url)}?rel=0" title="${escAttr(article.video.title)}" loading="lazy" allow="encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe></div><figcaption>${esc(article.video.title)} · <a href="${escAttr(article.video.url)}" rel="noopener">Watch on YouTube</a></figcaption></figure>
+      <figure class="media">${videoPlayer(youtubeId(article.video.url), article.video.title, '/assets/og/site.png')}<figcaption>${esc(article.video.title)} · <a href="${escAttr(article.video.url)}" rel="noopener">Watch on YouTube</a></figcaption></figure>
       <p class="note">A narrated explainer of this article. The film is a presentation, not additional evidence.</p>
     </section>` : ''}
     ${articleCorrectionsHtml(article)}
@@ -2609,7 +2620,7 @@ ${BOOK.summary.map(t => `<p>${inline(t)}</p>`).join('\n')}
 </div>
 <div class="body">
 ${FILM ? `<h2 id="the-film">${esc(FILM.heading)}</h2>
-<figure class="media"><div class="video-embed"><iframe src="https://www.youtube-nocookie.com/embed/${filmId}?rel=0" title="${escAttr(FILM.title)}" loading="lazy" allow="encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe></div><figcaption>${esc(FILM.title)} · <a href="${escAttr(FILM.url)}" rel="noopener">Watch on YouTube</a>${FILM.note ? `<br>${esc(FILM.note)}` : ''}</figcaption></figure>
+<figure class="media">${videoPlayer(filmId, FILM.title, '/assets/og/why-minds-break.png')}<figcaption>${esc(FILM.title)} · <a href="${escAttr(FILM.url)}" rel="noopener">Watch on YouTube</a>${FILM.note ? `<br>${esc(FILM.note)}` : ''}</figcaption></figure>
 <p>${inline(FILM.description)}</p>
 ` : ''}<h2 id="films-and-essays">${esc(BOOK.companion.heading)}</h2>
 <p>${esc(BOOK.companion.description)}</p>
@@ -2800,7 +2811,7 @@ function simplePage(rel, title, description, mdFile, type, opts = {}) {
     </div>` : ''}
   </div>` : '';
   const videoHtml = opts.video ? `<section class="media-section"><h2 id="media">Media</h2>
-    <figure class="media"><div class="video-embed"><iframe src="${escAttr(opts.video.embedUrl)}" title="${escAttr(opts.video.name)}" loading="lazy" allow="encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe></div>
+    <figure class="media">${videoPlayer(youtubeId(opts.video.url), opts.video.name, opts.og || '/assets/og/site.png')}
     <figcaption>${esc(opts.video.name)} · <a href="${escAttr(opts.video.url)}" rel="noopener">Watch on YouTube</a></figcaption></figure>
   </section>` : '';
   const resourcesHtml = opts.resources && opts.resources.length ? `<section class="page-resources" aria-labelledby="page-resources-title">
@@ -3081,7 +3092,7 @@ function llms() {
     `- [operating-model.json](${BASE}/api/operating-model.json): versioned institutional contract and frozen legacy boundary`,
     `- [method-registry.json](${BASE}/api/method-registry.json): reusable methods, failure modes, broad method clusters, evidence-backed lineages and release assignments; inclusion is not validation`,
     `- [ibe-ledger.json](${BASE}/api/ibe-ledger.json): rival explanations, predictions and potential falsifiers for the acceleration hypotheses`,
-    `- [work-ledger.json](${BASE}/api/work-ledger.json): prospective attempts including stopped and unreleased work, explicit missingness, resources, clocks, comparators and assurance endpoints`,
+    `- [work-ledger.json](${BASE}/api/work-ledger.json): registered attempts, with explicit missingness, resources, clocks, comparators and assurance endpoints; entries since November 2026 cover only the publication stage of releases`,
     `- [research-metrics-policy.json](${BASE}/api/research-metrics-policy.json): prospective Fermi forecasts, terminal metric receipts, field-specific missingness and per-release calibration`,
     `- [page-structure-policy.json](${BASE}/api/page-structure-policy.json): versioned reader-first page functions, variants, fixtures and grandfathering rule`,
     `- [presentation-events.json](${BASE}/api/presentation-events.json): routine media and deployment maintenance kept separate from scholarly corrections`,
@@ -3554,7 +3565,7 @@ function api() {
           imageUrl: { type: ['string', 'null'], format: 'uri' }, coverArtUrl: { type: ['string', 'null'], format: 'uri' },
           media: { type: 'array', items: { type: 'object', required: ['type', 'url'], additionalProperties: false, properties: { type: { enum: ['audio', 'video'] }, url: { type: 'string', format: 'uri' }, name: { type: 'string' }, description: { type: 'string' }, embedUrl: { type: 'string', format: 'uri' }, durationLabel: { type: 'string' }, transcriptUrl: { type: 'string', format: 'uri' }, superseded: { type: 'boolean' } } } },
           authors: { type: 'array', items: { type: 'string', minLength: 1 }, minItems: 1 },
-          license: { const: 'CC0-1.0' },
+          license: { enum: Object.keys(releaseLicense.TEXT_LICENSES) },
           licenseAppliesTo: { const: 'original prose, data and diagrams only' },
           archiveLicense: { const: 'LicenseRef-Component-Specific' },
           licenseScope: { type: 'string', minLength: 1, maxLength: 2000 },
@@ -3862,7 +3873,9 @@ const BASELINE_CSP = [
    embeds rely on (encrypted-media, picture-in-picture, fullscreen, web-share)
    is left at its default so the iframe allow= attributes keep working. */
 const PERMISSIONS_POLICY = [
-  'accelerometer=()', 'ambient-light-sensor=()', 'autoplay=()', 'battery=()',
+  // Lets the film a reader has just asked for start without a second press.
+  'autoplay=(self "https://www.youtube-nocookie.com")',
+  'accelerometer=()', 'ambient-light-sensor=()', 'battery=()',
   'camera=()', 'display-capture=()', 'geolocation=()', 'gyroscope=()',
   'magnetometer=()', 'microphone=()', 'midi=()', 'payment=()',
   'usb=()', 'serial=()', 'bluetooth=()', 'browsing-topics=()'
@@ -4057,7 +4070,7 @@ simplePage('research-metrics/', 'Evidence Press research metrics', 'The prospect
     { label: 'Preserved v1 policy', url: `${BASE}/api/research-metrics-policy.json`, linkText: 'research-metrics-policy.json', detail: 'Original definitions, effective boundary, required terminal fields and publication rules.' },
     { label: 'Version 2 missingness policy', url: `${BASE}/api/v2/research-metrics-policy.json`, linkText: 'v2/research-metrics-policy.json', detail: 'Explicit unavailable telemetry without invented clocks or calibration, separate from verified delivery.' },
     { label: 'Policy schema', url: `${BASE}/api/schemas/research-metrics-policy.schema.json`, linkText: 'research-metrics-policy.schema.json', detail: 'Machine-readable shape of the metrics policy.' },
-    { label: 'Prospective attempts', url: `${BASE}/api/work-ledger.json`, linkText: 'work-ledger.json', detail: 'The full attempted-work denominator, including failed and unreleased work.' },
+    { label: 'Prospective attempts', url: `${BASE}/api/work-ledger.json`, linkText: 'work-ledger.json', detail: 'Registered attempts with their forecasts and outcomes. Entries since November 2026 cover only the publication stage of releases.' },
     { label: 'Release index', url: `${BASE}/api/papers.json`, linkText: 'papers.json', detail: 'Each prospective release embeds its linked researchMetrics receipt.' }
   ]
 });

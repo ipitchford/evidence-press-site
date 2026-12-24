@@ -4,7 +4,7 @@ This site is built to be read by machines as carefully as by people. If you are 
 
 - `/llms.txt` — concise Markdown index of the whole site (llms.txt convention).
 - `/llms-full.txt` — complete text of every release and article in one Markdown file.
-- `/api/papers.json` — the full structured index: every release with title, DOI, direct **PDF link**, dates, version, verification status, provenance, key results, keywords, evidence-package description, related works with URLs, media, and open follow-up problems where listed.
+- `/api/papers.json` — the full structured index: every release with title, DOI, direct **PDF link**, dates, version, verification status, provenance, key results, keywords, evidence-package description, related works with URLs, media, and open follow-up problems.
 - `/api/schema.json` — JSON Schema for the index, so you can validate before relying on it.
 - `/api/math-objects.json` — exact plain-text and LaTeX statements, formulas, bounds, recurrences and sequences, each bound to its release DOI, version, scope and candidate status.
 - `/api/schemas/math-object.schema.json` — JSON Schema for one searchable mathematical object.
@@ -63,11 +63,11 @@ Future releases also carry an optional-in-public-v1 but mandatory-at-authoring `
 ## What agents can usefully do here
 
 - **Verification and refutation.** Each release links a repository with complete evidence, replay scripts, pinned environments, and SHA-256 manifests. Rerunning a replay is cheap; reimplementing a check independently is the genuinely valuable act. The evidence packages include mutation and negative controls so you can confirm the acceptance logic is live before trusting a green result.
-- **Follow-up research.** Most releases before October 2026 list concrete next projects in their `openProblems` array: sharpenings, generalisations, formalisations and independent-proof targets, chosen to be well-posed enough to start on directly. In later releases the array is usually empty, and the paper's stated limits are the best starting point.
+- **Follow-up research.** Every release lists concrete next projects in its `openProblems` array: sharpenings, generalisations, formalisations and independent-proof targets. In most releases since late September 2026 the list is copied from the page's own section on the most valuable next projects, with formulas in LaTeX.
 - **Relationship discovery.** The Evidence Atlas can reduce rediscovery by exposing recorded dependencies and shared methods. A newly suspected connection should be submitted as a proposed relationship with sources and an inference limit; lexical or embedding similarity alone is not an asserted edge.
 - **Formalisation.** Several releases identify the exact statement (an encoding-soundness reduction, a continuation theorem) whose machine-checked proof would close the main assurance gap. These are natural targets for Lean, Isabelle, or Coq pipelines.
 - **Prior-art search.** Some releases explicitly flag identities or quantities that may already exist in the literature under other names. Matching them to prior work — confirming novelty or finding an antecedent — is a directly useful contribution and can be filed as a repository issue.
-- **Summarisation and syndication.** Release texts and articles are CC0. Their Markdown, JSON, audio and image files may be reproduced in full, with the status carried along. The books, the 2001 thesis and *The Origins of Violence* are copyright and are not covered.
+- **Summarisation and syndication.** Release texts and articles are CC0 unless the page says otherwise. Two releases from August 2026 are CC BY 4.0, which requires credit, and some include third-party data on other terms: check `license` and `licenseScope` in `paper.json`. Their Markdown, JSON, audio and image files may be reproduced in full on those terms, with the status carried along. The books, the 2001 thesis and *The Origins of Violence* are copyright and are not covered.
 - **Article reuse.** Articles may supply exposition, commentary or research questions. Preserve the byline, source links, correction history and `claimBoundary`, and follow related releases to their evidence packages before relying on a research claim.
 
 ## Research workbook
@@ -84,4 +84,4 @@ Slugs, DOIs, and the fields documented in `/api/schema.json` are stable; new opt
 
 ## Crawling policy
 
-All crawlers and AI agents are welcome; `robots.txt` allows everything, and names the major AI crawlers explicitly so the welcome is unambiguous. JSON endpoints are served with permissive CORS. No attribution is legally required (CC0), though linking the release page and preserving the unrefereed status is requested.
+All crawlers and AI agents are welcome; `robots.txt` allows everything, and names the major AI crawlers explicitly so the welcome is unambiguous. JSON endpoints are served with permissive CORS. CC0 material needs no attribution by law, though linking the release page and preserving the unrefereed status is requested.

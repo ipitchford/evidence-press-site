@@ -1177,6 +1177,21 @@ for(const [label, mutate, expectedError] of [
     failuresFor(tag('https://evidencepress.org/releases/other/paper.pdf'), []).length === 0);
 }
 
+{
+  /* An entry whose release is public is closed at the next site update, without rewriting its earlier record. */
+  const { overdue, close } = require('./close-work-ledger');
+  const entry = { attemptId: 'a', releaseSlug: 'fixture', status: 'active', resultClass: 'pending', statusAt: '2026-12-01T00:00:00Z',
+    statusHistory: [{ at: '2026-12-01T00:00:00Z', status: 'active', resultClass: 'pending', reason: 'Opened.', evidenceRefs: [] }],
+    measurement: { status: 'not-recorded', missingnessReason: 'Not instrumented.', milestones: [] }, metrics: { forecast: {}, outcome: null }, revisions: [] };
+  check('only open entries with a public release are overdue',
+    overdue({ attempts: [entry, { ...entry, status: 'published' }, { ...entry, releaseSlug: null }, { ...entry, releaseSlug: 'other' }] }, ['fixture']).length === 1);
+  const closed = close(entry, { at: '2026-12-24T12:00:00Z', meta: { doi: '10.5281/zenodo.1', datePublished: '2026-12-02' },
+    metricsPolicy: { minimumPublishableOutcomeFields: ['agentRuns'], optionalTelemetryFields: [] } });
+  check('closing appends one event and leaves the entry it was given unchanged',
+    closed.status === 'published' && closed.statusHistory.length === 2 && closed.statusHistory[0].reason === 'Opened.' &&
+    entry.status === 'active' && entry.statusHistory.length === 1 && closed.metrics.outcome.status === 'unavailable');
+}
+
 console.log(failures === 0
   ? '\nALL OPERATING MODEL TESTS PASSED'
   : `\n${failures} OPERATING MODEL TEST(S) FAILED`);
