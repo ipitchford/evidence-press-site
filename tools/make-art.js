@@ -2924,6 +2924,9 @@ palette['energy-critical-wave-4d-coercivity-proved'] = energyCriticalWave4dCoerc
 const criticalGkdvVirialEstimateArt = require('./critical-gkdv-virial-estimate-proved-art');
 art['critical-gkdv-virial-estimate-proved'] = criticalGkdvVirialEstimateArt.draw;
 palette['critical-gkdv-virial-estimate-proved'] = criticalGkdvVirialEstimateArt.colors;
+const stokesWavesUnstableAtEveryFiniteDepthArt = require('./stokes-waves-unstable-at-every-finite-depth-art');
+art['stokes-waves-unstable-at-every-finite-depth'] = stokesWavesUnstableAtEveryFiniteDepthArt.draw;
+palette['stokes-waves-unstable-at-every-finite-depth'] = stokesWavesUnstableAtEveryFiniteDepthArt.colors;
 const dominationTransferArt = require('./domination-transfer-art');
 art['domination-versus-maximal-matching'] = dominationTransferArt.draw;
 palette['domination-versus-maximal-matching'] = dominationTransferArt.colors;
@@ -3237,6 +3240,7 @@ for (const [slug, fn] of Object.entries(art)) {
     'zakharov-kuznetsov-spectral-hypotheses-proved',
     'energy-critical-wave-4d-coercivity-proved',
     'critical-gkdv-virial-estimate-proved',
+    'stokes-waves-unstable-at-every-finite-depth',
   ].includes(slug)) svg = withDescription(svg, require(`./${slug}-art`).description);
   if (motifs[slug]) svg = withDescription(svg, motifs[slug].description);
   if (slug === 'ptolemaic-negative-type') {

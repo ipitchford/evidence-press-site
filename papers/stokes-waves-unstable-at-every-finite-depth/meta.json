@@ -1,0 +1,252 @@
+{
+ "slug": "stokes-waves-unstable-at-every-finite-depth",
+ "title": "Small Stokes waves are spectrally unstable at every finite depth: a computer-assisted proof for the order-two isola coefficient",
+ "subtitle": "Ball-arithmetic proofs, with written proofs of every analytic step, that the order-two isola coefficient of Berti, Corsi, Maspero and Ventura is negative at every depth up to 9/5 and has exactly one zero, and of the sign pattern of the Whitham–Benjamin function",
+ "shortTitle": "Small Stokes waves unstable at every finite depth",
+ "oneLine": "Certified signs for the order-two isola coefficient and the Whitham–Benjamin function show, with cited theorems (the isola theorem from an arXiv preprint), that at every finite depth every small irrotational Stokes wave is spectrally unstable under longitudinal perturbations, with an amplitude threshold that depends on the depth",
+ "abstract": "A small Stokes wave on water of finite depth h can become spectrally unstable under longitudinal perturbations in two known ways: through the Benjamin–Feir mechanism near the origin of the spectral plane once h exceeds the critical depth h_WB ≈ 1.363, and through an isola of unstable eigenvalues produced by a resonance of order two, which Berti, Corsi, Maspero and Ventura proved, in an arXiv preprint, is present at every depth where one explicit coefficient, β₁⁽²⁾(h), is nonzero. Numerically this coefficient vanishes only at h* ≈ 1.8494, inside the Benjamin–Feir range, and on this basis Hur and Yang conjectured that every small Stokes wave in finite depth is spectrally unstable. This release proves, by a computer-assisted proof in ball (midpoint–radius interval) arithmetic with written proofs of every analytic step, that β₁⁽²⁾ is negative at every depth up to 9/5, including the singular limit of zero depth, and has exactly one zero on (0, ∞), a simple zero h* located in an interval of width 10⁻³⁰. It also gives an independent certified proof of the sign pattern of the Whitham–Benjamin function of Berti, Maspero and Ventura, whose unique zero (their theorem) is bracketed to width 10⁻¹². With the cited isola and Benjamin–Feir theorems this proves the conjecture in the following form: for every depth h > 0 there is ε₀(h) > 0 such that every irrotational Stokes wave of amplitude below ε₀(h) is spectrally unstable under longitudinal perturbations. The threshold depends on the depth, nonlinear stability is not addressed, and the isola theorem used is taken from an arXiv preprint. Theorem D also proves, for p = 2, the conjecture of Berti, Corsi, Maspero and Ventura that the coefficients β₁⁽ᵖ⁾ have finitely many zeros. Assurance: AI-assisted; internally checked, including AI-assisted adversarial review; not peer reviewed; not formally verified.",
+ "datePublished": "2026-12-24",
+ "version": "0.1.0-candidate",
+ "authors": [
+  "Anonymous"
+ ],
+ "status": "unrefereed-candidate",
+ "math": true,
+ "keywords": [
+  "Stokes waves",
+  "water waves",
+  "finite depth",
+  "spectral instability",
+  "modulational instability",
+  "Benjamin–Feir instability",
+  "high-frequency instability",
+  "isola",
+  "Floquet–Bloch theory",
+  "computer-assisted proof",
+  "ball arithmetic",
+  "interval arithmetic",
+  "Arb"
+ ],
+ "repoUrl": "https://github.com/ipitchford/stokes-waves-unstable-at-every-finite-depth",
+ "releaseUrl": "https://github.com/ipitchford/stokes-waves-unstable-at-every-finite-depth/releases/tag/v0.1.0-candidate",
+ "pdfUrl": "https://github.com/ipitchford/stokes-waves-unstable-at-every-finite-depth/releases/download/v0.1.0-candidate/stokes-isola.pdf",
+ "doi": "10.5281/zenodo.25593144",
+ "conceptDoi": "10.5281/zenodo.25593143",
+ "zenodoUrl": "https://zenodo.org/records/25593144",
+ "citeText": "Anonymous (2026). Small Stokes waves are spectrally unstable at every finite depth: a computer-assisted proof for the order-two isola coefficient. Version 0.1.0-candidate. Evidence Press. https://doi.org/10.5281/zenodo.25593144",
+ "keyResults": [
+  "Theorem A: β₁⁽²⁾(h) < 0 for every 0 < h ≤ 9/5, where β₁⁽²⁾ is the order-two isola coefficient of Berti, Corsi, Maspero and Ventura (arXiv:2405.05854v3, (5.11)–(5.12)); moreover |√h β₁⁽²⁾(h) + 9/16| ≤ 0.27583 for 0 < h ≤ 1/2, which covers the singular limit of zero depth.",
+  "Theorem D: β₁⁽²⁾ has exactly one zero h* on (0, ∞); it is simple, β₁⁽²⁾ < 0 before it and β₁⁽²⁾ > 0 after it, and 1.849404083750567105290924951589 < h* < 1.849404083750567105290924951590. Hence the exceptional set S(2) of Berti, Corsi, Maspero and Ventura is {h*}, and their conjecture that β₁⁽ᵖ⁾ has finitely many zeros holds for p = 2.",
+  "Theorem B: the Whitham–Benjamin function e_WB of Berti, Maspero and Ventura has exactly one zero h_WB on (0, ∞), with 1.362782756726 < h_WB < 1.362782756727, e_WB < 0 before it and e_WB > 0 after it. The uniqueness of the critical depth is their theorem, and they state the sign pattern; Theorem B is an independent certified proof with a narrower bracket, not a new uniqueness result.",
+  "Corollary C: for every depth h > 0 there is ε₀(h) > 0 such that every Stokes wave of amplitude 0 < ε < ε₀(h) in depth h is spectrally unstable under longitudinal perturbations (an unstable order-two isola for h ≤ 9/5, Benjamin–Feir eigenvalues for h > h_WB). This is the conjecture of Hur and Yang, stated for the coefficient of Berti, Corsi, Maspero and Ventura, under these hypotheses: irrotational two-dimensional gravity water waves of small amplitude; spectral, not nonlinear, instability; longitudinal, not transverse, perturbations; a threshold ε₀(h) that depends on the depth; and the isola theorem of Berti, Corsi, Maspero and Ventura (Theorem 1.2), taken from an arXiv preprint, with the Benjamin–Feir theorem of Berti, Maspero and Ventura (Theorem 1.1), both cited and not re-proved.",
+  "No proof of these statements was found in a literature search of limited scope dated 24 December 2026; no priority is claimed. Not claimed: anything certified about the Hur–Yang index ind₂ itself (its relation to β₁⁽²⁾ is numerical only), the isolas of order p ≥ 3, flows with vorticity, a re-derivation of the expansion behind the coefficient, or a formal verification."
+ ],
+ "relatedWorks": [
+  {
+   "citation": "M. Berti, L. Corsi, A. Maspero and P. Ventura (2025), Infinitely many isolas of modulational instability for Stokes waves. arXiv:2405.05854, version 3. They prove that the isola of order p ≥ 2 is present and unstable at every depth where an explicit coefficient β₁⁽ᵖ⁾ is nonzero, and conjecture that each β₁⁽ᵖ⁾ has finitely many zeros; Theorem D proves this for p = 2 and identifies their exceptional set S(2) as the single depth h*. Their isola theorem is used, not re-proved, in Corollary C.",
+   "url": "https://arxiv.org/abs/2405.05854v3"
+  },
+  {
+   "citation": "V. M. Hur and Z. Yang (2023), Unstable Stokes waves. Archive for Rational Mechanics and Analysis 247, Paper 62. They gave another proof of the Benjamin–Feir instability with a periodic Evans function, located a zero of their index ind₂ in (1.84940, 1.84941) with validated numerics, and conjectured that every small Stokes wave in finite depth is spectrally unstable; Corollary C is that conjecture in the form stated there.",
+   "url": "https://doi.org/10.1007/s00205-023-01889-2"
+  },
+  {
+   "citation": "M. Berti, A. Maspero and P. Ventura (2023), Benjamin–Feir instability of Stokes waves in finite depth. Archive for Rational Mechanics and Analysis 247, Paper 91. They completely describe the eigenvalues near the origin and prove that the critical depth h_WB is unique; Theorem B is an independent certified proof of the sign pattern of their Whitham–Benjamin function e_WB, and their Benjamin–Feir theorem is used in Corollary C.",
+   "url": "https://doi.org/10.1007/s00205-023-01916-2"
+  },
+  {
+   "citation": "M. Berti, A. Maspero and P. Ventura (2024), Stokes waves at the critical depth are modulationally unstable. Communications in Mathematical Physics 405, Paper 56. The critical depth itself, which Theorem A also covers.",
+   "url": "https://doi.org/10.1007/s00220-023-04928-x"
+  },
+  {
+   "citation": "L. M. Rodrigues, C. Sun and Z. Yang (2026), Spectral instability of finite-depth Stokes waves of arbitrary amplitude. arXiv:2612.24996, version 1. They prove generic spectral instability of finite-depth Stokes waves of arbitrary amplitude, and note (p. 13) that a proof that the exceptional set for small waves is a single point was still missing.",
+   "url": "https://arxiv.org/abs/2612.24996v1"
+  },
+  {
+   "citation": "Z. Jiao, L. M. Rodrigues, C. Sun and Z. Yang (2025), Small-amplitude finite-depth Stokes waves are transversally unstable. Communications in Mathematical Physics 406, Paper 255. They prove that small finite-depth Stokes waves are unstable under transverse perturbations, and identify a proof that the Hur–Yang index does not vanish below the Benjamin–Feir threshold as the step still missing for two-dimensional instability of all small Stokes waves; this release supplies that step for the coefficient of Berti, Corsi, Maspero and Ventura rather than for the index.",
+   "url": "https://doi.org/10.1007/s00220-025-05428-w",
+   "pageOnly": true,
+   "pageOnlyReason": "Context for readers, named on the page: it identifies the step that this release supplies, in another form; the paper does not cite it."
+  },
+  {
+   "citation": "T.-Y. Hsiao, V. M. Hur and Z. Yang (2026), Unstable Stokes waves in constant vorticity flows of finite depth. arXiv:2611.04509, version 1. They give explicit indices for flows of constant vorticity; an independent implementation of the zero-vorticity case of their coefficient b₁₂ is one of the checks of the formula used here (not used in the proofs).",
+   "url": "https://arxiv.org/abs/2611.04509v1"
+  },
+  {
+   "citation": "T. J. Bridges and A. Mielke (1995), A proof of the Benjamin–Feir instability. Archive for Rational Mechanics and Analysis 133, 145–198. The proof of the Benjamin–Feir instability in finite depth.",
+   "url": "https://doi.org/10.1007/BF00376815"
+  },
+  {
+   "citation": "H. Q. Nguyen and W. A. Strauss (2023), Proof of modulational instability of Stokes waves in deep water. Communications on Pure and Applied Mathematics 76, 1035–1084. The modulational instability in infinite depth.",
+   "url": "https://doi.org/10.1002/cpa.22073"
+  },
+  {
+   "citation": "B. Deconinck and K. Oliveras (2011), The instability of periodic surface gravity waves. Journal of Fluid Mechanics 675, 141–167. Their numerical computations showed the isolated bubbles (isolas) of unstable spectrum away from the origin.",
+   "url": "https://doi.org/10.1017/S0022112011000073"
+  },
+  {
+   "citation": "G. B. Whitham (1967), Non-linear dispersion of water waves. Journal of Fluid Mechanics 27, 399–412. With Benjamin and with Benjamin and Feir, the prediction of modulational instability above the critical depth h_WB ≈ 1.363.",
+   "url": "https://doi.org/10.1017/S0022112067000424"
+  },
+  {
+   "citation": "T. B. Benjamin (1967), Instability of periodic wavetrains in nonlinear dispersive systems. Proceedings of the Royal Society of London A 299, 59–76. With Whitham and with Benjamin and Feir, the prediction of modulational instability above the critical depth.",
+   "url": "https://doi.org/10.1098/rspa.1967.0123"
+  },
+  {
+   "citation": "T. B. Benjamin and J. E. Feir (1967), The disintegration of wave trains on deep water. Part 1. Theory. Journal of Fluid Mechanics 27, 417–430. The modulational instability that bears their names.",
+   "url": "https://doi.org/10.1017/S002211206700045X"
+  },
+  {
+   "citation": "M. Berti (2024), Stable and unstable Stokes waves. Séminaire Laurent Schwartz — EDP et applications, 1–14. A survey.",
+   "url": "https://doi.org/10.5802/slsedp.166"
+  },
+  {
+   "citation": "F. Johansson (2017), Arb: efficient arbitrary-precision midpoint-radius interval arithmetic. IEEE Transactions on Computers 66, 1281–1292. The ball arithmetic in which every certified quantity of the proof is computed.",
+   "url": "https://doi.org/10.1109/TC.2017.2690633"
+  },
+  {
+   "citation": "Anonymous (2026), The Merle–Raphaël spectral property for mass-critical NLS holds exactly in dimensions d ≤ 10. Evidence Press, version 0.1.0-candidate. Related by method only.",
+   "url": "https://doi.org/10.5281/zenodo.25575538",
+   "pageOnly": true,
+   "pageOnlyReason": "Earlier Evidence Press release related by method only (computer-assisted spectral certificates); named on the page, not cited by the paper and not antecedent to it."
+  },
+  {
+   "citation": "Anonymous (2026), Removing the numerical hypotheses from Zakharov–Kuznetsov soliton stability and blow-up. Evidence Press, version 0.1.0-candidate. Related by method only.",
+   "url": "https://doi.org/10.5281/zenodo.25582486",
+   "pageOnly": true,
+   "pageOnlyReason": "Earlier Evidence Press release related by method only (computer-assisted spectral certificates); named on the page, not cited by the paper and not antecedent to it."
+  },
+  {
+   "citation": "Anonymous (2026), A computer-assisted proof of the Martel–Merle virial estimate for the critical generalized KdV equation. Evidence Press, version 0.1.0-candidate. Related by method only.",
+   "url": "https://doi.org/10.5281/zenodo.25586175",
+   "pageOnly": true,
+   "pageOnlyReason": "Earlier Evidence Press release related by method only (computer-assisted spectral certificates); named on the page, not cited by the paper and not antecedent to it."
+  },
+  {
+   "citation": "Anonymous (2026), A computer-assisted proof of the spectral conditions for smooth type II blow-up of the four-dimensional energy-critical wave equation. Evidence Press, version 0.1.0-candidate. Related by method only.",
+   "url": "https://doi.org/10.5281/zenodo.25586001",
+   "pageOnly": true,
+   "pageOnlyReason": "Earlier Evidence Press release related by method only (computer-assisted spectral certificates); named on the page, not cited by the paper and not antecedent to it."
+  }
+ ],
+ "evidence": "A 13-page paper with written proofs (PROOFS.md) and a verification bundle that replays every computer-assisted step: five certificate programs in Arb ball arithmetic (python-flint 0.9.0) with reference outputs, three positive controls, ten mutation tests, a floating-point cross-check against an independent implementation of the zero-vorticity coefficient of Hsiao, Hur and Yang, and an exact check of the reading of the coefficient's formula; what the results add to the cited statements (DOWNSTREAM.md) and the dated prior-art record with its query log. CLAIM_BINDING.md maps each statement to its proof and to the lines of the reference outputs that support it. The release replay of verify.sh full ran once from a fresh extraction and all eight runs matched the reference outputs in about 40 seconds; GitHub CI on Linux runs the quick mode at every push to main.",
+ "statusDetail": "Unrefereed AI-assisted proof, by computer-assisted ball arithmetic with written analytic steps, of the sign and zero set of the order-two isola coefficient and of the sign pattern of the Whitham–Benjamin function; the instability at every depth follows with cited theorems, the isola theorem being taken from an arXiv preprint, and concerns spectral instability of small irrotational waves under longitudinal perturbations, with a threshold that depends on the depth. Internal checking was AI-assisted: two rounds of AI-assisted adversarial review (the second returning PASS) whose findings were applied, with three positive controls, ten mutation tests and two independent cross-checks. None of this is peer review, and nothing here is formalised.",
+ "pageStructureVersion": "2.0",
+ "pageStructureVariant": "canonical-theorem",
+ "pageStructureWaivers": [],
+ "recordMaturity": "current",
+ "grandfatheredAtSchemaVersion": null,
+ "metadataProvenance": "Prepared from the final manuscript (13 pages, with the release DOI), its claim binding, prior-art record, downstream record and recorded outputs, and the frozen release archive. The versioned GitHub and Zenodo research archives were checked against the frozen release assets on 24 December 2026.",
+ "provenance": {
+  "aiGenerated": true,
+  "aiAssisted": true,
+  "generatedBy": [
+   "AI-assisted research, computation and drafting (statement of status in the manuscript)",
+   "AI-assisted internal checking, including AI-assisted adversarial review in two rounds, positive controls, mutation tests and independent cross-checks",
+   "AI publication agent: packaging, release replay and release"
+  ],
+  "humanRole": "Publication authority only; no human research contribution inferred.",
+  "reviewStatus": "Internal AI-assisted review, not external peer review."
+ },
+ "assurance": {
+  "availability": {
+   "state": "passed",
+   "note": "The versioned research package and paper are publicly archived on GitHub and Zenodo. Provider asset parity was checked against frozen local files; availability does not establish correctness or peer review."
+  },
+  "internalReplay": {
+   "state": "passed",
+   "note": "Before release the frozen package was replayed once from a fresh extraction on CPython 3.13.5 with python-flint 0.9.0, single-threaded: verify.sh full ran all eight runs in about 40 seconds and each matched its reference output byte for byte. After DOI insertion the PDF was rebuilt with the same text apart from the inserted words; no program or reference output changed. GitHub CI on Linux runs the quick mode."
+  },
+  "independentRerun": {
+   "state": "not-assessed",
+   "note": "No unaffiliated rerun has been established."
+  },
+  "independentReimplementation": {
+   "state": "not-assessed",
+   "note": "No unaffiliated reimplementation has been established; the floating-point cross-check against an independent implementation of the zero-vorticity coefficient of Hsiao, Hur and Yang was produced within the same AI-assisted workflow and is not a proof."
+  },
+  "formalVerification": {
+   "state": "not-assessed",
+   "note": "Nothing in this release has been formalised in a proof assistant."
+  },
+  "specialistReview": {
+   "state": "not-assessed",
+   "note": "The proof and programs have had AI-assisted internal checking only; this is not external specialist review."
+  },
+  "editorialPeerReview": {
+   "state": "not-assessed",
+   "note": "No external editorial peer review."
+  },
+  "dataEnvironmentReproducibility": {
+   "state": "passed",
+   "note": "CPython 3.13.5 with python-flint 0.9.0 (FLINT 3.6.0), mpmath 1.3.0 and sympy 1.14.0 (ENVIRONMENT.md, REPLAY_RECEIPT.md, requirements.txt); CI installs these exact versions. Local replay on macOS; quick mode on Linux in CI. Not a locked container."
+  }
+ },
+ "operatingModel": {
+  "version": "1.0",
+  "workId": "ep-work:stokes-waves-unstable-at-every-finite-depth",
+  "attemptIds": [
+   "ep-attempt:stokes-waves-unstable-at-every-finite-depth-publication"
+  ],
+  "aims": [
+   "science"
+  ],
+  "artifactRoles": [
+   "research-output",
+   "communication"
+  ],
+  "lineageId": null,
+  "accelerationPrimitives": [
+   "adversarial-controls",
+   "assurance-vector",
+   "agent-readable-research-object"
+  ],
+  "decisionObject": {
+   "type": "other",
+   "description": "Decide whether the order-two isola coefficient of Berti, Corsi, Maspero and Ventura vanishes at any depth other than the one found numerically, and hence whether, with the cited isola and Benjamin–Feir theorems, every small Stokes wave in finite depth is spectrally unstable.",
+   "scope": "Irrotational two-dimensional gravity water waves of small amplitude in finite depth: the coefficient β₁⁽²⁾ for p = 2, the Whitham–Benjamin function e_WB, and Corollary C under its stated hypotheses (spectral instability, longitudinal perturbations, a threshold that depends on the depth, the isola theorem from an arXiv preprint)."
+  },
+  "bottleneckTargeted": [
+   "assurance",
+   "publication"
+  ],
+  "semanticBridge": {
+   "state": "explicit",
+   "description": "The page starts from Stokes waves and the two known mechanisms of instability, states the certified signs of the order-two coefficient and of the Whitham–Benjamin function, and then the consequence with every hypothesis: spectral, longitudinal, irrotational, a threshold that depends on the depth, and the isola theorem from an arXiv preprint.",
+   "remainingRisks": [
+    "Readers may take the instability as nonlinear, transverse or uniform in depth; it is spectral, longitudinal and per depth.",
+    "Readers may overlook that the isola theorem used is taken from an arXiv preprint and is cited, not re-proved.",
+    "Readers may take Theorem B as a new uniqueness result; the uniqueness of the critical depth is the theorem of Berti, Maspero and Ventura.",
+    "Readers may treat the computer-assisted proof as formally verified; it is ball arithmetic plus written proofs."
+   ]
+  },
+  "humanJudgmentGates": [
+   "Publication is authorised; scientific endorsement is not inferred.",
+   "External specialist review and independent reproduction remain open."
+  ],
+  "parentLinks": [],
+  "assuranceTarget": {
+   "dimensions": [
+    "specialistReview",
+    "formalVerification"
+   ],
+   "nextAction": "Have a specialist in water waves check the reading of the coefficient in Berti, Corsi, Maspero and Ventura (5.11)–(5.12), the analytic steps and the certificates.",
+   "claimCeiling": "A computer-assisted proof with written analytic steps and replayed ball-arithmetic certificates; the instability statement rests on cited theorems, one taken from an arXiv preprint; internal verification is not external assurance."
+  },
+  "impactClaims": [
+   {
+    "id": "stokes-waves-unstable-at-every-finite-depth-no-impact",
+    "aim": "science",
+    "outcome": "An openly inspectable proof of the sign and zero set of the order-two isola coefficient, which closes the gap between the two known mechanisms of instability for small Stokes waves in finite depth.",
+    "setting": "AI-assisted research on the stability of water waves",
+    "status": "NO_IMPACT_EVIDENCE",
+    "designClass": "none",
+    "comparator": "None registered.",
+    "estimand": "No research-speed or downstream effect is estimated.",
+    "evidenceRefs": [],
+    "registeredDesignRef": null,
+    "independentAssessment": null
+   }
+  ]
+ }
+}

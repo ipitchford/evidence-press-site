@@ -612,6 +612,12 @@ const SPECS = {
     sub: 'The Martel–Merle virial estimate behind blow-up results for the critical generalized KdV equation, whose proof ended in a numerical computation, is proved as printed in ball arithmetic.',
     tag: 'UNREFEREED CANDIDATE', hero: require('./critical-gkdv-virial-estimate-proved-art').thumbnailHero()
   },
+  'stokes-waves-unstable-at-every-finite-depth': {
+    palette: 'auto', kicker: ['RESEARCH RELEASE · 24 DECEMBER 2026', 'WATER WAVES · STABILITY'],
+    head: ['Unstable at', '<em>every finite depth</em>'], headSize: 40,
+    sub: 'Small irrotational Stokes waves are spectrally unstable under longitudinal perturbations at every finite depth, how small depending on the depth: certified signs plus cited theorems, one from a preprint.',
+    tag: 'UNREFEREED CANDIDATE', hero: require('./stokes-waves-unstable-at-every-finite-depth-art').thumbnailHero()
+  },
   'when-discoveries-come-in-groups': {
     palette: 'auto', kicker: ['RESEARCH RELEASE · 11 DECEMBER 2026', 'PROBABILITY · UNSEEN SPECIES'],
     head: ['How many new kinds', '<em>will the next survey find?</em>'], headSize: 44,
