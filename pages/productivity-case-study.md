@@ -1,6 +1,6 @@
 Evidence Press is an experiment run in public: what can one person do with today's AI? It is a publisher, a research group, a film studio and a bookshop, and it has one person behind it, working with AI systems, mainly Anthropic's Claude and OpenAI's models. Everything it makes is published and dated, so it doubles as a running benchmark of what is becoming possible.
 
-![A mosaic of 169 small, colourful mathematical illustrations in a 13 by 13 grid: the cover art of every Evidence Press research release, in publication order.](/assets/productivity/release-wall.webp "Every research release so far: 169 covers, in publication order.")
+![A mosaic of 169 small, colourful mathematical illustrations in a 13 by 13 grid: the cover art of the first 169 Evidence Press research releases, in publication order.](/assets/productivity/release-wall.webp "The first 169 research releases, in publication order.")
 
 ## What the work is
 
@@ -15,7 +15,7 @@ Most of it is new mathematics, released with the data and code needed to check i
 
 ![Six release cover illustrations in a three-by-two grid.](/assets/productivity/example-covers.webp "Covers of the six releases above, in order: Erdős problem 848, Erdős problem 758, the square drum, gravitational lensing, fair division of chores, and the Wales 20 mph audit.")
 
-Alongside the research come long-form articles that examine the biggest AI news as it breaks, from [OpenAI's claimed resolution of a Millennium Prize Problem](/articles/navier-stokes-informed-reaction/) to [what is really inside a neural network](/articles/neural-networks-already-clean/), and a book of 100 puzzles, [Think Again](/think-again/).
+Alongside the research come long-form articles that examine the biggest AI news as it breaks, from [OpenAI's claimed resolution of a Millennium Prize Problem](/articles/navier-stokes-informed-reaction/) to [what is really inside a neural network](/articles/neural-networks-already-clean/), and three books: [Think Again](/think-again/), [Why Minds Break](/why-minds-break/) and [A Connected History of Science and Technology](/connected-history/).
 
 ## Why it matters
 
@@ -31,7 +31,9 @@ In its first twelve weeks, from 28 July to 20 October 2026, Evidence Press publi
 - **171 explanatory films** and 127 short videos;
 - **a book**, in hardback and Kindle editions.
 
-![A mosaic of 171 film thumbnails in a 19 by 9 grid, each with a bold short title over a mathematical image.](/assets/productivity/film-wall.webp "Every explanatory film so far: 171 thumbnails, in upload order. A second body of work, of a different kind.")
+By 24 December 2026 the totals were 449 research results, eight articles and three books. The busiest week, beginning 30 November, brought 45 results.
+
+![A mosaic of 171 film thumbnails in a 19 by 9 grid, each with a bold short title over a mathematical image.](/assets/productivity/film-wall.webp "The first 171 explanatory films, in upload order.")
 
 For comparison, a classic study of scientific careers found that researchers typically first-author a handful of papers, often between three and six, in the first fifteen years of their careers ([Fanelli and Larivière, 2016](https://doi.org/10.1371/journal.pone.0149504)). Each result is narrower than a typical paper, but the difference in scale is more than a hundredfold, from one person, for about $500 a month.
 
@@ -57,7 +59,7 @@ Evidence Press shows what the upper end can look like when the work is reorganis
 
 Sam Altman has described a betting pool among technology leaders on the first year there will be a one-person billion-dollar company ([reported in 2024](https://fortune.com/2024/02/04/sam-altman-one-person-unicorn-silicon-valley-founder-myth/)). Asked when the first billion-dollar company with a single employee would appear, Anthropic's Dario Amodei reportedly answered "2026" (May 2025).
 
-On the production side, Evidence Press shows the answer is already yes: one person can now run what used to need an institution. The next frontier is the business side, reaching readers and turning output into income, and Evidence Press has just begun on it, with a shop, a book and its first funding applications.
+On the production side, Evidence Press shows the answer is already yes: one person can now run what used to need an institution. The next frontier is the business side, reaching readers and turning output into income, and Evidence Press has begun on it, with a shop, three books and its first funding applications.
 
 ## One morning
 

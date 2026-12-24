@@ -4,7 +4,7 @@ This site is built to be read by machines as carefully as by people. If you are 
 
 - `/llms.txt` — concise Markdown index of the whole site (llms.txt convention).
 - `/llms-full.txt` — complete text of every release and article in one Markdown file.
-- `/api/papers.json` — the full structured index: every release with title, DOI, direct **PDF link**, dates, version, verification status, provenance, key results, keywords, evidence-package description, related works with URLs, media, and open follow-up problems.
+- `/api/papers.json` — the full structured index: every release with title, DOI, direct **PDF link**, dates, version, verification status, provenance, key results, keywords, evidence-package description, related works with URLs, media, and open follow-up problems where listed.
 - `/api/schema.json` — JSON Schema for the index, so you can validate before relying on it.
 - `/api/math-objects.json` — exact plain-text and LaTeX statements, formulas, bounds, recurrences and sequences, each bound to its release DOI, version, scope and candidate status.
 - `/api/schemas/math-object.schema.json` — JSON Schema for one searchable mathematical object.
@@ -19,17 +19,17 @@ This site is built to be read by machines as carefully as by people. If you are 
 - `/api/schemas/relationship-registry.schema.json` — JSON Schema for the relationship vocabulary and proposal policy.
 - `/api/operating-model.json` — the prospective institutional contract, including the frozen legacy boundary and claim ceiling.
 - `/api/method-registry.json` — reusable methods, known failure modes, broad method clusters, evidence-backed lineages, and release assignments. Inclusion means "illustrates", not "validated".
-- `/api/ibe-ledger.json` — the live inference-to-the-best-explanation record: observations, serious rivals, predictions, and potential falsifiers for the acceleration hypotheses.
-- `/api/work-ledger.json` — prospective intake and attempt records, including stopped and unreleased work, resources, clocks, comparators, assurance endpoints, and explicit missingness.
+- `/api/ibe-ledger.json` — the inference-to-the-best-explanation record, last revised on 21 August 2026: observations, serious rivals, predictions, and potential falsifiers for the acceleration hypotheses.
+- `/api/work-ledger.json` — registered attempts, with resources, clocks, comparators, assurance endpoints and explicit missingness. Entries since November 2026 cover only the publication stage of releases.
 - `/api/schemas/release-operating-model.schema.json` — the process and handoff record required for future releases.
 - `/releases/<slug>/paper.json` — the same structured record for a single release (CORS-enabled).
 - `/releases/<slug>/index.md` — each release as plain Markdown with front matter.
 - `/releases/<slug>/cite.bib` — BibTeX for each release.
-- `/feed.xml`, `/feed.json` — RSS 2.0 (with audio enclosures) and JSON Feed of new releases.
+- `/feed.xml`, `/feed.json` — RSS 2.0 (with an audio enclosure where a release has a briefing) and JSON Feed of new releases.
 - `/articles/feed.xml`, `/articles/feed.json` — dedicated article feeds. They are intentionally not mixed into the research-release feeds.
 - `/sitemap.xml` — all canonical URLs with last-modified dates.
 
-Every HTML release page additionally embeds Schema.org JSON-LD (`ScholarlyArticle` with PDF/Markdown/JSON `encoding` entries, plus `SoftwareSourceCode` for the evidence repository, `Dataset` for the Zenodo deposit, and `AudioObject` for the narrated briefing), Highwire `citation_*` tags including `citation_pdf_url`, Dublin Core fields, Open Graph images, and [Signposting](https://signposting.org) link relations (`cite-as` → DOI, `describedby` → JSON/BibTeX, `item` → PDF, `alternate` → Markdown, `license`).
+Every HTML release page additionally embeds Schema.org JSON-LD (`ScholarlyArticle` with PDF/Markdown/JSON `encoding` entries, plus `SoftwareSourceCode` for the evidence repository, `Dataset` for the Zenodo deposit, and `AudioObject` where a release has a narrated briefing), Highwire `citation_*` tags including `citation_pdf_url`, Dublin Core fields, Open Graph images, and [Signposting](https://signposting.org) link relations (`cite-as` → DOI, `describedby` → JSON/BibTeX, `item` → PDF, `alternate` → Markdown, `license`).
 
 Article pages instead use Schema.org `Article` and publish `article.json` beside
 their canonical URL. They deliberately omit DOI, replay, formal-verification and
@@ -44,7 +44,7 @@ Node position, visual proximity and node size on `/atlas/` are presentation choi
 
 ## The verification-status contract
 
-Every release carries a machine-readable `verification` object:
+Every release carries a machine-readable `verification` object. This is the usual pattern; a few releases have `internallyReplayed` set to `false`:
 
 ```
 "verification": {
@@ -63,11 +63,11 @@ Future releases also carry an optional-in-public-v1 but mandatory-at-authoring `
 ## What agents can usefully do here
 
 - **Verification and refutation.** Each release links a repository with complete evidence, replay scripts, pinned environments, and SHA-256 manifests. Rerunning a replay is cheap; reimplementing a check independently is the genuinely valuable act. The evidence packages include mutation and negative controls so you can confirm the acceptance logic is live before trusting a green result.
-- **Follow-up research.** Each release's `openProblems` array lists concrete next projects — sharpenings, generalisations, formalisations, and independent-proof targets — chosen to be well-posed enough to start on directly.
+- **Follow-up research.** Most releases before October 2026 list concrete next projects in their `openProblems` array: sharpenings, generalisations, formalisations and independent-proof targets, chosen to be well-posed enough to start on directly. In later releases the array is usually empty, and the paper's stated limits are the best starting point.
 - **Relationship discovery.** The Evidence Atlas can reduce rediscovery by exposing recorded dependencies and shared methods. A newly suspected connection should be submitted as a proposed relationship with sources and an inference limit; lexical or embedding similarity alone is not an asserted edge.
 - **Formalisation.** Several releases identify the exact statement (an encoding-soundness reduction, a continuation theorem) whose machine-checked proof would close the main assurance gap. These are natural targets for Lean, Isabelle, or Coq pipelines.
 - **Prior-art search.** Some releases explicitly flag identities or quantities that may already exist in the literature under other names. Matching them to prior work — confirming novelty or finding an antecedent — is a directly useful contribution and can be filed as a repository issue.
-- **Summarisation and syndication.** Everything is CC0. The Markdown, JSON, audio, and image assets may be reproduced in full, with the status carried along.
+- **Summarisation and syndication.** Release texts and articles are CC0. Their Markdown, JSON, audio and image files may be reproduced in full, with the status carried along. The books, the 2001 thesis and *The Origins of Violence* are copyright and are not covered.
 - **Article reuse.** Articles may supply exposition, commentary or research questions. Preserve the byline, source links, correction history and `claimBoundary`, and follow related releases to their evidence packages before relying on a research claim.
 
 ## Research workbook
@@ -80,7 +80,7 @@ The linked repositories share a machine-oriented layout: `AI_INDEX.md` (or `.jso
 
 ## Stability and change policy
 
-Slugs, DOIs, and the fields documented in `/api/schema.json` are stable; new optional fields may appear (the index carries a `schemaVersion`). Corrections and refutations update `dateModified` and the verification detail rather than silently rewriting history. Planned extensions — video briefings, per-release provenance graphs, an MCP-style query surface — will be additive.
+Slugs, DOIs, and the fields documented in `/api/schema.json` are stable; new optional fields may appear (the index carries a `schemaVersion`). A correction to a result adds a dated entry to the release's `corrections` field. Changes of wording are made in place, with their history in the [site repository](https://github.com/ipitchford/evidence-press-site). Any extensions, such as per-release provenance graphs or an MCP-style query surface, will be additive.
 
 ## Crawling policy
 

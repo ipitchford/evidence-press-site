@@ -62,7 +62,7 @@ Decide what is worth doing, approve what goes out, and answer for it. The AI can
 
 ## See it working
 
-The banner shows part of a mosaic of the first 169 Evidence Press research covers. The [case study](/productivity/case-study/) shows the full set in publication order. Evidence Press is a live, public benchmark of these habits. In twelve weeks one person published 169 research results, including exact answers to two problems posed by Paul Erdős, seven long-form articles, 171 films and a book, for about $500 a month.
+The banner shows part of a mosaic of the first 169 Evidence Press research covers. The [case study](/productivity/case-study/) shows the full set in publication order. Evidence Press is a live, public benchmark of these habits. In its first twelve weeks, to 20 October 2026, one person published 169 research results, including exact answers to two problems posed by Paul Erdős, seven long-form articles, 171 films and a book, for about $500 a month. By 24 December the totals were 449 research results, eight articles and three books.
 
 [**Read the case study →**](/productivity/case-study/)
 

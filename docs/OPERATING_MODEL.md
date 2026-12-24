@@ -4,6 +4,8 @@ Version: 1.0
 Adopted: 10 August 2026  
 Status: prospective institutional contract and defeasible working explanation
 
+**Practice note, 24 December 2026.** The rules below ask for every attempt to be registered at intake and its final state recorded. Recent practice has fallen short of that. All 240 attempts registered since 1 November 2026 cover only the publication stage of a release, and one of them has a recorded outcome. Research that stopped before publication is missing. For these months the work ledger cannot show how often attempts fail or how long research takes.
+
 This document is the canonical human-readable operating doctrine for Evidence
 Press. The machine-enforced policy is in
 [`data/OPERATING_MODEL.json`](../data/OPERATING_MODEL.json); reusable methods are

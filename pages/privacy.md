@@ -1,15 +1,17 @@
 ## Summary
 
-Evidence Press does not run accounts, comments, advertising or analytics on this website, and it sets no cookies. It does not sell, rent or share personal data. This page also covers the private tool Evidence Press uses to manage its own YouTube channel.
+Evidence Press runs no accounts, comments or analytics on this website, and it sets no cookies. Some pages carry Amazon affiliate links, marked "Ad", and some embed YouTube videos, which contact YouTube as the page is read. Evidence Press does not sell, rent or share personal data. This page also covers the private tool Evidence Press uses to manage its own YouTube channel.
 
-*Effective 12 October 2026.*
+*Effective 24 December 2026.*
 
 ## This website
 
-- **No accounts, cookies or tracking.** The site is a set of static pages. It has no sign-in, no forms, no analytics scripts and no advertising, and it does not set cookies or use browser storage to identify visitors.
+- **No accounts, cookies or tracking.** The site is a set of static pages. It has no sign-in, no analytics scripts and no advertising trackers, and it does not set cookies or use browser storage to identify visitors.
+- **Search and saved libraries.** [Minds Explored](/minds-explored/privacy/) and [Science Explored](/science-explored/privacy/) let visitors save videos, playlists and progress. These stay in the browser's own storage and are not sent to Evidence Press. Search words can appear in the page address, which the host receives when that page is opened.
 - **Hosting.** The site is served by Cloudflare Pages. Like any web host, Cloudflare processes technical request data (for example IP address, browser type and the page requested) in order to deliver pages and protect the service. Evidence Press does not receive or keep identifiable visitor logs. See the [Cloudflare privacy policy](https://www.cloudflare.com/privacypolicy/).
-- **Embedded videos.** Release pages that include a video embed it from `youtube-nocookie.com`, YouTube's privacy-enhanced mode. YouTube receives data only when a visitor plays the video. See the [Google Privacy Policy](https://policies.google.com/privacy).
-- **Links to other services.** Links to GitHub, Zenodo, Ko-fi and other sites lead to services with their own privacy policies; nothing is sent to them unless a visitor follows the link.
+- **Embedded videos.** Many release, article and book pages embed a video from `youtube-nocookie.com`, YouTube's privacy-enhanced mode. The player loads as it comes near the visible part of the page, so YouTube receives the visitor's IP address and browser details even if the video is never played. On Minds Explored, Science Explored and the *Why Minds Break* films pages, the player loads only when a visitor asks for it. See the [Google Privacy Policy](https://policies.google.com/privacy).
+- **Affiliate links.** Links marked "Ad" go to Amazon and carry an affiliate code, so Evidence Press earns a commission on qualifying purchases. Evidence Press adds no tracking of its own to these links.
+- **Links to other services.** Links to Amazon, Fourthwall, GitHub, Zenodo, Ko-fi and other sites lead to services with their own privacy policies; nothing is sent to them unless a visitor follows the link.
 
 ## The Evidence Press channel tool (YouTube API Services)
 

@@ -2188,8 +2188,12 @@ function shopPage() {
     if (!/^https:\/\/evidencepress-shop\.fourthwall\.com\/products\//.test(p.url))
       throw new Error(`pages/shop.json: ${p.slug} must link to a Fourthwall product`);
   }
-  if (SHOP.book && SHOP.book.cover && !fs.existsSync(path.join(ROOT, SHOP.book.cover.image.replace(/^\//, ''))))
-    throw new Error(`pages/shop.json: missing book cover ${SHOP.book.cover.image}`);
+  for (const b of SHOP.books.items) {
+    if (!fs.existsSync(path.join(ROOT, b.cover.image.replace(/^\//, ''))))
+      throw new Error(`pages/shop.json: missing book cover ${b.cover.image}`);
+    if (!b.buy.every(x => /^https:\/\/www\.amazon\.com\/dp\/[A-Z0-9]{10}\?tag=aphonicdrift-20$/.test(x.url)))
+      throw new Error(`pages/shop.json: ${b.title} must use tagged https://www.amazon.com/dp/ links`);
+  }
   for (const s of SHOP.picks.shelves)
     if (!posterBySlug[s.banner]) throw new Error(`pages/shop.json: unknown banner ${s.banner}`);
   const itemHtml = i => `<a href="${escAttr(i.url)}"${linkRel(i.url)}>${i.author ? `${esc(i.author)}, <i>${esc(i.title)}</i>` : esc(i.label)}</a>`;
@@ -2220,15 +2224,15 @@ ${posters.map(p => `<li><a href="${escAttr(p.url)}" rel="noopener"><img src="${e
 </ul>
 <p><a class="shop-cta" href="${escAttr(g.shopUrl)}" rel="noopener">${esc(g.shopLabel)} →</a></p>
 </section>
-${SHOP.book ? `<section aria-labelledby="shop-book-title"><h2 id="shop-book-title">${esc(SHOP.book.heading)}</h2>
-<div class="shop-book">${SHOP.book.cover ? `<a class="shop-book-cover" href="${escAttr(SHOP.book.url)}"><img src="${escAttr(SHOP.book.cover.image)}" alt="${escAttr(SHOP.book.cover.alt)}" width="${SHOP.book.cover.width}" height="${SHOP.book.cover.height}" loading="lazy" decoding="async"></a>` : ''}<div class="shop-book-body">
-<p><i>${esc(SHOP.book.title)}</i> ${esc(SHOP.book.text)}</p>
-${SHOP.book.buy && SHOP.book.buy.length ? `<p><span class="shop-adtag">${esc(SHOP.book.buyTag)}</span> ${SHOP.book.buy.map(b => `<a href="${escAttr(b.url)}"${linkRel(b.url)}>${esc(b.label)}</a>`).join(' · ')}</p>
+<section aria-labelledby="shop-book-title"><h2 id="shop-book-title">${esc(SHOP.books.heading)}</h2>
+${SHOP.books.items.map(b => `<div class="shop-book"><a class="shop-book-cover" href="${escAttr(b.url)}"><img src="${escAttr(b.cover.image)}" alt="${escAttr(b.cover.alt)}" width="${b.cover.width}" height="${b.cover.height}" loading="lazy" decoding="async"></a><div class="shop-book-body">
+<p><i>${esc(b.title)}</i> ${esc(b.text)}</p>
+<p><span class="shop-adtag">${esc(SHOP.books.buyTag)}</span> ${b.buy.map(x => `<a href="${escAttr(x.url)}"${linkRel(x.url)}>${esc(x.label)}</a>`).join(' · ')}</p>
+<p><a class="shop-cta" href="${escAttr(b.url)}">${esc(b.label)}<span class="sr-only">: ${esc(b.title)}</span> →</a></p>
+</div></div>`).join('\n')}
 <p class="shop-disclose">${esc(SHOP.picks.statement)}</p>
-` : ''}<p><a class="shop-cta" href="${escAttr(SHOP.book.url)}">${esc(SHOP.book.label)} →</a></p>
-</div></div>
 </section>
-` : ''}<section class="shop-picks" aria-labelledby="shop-picks-title"><h2 id="shop-picks-title">${esc(k.heading)} <span class="shop-adtag">${esc(k.tag)}</span></h2>
+<section class="shop-picks" aria-labelledby="shop-picks-title"><h2 id="shop-picks-title">${esc(k.heading)} <span class="shop-adtag">${esc(k.tag)}</span></h2>
 <p class="shop-disclose">${esc(k.statement)} ${esc(k.note)}</p>
 <div class="shop-shelves">
 ${k.shelves.map(s => `<section class="shop-shelf"><img class="shop-band" src="${escAttr(posterBySlug[s.banner].image)}" alt="" width="600" height="900" loading="lazy" decoding="async"><div class="shop-shelf-body">
@@ -2244,7 +2248,7 @@ ${s.film ? `<p class="shop-film"><a href="${escAttr(s.film.url)}" rel="noopener"
 ${body}
 ${foot}`);
   const md = `---\ntitle: "${title}"\nurl: ${url}\nlicense: CC0-1.0\n---\n\n# ${title}\n\n${SHOP.lede}\n\n## ${g.heading}\n\n${g.intro}\n\n${
-    posters.map(p => `- [${p.title}](${p.url}) (${p.topic})`).join('\n')}\n\n[${g.shopLabel}](${g.shopUrl})\n\n${SHOP.book ? `## ${SHOP.book.heading}\n\n*${SHOP.book.title}* ${SHOP.book.text} ${SHOP.book.buy && SHOP.book.buy.length ? `(${SHOP.book.buyTag}) ${SHOP.book.buy.map(b => `[${b.label}](${b.url})`).join(' · ')}. ${SHOP.picks.statement} ` : ''}[${SHOP.book.label}](${SHOP.book.url})\n\n` : ''}## ${k.heading} (${k.tag})\n\n${k.statement} ${k.note}\n\n${
+    posters.map(p => `- [${p.title}](${p.url}) (${p.topic})`).join('\n')}\n\n[${g.shopLabel}](${g.shopUrl})\n\n## ${SHOP.books.heading} (${SHOP.books.buyTag})\n\n${SHOP.books.items.map(b => `*${b.title}* ${b.text} ${b.buy.map(x => `[${x.label}](${x.url})`).join(' · ')} · [${b.label}](${b.url})`).join('\n\n')}\n\n${SHOP.picks.statement}\n\n## ${k.heading} (${k.tag})\n\n${k.statement} ${k.note}\n\n${
     k.shelves.map(s => `### ${s.title}\n\n${s.why}\n\n${s.items.map(i => `- ${itemMd(i)}`).join('\n')}\n${s.film ? `\nFilm: [${s.film.label}](${s.film.url})\n` : ''}`).join('\n')}\n${SHOP.closing.replace('Donate', '[Donate](/support/)')}\n`;
   write('shop/index.md', md);
 }
@@ -4035,8 +4039,8 @@ simplePage('operating-model/', 'Evidence Press operating model', 'A prospective,
     { label: 'Machine contract', url: `${BASE}/api/operating-model.json`, linkText: 'operating-model.json', detail: 'The prospective authoring rule and frozen legacy baseline.' },
     { label: 'Reusable methods', url: `${BASE}/api/method-registry.json`, linkText: 'method-registry.json', detail: 'Methods, failure modes, broad method clusters, evidence-backed lineages and release assignments; registration is not validation.' },
     { label: 'Defeasible explanations', url: `${BASE}/api/ibe-ledger.json`, linkText: 'ibe-ledger.json', detail: 'Observations, rivals, predictions and potential falsifiers for the acceleration hypotheses.' },
-    { label: 'Prospective attempts', url: `${BASE}/api/work-ledger.json`, linkText: 'work-ledger.json', detail: 'All registered attempts, including stopped and unreleased work, with explicit clocks, resources, comparators, assurance endpoints and missingness.' },
-    { label: 'Research metrics', url: `${BASE}/api/research-metrics-policy.json`, linkText: 'research-metrics-policy.json', detail: 'Prospective Fermi forecasts, terminal outcome metrics, calibration and field-specific missingness required from 28 August 2026.' },
+    { label: 'Prospective attempts', url: `${BASE}/api/work-ledger.json`, linkText: 'work-ledger.json', detail: 'Registered attempts, with explicit clocks, resources, comparators, assurance endpoints and missingness. Entries since November 2026 cover only the publication stage of releases.' },
+    { label: 'Research metrics', url: `${BASE}/api/research-metrics-policy.json`, linkText: 'research-metrics-policy.json', detail: 'Prospective Fermi forecasts, terminal outcome metrics, calibration and field-specific missingness required from 29 August 2026.' },
     { label: 'Prospective release schema', url: `${BASE}/api/schemas/release-operating-model.schema.json`, linkText: 'release-operating-model.schema.json', detail: 'Required process and handoff metadata for every future release.' }
   ]
 });
@@ -4088,7 +4092,7 @@ simplePage('observatory/', 'Policy Identification Observatory', 'A standing agen
   releaseLayout: true,
   art: '/assets/art/observatory.svg',
   og: fs.existsSync(path.join(ROOT, 'assets', 'og', 'observatory.png')) ? '/assets/og/observatory.png' : null,
-  kicker: 'Research programme · foundational build complete · 2 August 2026',
+  kicker: 'Research programme · first live audit published · 11 August 2026',
   standfirst: 'A standing agent-native research programme for determining what policy evidence supports, what it does not support, and which decisions remain defensible under uncertainty.',
   datePublished: OBSERVATORY.datePublished,
   dateModified: OBSERVATORY.dateModified,
@@ -4099,7 +4103,7 @@ simplePage('observatory/', 'Policy Identification Observatory', 'A standing agen
   release: OBSERVATORY_PUBLIC.releaseUrl,
   doi: OBSERVATORY_PUBLIC.doi,
   status: OBSERVATORY.status,
-  sidebarStatus: 'Candidate research infrastructure; founding exemplar rejected for insufficient rigour.',
+  sidebarStatus: 'Candidate research infrastructure; founding exemplar rejected for insufficient rigour; one live audit published.',
   resources: OBSERVATORY_RESOURCES,
   machineRecord: OBSERVATORY_RECORD,
   audio: {

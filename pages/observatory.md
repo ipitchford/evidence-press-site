@@ -15,11 +15,11 @@ A completed audit should tell decision-makers:
 
 The unit of work is therefore not commentary. It is a versioned research case with a claim, an evidence boundary, a mathematical result, an assurance status, and a replay path.
 
-> **Current status, 2 August 2026:** the foundational build is complete. It establishes the operating protocol, machine-readable case structure, validation and replay machinery, synthetic test cases, and reusable agent workflows. The next goal will run a complete audit on a live policy claim and test the institution outside its founding exemplar.
+> **Current status, December 2026:** the foundational build was completed on 2 August 2026 and the first live audit was published on 11 August. The audit examined the [fall in road casualties after the Welsh 20 mph limit](/releases/wales-20mph-casualty-attribution/). It confirmed the 28% first-year fall as a description. It also found that the published totals cannot show how large the policy's effect was on the roads that changed, or even whether it raised or lowered casualties there. The case closed as `PUBLICATION_READY_NONIDENTIFICATION`. No later release is recorded as an Observatory case.
 
 ## The founding example
 
-The Observatory grew out of [*Stocks Are Not Flows: An Identification Audit of Investor Pressure and Tenure Change in England*](/releases/stocks-are-not-flows/).
+The Observatory grew out of [*Stocks Are Not Flows: An Identification Audit of Investor Pressure and Tenure Change in England*](/releases/stocks-are-not-flows/). The Observatory's own case record marks that study `REJECTED_INSUFFICIENT_RIGOUR`: it shows where the method came from, not what a finished case should look like.
 
 That project began as a planned structural extension of an economic model. Before fitting the model, the research agents asked whether the available aggregate observations could distinguish the proposed investor-pressure mechanism from plausible alternatives. Under the registered observation map, they could not. Credit conditions, housing supply, demographics, tax changes, alternative resource losses, institutional entry, and combinations of these mechanisms could generate the same observed pattern.
 
@@ -267,7 +267,7 @@ The institution should publish its own error record and revise its procedures wh
 
 ## An open invitation to verify, refute and reproduce
 
-The Policy Identification Observatory is an early experiment. Its foundational workflow has completed internal validation, but it has not yet established a track record across many policy domains. The first live audits will test whether the protocol survives real semantic ambiguity, incomplete evidence and adversarial scrutiny.
+The Policy Identification Observatory is an early experiment. Its foundational workflow has completed internal validation, and one live audit has been published. One case is not a track record. Audits in other policy areas are still needed to show whether the protocol survives real semantic ambiguity, incomplete evidence and adversarial scrutiny.
 
 The most valuable outside contributions will often be attempts to break the work:
 
