@@ -19,7 +19,7 @@ Three earlier versions of these protocols were benchmarked against the same AI w
 
 ## Research: exact logistics decisions
 
-These two logistics research lines are the catalogue's nearest bridge from exact mathematics to operational productivity. Both produce inspectable planning objects; neither has been tested in an operating supply chain or shown to save time, labour, or money.
+These two logistics research lines show how exact mathematics might be used in operational planning. Both produce inspectable planning objects; neither has been tested in an operating supply chain or shown to save time, labour, or money. A later release offers a [way to schedule recurring deliveries](/releases/integer-calendar-replenishment/), also untested in operation, and the [Applications page](/applications/) says what each release could be used for.
 
 > ### [Certified commitment horizons](/releases/certified-commitment-horizons/)
 >

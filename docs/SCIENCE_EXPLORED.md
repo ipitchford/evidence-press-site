@@ -41,3 +41,7 @@ or term; headings on the page keep the original name. The rebuilt atlas passed `
 previous edition found every page body and every other file unchanged.
 
 Since 12 December 2026 `seo.py` also names the atlas's share card, `assets/share-card.png` in the authoring project, as the Open Graph and Twitter image of every page, and asks for the large summary card. `tools/atlas-share-cards.py` in the host repository draws the card.
+
+## Paperback link (24 December 2026)
+
+The bookshop page now links the paperback of *A Connected History of Science and Technology* beside the Kindle edition. The link is `paperback_url` in the archive's `bookshop.py`. The rebuilt atlas passed `verify.py`, and only `shop/index.html` changed.

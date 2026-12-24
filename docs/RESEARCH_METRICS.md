@@ -4,6 +4,8 @@ Version: 1.0 preserved; version 2 missingness extension added 13 October 2026
 Effective: 29 August 2026
 Status: prospective measured-release supplement
 
+**Practice note, 24 December 2026.** Forecasts have been recorded for every attempt registered since September 2026, but outcomes have not kept up. Of the 240 attempts registered since 1 November, one has a recorded outcome, and all 240 cover only the publication stage of a release. Research that stopped before publication is missing. These records should not be used for calibration, or to estimate how often attempts fail, until the gaps are closed.
+
 Evidence Press will publish a scoped forecast and outcome receipt with every
 new release. The purpose is to make tractability estimates calibratable, expose
 the cost of failed routes, and distinguish active work from waiting. It is not

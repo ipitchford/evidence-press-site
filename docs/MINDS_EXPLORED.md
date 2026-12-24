@@ -85,3 +85,7 @@ now reports a `noindex` page found in the sitemap. The application tests number 
 line on the About page, page bodies are unchanged.
 
 A second change on the same day added the atlas's share card, `public/assets/share-card.png` in the authoring copy: `layout()` names it as the Open Graph and Twitter image of every page and asks for the large summary card. `tools/atlas-share-cards.py` in the host repository draws the card.
+
+## Coverage wording (24 December 2026)
+
+The About page no longer calls the atlas a local working release; it says when the edition was checked, with the date written out. The 60 application tests passed, and apart from the build timestamp in `data/index.json` only `about/index.html` changed.
