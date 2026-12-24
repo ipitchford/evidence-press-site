@@ -1,0 +1,219 @@
+{
+ "slug": "boltzmann-fisher-information-power-laws-proved",
+ "title": "The Imbert–Silvestre–Villani condition for inverse-power-law collision kernels in dimensions two and three: a computer-assisted proof",
+ "subtitle": "Proofs, by written analytic steps and ball arithmetic, that the hypothesis |γ| ≤ 2√Λ_b of the Fisher-information theorem of Imbert, Silvestre and Villani holds for every inverse-power-law collision kernel in two dimensions, with a subordination theorem for the chordal Riesz kernel on every sphere; in three dimensions, where Du had already proved the condition analytically for 2 < q ≤ 3, an independent computer-assisted proof for 2 < q ≤ 7/3 with sharper constants",
+ "shortTitle": "Every 2D power-law collision kernel meets the Fisher-information condition",
+ "oneLine": "Written proofs and ball-arithmetic certificates show that every inverse-power-law collision kernel in two dimensions meets the hypothesis of the Fisher-information theorem of Imbert, Silvestre and Villani, replacing their floating-point check, through a subordination theorem for the chordal Riesz kernel on every sphere; in three dimensions, where Du had already proved the condition analytically, an independent proof gives sharper constants",
+ "abstract": "Imbert, Silvestre and Villani proved that the Fisher information is non-increasing along the space-homogeneous Boltzmann equation with collision kernel |v − v*|^γ b(cos θ) whenever |γ| ≤ 2√Λ_b, where Λ_b is the best constant in a functional inequality on the sphere attached to the angular kernel b. For the classical repulsive inverse-power-law forces, proportional to r^(−q), the angular kernel has no closed form, and they checked the condition by floating-point computation in two dimensions for every q > 3/2 and in three dimensions for the very soft potentials 2 < q < 7/3, which their analytic bound Λ_b ≥ 1 does not cover. This release proves the two-dimensional condition for every q > 3/2, replacing that floating-point check by a proof: on the circle the local constant 4 is proved (a known value, whose short proof is included), and an analytic treatment of grazing collisions gives Λ_b ≥ 0.3721 > 1/4 for all q ≥ 901 at once. The analytic ingredient, Theorem 1, is that for every m ≥ 1 and 0 < s < 1 the chordal Riesz kernel sin(θ/2)^(−m−2s) on the sphere S^m is a mixture of heat kernels with a completely monotone weight, so that it serves as a reference kernel with an explicit constant; for m ≥ 2 its key step follows from a 2026 theorem of Bouzeffour, and the proof given is independent and also covers m = 1. The rest is a ball-arithmetic enclosure of the ratio between the collision kernel and explicit reference kernels, uniformly over boxes of exponents. In three dimensions Du (arXiv:2612.36337, posted on 22 December 2026) had already proved the condition analytically for 2 < q ≤ 3; the release gives an independent, computer-assisted proof for 2 < q ≤ 7/3 with sharper constants (Λ_b ≥ 4.0391, where Du's bound is about 2.12 at q = 7/3), using the local constant 11/2 of Imbert, Silvestre and Villani, whose proof they credit to Ji (the older value 4.73 of Guillen and Silvestre also suffices). With their theorem, cited from the preprint and not re-proved, the Fisher information is non-increasing, in the setting of that theorem, for every inverse-power-law potential with q > 3/2 in two dimensions. The hard-disc limit q = ∞ is not treated. Assurance: computer-assisted and AI-assisted; internally checked, including AI-assisted adversarial review; not peer reviewed; not formally verified.",
+ "datePublished": "2026-12-24",
+ "version": "0.1.0-candidate",
+ "authors": [
+  "Anonymous"
+ ],
+ "status": "unrefereed-candidate",
+ "math": true,
+ "keywords": [
+  "Boltzmann equation",
+  "Fisher information",
+  "inverse-power-law potentials",
+  "very soft potentials",
+  "collision kernel",
+  "subordination",
+  "complete Bernstein functions",
+  "Riesz kernel",
+  "heat kernel on spheres",
+  "computer-assisted proof",
+  "ball arithmetic",
+  "interval arithmetic",
+  "Arb"
+ ],
+ "repoUrl": "https://github.com/ipitchford/boltzmann-fisher-information-power-laws-proved",
+ "releaseUrl": "https://github.com/ipitchford/boltzmann-fisher-information-power-laws-proved/releases/tag/v0.1.0-candidate",
+ "pdfUrl": "https://github.com/ipitchford/boltzmann-fisher-information-power-laws-proved/releases/download/v0.1.0-candidate/isv-power-law.pdf",
+ "doi": "10.5281/zenodo.25594692",
+ "conceptDoi": "10.5281/zenodo.25594691",
+ "zenodoUrl": "https://zenodo.org/records/25594692",
+ "citeText": "Anonymous (2026). The Imbert–Silvestre–Villani condition for inverse-power-law collision kernels in dimensions two and three: a computer-assisted proof. Version 0.1.0-candidate. Evidence Press. https://doi.org/10.5281/zenodo.25594692",
+ "keyResults": [
+  "Theorem 3 (two dimensions, every q > 3/2): Λ_b > γ²/4 for every inverse-power-law collision kernel, with the reference kernels and certified constants (a) R_s + R_{1/2}, pointwise, for q ∈ (3/2, 8/5], c₁/C₂ ≥ 0.6981; (b) R_s, symmetrised, for q ∈ [8/5, 1459/64], c₁/C₂ ≥ 0.0907; (c) P_s, the kernel of (−Δ)^s on the circle, symmetrised, for q ∈ [20, 901], c₁/C₂ ≥ 0.1244; (d) P_s, symmetrised, for every q ≥ 901 at once, c₁ ≥ 0.7573 and C₂ ≤ 4.0697, so c₁/C₂ ≥ 0.1860 and Λ_b ≥ 0.3721 > 1/4 > γ²/4. Parts (a)–(c) use the local constant 4 of Lemma 2.2; part (d) needs only a local constant of at least 1.",
+  "Lemma 2.2: on the circle the local inequality (9.2) of Imbert, Silvestre and Villani holds with the constant 4 for every smooth even positive f, and 4 cannot be increased. This is the case d = 2 of their Theorem 9.4, a known value (they state that Guillen and Silvestre proved the optimal two-dimensional constant earlier); the short proof is included so that the two-dimensional results do not depend on other proofs.",
+  "Theorem 1 (subordination): for m ≥ 1 and 0 < s < 1 the chordal Riesz kernel R_s(θ) = sin(θ/2)^(−m−2s) on S^m equals ∫₀^∞ h_t ω_s(t) dt almost everywhere, where h_t is the heat kernel of S^m and ω_s ≥ 0 is completely monotone with ∫ min(1, t) ω_s(t) dt < ∞; consequently Λ_{R_s} ≥ d Φ_s(2Λ_loc)/Φ_s(2d), d = m + 1. For m ≥ 2 the key step, that Φ_s is a complete Bernstein function, follows from Theorem 1 of Bouzeffour (Mathematics 14 (2026) 3886); the proof given is independent and also covers m = 1. For m = 2, Du showed that R_s is a mixture of heat kernels with a positive weight.",
+  "Theorem 2 (three dimensions, 2 < q ≤ 7/3; an independent proof): c₁R_s ≤ b_col ≤ C₂R_s on (0, π) with c₁/C₂ ≥ 0.8431, Λ_{R_s} ≥ 4.7897 and Λ_b ≥ 4.0391 > 9/4 ≥ γ²/4; the constants are minima over 32 boxes of exponents, the two minima fall on different boxes, and 4.0391 is the smallest product of the two certified bounds on one box. The bound uses the local constant 11/2 of Theorem 9.4 of Imbert, Silvestre and Villani, whose proof they credit to Ji; with the older value 4.73 of Guillen and Silvestre, Λ_{R_s} ≥ 4.2624 and Λ_b − γ²/4 ≥ 1.9379. Du (arXiv:2612.36337v1, Lemma A.1) had already proved the condition analytically for 2 < q ≤ 3, with a bound of about 2.12 at q = 7/3.",
+  "Corollary 4: for inverse-power-law potentials with q > 3/2 in two dimensions and q > 2 in three, the hypothesis |γ| ≤ 2√Λ_b of Theorem 1.2 of Imbert, Silvestre and Villani holds, and in the proof of their Theorem 1.1 for these potentials the floating-point step is replaced by a proof; in three dimensions Du's Lemma A.1 had already replaced it by an analytic proof for 2 < q ≤ 3, and for q ≥ 7/3 the hypothesis is their Proposition 7.11. Hypotheses: their Theorem 1.2, Proposition 7.11 and the other results used are cited from the preprint arXiv:2409.01183v1 and not re-proved; the three-dimensional bound uses their Theorem 9.4 (proof credited by them to Ji) and also holds with 4.73; the two-dimensional constant 4 is proved here; the hard-disc limit q = ∞ is not treated; for their Theorem 1.6 the hypothesis is supplied for 2 < q < 7/3, as by Du's Lemma A.1, and its other assumptions were not re-examined.",
+  "A full-text screen of 90 works on 24 December 2026 found no other proof of the condition in the ranges where floating-point computation had been used; the search was of limited scope, and no priority is claimed. Not claimed: that b_col itself is subordinate; optimal constants; anything about hard discs; a re-check of the proofs of Imbert, Silvestre and Villani; a formal verification."
+ ],
+ "relatedWorks": [
+  {
+   "citation": "C. Imbert, L. Silvestre and C. Villani (2026), On the monotonicity of the Fisher information for the Boltzmann equation. Inventiones Mathematicae 243(1), 127–179 (published online 7 October 2025; cited from the preprint arXiv:2409.01183v1). The theorem whose hypothesis is proved here, the reduction to reference kernels and the floating-point computations that the proof replaces.",
+   "url": "https://doi.org/10.1007/s00222-025-01376-3"
+  },
+  {
+   "citation": "K. Du (2026), Cumulative collisions and quantitative chaos in Kac's program. arXiv:2612.36337, version 1, posted on 22 December 2026. Lemma A.1 proves the condition analytically in three dimensions for 2 < q ≤ 3; Theorem 2 here is an independent proof with sharper constants on 2 < q ≤ 7/3.",
+   "url": "https://arxiv.org/abs/2612.36337v1"
+  },
+  {
+   "citation": "C. Villani (2025), Fisher information in kinetic theory. arXiv:2501.00925, version 5. Section 22 supports the two-dimensional range q > 3/2 numerically, and Example 19.2 gives a continuity argument for an unspecified range of q around q = 3.",
+   "url": "https://arxiv.org/abs/2501.00925v5"
+  },
+  {
+   "citation": "F. Bouzeffour (2026), Complete Bernstein functions from gamma ratios with square root arguments. Mathematics 14(21), 3886. Its Theorem 1 contains the complete Bernstein step of Theorem 1 for spheres of dimension m ≥ 2.",
+   "url": "https://doi.org/10.3390/math14213886"
+  },
+  {
+   "citation": "R. L. Frank and E. H. Lieb (2012), A new, rearrangement-free proof of the sharp Hardy–Littlewood–Sobolev inequality. In Spectral Theory, Function Spaces and Inequalities, Operator Theory: Advances and Applications, Birkhäuser, Basel. The Funk–Hecke eigenvalues of the chordal Riesz kernel.",
+   "url": "https://doi.org/10.1007/978-3-0348-0263-5_4"
+  },
+  {
+   "citation": "T. Jin, Y. Y. Li and J. Xiong (2014), On a fractional Nirenberg problem, part I: blow up analysis and compactness of solutions. Journal of the European Mathematical Society. The hypersingular representation of the same operator, which they attribute to Pavlov and Samko and which agrees with the Funk–Hecke eigenvalues.",
+   "url": "https://doi.org/10.4171/jems/456"
+  },
+  {
+   "citation": "K. Castillo (2026), Complete Bernstein functions and scaled ultraspherical zeros. arXiv:2609.19186. The characterisation of complete Bernstein functions, used as stated there.",
+   "url": "https://arxiv.org/abs/2609.19186"
+  },
+  {
+   "citation": "N. Guillen and L. Silvestre (2023), The Landau equation does not blow up. arXiv:2311.09420. The earlier local constant 4.73, as quoted by Imbert, Silvestre and Villani, with which Theorem 2 also holds.",
+   "url": "https://arxiv.org/abs/2311.09420"
+  },
+  {
+   "citation": "S. Ji (2024), Bounds for the optimal constant of the Bakry–Émery Γ2 criterion inequality on RP^(d−1). arXiv:2408.13954. Imbert, Silvestre and Villani credit to it the proof of their Theorem 9.4, the local constant 11/2 used in three dimensions; not consulted.",
+   "url": "https://arxiv.org/abs/2408.13954"
+  },
+  {
+   "citation": "W. Ding (2026), Salem sets of collision angles for the planar Boltzmann equation. Zenodo, version 1. Singular angular measures for which the Fisher information increases; the inverse-power-law kernels treated here have densities and are not considered there.",
+   "url": "https://doi.org/10.5281/zenodo.24743749"
+  },
+  {
+   "citation": "F. Johansson (2017), Arb: efficient arbitrary-precision midpoint-radius interval arithmetic. IEEE Transactions on Computers 66(8), 1281–1292. The ball arithmetic of the certificates.",
+   "url": "https://doi.org/10.1109/TC.2017.2690633"
+  },
+  {
+   "citation": "L. Silvestre (2024), Collision kernels. Code for the numerical experiments of Imbert, Silvestre and Villani.",
+   "url": "https://github.com/luissilvestre/collisionkernel"
+  },
+  {
+   "citation": "The FLINT team (2026), FLINT: Fast Library for Number Theory, and its Python bindings python-flint. Version 3.6.0, through python-flint 0.9.0. The library that runs the certificates.",
+   "url": "https://flintlib.org"
+  }
+ ],
+ "evidence": "A 16-page paper with written proofs (PROOFS.md) and a verification bundle that replays every computer-assisted step: four certificate programs in Arb ball arithmetic (python-flint 0.9.0) with reference outputs (the Funk–Hecke symbol check, the three-dimensional certificate, the two-dimensional certificate for q ≤ 901 and the uniform certificate for q ≥ 901), positive and negative controls, and a floating-point probe of the large-q regime that is not part of the proof; the dated prior-art record with its re-check and full-text screen. CLAIM_BINDING.md maps each claim of the paper to the output lines that support it. The frozen package was replayed once in full from a fresh extraction, and all five runs matched the reference outputs in 1108 seconds; the later text revision that credits Du changed no program, run list or reference output, and the final package passed the quick mode. GitHub CI on Linux passed the quick mode on the release commit.",
+ "statusDetail": "Unrefereed AI-assisted proof, by written analytic steps and computer-assisted ball arithmetic, that the Fisher-information condition of Imbert, Silvestre and Villani holds for every inverse-power-law collision kernel in two dimensions, through a subordination theorem for the chordal Riesz kernel on every sphere, with an independent computer-assisted proof in three dimensions for 2 < q ≤ 7/3 of a case that Du had already proved analytically; the theorem of Imbert, Silvestre and Villani and the other results used are cited from their preprint and not re-proved, and the hard-disc limit is not treated. Internal checking was AI-assisted: two rounds of AI-assisted adversarial review (the second returning PASS) whose findings were applied, with positive and negative controls; the later text revision that credits Du was not put to a further review round. None of this is peer review, and nothing here is formalised.",
+ "pageStructureVersion": "2.0",
+ "pageStructureVariant": "canonical-theorem",
+ "pageStructureWaivers": [],
+ "recordMaturity": "current",
+ "grandfatheredAtSchemaVersion": null,
+ "metadataProvenance": "Prepared from the final manuscript (16 pages, with the release DOI), its claim binding, prior-art record and recorded outputs, and the frozen release archive. The versioned GitHub and Zenodo research archives were checked against the frozen release assets on 24 December 2026.",
+ "provenance": {
+  "aiGenerated": true,
+  "aiAssisted": true,
+  "generatedBy": [
+   "AI-assisted research, computation and drafting (statement of status in the manuscript)",
+   "AI-assisted internal checking, including AI-assisted adversarial review in two rounds, positive and negative controls and a floating-point probe",
+   "AI publication agent: packaging, release replay and release"
+  ],
+  "humanRole": "Publication authority only; no human research contribution inferred.",
+  "reviewStatus": "Internal AI-assisted review, not external peer review."
+ },
+ "assurance": {
+  "availability": {
+   "state": "passed",
+   "note": "The versioned research package and paper are publicly archived on GitHub and Zenodo. Provider asset parity was checked against frozen local files; availability does not establish correctness or peer review."
+  },
+  "internalReplay": {
+   "state": "passed",
+   "note": "The frozen package was replayed once in full from a fresh extraction on CPython 3.13.5 with python-flint 0.9.0, every script single-threaded: verify.sh full ran all five runs and each matched its reference output, in 1108 seconds. The later text revision that credits Du left every program, run list and reference output byte-identical to the replayed files, and the final package passed verify.sh quick. After DOI insertion the PDF was rebuilt with the same text apart from the inserted sentence. The research CI commands passed in Linux containers on arm64 and, emulated, on amd64, and the full suite passed on arm64; GitHub CI on Linux passed the quick mode on the release commit."
+  },
+  "independentRerun": {
+   "state": "not-assessed",
+   "note": "No unaffiliated rerun has been established."
+  },
+  "independentReimplementation": {
+   "state": "not-assessed",
+   "note": "No unaffiliated reimplementation has been established; the two-dimensional mesh, the Hurwitz-zeta reference and the large-q certificate have not been re-implemented independently."
+  },
+  "formalVerification": {
+   "state": "not-assessed",
+   "note": "Nothing in this release has been formalised in a proof assistant."
+  },
+  "specialistReview": {
+   "state": "not-assessed",
+   "note": "The proofs and programs have had AI-assisted internal checking only; this is not external specialist review."
+  },
+  "editorialPeerReview": {
+   "state": "not-assessed",
+   "note": "No external editorial peer review."
+  },
+  "dataEnvironmentReproducibility": {
+   "state": "passed",
+   "note": "CPython 3.13.5 with python-flint 0.9.0 (FLINT 3.6.0); NumPy 2.4.4 and SciPy 1.17.1 for the floating-point probe only (ENVIRONMENT.md, REPLAY_RECEIPT.md, requirements.txt); CI installs these exact versions. Local replay on macOS; Linux containers and GitHub CI on Linux. Not a locked container."
+  }
+ },
+ "operatingModel": {
+  "version": "1.0",
+  "workId": "ep-work:boltzmann-fisher-information-power-laws-proved",
+  "attemptIds": [
+   "ep-attempt:boltzmann-fisher-information-power-laws-proved-publication"
+  ],
+  "aims": [
+   "science"
+  ],
+  "artifactRoles": [
+   "research-output",
+   "communication"
+  ],
+  "lineageId": null,
+  "accelerationPrimitives": [
+   "adversarial-controls",
+   "assurance-vector",
+   "agent-readable-research-object"
+  ],
+  "decisionObject": {
+   "type": "other",
+   "description": "Decide whether the hypothesis |γ| ≤ 2√Λ_b of the Fisher-information theorem of Imbert, Silvestre and Villani holds for the inverse-power-law collision kernels on the ranges where they checked it by floating-point computation, and hence whether that floating-point step of their proof can be replaced by a proof for these potentials.",
+   "scope": "Inverse-power-law collision kernels of the space-homogeneous Boltzmann equation: every q > 3/2 in two dimensions, and 2 < q ≤ 7/3 in three dimensions as an independent proof of a case that Du had already proved analytically. The theorem of Imbert, Silvestre and Villani and the other results used are cited from their preprint and not re-proved; hard discs are not treated."
+  },
+  "bottleneckTargeted": [
+   "assurance",
+   "publication"
+  ],
+  "semanticBridge": {
+   "state": "explicit",
+   "description": "The page starts from the Fisher information along the Boltzmann equation and the condition of Imbert, Silvestre and Villani, states the two-dimensional result and the subordination theorem first, credits Du's earlier analytic proof in three dimensions, and keeps every hypothesis of the consequence: the theorem cited from the preprint, the local constants, and the hard-disc limit not treated.",
+   "remainingRisks": [
+    "Readers may take the monotonicity of the Fisher information as proved here; the release proves the hypothesis of the cited theorem, which is not re-proved.",
+    "Readers may take the three-dimensional result as new; Du had already proved the condition analytically for 2 < q ≤ 3, and the release gives an independent proof with sharper constants.",
+    "Readers may take the local constant 4 on the circle as new; it is a known value whose short proof is included.",
+    "Readers may treat the computer-assisted proof as formally verified; it is ball arithmetic plus written proofs."
+   ]
+  },
+  "humanJudgmentGates": [
+   "Publication is authorised; scientific endorsement is not inferred.",
+   "External specialist review and independent reproduction remain open."
+  ],
+  "parentLinks": [],
+  "assuranceTarget": {
+   "dimensions": [
+    "specialistReview",
+    "formalVerification"
+   ],
+   "nextAction": "Have a specialist in kinetic theory compare the statements used with the published version of the paper of Imbert, Silvestre and Villani and check the analytic steps and the certificates.",
+   "claimCeiling": "A computer-assisted proof, with written analytic steps and replayed ball-arithmetic certificates, of the hypothesis of a cited theorem; the theorem and the other results used are cited from a preprint; internal verification is not external assurance."
+  },
+  "impactClaims": [
+   {
+    "id": "boltzmann-fisher-information-power-laws-proved-no-impact",
+    "aim": "science",
+    "outcome": "An openly inspectable proof that the Fisher-information condition holds for every inverse-power-law collision kernel in two dimensions, which replaces a floating-point step in the proof of the monotonicity of the Fisher information for these potentials.",
+    "setting": "AI-assisted research on kinetic equations",
+    "status": "NO_IMPACT_EVIDENCE",
+    "designClass": "none",
+    "comparator": "None registered.",
+    "estimand": "No research-speed or downstream effect is estimated.",
+    "evidenceRefs": [],
+    "registeredDesignRef": null,
+    "independentAssessment": null
+   }
+  ]
+ }
+}

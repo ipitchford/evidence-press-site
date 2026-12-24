@@ -1,0 +1,239 @@
+{
+ "slug": "couette-threshold-rayleigh-claim-proved",
+ "title": "The Rayleigh instability behind the √ν threshold for plane Couette flow: a computer-assisted proof of the claim of Bian, Grenier, Masmoudi and Zhao",
+ "subtitle": "Two independent ball-arithmetic certificates, with written analytic steps, prove that the Rayleigh operator of the explicit heat-equation boundary layer used by Bian, Grenier, Masmoudi and Zhao has a non-real eigenvalue, so that their Theorem 1.2, the instability half of the √ν threshold for plane Couette flow, holds without that claim as a hypothesis; the rest of their proof is cited and was not re-checked",
+ "shortTitle": "The claim behind the √ν threshold for Couette flow, proved",
+ "oneLine": "Two independent certificates in ball arithmetic confirm the claim on which Bian, Grenier, Masmoudi and Zhao based the instability half of the √ν threshold for plane Couette flow: one explicit boundary layer has exactly one Rayleigh eigenvalue in an explicit region off the real line, so their theorem holds without the claim as a hypothesis, resting on their cited proof",
+ "abstract": "Bian, Grenier, Masmoudi and Zhao (Comm. Math. Phys. 406 (2025), article 221) showed that the threshold of instability of plane Couette flow in high Sobolev norms is √ν, where ν is the viscosity. The instability half, their Theorem 1.2, assumes a claim about one explicit boundary-layer profile: the Rayleigh operator of the layer that the heat equation builds at the wall by time t0 = 7.65 has a non-real eigenvalue at wave number α0 = √0.1. They supported the claim with two numerical methods and noted that no method was known to prove it. This release proves the claim with two independent computer-assisted certificates in ball (midpoint–radius interval) arithmetic, which count the zeros of an Evans function by the argument principle on different contours; one also encloses the zero by a Krawczyk test. The Evans function has exactly one zero c*, counted with multiplicity, in explicit regions of the upper half-plane; it is simple, and c* = 0.15177534184016 + 0.14642082750468 i to within 2·10⁻¹⁴ in each component, so the Rayleigh operator of the profile in their claim has the non-real eigenvalue c* + 2φ(t0), together with its complex conjugate. A persistence proposition and a convergence lemma for their regularised wall data, both analytic, cover the step of their proof that passes to nearby profiles, so the conclusions of their Theorem 1.2 hold without the claim as a hypothesis; that conclusion rests on their proof, which is cited and was not re-checked. The profile also satisfies the spectral hypothesis of theorems of Bian and Grenier that were already unconditional. Only t0 = 7.65 and α0 = √0.1 are treated, and how many unstable eigenvalues the profile has is not determined. The release confirms a claim that its authors stated and supported numerically; the method is not new, and no priority is claimed. Assurance: computer-assisted and AI-assisted; internally checked, including AI-assisted adversarial review; not peer reviewed; not formally verified.",
+ "datePublished": "2026-12-24",
+ "version": "0.1.0-candidate",
+ "authors": [
+  "Anonymous"
+ ],
+ "status": "unrefereed-candidate",
+ "math": true,
+ "keywords": [
+  "plane Couette flow",
+  "hydrodynamic stability",
+  "instability threshold",
+  "Navier–Stokes equations",
+  "boundary layer",
+  "Rayleigh equation",
+  "inviscid instability",
+  "Evans function",
+  "argument principle",
+  "Krawczyk test",
+  "computer-assisted proof",
+  "ball arithmetic",
+  "interval arithmetic",
+  "Arb"
+ ],
+ "repoUrl": "https://github.com/ipitchford/couette-threshold-rayleigh-claim-proved",
+ "releaseUrl": "https://github.com/ipitchford/couette-threshold-rayleigh-claim-proved/releases/tag/v0.1.0-candidate",
+ "pdfUrl": "https://github.com/ipitchford/couette-threshold-rayleigh-claim-proved/releases/download/v0.1.0-candidate/rayleigh-claim.pdf",
+ "doi": "10.5281/zenodo.25602376",
+ "conceptDoi": "10.5281/zenodo.25602375",
+ "zenodoUrl": "https://zenodo.org/records/25602376",
+ "citeText": "Anonymous (2026). The Rayleigh instability behind the √ν threshold for plane Couette flow: a computer-assisted proof of the claim of Bian, Grenier, Masmoudi and Zhao. Version 0.1.0-candidate. Evidence Press. https://doi.org/10.5281/zenodo.25602376",
+ "keyResults": [
+  "Theorem A (certified): for the profile V = w(t0, ·) − φ(t0), t0 = 7.65, built by the heat equation at the wall, and the wave number α0 = √0.1, the Evans function E(c) = ψ₋(0; c) has exactly one zero c*, counted with multiplicity, in the open disc |c − c_s| < 0.06, c_s = 0.15177534184 + 0.14642082750 i, and also in |c − c_s| < 0.05 and in the open square with centre c_s and half-side 0.045. The zero c* is simple and lies in the box m + [−ρ, ρ] + i[−ρ, ρ] with ρ ≤ 1.01·10⁻¹⁴ and m within 10⁻²⁴ of 0.15177534184015912 + 0.14642082750468435 i, so Im c* > 0.1464; c* is an eigenvalue of the Rayleigh problem for U = V, α = ±α0, with an eigenfunction ψ₋(·; c*) that is unique up to a factor, decays like e^{−α0 Y} and has ψ₋′(0; c*) ≠ 0; and |E| > 0.049 on the three contours.",
+  "Corollary B (the claim of Bian, Grenier, Masmoudi and Zhao): the operator Ray_{α0, V_t0}, V_t0 = φ(t0) + w(t0, ·), has the non-real eigenvalue c* + 2φ(t0), whose real part lies within 2·10⁻¹⁴ of −1.31791792127087, with eigenvector ω = V″ψ₋/(V − c*) in L²(0, ∞); its complex conjugate is also an eigenvalue. The same holds for the physical profile V of their Section 3, with eigenvalue c*.",
+  "Proposition D (persistence; analytic) and Lemma 6 (analytic): there is ε > 0 such that wall data g with ‖g − φ‖ < ε in C²([0, t0]) give a profile V_g with exactly one Rayleigh eigenvalue c_g in |c − c_s| < 0.05, a simple zero of its Evans function, with c_g → c* and ψ₋(·; c_g) → ψ₋(·; c*) locally uniformly as g → φ in C²; and the regularised wall data of Bian, Grenier, Masmoudi and Zhao converge to φ in C²([0, t0]) as the regularisation parameter tends to 0 (from their formulas (22)–(32) as printed in arXiv v1).",
+  "Corollary C: the conclusions of Theorem 1.2 of Bian, Grenier, Masmoudi and Zhao hold without assuming the claim; this rests on their proof, which is cited and was not re-checked. The profile V also satisfies the hypotheses stated in Theorem 1.2 of Bian and Grenier (arXiv:2401.15679) and the spectral hypothesis of their Theorems 1.3 and 4.1; those theorems were already unconditional, and what is added is an explicit certified profile.",
+  "Not claimed: how many unstable eigenvalues V has; the second pair near 0.7594 ± 0.0018 i, seen only in the floating-point probe; anything about the journal text of Bian, Grenier, Masmoudi and Zhao, which was not read (their numbering follows arXiv v1); the rest of their proof; the related numerically justified signs in other works; a formal verification. The printed decimal enclosures of K(X), c* and c* + 2φ(t0) are outward roundings, not the inclusion K(X) ⊂ X, which the program checks on the balls themselves. Bian, Grenier, Masmoudi and Zhao stated the claim, supported it numerically and proved Theorem 1.2 from it; later work already describes the threshold as essentially proved, so the release removes a stated hypothesis and does not settle an open problem. The method is not new, and no priority is claimed."
+ ],
+ "relatedWorks": [
+  {
+   "citation": "D. Bian, E. Grenier, N. Masmoudi and W. Zhao (2025), Boundary driven instabilities of Couette flows. Communications in Mathematical Physics 406, article 221 (read here in arXiv version 1, arXiv:2409.00307v1). They prove that the threshold of instability of plane Couette flow in high Sobolev norms is ν^(1/2), with the instability half, their Theorem 1.2, stated under the claim that this release proves; Corollary C uses their proof, which is cited and was not re-checked.",
+   "url": "https://doi.org/10.1007/s00220-025-05401-7"
+  },
+  {
+   "citation": "D. Bian and E. Grenier (2024), Instability of shear layers and Prandtl's boundary layers. arXiv:2401.15679, version 1. Their theorems on spectrally unstable shear layers and Prandtl boundary layers drive the instability mechanism; the profile V certified here satisfies the hypotheses stated in their Theorem 1.2 and the spectral hypothesis of their Theorems 1.3 and 4.1, which were already unconditional.",
+   "url": "https://arxiv.org/abs/2401.15679v1"
+  },
+  {
+   "citation": "J. Bedrossian, S. He, S. Iyer, L. Li and F. Wang (2025), Stability threshold of close-to-Couette shear flows with no-slip boundary conditions in 2D. arXiv:2510.16378. They describe the sharpness of the ν^(1/2) threshold as essentially proved by Bian, Grenier, Masmoudi and Zhao; this release removes the hypothesis stated there and does not settle an open problem.",
+   "url": "https://arxiv.org/abs/2510.16378"
+  },
+  {
+   "citation": "J.-R. Lahmann and M. Plum (2004), A computer-assisted instability proof for the Orr–Sommerfeld equation with Blasius profile. ZAMM 84, 188–204. An early computer-assisted proof of an unstable eigenvalue in hydrodynamic stability.",
+   "url": "https://doi.org/10.1002/zamm.200310093"
+  },
+  {
+   "citation": "Y. Watanabe, M. Plum and M. T. Nakao (2009), A computer-assisted instability proof for the Orr–Sommerfeld problem with Poiseuille flow. ZAMM 89, 5–18. A computer-assisted proof of an unstable eigenvalue for plane Poiseuille flow.",
+   "url": "https://doi.org/10.1002/zamm.200700158"
+  },
+  {
+   "citation": "B. M. Brown, M. Langer, M. Marletta, C. Tretter and M. Wagenhofer (2010), Eigenvalue enclosures and exclosures for non-self-adjoint problems in hydrodynamics. LMS Journal of Computation and Mathematics 13, 65–81. Validated shooting combined with an interval argument principle for non-self-adjoint hydrodynamic problems: the closest classical precedent for the method used here.",
+   "url": "https://doi.org/10.1112/S1461157008000466"
+  },
+  {
+   "citation": "T. Johnson and W. Tucker (2009), Enclosing all zeros of an analytic function — a rigorous approach. Journal of Computational and Applied Mathematics. Interval argument principles for analytic functions.",
+   "url": "https://doi.org/10.1016/j.cam.2008.10.014"
+  },
+  {
+   "citation": "B. Barker and K. Zumbrun (2016), Numerical proof of stability of viscous shock profiles. Mathematical Models and Methods in Applied Sciences 26, 2451–2469. Certified winding numbers of an Evans function.",
+   "url": "https://doi.org/10.1142/S0218202516500585"
+  },
+  {
+   "citation": "J. Gómez-Serrano (2019), Computer-assisted proofs in PDE: a survey. SeMA Journal 76, 459–484; arXiv:1810.00745. A survey of computer-assisted proofs in partial differential equations.",
+   "url": "https://arxiv.org/abs/1810.00745"
+  },
+  {
+   "citation": "G. Cao-Labora, M. Colombo, M. Dolce and P. Ventura (2026), Instability of two-dimensional Taylor–Green vortices. arXiv:2601.23040. An unstable eigenvalue of the Taylor–Green vortex located by a rigorous winding argument.",
+   "url": "https://arxiv.org/abs/2601.23040"
+  },
+  {
+   "citation": "M. P. Coiculescu (2026), Non-uniqueness of weak solutions to the unforced two-dimensional Euler equations with vorticity in L¹ ∩ Lᵖ, I: a compactness criterion and the linear analysis. arXiv:2610.30655. Winding numbers of an Evans function of a Rayleigh-type equation certified in Arb through python-flint: the closest recent precedent for the method used here.",
+   "url": "https://arxiv.org/abs/2610.30655"
+  },
+  {
+   "citation": "M. P. Coiculescu (2026), Non-uniqueness of weak solutions to the unforced two-dimensional Euler equations with vorticity in L¹ ∩ Lᵖ, II: the nonlinear construction. arXiv:2611.10211. Part II of the same work.",
+   "url": "https://arxiv.org/abs/2611.10211"
+  },
+  {
+   "citation": "F. Johansson (2017), Arb: efficient arbitrary-precision midpoint-radius interval arithmetic. IEEE Transactions on Computers 66, 1281–1292. The ball-arithmetic library used by both certificates, through python-flint.",
+   "url": "https://doi.org/10.1109/TC.2017.2690633"
+  },
+  {
+   "citation": "D. Bian, E. Grenier, G. Iooss and Z. Yang (2026), Couette Taylor instabilities in the small-gap regime. arXiv:2601.14806. States the sign of an expansion coefficient that is justified numerically; not certified here and left open (Section 5 of the paper says what it would need).",
+   "url": "https://arxiv.org/abs/2601.14806"
+  },
+  {
+   "citation": "D. Bian, E. Grenier, G. Iooss and Z. Yang (2026), Couette Taylor instabilities for counter-rotating cylinders in the small-gap regime. arXiv:2603.19704. States signs of Landau-type coefficients that are justified numerically; not certified here and left open.",
+   "url": "https://arxiv.org/abs/2603.19704"
+  },
+  {
+   "citation": "D. Bian, S. Dai and E. Grenier (2026), Subcritical bifurcations of shear flows. arXiv:2603.06322. Discusses the sub- or supercritical nature of Hopf bifurcations of shear flows, justified numerically; not certified here and left open.",
+   "url": "https://arxiv.org/abs/2603.06322"
+  },
+  {
+   "citation": "D. Bian, E. Grenier and G. Iooss (2025), Bifurcations of viscous boundary layers in the half space. arXiv:2510.06715. Discusses the sub- or supercritical nature of Hopf bifurcations, justified numerically; not certified here and left open.",
+   "url": "https://arxiv.org/abs/2510.06715"
+  },
+  {
+   "citation": "Dongfen Bian, Emmanuel Grenier and Mariana Haragus (2025), Bifurcations of viscous shear flows in a strip. arXiv:2501.02202. Discusses the sub- or supercritical nature of Hopf bifurcations, justified numerically; not certified here and left open.",
+   "url": "https://arxiv.org/abs/2501.02202"
+  }
+ ],
+ "evidence": "An 11-page paper with written proofs (PROOFS.md) and a verification bundle that replays every computer-assisted step: two independent certificate programs in Arb ball arithmetic (python-flint 0.9.0), which share no code beyond the library, with reference outputs at several resolutions, a control square on which the winding sum must be 0, and a floating-point probe that is not part of the proof; the dated prior-art record with its log of requests. CLAIM_BINDING.md maps each claim of the paper to the output lines and proofs that support it. The release replay of verify.sh full ran once from a fresh extraction and all 13 runs matched the reference outputs in 1907.6 seconds; GitHub CI on Linux runs the quick mode at every push to main.",
+ "statusDetail": "Unrefereed AI-assisted proof, by two independent computer-assisted certificates in ball arithmetic with written analytic steps, of the claim on which Bian, Grenier, Masmoudi and Zhao based the instability half of the √ν threshold for plane Couette flow, with analytic persistence and convergence results that remove the claim as a hypothesis of their Theorem 1.2; the rest of their proof is cited and was not re-checked, and only t0 = 7.65 and α0 = √0.1 are treated. Internal checking was AI-assisted: two rounds of AI-assisted adversarial review (the first found one serious gap, now closed by Lemma 6; the second found none), with a control contour and a floating-point probe. None of this is peer review, and nothing here is formalised.",
+ "pageStructureVersion": "2.0",
+ "pageStructureVariant": "canonical-theorem",
+ "pageStructureWaivers": [],
+ "recordMaturity": "current",
+ "grandfatheredAtSchemaVersion": null,
+ "metadataProvenance": "Prepared from the final manuscript (11 pages, with the release DOI), its claim binding, prior-art record and recorded outputs, and the frozen release archive. The versioned GitHub and Zenodo research archives were checked against the frozen release assets on 24 December 2026.",
+ "provenance": {
+  "aiGenerated": true,
+  "aiAssisted": true,
+  "generatedBy": [
+   "AI-assisted research, computation and drafting (statement of status in the manuscript)",
+   "AI-assisted internal checking, including AI-assisted adversarial review in two rounds, a control contour and a floating-point probe",
+   "AI publication agent: packaging, release replay and release"
+  ],
+  "humanRole": "Publication authority only; no human research contribution inferred.",
+  "reviewStatus": "Internal AI-assisted review, not external peer review."
+ },
+ "assurance": {
+  "availability": {
+   "state": "passed",
+   "note": "The versioned research package and paper are publicly archived on GitHub and Zenodo. Provider asset parity was checked against frozen local files; availability does not establish correctness or peer review."
+  },
+  "internalReplay": {
+   "state": "passed",
+   "note": "The release package was replayed once from a fresh extraction on CPython 3.13.5 with python-flint 0.9.0, one thread per run and two runs at a time: verify.sh full ran all 13 runs and each matched its reference output apart from timing lines, in 1907.6 seconds. After DOI insertion the PDF was rebuilt with the same text apart from the inserted paragraph; no program or reference output changed. The research CI commands passed in Linux containers on arm64 and, emulated, on amd64, and GitHub CI on Linux runs the quick mode at every push to main."
+  },
+  "independentRerun": {
+   "state": "not-assessed",
+   "note": "No unaffiliated rerun has been established."
+  },
+  "independentReimplementation": {
+   "state": "not-assessed",
+   "note": "No unaffiliated reimplementation has been established; the two certificates are independent routes produced within the same AI-assisted workflow."
+  },
+  "formalVerification": {
+   "state": "not-assessed",
+   "note": "Nothing in this release has been formalised in a proof assistant."
+  },
+  "specialistReview": {
+   "state": "not-assessed",
+   "note": "The proofs and programs have had AI-assisted internal checking only; this is not external specialist review."
+  },
+  "editorialPeerReview": {
+   "state": "not-assessed",
+   "note": "No external editorial peer review."
+  },
+  "dataEnvironmentReproducibility": {
+   "state": "passed",
+   "note": "CPython 3.13.5 with python-flint 0.9.0 (FLINT 3.6.0), NumPy 2.4.4, SciPy 1.17.1 and Matplotlib 3.10.8 (ENVIRONMENT.md, REPLAY_RECEIPT.md, requirements.txt); CI installs these exact versions. Local replay on macOS; quick mode on Linux in CI and in local containers. Not a locked container."
+  }
+ },
+ "operatingModel": {
+  "version": "1.0",
+  "workId": "ep-work:couette-threshold-rayleigh-claim-proved",
+  "attemptIds": [
+   "ep-attempt:couette-threshold-rayleigh-claim-proved-publication"
+  ],
+  "aims": [
+   "science"
+  ],
+  "artifactRoles": [
+   "research-output",
+   "communication"
+  ],
+  "lineageId": null,
+  "accelerationPrimitives": [
+   "adversarial-controls",
+   "assurance-vector",
+   "agent-readable-research-object"
+  ],
+  "decisionObject": {
+   "type": "other",
+   "description": "Decide whether the Rayleigh operator of the explicit heat-equation boundary layer of Bian, Grenier, Masmoudi and Zhao has a non-real eigenvalue at wave number √0.1, the claim their instability theorem assumed, and hence whether that theorem holds without the claim as a hypothesis.",
+   "scope": "Plane Couette flow: the profile at t0 = 7.65 and wave number √0.1, its persistence under nearby wall data and the convergence of their regularised wall data; the rest of their proof is cited and not re-checked, and the number of unstable eigenvalues is not determined."
+  },
+  "bottleneckTargeted": [
+   "assurance",
+   "publication"
+  ],
+  "semanticBridge": {
+   "state": "explicit",
+   "description": "The page starts from the stability of plane Couette flow and the √ν threshold of Bian, Grenier, Masmoudi and Zhao, credits their theorem, its proof and the numerical support of the claim to them, states the certified eigenvalue, and keeps the boundary that the conclusion rests on their cited proof and that the release removes a stated hypothesis rather than settling an open problem.",
+   "remainingRisks": [
+    "Readers may take the threshold theorem as proved here; it is the theorem of Bian, Grenier, Masmoudi and Zhao, whose proof is cited and was not re-checked.",
+    "Readers may take the release as settling an open problem; later work already called the threshold essentially proved, and the release removes a stated hypothesis.",
+    "Readers may read the printed decimal enclosures as the inclusion used in the Krawczyk test; they are outward roundings.",
+    "Readers may treat the computer-assisted proof as formally verified; it is ball arithmetic plus written proofs."
+   ]
+  },
+  "humanJudgmentGates": [
+   "Publication is authorised; scientific endorsement is not inferred.",
+   "External specialist review and independent reproduction remain open."
+  ],
+  "parentLinks": [],
+  "assuranceTarget": {
+   "dimensions": [
+    "specialistReview",
+    "formalVerification"
+   ],
+   "nextAction": "Have a specialist in hydrodynamic stability check the reading of the proof of Bian, Grenier, Masmoudi and Zhao, Lemma 6 against their formulas, and the certificates.",
+   "claimCeiling": "A computer-assisted proof, with written analytic steps and two replayed ball-arithmetic certificates, of a claim that a cited theorem assumed; the theorem rests on its authors' proof, cited and not re-checked; internal verification is not external assurance."
+  },
+  "impactClaims": [
+   {
+    "id": "couette-threshold-rayleigh-claim-proved-no-impact",
+    "aim": "science",
+    "outcome": "An openly inspectable proof of the Rayleigh claim on which the instability half of the √ν threshold for plane Couette flow rested, so that the theorem no longer carries it as a hypothesis.",
+    "setting": "AI-assisted research on hydrodynamic stability",
+    "status": "NO_IMPACT_EVIDENCE",
+    "designClass": "none",
+    "comparator": "None registered.",
+    "estimand": "No research-speed or downstream effect is estimated.",
+    "evidenceRefs": [],
+    "registeredDesignRef": null,
+    "independentAssessment": null
+   }
+  ]
+ }
+}
