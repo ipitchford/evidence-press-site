@@ -2927,6 +2927,15 @@ palette['critical-gkdv-virial-estimate-proved'] = criticalGkdvVirialEstimateArt.
 const stokesWavesUnstableAtEveryFiniteDepthArt = require('./stokes-waves-unstable-at-every-finite-depth-art');
 art['stokes-waves-unstable-at-every-finite-depth'] = stokesWavesUnstableAtEveryFiniteDepthArt.draw;
 palette['stokes-waves-unstable-at-every-finite-depth'] = stokesWavesUnstableAtEveryFiniteDepthArt.colors;
+const boltzmannFisherInformationPowerLawsProvedArt = require('./boltzmann-fisher-information-power-laws-proved-art');
+art['boltzmann-fisher-information-power-laws-proved'] = boltzmannFisherInformationPowerLawsProvedArt.draw;
+palette['boltzmann-fisher-information-power-laws-proved'] = boltzmannFisherInformationPowerLawsProvedArt.colors;
+const kelvinStuartVortexRowsInstabilityCompleteProofsArt = require('./kelvin-stuart-vortex-rows-instability-complete-proofs-art');
+art['kelvin-stuart-vortex-rows-instability-complete-proofs'] = kelvinStuartVortexRowsInstabilityCompleteProofsArt.draw;
+palette['kelvin-stuart-vortex-rows-instability-complete-proofs'] = kelvinStuartVortexRowsInstabilityCompleteProofsArt.colors;
+const couetteThresholdRayleighClaimProvedArt = require('./couette-threshold-rayleigh-claim-proved-art');
+art['couette-threshold-rayleigh-claim-proved'] = couetteThresholdRayleighClaimProvedArt.draw;
+palette['couette-threshold-rayleigh-claim-proved'] = couetteThresholdRayleighClaimProvedArt.colors;
 const dominationTransferArt = require('./domination-transfer-art');
 art['domination-versus-maximal-matching'] = dominationTransferArt.draw;
 palette['domination-versus-maximal-matching'] = dominationTransferArt.colors;
@@ -3241,6 +3250,9 @@ for (const [slug, fn] of Object.entries(art)) {
     'energy-critical-wave-4d-coercivity-proved',
     'critical-gkdv-virial-estimate-proved',
     'stokes-waves-unstable-at-every-finite-depth',
+    'boltzmann-fisher-information-power-laws-proved',
+    'kelvin-stuart-vortex-rows-instability-complete-proofs',
+    'couette-threshold-rayleigh-claim-proved',
   ].includes(slug)) svg = withDescription(svg, require(`./${slug}-art`).description);
   if (motifs[slug]) svg = withDescription(svg, motifs[slug].description);
   if (slug === 'ptolemaic-negative-type') {

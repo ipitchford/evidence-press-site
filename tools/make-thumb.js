@@ -618,6 +618,24 @@ const SPECS = {
     sub: 'Small irrotational Stokes waves are spectrally unstable under longitudinal perturbations at every finite depth, how small depending on the depth: certified signs plus cited theorems, one from a preprint.',
     tag: 'UNREFEREED CANDIDATE', hero: require('./stokes-waves-unstable-at-every-finite-depth-art').thumbnailHero()
   },
+  'boltzmann-fisher-information-power-laws-proved': {
+    palette: 'auto', kicker: ['RESEARCH RELEASE · 24 DECEMBER 2026', 'KINETIC THEORY · BOLTZMANN EQUATION'],
+    head: ['Every 2D power-law kernel', '<em>meets the condition</em>'], headSize: 40,
+    sub: 'Written proofs and ball arithmetic show that every inverse-power-law collision kernel in two dimensions meets the Fisher-information condition of Imbert, Silvestre and Villani; in 3D, an independent proof of a case Du proved analytically.',
+    tag: 'UNREFEREED CANDIDATE', hero: require('./boltzmann-fisher-information-power-laws-proved-art').thumbnailHero()
+  },
+  'kelvin-stuart-vortex-rows-instability-complete-proofs': {
+    palette: 'auto', kicker: ['RESEARCH RELEASE · 24 DECEMBER 2026', 'FLUID DYNAMICS · VORTEX STABILITY'],
+    head: ['Every vortex row', '<em>is unstable to pairing</em>'], headSize: 40,
+    sub: 'An explicit perturbation completes the proofs that every Kelvin–Stuart vortex row is linearly unstable to pairing and to modulation, as Liao, Lin and Zhu state; three gaps in the published proofs leave their theorems true.',
+    tag: 'UNREFEREED CANDIDATE', hero: require('./kelvin-stuart-vortex-rows-instability-complete-proofs-art').thumbnailHero()
+  },
+  'couette-threshold-rayleigh-claim-proved': {
+    palette: 'auto', kicker: ['RESEARCH RELEASE · 24 DECEMBER 2026', 'FLUID DYNAMICS · COUETTE FLOW'],
+    head: ['An eigenvalue', '<em>off the line</em>'], headSize: 44,
+    sub: 'Two independent ball-arithmetic certificates confirm the claim behind the √ν threshold for plane Couette flow, so the theorem of Bian, Grenier, Masmoudi and Zhao no longer assumes it; their proof is cited.',
+    tag: 'UNREFEREED CANDIDATE', hero: require('./couette-threshold-rayleigh-claim-proved-art').thumbnailHero()
+  },
   'when-discoveries-come-in-groups': {
     palette: 'auto', kicker: ['RESEARCH RELEASE · 11 DECEMBER 2026', 'PROBABILITY · UNSEEN SPECIES'],
     head: ['How many new kinds', '<em>will the next survey find?</em>'], headSize: 44,
