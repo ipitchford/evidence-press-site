@@ -1,0 +1,244 @@
+{
+ "slug": "critical-gkdv-virial-estimate-proved",
+ "title": "A computer-assisted proof of the Martel–Merle virial estimate for the critical generalized KdV equation",
+ "subtitle": "Proposition 4 of Martel and Merle (2000) as printed, its numerical inequalities (176)–(178) and Lemma A.2 of Martel, Merle and Raphaël (2014), proved in ball arithmetic with explicit constants and written proofs of every analytic step",
+ "shortTitle": "Martel–Merle virial estimate proved",
+ "oneLine": "The virial estimate of Martel and Merle for the critical generalized KdV equation, whose proof since 2000 ended in a numerical computation, is proved as printed in ball arithmetic, with explicit constants",
+ "abstract": "Solutions of the critical generalized Korteweg–de Vries equation ∂t u + ∂x(∂x²u + u⁵) = 0 can blow up in finite time close to the soliton. Since 2000, the published proofs of the stability of the blow-up profile, of the blow-up dynamics near the soliton and of later blow-up results have used a virial estimate of Martel and Merle (2000, Proposition 4), whose proof reduced it to two sign conditions on scalar products involving the inverse of a Schrödinger operator and checked them numerically. This release proves the estimate as printed, H_MM(w, w) ≥ (1/10)(Lw, w) for every w ∈ H¹ orthogonal to Q and yΛQ, together with the numerical inequalities (176)–(178) of the 2000 proof, by a computer-assisted proof in ball (midpoint–radius interval) arithmetic with written proofs of every analytic step. All constants are explicit: the sharp constant in place of 1/10 lies in [0.1664369768, 0.1664369769); the virial operator H = 2H_MM is coercive with constant 17/100 in L² and 1020/39547 in H¹ under the two orthogonality conditions; and the penalised form stated as Lemma A.2 by Martel, Merle and Raphaël (2014) holds as printed with μ = 29/2000. The number of negative eigenvalues is certified directly, by parity reduction, zero counting for validated solutions of initial value problems and the Weinstein criterion with rigorous tails. In ten published proofs that use the estimate, among them the stability of the blow-up profile (2002), the blow-up dynamics near the soliton (2014) and a continuum of blow-up rates (2026), the numerical step is thereby replaced by a proof; their other steps were not re-checked. Five further results need one routine step that is not written out. Assurance: AI-assisted; internally checked, including AI-assisted adversarial review; not peer reviewed; not formally verified.",
+ "datePublished": "2026-12-24",
+ "version": "0.1.0-candidate",
+ "authors": [
+  "Anonymous"
+ ],
+ "status": "unrefereed-candidate",
+ "math": true,
+ "keywords": [
+  "generalized Korteweg–de Vries equation",
+  "critical gKdV",
+  "virial estimate",
+  "blow-up",
+  "solitons",
+  "coercivity",
+  "linearised operator",
+  "spectral property",
+  "computer-assisted proof",
+  "ball arithmetic",
+  "interval arithmetic",
+  "Weinstein criterion"
+ ],
+ "repoUrl": "https://github.com/ipitchford/critical-gkdv-virial-estimate-proved",
+ "releaseUrl": "https://github.com/ipitchford/critical-gkdv-virial-estimate-proved/releases/tag/v0.1.0-candidate",
+ "pdfUrl": "https://github.com/ipitchford/critical-gkdv-virial-estimate-proved/releases/download/v0.1.0-candidate/gkdv-virial.pdf",
+ "doi": "10.5281/zenodo.25586175",
+ "conceptDoi": "10.5281/zenodo.25586174",
+ "zenodoUrl": "https://zenodo.org/records/25586175",
+ "citeText": "Anonymous (2026). A computer-assisted proof of the Martel–Merle virial estimate for the critical generalized KdV equation. Version 0.1.0-candidate. Evidence Press. https://doi.org/10.5281/zenodo.25586175",
+ "keyResults": [
+  "Theorem 1(iv): Proposition 4 of Martel and Merle (2000) holds as printed: H_MM(w, w) ≥ (1/10)(Lw, w) for every w ∈ H¹ with (w, Q) = (w, yΛQ) = 0. The numerical inequalities (176)–(178) of the 2000 proof hold with certified enclosures, for example (φ₂, yΛQ) ∈ [−0.25437259848206 ± 5.1·10^−15] < 0, and the sharp constant in place of 1/10 lies in [0.1664369768, 0.1664369769).",
+  "Theorem 1(iii): (Hv, v) ≥ (1020/39547)|v|²_H¹ for v ⊥ Q, yΛQ, where H_MM(w, w) = ½(Hw, w); Lemma A.2 of Martel, Merle and Raphaël (Acta Math. 2014) holds as printed with μ = 29/2000.",
+  "Theorem 1(i)–(ii): H = −3∂² + 1 − 5Q⁴ + 20yQ′Q³ has essential spectrum [1, ∞) and exactly two negative eigenvalues, both simple; (Hv, v) ≥ (17/100)‖v‖² for v ⊥ Q, yΛQ, with best constant in [0.1737822113, 0.1737822114).",
+  "Consequences (paper, Section 3): in ten published proofs (C1–C10), among them Martel–Merle (Ann. of Math. 2002), Martel–Merle–Raphaël (Acta Math. 2014) and Martel–Pilod (2026), the step that rested on a floating-point computation is replaced by a proof; their other steps were not re-checked. Five further results (R1–R5) need one routine step that is written out neither in the cited paper nor here.",
+  "No proof that avoids the numerical step was found in a literature search of limited scope dated 23 and 24 December 2026; no priority is claimed. Not claimed: a re-check of the other steps of the cited proofs, optimal constants, a formal verification."
+ ],
+ "relatedWorks": [
+  {
+   "citation": "Y. Martel and F. Merle (2000), A Liouville theorem for the critical generalized Korteweg–de Vries equation. Journal de Mathématiques Pures et Appliquées 79, 339–425. Proposition 4, the virial estimate proved here as printed (Theorem 1(iv)), and the numerical inequalities (176)–(178) of its proof.",
+   "url": "https://doi.org/10.1016/S0021-7824(00)00159-8"
+  },
+  {
+   "citation": "Y. Martel and F. Merle (2002), Stability of blow-up profile and lower bounds for blow-up rate for the critical generalized KdV equation. Annals of Mathematics 155, 235–280. Uses the estimate through the local virial relation (C1); the H¹ form is proved here (Theorem 1(iii)).",
+   "url": "https://doi.org/10.2307/3062156"
+  },
+  {
+   "citation": "Y. Martel, F. Merle and P. Raphaël (2014), Blow up for the critical generalized Korteweg–de Vries equation. I: Dynamics near the soliton. Acta Mathematica 212, 59–140. States the penalised form as Lemma A.2, proved here as printed with μ = 29/2000 (C2).",
+   "url": "https://doi.org/10.1007/s11511-014-0109-2"
+  },
+  {
+   "citation": "Y. Martel and D. Pilod (2026), Continuum of finite point blowup rates for the critical generalized Korteweg–de Vries equation. Preprint, arXiv:2601.20801. A recent result whose proof uses the estimate (C3).",
+   "url": "https://arxiv.org/abs/2601.20801"
+  },
+  {
+   "citation": "F. Merle (2001), Existence of blow-up solutions in the energy space for the critical generalized KdV equation. Journal of the American Mathematical Society 14, 555–578. The existence of blow-up near the soliton, the setting of the results that use the estimate.",
+   "url": "https://doi.org/10.1090/S0894-0347-01-00369-1"
+  },
+  {
+   "citation": "Y. Martel, F. Merle and P. Raphaël (2015), Blow up for the critical gKdV equation III: exotic regimes. Annali della Scuola Normale Superiore di Pisa, Classe di Scienze, 575–631. Exotic blow-up regimes, whose proof uses the estimate (C4).",
+   "url": "https://doi.org/10.2422/2036-2145.201209_004"
+  },
+  {
+   "citation": "V. Combet and Y. Martel (2018), Construction of multibubble solutions for the critical gKdV equation. SIAM Journal on Mathematical Analysis 50, 3715–3790. Multi-bubble solutions (C6); the use of the minimal-mass profile constants was not traced.",
+   "url": "https://doi.org/10.1137/17m1140595"
+  },
+  {
+   "citation": "Y. Martel and D. Pilod (2024), Finite point blowup for the critical generalized Korteweg–de Vries equation. Annali della Scuola Normale Superiore di Pisa, Classe di Scienze, 371–425. Finite-point blow-up, whose proof uses the estimate (C5).",
+   "url": "https://doi.org/10.2422/2036-2145.20211_009"
+  },
+  {
+   "citation": "B. Dodson and C. Gavrus (2022), Instability of the soliton for the focusing, mass-critical generalized KdV equation. Discrete and Continuous Dynamical Systems 42. Instability of the soliton (C7); the sign of their (7.16) is read as a slip, with (7.21) still holding.",
+   "url": "https://doi.org/10.3934/dcds.2021171"
+  },
+  {
+   "citation": "N. Manatova (2026), Full range of infinite point blow-up exponents for the critical generalized KdV equation. Transactions of the American Mathematical Society. Infinite-point blow-up, whose proof uses the estimate (C8).",
+   "url": "https://doi.org/10.1090/tran/9914"
+  },
+  {
+   "citation": "Y. Martel and D. Pilod (2020), Full family of flattening solitary waves for the critical generalized KdV equation. Communications in Mathematical Physics 378, 1011–1080. Flattening solitary waves, whose proof uses the estimate (C9).",
+   "url": "https://doi.org/10.1007/s00220-020-03815-z"
+  },
+  {
+   "citation": "Y. Martel (2006), Linear problems related to asymptotic stability of solitons of the generalized KdV equations. SIAM Journal on Mathematical Analysis 38, 759–781. The later route to the linear Liouville property, through a dual problem; the reason Theorems 1–3 of the 2000 paper are not listed as new consequences.",
+   "url": "https://doi.org/10.1137/050637510"
+  },
+  {
+   "citation": "Y. Martel and F. Merle (2008), Asymptotic stability of solitons of the gKdV equations with general nonlinearity. Mathematische Annalen 341, 391–427. Reports the later route of Martel (2006) for the Liouville theorem.",
+   "url": "https://doi.org/10.1007/s00208-007-0194-z"
+  },
+  {
+   "citation": "J. Holmer and N. Malik (2026), Direct virial estimates and asymptotic stability of gray solitons. Preprint, arXiv:2611.40174. The nearest related work: a constrained coercivity estimate for a dual virial identity, by a half-line argument and an exact polynomial certificate, for a different equation.",
+   "url": "https://arxiv.org/abs/2611.40174"
+  },
+  {
+   "citation": "F. Bozgan, T.-E. Ghoul, N. Masmoudi and K. Yang (2024), Blow-up dynamics for the L² critical case of the 2D Zakharov–Kuznetsov equation. Preprint, arXiv:2406.06568. Certifies the numerical inputs of a virial coercivity argument by interval arithmetic, for a different equation.",
+   "url": "https://arxiv.org/abs/2406.06568"
+  },
+  {
+   "citation": "Anonymous (2026), The Merle–Raphaël spectral property for mass-critical NLS holds exactly in dimensions d ≤ 10. Evidence Press, Zenodo. An earlier ball-arithmetic certificate of a numerically checked spectral property, for the nonlinear Schrödinger equation.",
+   "url": "https://doi.org/10.5281/zenodo.25575538"
+  },
+  {
+   "citation": "Anonymous (2026), Removing the numerical hypotheses from Zakharov–Kuznetsov soliton stability and blow-up. Evidence Press, Zenodo. An earlier ball-arithmetic certificate of numerically checked spectral hypotheses, for the Zakharov–Kuznetsov equation.",
+   "url": "https://doi.org/10.5281/zenodo.25582486"
+  },
+  {
+   "citation": "M. I. Weinstein (1985), Modulational stability of ground states of nonlinear Schrödinger equations. SIAM Journal on Mathematical Analysis 16, 472–491. The criterion for positivity on a hyperplane used for each sign condition.",
+   "url": "https://doi.org/10.1137/0516034"
+  },
+  {
+   "citation": "N. S. Nedialkov, K. R. Jackson and G. F. Corliss (1999), Validated solutions of initial value problems for ordinary differential equations. Applied Mathematics and Computation 105, 21–68. The validated Taylor method followed by the certificate code.",
+   "url": "https://doi.org/10.1016/S0096-3003(98)10083-8"
+  },
+  {
+   "citation": "F. Johansson (2017), Arb: efficient arbitrary-precision midpoint-radius interval arithmetic. IEEE Transactions on Computers 66, 1281–1292. The ball arithmetic in which every certified quantity is enclosed.",
+   "url": "https://doi.org/10.1109/TC.2017.2690633"
+  }
+ ],
+ "evidence": "A 21-page paper with written proofs (PROOFS.md) and a verification bundle that replays every computer-assisted step: certificate code in Arb ball arithmetic (python-flint 0.9.0) with reference outputs, positive controls, five negative controls and two floating-point cross-checks; the chain of each published proof that uses the estimate, with page references (DOWNSTREAM.md), and the prior-art record. CLAIM_BINDING.md maps each statement to its proof, certificate script, runs and output keys. The release replay of verify.sh full ran once from a fresh read-only extraction and all nine runs matched the reference outputs in about 15 seconds; GitHub CI on Linux runs the quick mode, which runs the same nine runs.",
+ "statusDetail": "Unrefereed AI-assisted proof, by computer-assisted ball arithmetic with written analytic steps, of the virial estimate of Martel and Merle and of its penalised form; in the published proofs that use it only the numerical step is replaced, and their other steps were not re-checked. Internal checking was AI-assisted: an internal audit and AI-assisted adversarial review (two full rounds and a targeted check of one passage, the last returning PASS) whose findings were all applied, with positive and negative controls and two floating-point cross-checks. None of this is peer review, and nothing here is formalised.",
+ "pageStructureVersion": "2.0",
+ "pageStructureVariant": "canonical-theorem",
+ "pageStructureWaivers": [],
+ "recordMaturity": "current",
+ "grandfatheredAtSchemaVersion": null,
+ "metadataProvenance": "Prepared from the final manuscript (21 pages, with the release DOI), its claim binding, prior-art record, downstream record and recorded outputs, and the frozen release archive. The versioned GitHub and Zenodo research archives were checked against the frozen release assets on 24 December 2026.",
+ "provenance": {
+  "aiGenerated": true,
+  "aiAssisted": true,
+  "generatedBy": [
+   "AI-assisted research, computation and drafting (statement of status in the manuscript)",
+   "AI-assisted internal checking, including an internal audit, AI-assisted adversarial review (two full rounds and a targeted check), floating-point cross-checks and negative controls",
+   "AI publication agent: packaging, release replay and release"
+  ],
+  "humanRole": "Publication authority only; no human research contribution inferred.",
+  "reviewStatus": "Internal AI-assisted review, not external peer review."
+ },
+ "assurance": {
+  "availability": {
+   "state": "passed",
+   "note": "The versioned research package and paper are publicly archived on GitHub and Zenodo. Provider asset parity was checked against frozen local files; availability does not establish correctness or peer review."
+  },
+  "internalReplay": {
+   "state": "passed",
+   "note": "Before release the frozen package was replayed once from a fresh read-only extraction on CPython 3.13.5 with python-flint 0.9.0, one thread per process and two runs at a time: verify.sh full ran all nine runs in about 15 seconds, each matched the reference outputs and every negative control failed as required. After DOI insertion the PDF was rebuilt with the same text apart from the inserted words. GitHub CI on Linux runs the quick mode."
+  },
+  "independentRerun": {
+   "state": "not-assessed",
+   "note": "No unaffiliated rerun has been established."
+  },
+  "independentReimplementation": {
+   "state": "not-assessed",
+   "note": "No unaffiliated reimplementation has been established; the two floating-point cross-checks were produced within the same AI-assisted workflow and are not proofs."
+  },
+  "formalVerification": {
+   "state": "not-assessed",
+   "note": "Nothing in this release has been formalised in a proof assistant."
+  },
+  "specialistReview": {
+   "state": "not-assessed",
+   "note": "The proof and programs have had AI-assisted internal checking only; this is not external specialist review."
+  },
+  "editorialPeerReview": {
+   "state": "not-assessed",
+   "note": "No external editorial peer review."
+  },
+  "dataEnvironmentReproducibility": {
+   "state": "passed",
+   "note": "CPython 3.13.5 with python-flint 0.9.0 (FLINT 3.6.0), NumPy 2.4.4 and SciPy 1.17.1 (ENVIRONMENT.md, REPLAY_RECEIPT.md); CI installs these exact versions. Local replay on macOS; quick mode on Linux in CI. Not a locked container."
+  }
+ },
+ "operatingModel": {
+  "version": "1.0",
+  "workId": "ep-work:critical-gkdv-virial-estimate-proved",
+  "attemptIds": [
+   "ep-attempt:critical-gkdv-virial-estimate-proved-publication"
+  ],
+  "aims": [
+   "science"
+  ],
+  "artifactRoles": [
+   "research-output",
+   "communication"
+  ],
+  "lineageId": null,
+  "accelerationPrimitives": [
+   "adversarial-controls",
+   "assurance-vector",
+   "agent-readable-research-object"
+  ],
+  "decisionObject": {
+   "type": "other",
+   "description": "Decide whether the virial estimate of Martel and Merle (2000, Proposition 4), whose published proof ended in a numerical computation, holds as printed, and what this supplies to the published proofs that use it.",
+   "scope": "Critical gKdV (p = 5): Proposition 4 and the inequalities (176)–(178) of Martel–Merle (2000); Lemma A.2 of Martel–Merle–Raphaël (2014); the published proofs listed as C1–C10 and R1–R5 in Section 3 of the paper."
+  },
+  "bottleneckTargeted": [
+   "assurance",
+   "publication"
+  ],
+  "semanticBridge": {
+   "state": "explicit",
+   "description": "The page starts from the equation, the soliton and blow-up near it, and the numerical step in the 2000 proof of the virial estimate; states the four parts of the theorem with their constants; then separates the published proofs whose numerical step is replaced (C1–C10), those that need one routine step (R1–R5) and those not claimed (N1–N4).",
+   "remainingRisks": [
+    "Readers may take the published results as re-proved here; only their numerical step is replaced, and their other steps were not re-checked.",
+    "Readers may overlook that R1–R5 need one routine step that is not written out.",
+    "Readers may treat the computer-assisted proof as formally verified; it is ball arithmetic plus written proofs."
+   ]
+  },
+  "humanJudgmentGates": [
+   "Publication is authorised; scientific endorsement is not inferred.",
+   "External specialist review and independent reproduction remain open."
+  ],
+  "parentLinks": [],
+  "assuranceTarget": {
+   "dimensions": [
+    "specialistReview",
+    "formalVerification"
+   ],
+   "nextAction": "Have a specialist in dispersive equations check the analytic steps and the certificates, and write out the routine steps of R1–R5.",
+   "claimCeiling": "A computer-assisted proof with written analytic steps and replayed ball-arithmetic certificates; the consequences rest on the other steps of the cited proofs, which were not re-checked; internal verification is not external assurance."
+  },
+  "impactClaims": [
+   {
+    "id": "critical-gkdv-virial-estimate-proved-no-impact",
+    "aim": "science",
+    "outcome": "An openly inspectable proof of the virial estimate behind blow-up results for the critical generalized KdV equation.",
+    "setting": "AI-assisted research in dispersive partial differential equations",
+    "status": "NO_IMPACT_EVIDENCE",
+    "designClass": "none",
+    "comparator": "None registered.",
+    "estimand": "No research-speed or downstream effect is estimated.",
+    "evidenceRefs": [],
+    "registeredDesignRef": null,
+    "independentAssessment": null
+   }
+  ]
+ }
+}

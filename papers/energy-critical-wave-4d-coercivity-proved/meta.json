@@ -1,0 +1,204 @@
+{
+ "slug": "energy-critical-wave-4d-coercivity-proved",
+ "title": "A computer-assisted proof of the spectral conditions for smooth type II blow-up of the four-dimensional energy-critical wave equation",
+ "subtitle": "The spectral facts behind Lemma 4.7 of Hillairet and Raphaël (2012) and Lemma A.3 of Collot and Li (2026), proved in ball arithmetic with written proofs of every analytic step, for every value of the perturbation parameter from 0 to 0.1",
+ "shortTitle": "4D energy-critical wave spectral conditions proved",
+ "oneLine": "The spectral facts on which two constructions of type II blow-up for the four-dimensional energy-critical wave equation rest, checked only numerically by their authors, are proved in ball arithmetic; the rest of both papers was not re-checked",
+ "abstract": "Hillairet and Raphaël (2012) constructed smooth type II blow-up solutions of the focusing energy-critical wave equation ∂t²u − Δu − u³ = 0 in four space dimensions, whose ground state is Q(r) = (1 + r²/8)⁻¹. Their argument uses the coercivity of a quadratic form (their Lemma 4.7), which their Appendix B reduces to three spectral facts about B = −Δ + 2V + (3/2)rV′, V = 3Q²: the radial index of B is at most two, B has no zero-energy resonance, and a 2×2 matrix built from inverses of B is negative definite. The last two were checked numerically. Collot and Li (2026) formulated and numerically checked the analogous statements in every spherical class for the perturbed operator B − δQ² at δ = 0.1 (their Lemma A.3), which their construction of blow-up by two collapsing solitons requires. This release proves all of these statements by a computer-assisted proof in ball (midpoint–radius interval) arithmetic, with written proofs of every analytic step. The radial index of B is exactly two, lim U = 0.32101180303491563… > 0, and the determinant of the matrix is 1577.8125648 ± 3.32·10⁻⁸, so Lemma 4.7 of Hillairet and Raphaël holds. At δ = 0.1 the indices are 2, 1, 0 in the classes l = 0, 1, ≥ 2, every kernel is trivial and both of Collot and Li's sign conditions hold; the same is true for every δ in [0, 0.1]. Three published theorems rest on these statements: Hillairet–Raphaël Theorem 1.1 and Collot–Li Theorems 1.1 and 1.2. Only the numerical steps are certified; the rest of both papers was not re-checked. Assurance: AI-assisted; internally checked, including AI-assisted adversarial review and an independent AI-assisted audit; not peer reviewed; not formally verified.",
+ "datePublished": "2026-12-24",
+ "version": "0.1.0-candidate",
+ "authors": [
+  "Anonymous"
+ ],
+ "status": "unrefereed-candidate",
+ "math": true,
+ "keywords": [
+  "energy-critical wave equation",
+  "type II blow-up",
+  "ground state",
+  "coercivity",
+  "spectral property",
+  "linearised operator",
+  "zero-energy resonance",
+  "computer-assisted proof",
+  "ball arithmetic",
+  "interval arithmetic",
+  "validated numerics",
+  "Arb"
+ ],
+ "repoUrl": "https://github.com/ipitchford/energy-critical-wave-4d-coercivity-proved",
+ "releaseUrl": "https://github.com/ipitchford/energy-critical-wave-4d-coercivity-proved/releases/tag/v0.1.0-candidate",
+ "pdfUrl": "https://github.com/ipitchford/energy-critical-wave-4d-coercivity-proved/releases/download/v0.1.0-candidate/hr4d-coercivity.pdf",
+ "doi": "10.5281/zenodo.25586001",
+ "conceptDoi": "10.5281/zenodo.25586000",
+ "zenodoUrl": "https://zenodo.org/records/25586001",
+ "citeText": "Anonymous (2026). A computer-assisted proof of the spectral conditions for smooth type II blow-up of the four-dimensional energy-critical wave equation. Version 0.1.0-candidate. Evidence Press. https://doi.org/10.5281/zenodo.25586001",
+ "keyResults": [
+  "Theorem A (δ = 0; Hillairet–Raphaël, Appendix B): the operator B = −Δ + 2V + (3/2)rV′, V = 3Q², has radial index exactly 2 and no zero-energy resonance (lim U = 0.32101180303491563… > 0); with ψ(0) = 1 the matrix M₀ of their condition (B.6) is negative definite, with det M₀ = 1577.8125648 ± 3.32·10⁻⁸. Hence their Lemma 4.7 holds.",
+  "Theorem B (δ = 0.1; Collot–Li, Lemma A.3): the indices of B − 0.1Q² are 2, 1 and 0 in the spherical classes l = 0, l = 1 and l ≥ 2, and every kernel is trivial; (A.27) det M₀.₁ = 1369.0233421 ± 6.29·10⁻⁸ > 0 and (A.28) b₀.₁ = −24.0538438839… < 0. Hence the non-negativity statement from which Collot and Li derive their Corollary A.4.",
+  "Theorem C (uniformity): the same statements hold for every δ ∈ [0, 0.1].",
+  "Consequences (paper, Section 6): Hillairet–Raphaël Theorem 1.1 and Collot–Li Theorems 1.1 and 1.2 rest on these statements. Only the numerical steps are certified; the rest of both papers was not re-checked.",
+  "No proof of these statements that avoids the numerical step was found in a literature search of limited scope dated 24 December 2026; no priority is claimed. Not claimed: a re-check of the rest of either paper, explicit coercivity constants, a formal verification."
+ ],
+ "relatedWorks": [
+  {
+   "citation": "M. Hillairet and P. Raphaël (2012), Smooth type II blow-up solutions to the four-dimensional energy-critical wave equation. Analysis & PDE 5(4), 777–829. The construction (Theorem 1.1) whose spectral facts (Appendix B, behind Lemma 4.7) are proved here (Theorem A).",
+   "url": "https://doi.org/10.2140/apde.2012.5.777"
+  },
+  {
+   "citation": "C. Collot and Z. Li (2026), Type II blowup with collapsing solitons in nonradial interaction for 4D energy-critical wave equation. arXiv:2612.37563, version 1. They formulated Lemma A.3 and checked it numerically; it is proved here at δ = 0.1 (Theorem B) and for every δ in [0, 0.1] (Theorem C).",
+   "url": "https://arxiv.org/abs/2612.37563"
+  },
+  {
+   "citation": "G. Fibich, F. Merle and P. Raphaël (2006), Proof of a spectral property related to the singularity formation for the L² critical nonlinear Schrödinger equation. Physica D 220(1), 1–13. The method by which Hillairet and Raphaël reduce their Lemma 4.7 to finitely many spectral facts.",
+   "url": "https://doi.org/10.1016/j.physd.2006.06.010"
+  },
+  {
+   "citation": "J. L. Marzuola and G. Simpson (2011), Spectral analysis for matrix Hamiltonian operators. Nonlinearity 24(2), 389–429. Cited with the reduction method and the inertia criterion with several constraints.",
+   "url": "https://doi.org/10.1088/0951-7715/24/2/003"
+  },
+  {
+   "citation": "M. I. Weinstein (1985), Modulational stability of ground states of nonlinear Schrödinger equations. SIAM Journal on Mathematical Analysis 16(3), 472–491. The one-constraint form of the Gram-matrix criterion used in Lemma I.",
+   "url": "https://doi.org/10.1137/0516034"
+  },
+  {
+   "citation": "F. Johansson (2017), Arb: efficient arbitrary-precision midpoint-radius interval arithmetic. IEEE Transactions on Computers 66(8), 1281–1292. The ball arithmetic of the certificate.",
+   "url": "https://doi.org/10.1109/TC.2017.2690633"
+  },
+  {
+   "citation": "The python-flint developers (2026), python-flint: Python bindings for FLINT. Software, version 0.9.0, distributed with FLINT 3.6.0, which contains Arb. The interface used by the certificate.",
+   "url": "https://github.com/flintlib/python-flint"
+  },
+  {
+   "citation": "N. S. Nedialkov, K. R. Jackson and G. F. Corliss (1999), Validated solutions of initial value problems for ordinary differential equations. Applied Mathematics and Computation 105(1), 21–68. The two-phase scheme of the validated Taylor integrator.",
+   "url": "https://doi.org/10.1016/S0096-3003(98)10083-8"
+  },
+  {
+   "citation": "Anonymous (2026), The Merle–Raphaël spectral property for mass-critical NLS holds exactly in dimensions d ≤ 10. Preprint, Zenodo. An earlier ball-arithmetic proof of the numerical inputs of a published argument.",
+   "url": "https://doi.org/10.5281/zenodo.25575538"
+  },
+  {
+   "citation": "Anonymous (2026), Removing the numerical hypotheses from Zakharov–Kuznetsov soliton stability and blow-up. Preprint, Zenodo. An earlier application of the same approach.",
+   "url": "https://doi.org/10.5281/zenodo.25582486"
+  }
+ ],
+ "evidence": "A 17-page paper with written proofs (PROOFS.md) and a verification bundle that replays every computer-assisted step: certificate code in Arb ball arithmetic at 256 bits (python-flint 0.9.0), an exact check of nineteen identities in sympy, reference outputs, five negative controls and an independent floating-point cross-check; the independent audit's code and outputs; the published results that depend on the certified statements, with line locations (DOWNSTREAM.md), and the prior-art record. CLAIM_BINDING.md maps each statement to its log lines, results keys and proofs. The release replay of verify.sh full ran once from a fresh extraction: it printed VERIFY (full): OK after 78 seconds, and every deterministic log and the results file were byte-identical to the reference outputs; GitHub CI on Linux runs the quick mode.",
+ "statusDetail": "Unrefereed AI-assisted proof, by computer-assisted ball arithmetic with written analytic steps, of the spectral facts behind Lemma 4.7 of Hillairet and Raphaël and of Lemma A.3 of Collot and Li, for every δ in [0, 0.1]; only these numerical steps are certified, and the rest of both papers was not re-checked. Internal checking was AI-assisted: three rounds of AI-assisted adversarial review (the last returning PASS) with every finding addressed, an independent AI-assisted audit, five negative controls and a floating-point cross-check. None of this is peer review, and nothing here is formalised.",
+ "pageStructureVersion": "2.0",
+ "pageStructureVariant": "canonical-theorem",
+ "pageStructureWaivers": [],
+ "recordMaturity": "current",
+ "grandfatheredAtSchemaVersion": null,
+ "metadataProvenance": "Prepared from the final manuscript (17 pages, with the release DOI), its claim binding, prior-art record, downstream record and recorded outputs, and the frozen release archive. The versioned GitHub and Zenodo research archives were checked against the frozen release assets on 24 December 2026.",
+ "provenance": {
+  "aiGenerated": true,
+  "aiAssisted": true,
+  "generatedBy": [
+   "AI-assisted research, computation and drafting (statement of status in the manuscript)",
+   "AI-assisted internal checking, including three rounds of AI-assisted adversarial review, an independent AI-assisted audit, a floating-point cross-check and negative controls",
+   "AI publication agent: packaging, release replay and release"
+  ],
+  "humanRole": "Publication authority only; no human research contribution inferred.",
+  "reviewStatus": "Internal AI-assisted review, not external peer review."
+ },
+ "assurance": {
+  "availability": {
+   "state": "passed",
+   "note": "The versioned research package and paper are publicly archived on GitHub and Zenodo. Provider asset parity was checked against frozen local files; availability does not establish correctness or peer review."
+  },
+  "internalReplay": {
+   "state": "passed",
+   "note": "Before release the frozen package was replayed once from a fresh extraction on CPython 3.13.5 with python-flint 0.9.0 (FLINT 3.6.0), one thread: verify.sh full printed VERIFY (full): OK after 78 seconds, every deterministic log and the results file matched the reference outputs byte for byte, and every negative control failed as required. After DOI insertion the PDF was rebuilt with the same text apart from the inserted words. GitHub CI on Linux runs the quick mode."
+  },
+  "independentRerun": {
+   "state": "not-assessed",
+   "note": "No unaffiliated rerun has been established."
+  },
+  "independentReimplementation": {
+   "state": "not-assessed",
+   "note": "No unaffiliated reimplementation has been established; the floating-point cross-check and the audit's own solver were produced within the same AI-assisted workflow and are not proofs."
+  },
+  "formalVerification": {
+   "state": "not-assessed",
+   "note": "Nothing in this release has been formalised in a proof assistant."
+  },
+  "specialistReview": {
+   "state": "not-assessed",
+   "note": "The proof and programs have had AI-assisted internal checking only; this is not external specialist review."
+  },
+  "editorialPeerReview": {
+   "state": "not-assessed",
+   "note": "No external editorial peer review."
+  },
+  "dataEnvironmentReproducibility": {
+   "state": "passed",
+   "note": "CPython 3.13.5 with python-flint 0.9.0 (FLINT 3.6.0), sympy 1.14.0, mpmath 1.3.0 and NumPy 2.4.4 (ENVIRONMENT.md, REPLAY_RECEIPT.md); requirements.txt pins these versions and CI installs them. Local replay on macOS; before release the deterministic outputs were also byte-identical in two Linux containers, and CI runs the quick mode on Linux. Not a locked container."
+  }
+ },
+ "operatingModel": {
+  "version": "1.0",
+  "workId": "ep-work:energy-critical-wave-4d-coercivity-proved",
+  "attemptIds": [
+   "ep-attempt:energy-critical-wave-4d-coercivity-proved-publication"
+  ],
+  "aims": [
+   "science"
+  ],
+  "artifactRoles": [
+   "research-output",
+   "communication"
+  ],
+  "lineageId": null,
+  "accelerationPrimitives": [
+   "adversarial-controls",
+   "assurance-vector",
+   "agent-readable-research-object"
+  ],
+  "decisionObject": {
+   "type": "other",
+   "description": "Decide whether the spectral facts behind Lemma 4.7 of Hillairet and Raphaël (2012) and Lemma A.3 of Collot and Li (2026), checked numerically by their authors, hold, and what this supplies to the published theorems that rest on them.",
+   "scope": "Four-dimensional focusing energy-critical wave equation: the operators B − δQ² for δ in [0, 0.1] in every spherical class; Appendix B and Lemma 4.7 of Hillairet–Raphaël (2012); Lemma A.3 of Collot–Li (2026); the theorems listed in Section 6 of the paper."
+  },
+  "bottleneckTargeted": [
+   "assurance",
+   "publication"
+  ],
+  "semanticBridge": {
+   "state": "explicit",
+   "description": "The page starts from the equation, its ground state and the two blow-up constructions, and the numerical step behind each; states Theorems A–C with their enclosures; then names the three published theorems that rest on them, each with the qualification that only the numerical steps are certified.",
+   "remainingRisks": [
+    "Readers may take the published theorems as re-proved here; only the numerical steps are certified, and the rest of both papers was not re-checked.",
+    "Readers may read the comparison with printed values as a criticism; it is a comparison only and affects neither paper's argument.",
+    "Readers may treat the computer-assisted proof as formally verified; it is ball arithmetic plus written proofs."
+   ]
+  },
+  "humanJudgmentGates": [
+   "Publication is authorised; scientific endorsement is not inferred.",
+   "External specialist review and independent reproduction remain open."
+  ],
+  "parentLinks": [],
+  "assuranceTarget": {
+   "dimensions": [
+    "specialistReview",
+    "formalVerification"
+   ],
+   "nextAction": "Have a specialist in dispersive equations check the analytic lemmas and the certificate, and make the coercivity constants explicit.",
+   "claimCeiling": "A computer-assisted proof with written analytic steps and a replayed ball-arithmetic certificate; the consequences rest on the rest of both papers, which was not re-checked; internal verification is not external assurance."
+  },
+  "impactClaims": [
+   {
+    "id": "energy-critical-wave-4d-coercivity-proved-no-impact",
+    "aim": "science",
+    "outcome": "An openly inspectable proof of the spectral facts behind two constructions of type II blow-up for the four-dimensional energy-critical wave equation.",
+    "setting": "AI-assisted research in dispersive partial differential equations",
+    "status": "NO_IMPACT_EVIDENCE",
+    "designClass": "none",
+    "comparator": "None registered.",
+    "estimand": "No research-speed or downstream effect is estimated.",
+    "evidenceRefs": [],
+    "registeredDesignRef": null,
+    "independentAssessment": null
+   }
+  ]
+ }
+}
