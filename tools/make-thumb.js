@@ -636,6 +636,12 @@ const SPECS = {
     sub: 'Two independent ball-arithmetic certificates confirm the claim behind the √ν threshold for plane Couette flow, so the theorem of Bian, Grenier, Masmoudi and Zhao no longer assumes it; their proof is cited.',
     tag: 'UNREFEREED CANDIDATE', hero: require('./couette-threshold-rayleigh-claim-proved-art').thumbnailHero()
   },
+  'kelvin-stuart-magnetic-islands': {
+    palette: 'auto', kicker: ['RESEARCH RELEASE · 24 DECEMBER 2026', 'PLASMA PHYSICS · MAGNETIC ISLANDS'],
+    head: ['Island chains break', '<em>at every span</em>'], headSize: 44,
+    sub: 'For every 0 < ε < 1 a chain of Kelvin–Stuart magnetic islands has a growing mode under every period and every modulation, which answers a question of Liao, Lin and Zhu; the flat Harris sheet is spectrally stable.',
+    tag: 'UNREFEREED CANDIDATE', hero: require('./kelvin-stuart-magnetic-islands-art').thumbnailHero()
+  },
   'when-discoveries-come-in-groups': {
     palette: 'auto', kicker: ['RESEARCH RELEASE · 11 DECEMBER 2026', 'PROBABILITY · UNSEEN SPECIES'],
     head: ['How many new kinds', '<em>will the next survey find?</em>'], headSize: 44,
