@@ -88,6 +88,8 @@ Swanson survey cyclotomic generating functions in general. A related Evidence Pr
 majorisation](/releases/cgf-majorisation-counterexample/), also concerns cyclotomic generating functions but addresses a
 different conjecture (one assertion of Billey–Swanson Conjecture 33); it is related work, not a precursor of this one.
 
+**Status of Conjecture 1 (note added 24 December 2026).** Proofs of Conjecture 1 of Gatzweiler and Krattenthaler were stated in public before this release: a preprint by Jason Peng on Zenodo from 18 November 2026, thirteen days earlier; an arXiv preprint by Shuai Yang and Yueming Zhong of 28 November (arXiv:2611.38489); and a Lean proof dated 29 November in the Left to Solve registry. The search made for this release missed the Zenodo preprint and is dated before the other two. Each claims the conjecture in full. They are not assessed here. This release concerns Conjecture 4 of the same paper, which those statements do not address. [Coefficientwise positivity for quotients of Gaussian binomial coefficients](https://zenodo.org/records/24362745).
+
 ## Evidence, assurance and limitations
 
 - **Written proofs.** Lemma 2.1, Theorem 3.1, Corollary 3.3, Theorem 4.1, Theorem 5.1 and the factor count in
@@ -148,8 +150,7 @@ replay by the producer, not an independent reproduction.
 
 1. Determine the order of growth of μ(n), the largest shift admitting a counterexample: is μ(n)/n^(3/2) bounded?
 2. Answer Question 6.1: for m ≥ n, does the absence of numerator gaps guarantee nonnegative coefficients?
-3. Test the symmetric-exponent conjecture (Conjecture 3) and the q-binomial quotient conjecture (Conjecture 1) with
-   the semigroup obstruction in mind.
+3. Test the symmetric-exponent conjecture (Conjecture 3) with the semigroup obstruction in mind.
 4. Extend the exhaustive searches with compiled code, for example to tabulate the smallest binary counterexample for
    each n.
 

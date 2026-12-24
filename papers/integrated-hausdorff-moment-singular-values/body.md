@@ -109,6 +109,8 @@ where $\delta' = \sqrt{\delta^2 - e_{m,M}^2}$ and $e_{m,M}^2 = 1/(4mM^{2m})$. Ex
 
 ## Relationship to earlier work
 
+**Earlier public claim (note added 24 December 2026).** Pull request 3305 in the GitHub repository Okidoki9903/unsolved-science, stating the same limit law, was public on 1 December 2026, nineteen hours before this release. The search made for this release had closed on 25 November 2026, before the pull request existed. It states the limit for $HJ$, $HJ^m$ and the Sobolev embedding, with a written proof and a remainder term in its upper bound. It is not assessed here. This release also gives the truncation law, the counting law of Theorem 3 and the heat-sensor result, which are not among its statements. [FORM-21844] [Solution: Resolution of Open Question 2 (The Hofmann Problem) via Exact Sub-Exponential Asymptotics](https://github.com/Okidoki9903/unsolved-science/pull/3305).
+
 Gerth and Hofmann posed the question; Hofmann and Mathé proved the earlier bounds
 $e^{-cn} \lesssim s_n(HJ) \lesssim n^{-3/2}$. Kindermann rewrote the Gram matrix of a related operator as a
 generalised Hilbert matrix and left its decay open; Mathé and Hofmann recorded the same alternative for the Sobolev

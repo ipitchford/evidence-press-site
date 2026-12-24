@@ -29,7 +29,7 @@ large must the network be?**
 - **Not at degree four or less.** If every node has at most four links, neither the size gap nor the roots near 1 can
   happen (this uses a theorem of Omar).
 - **A smaller explicit counterexample.** Two graphs on 70,949 nodes, one split and one bipartite with maximum degree
-  106, have $d_{36456} > d_{36577} < d_{36700}$, checked with exact integer arithmetic. The earlier explicit example had
+  106, have $d_{36456} > d_{36577} < d_{36700}$, checked with exact integer arithmetic. The earlier release's explicit example had
   317,440 nodes. In units of one billionth of the total number of dominating sets, the counts of sizes 36,456 and
   36,700 are certified to be at least 1,606,136 and 1,612,364, and the count of size 36,577 at most 1,580,012.
 
@@ -122,10 +122,12 @@ smaller side bound, so the valley is real but shallow.
 
 **Smaller examples (note added 23 December 2026).** Using the same ring construction with unequal block sizes, GitHub user wanli1145 found a 68,172-vertex example, smaller than the 70,949-vertex pair given here, and two bipartite examples with maximum degrees 99 and 97 (80,131 and 98,826 vertices), below the 106 given here. Evidence Press confirmed all three with a separate exact calculation. No example is claimed to be the smallest possible. [The examples and their certificate](https://github.com/ipitchford/bounded-degree-domination-peaks/issues/1).
 
+**Earlier public claim (note added 24 December 2026).** A Lean formalisation by Logan R. Chalmers of a preprint on deep peaks of domination polynomials was public on Zenodo on 2 October 2026, two months before this release. The search made for this release missed it. Its theorems state that s peaks of depth K need at least (s−1)² log K/24 non-isolated vertices in every graph, whatever the degrees, and that connected bipartite graphs of maximum degree at most 10,886 attain this order. It is not assessed here. Its listed theorems do not address hitting sets and independent sets, the linear mode–average gap or the degree-four result. [Lean formalisation of "The Alikhani–Peng conjecture is false: arbitrarily many deep peaks and sharp bounds for domination polynomials"](https://zenodo.org/records/23092986).
+
 This is a follow-up to the Evidence Press release
 [Domination polynomials with many peaks](https://doi.org/10.5281/zenodo.24511988), which disproved the Alikhani–Peng
 conjecture with 317,440-vertex graphs, gave $c\sqrt n/\log n$ peaks with degree $O(\log n)$, and built a linear
-mode–average gap and slow Glauber mixing with a clique or a high-degree vertex. Here the lower bound is new, the peak
+mode–average gap and slow Glauber mixing with a clique or a high-degree vertex. Relative to that release, the lower bound is added, the peak
 count loses its logarithm and its growing degree, the gap and slow mixing hold at bounded degree, and the explicit
 counterexample is about 4.5 times smaller. Positive results are due to Beaton and Brown, Galvin and Zhang, and Omar;
 Beaton and Schoonhoven and Du, Heilman and Panova studied log-concavity for trees. Phase coexistence for independent

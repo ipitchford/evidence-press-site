@@ -12,7 +12,7 @@ approaching from below if the limit is less than $-1$ and from above otherwise (
 
 **What was known.** The limits, and real zeros at very high genus, already follow from a 2026 theorem of Accadia, Lewański and Ruzza on the leading large-genus term. That term does not say from which side the zeros arrive.
 
-**What is new.** The direction of approach, an exact all-genus picture up to ten items, and the first terms beyond the leading one.
+**What is new.** An exact all-genus picture up to ten items and the third term, together with the direction of approach and the second term, which an earlier public item also states (see the note on an earlier public claim, below).
 
 | Result | In plain terms | Where |
 |---|---|---|
@@ -25,6 +25,8 @@ approaching from below if the limit is less than $-1$ and from above otherwise (
 | The published tables explained | Some rows of the table of Coulter, Do and Moskovsky coincide exactly because a fixed point can be removed using their own recursion; the two- and three-term formulas reproduce all 15 rows of their Figure 2, with relative errors of about 1.7e-4 and 5.5e-10 in the displacement from the limit | Proposition 4.5, Table 1 |
 
 **Credit.** The limits and the leading term are due to Accadia, Lewański and Ruzza. At $t=1$ the exponential-polynomial structure in the genus is due to Yang, who also proved the analogous fixed-point formula for simple Hurwitz numbers (and with it the vanishing conjecture of Do, He and Robertson). The conjectures, the tables and the cut-and-join recursion used for Proposition 4.5 are those of Coulter, Do and Moskovsky.
+
+**Earlier public claim (note added 24 December 2026).** Issue 193 in the GitHub repository 1337isnot1337/solved-conjectures, announcing a proposed argument for the same eventual form of Conjecture 3.15, and its manuscript were public on 21 November 2026, five days before this release. The search made for this release missed it. The manuscript states a two-term large-genus expansion for every fixed profile and hence that eventually the zeros are real and simple and move strictly towards the predicted limits from the predicted side. It is not assessed here. This release states the same expansion and direction, and adds certificates at every genus for 4 to 10 items, an explicit threshold and the third term. [Coulter–Do–Moskovsky's conjecture](https://github.com/1337isnot1337/solved-conjectures/issues/193).
 
 ## Idea of the proof
 
