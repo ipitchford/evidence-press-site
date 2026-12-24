@@ -14,7 +14,15 @@ function textId(p){
   if(p.textLicense!=='CC0-1.0'&&!scope(p))throw new Error('textLicense needs a licenseScope that explains the terms');
   return p.textLicense;
 }
-function fields(p){const s=scope(p),license=textId(p);return s?{license,licenseAppliesTo:'original prose, data and diagrams only',archiveLicense:'LicenseRef-Component-Specific',licenseScope:s}:{license};}
+/* paper.json: the published v1 schema fixes license at CC0-1.0, the terms of the
+ * page and this record. Another licence for the release's own text and data goes
+ * in textLicense, so programs written for v1 stay correct. */
+function fields(p){
+  const s=scope(p),text=textId(p),license='CC0-1.0',archiveLicense='LicenseRef-Component-Specific';
+  if(!s)return {license};
+  if(text!==license)return {license,textLicense:text,archiveLicense,licenseScope:s};
+  return {license,licenseAppliesTo:'original prose, data and diagrams only',archiveLicense,licenseScope:s};
+}
 function jsonld(p){const s=scope(p);return s?{'@type':'CreativeWork',name:'Component-specific licences',description:s}:CC0;}
 function html(p,escape){const s=scope(p),t=TEXT_LICENSES[textId(p)],link=`<a href="${t.url}" rel="noopener">${t.name}</a>`;return !s?link:textId(p)==='CC0-1.0'?`Component-specific licences<p class="license-scope">${escape(s)}</p>`:`${link} for text and data; other parts differ<p class="license-scope">${escape(s)}</p>`;}
 function yaml(p){const s=scope(p),license=textId(p);return s?`license: ${license}\nlicenseAppliesTo: original prose, data and diagrams only\narchiveLicense: LicenseRef-Component-Specific\nlicenseScope: ${JSON.stringify(s)}`:`license: ${license}`;}
