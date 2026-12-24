@@ -13,7 +13,7 @@ page of the deployed site, except for the works listed below:
 
 Two releases are under CC BY 4.0 instead: txgraffiti-c3-resolution and
 bilateral-deficiency-regular-dim. Where a release has parts under other terms,
-its page and its paper.json (licenseScope) list them. Code is licensed in each
+its page and its paper.json (textLicense, licenseScope) list them. Code is licensed in each
 release's own repository: usually MIT up to the end of December 2026, and CC0
 in later releases.
 
