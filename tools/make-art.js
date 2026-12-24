@@ -2918,6 +2918,12 @@ palette['cyclic-jacobi-convergence-threshold'] = cyclicJacobiConvergenceThreshol
 const zakharovKuznetsovSpectralHypothesesArt = require('./zakharov-kuznetsov-spectral-hypotheses-proved-art');
 art['zakharov-kuznetsov-spectral-hypotheses-proved'] = zakharovKuznetsovSpectralHypothesesArt.draw;
 palette['zakharov-kuznetsov-spectral-hypotheses-proved'] = zakharovKuznetsovSpectralHypothesesArt.colors;
+const energyCriticalWave4dCoercivityArt = require('./energy-critical-wave-4d-coercivity-proved-art');
+art['energy-critical-wave-4d-coercivity-proved'] = energyCriticalWave4dCoercivityArt.draw;
+palette['energy-critical-wave-4d-coercivity-proved'] = energyCriticalWave4dCoercivityArt.colors;
+const criticalGkdvVirialEstimateArt = require('./critical-gkdv-virial-estimate-proved-art');
+art['critical-gkdv-virial-estimate-proved'] = criticalGkdvVirialEstimateArt.draw;
+palette['critical-gkdv-virial-estimate-proved'] = criticalGkdvVirialEstimateArt.colors;
 const dominationTransferArt = require('./domination-transfer-art');
 art['domination-versus-maximal-matching'] = dominationTransferArt.draw;
 palette['domination-versus-maximal-matching'] = dominationTransferArt.colors;
@@ -3229,6 +3235,8 @@ for (const [slug, fn] of Object.entries(art)) {
     'merle-raphael-spectral-property-dimension-threshold',
     'cyclic-jacobi-convergence-threshold',
     'zakharov-kuznetsov-spectral-hypotheses-proved',
+    'energy-critical-wave-4d-coercivity-proved',
+    'critical-gkdv-virial-estimate-proved',
   ].includes(slug)) svg = withDescription(svg, require(`./${slug}-art`).description);
   if (motifs[slug]) svg = withDescription(svg, motifs[slug].description);
   if (slug === 'ptolemaic-negative-type') {

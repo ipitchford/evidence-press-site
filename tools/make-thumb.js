@@ -600,6 +600,18 @@ const SPECS = {
     sub: 'Stability and blow-up theorems for Zakharov–Kuznetsov solitary waves assumed spectral properties checked only numerically; they are proved here in ball arithmetic, in two and three dimensions.',
     tag: 'UNREFEREED CANDIDATE', hero: require('./zakharov-kuznetsov-spectral-hypotheses-proved-art').thumbnailHero()
   },
+  'energy-critical-wave-4d-coercivity-proved': {
+    palette: 'auto', kicker: ['RESEARCH RELEASE · 24 DECEMBER 2026', 'NONLINEAR WAVES · BLOW-UP'],
+    head: ['The numerical step,', '<em>now a proof</em>'], headSize: 40,
+    sub: 'Two constructions of blow-up for the four-dimensional energy-critical wave equation rested on spectral facts checked only numerically; they are proved here in ball arithmetic.',
+    tag: 'UNREFEREED CANDIDATE', hero: require('./energy-critical-wave-4d-coercivity-proved-art').thumbnailHero()
+  },
+  'critical-gkdv-virial-estimate-proved': {
+    palette: 'auto', kicker: ['RESEARCH RELEASE · 24 DECEMBER 2026', 'DISPERSIVE WAVES · BLOW-UP'],
+    head: ['A 2000 inequality,', '<em>now proved</em>'], headSize: 40,
+    sub: 'The Martel–Merle virial estimate behind blow-up results for the critical generalized KdV equation, whose proof ended in a numerical computation, is proved as printed in ball arithmetic.',
+    tag: 'UNREFEREED CANDIDATE', hero: require('./critical-gkdv-virial-estimate-proved-art').thumbnailHero()
+  },
   'when-discoveries-come-in-groups': {
     palette: 'auto', kicker: ['RESEARCH RELEASE · 11 DECEMBER 2026', 'PROBABILITY · UNSEEN SPECIES'],
     head: ['How many new kinds', '<em>will the next survey find?</em>'], headSize: 44,
