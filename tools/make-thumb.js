@@ -594,6 +594,12 @@ const SPECS = {
     sub: 'Every cyclic ordering of the Jacobi eigenvalue method converges for symmetric matrices up to 5×5; at 6×6 an explicit ordering fails from some starting matrix, so six is the threshold.',
     tag: 'UNREFEREED CANDIDATE', hero: require('./cyclic-jacobi-convergence-threshold-art').thumbnailHero()
   },
+  'zakharov-kuznetsov-spectral-hypotheses-proved': {
+    palette: 'auto', kicker: ['RESEARCH RELEASE · 23 DECEMBER 2026', 'PLASMA WAVES · SOLITON STABILITY'],
+    head: ['From a numerical check', '<em>to a proof</em>'], headSize: 40,
+    sub: 'Stability and blow-up theorems for Zakharov–Kuznetsov solitary waves assumed spectral properties checked only numerically; they are proved here in ball arithmetic, in two and three dimensions.',
+    tag: 'UNREFEREED CANDIDATE', hero: require('./zakharov-kuznetsov-spectral-hypotheses-proved-art').thumbnailHero()
+  },
   'when-discoveries-come-in-groups': {
     palette: 'auto', kicker: ['RESEARCH RELEASE · 11 DECEMBER 2026', 'PROBABILITY · UNSEEN SPECIES'],
     head: ['How many new kinds', '<em>will the next survey find?</em>'], headSize: 44,
