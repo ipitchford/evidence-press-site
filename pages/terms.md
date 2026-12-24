@@ -6,7 +6,7 @@ Evidence Press publishes research releases, explanatory media and articles for a
 
 ## Using the content
 
-- **Licences.** Original release texts, papers, articles, diagrams and data are dedicated to the public domain under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). Release code is usually under the MIT licence, with the terms stated in each repository, and the software that builds this site is MIT licensed. The books, the 2001 thesis and *The Origins of Violence* are copyright, all rights reserved. Third-party material keeps its own terms, as stated where it appears.
+- **Licences.** Original release texts, papers, articles, diagrams and data are dedicated to the public domain under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/), unless the release page says otherwise. Two releases from August 2026 are under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), which asks for credit, and some releases include third-party data on other terms. Code in releases up to the end of December 2026 is usually under the MIT licence; later releases put their code under CC0 too. Each repository states its terms. The software that builds this site is MIT licensed. The books, the 2001 thesis and *The Origins of Violence* are copyright, all rights reserved. Third-party material keeps its own terms, as stated where it appears.
 - **No account needed.** The site has no accounts and no paid tier. Reading, downloading and reusing the material requires no registration.
 
 ## Status of the material

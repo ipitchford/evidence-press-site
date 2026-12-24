@@ -248,4 +248,23 @@
       if (siteMenu.open && !siteMenu.contains(event.target)) siteMenu.open = false;
     });
   }
+
+  /* YouTube films start as a still image from this site. Pressing play swaps
+     in the player, so YouTube is contacted only for a film someone asked for.
+     Opening the link in a new tab, or without JavaScript, goes to YouTube. */
+  document.addEventListener('click', function (event) {
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    var still = event.target.closest && event.target.closest('a.video-load[data-video]');
+    if (!still) return;
+    event.preventDefault();
+    var player = document.createElement('iframe');
+    player.src = 'https://www.youtube-nocookie.com/embed/' +
+      encodeURIComponent(still.getAttribute('data-video')) + '?rel=0&autoplay=1';
+    player.title = still.getAttribute('data-title') || 'Video player';
+    player.allow = 'autoplay; encrypted-media; picture-in-picture; web-share';
+    player.allowFullscreen = true;
+    player.referrerPolicy = 'strict-origin-when-cross-origin';
+    still.replaceWith(player);
+    player.focus();
+  });
 })();

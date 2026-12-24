@@ -274,6 +274,16 @@ th { background: #f3efe8; font-family: var(--sans); font-size: .82rem; }
 .media figcaption { font-family: var(--sans); font-size: .82rem; color: var(--muted); margin-top: .3rem; }
 .media .video-embed { aspect-ratio: 16 / 9; width: 100%; }
 .media .video-embed iframe { width: 100%; height: 100%; border: 0; border-radius: 8px; display: block; }
+.media .video-load { position: relative; display: block; width: 100%; height: 100%; border-radius: 8px; overflow: hidden; background: var(--dark); }
+.media .video-load img { display: block; width: 100%; height: 100%; object-fit: cover; margin: 0; border: 0; border-radius: 0; }
+.media .video-play {
+  position: absolute; right: 1rem; bottom: 1rem;
+  padding: .6rem 1.2rem; border-radius: 999px; background: #fff; color: var(--accent);
+  font-family: var(--sans); font-size: 1rem; font-weight: 700; line-height: 1.3; white-space: nowrap;
+  box-shadow: 0 2px 14px rgba(0, 0, 0, .45);
+}
+.media .video-load:hover .video-play { background: var(--accent); color: #fff; }
+@media (max-width: 560px) { .media .video-play { right: .6rem; bottom: .6rem; padding: .45rem .8rem; font-size: .85rem; } }
 a.play { display: flex; align-items: center; justify-content: center; text-decoration: none; color: #fff !important; }
 
 /* cite */

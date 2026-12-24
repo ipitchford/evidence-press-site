@@ -3,12 +3,16 @@
 
 const path = require('path');
 const { loadArtifacts, loadPaperMetadata, validateAll } = require('./operating-model');
+const { overdue } = require('./close-work-ledger');
 
 const root = path.join(__dirname, '..');
 try {
   const papers = loadPaperMetadata(root);
   const artifacts = loadArtifacts(root);
   validateAll({ root, papers, artifacts });
+  const published = require('../PUBLISHED.json').releases.map(release => release.slug);
+  const open = overdue(artifacts.workLedger, published);
+  if (open.length) throw new Error(`WORK_LEDGER: ${open.length} entries are still open although their release is public (first: ${open[0].attemptId}). Run: node tools/close-work-ledger.js --write`);
   console.log('OPERATING MODEL CONTRACT PASSED');
   console.log(`  releases: ${papers.length}`);
   console.log(`  methods: ${artifacts.registry.methods.length}`);

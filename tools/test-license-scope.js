@@ -18,6 +18,12 @@ assert.equal(JSON.parse(l.yaml(p).split('\nlicenseScope: ')[1]),p.licenseScope);
 for(const v of ['',null,{},'x'.repeat(2001)])assert.throws(()=>l.scope({licenseScope:v}));
 assert.equal(l.scope({licenseScope:'😀'.repeat(2000)}),'😀'.repeat(2000));
 assert.throws(()=>l.scope({licenseScope:'😀'.repeat(2001)}));
+const by={...p,textLicense:'CC-BY-4.0'};
+assert.equal(l.fields(by).license,'CC-BY-4.0');
+assert.ok(l.html(by,escape).startsWith('<a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a>'));
+assert.ok(l.yaml(by).startsWith('license: CC-BY-4.0\n'));
+assert.throws(()=>l.fields({textLicense:'CC-BY-4.0'}),/licenseScope/);
+assert.throws(()=>l.fields({...p,textLicense:'MIT'}),/textLicense/);
 if(process.argv.includes('--built')){
  const fs=require('fs'),path=require('path'),root=path.join(__dirname,'../dist/releases/assignment-aligned-effective-states');
  const m=JSON.parse(fs.readFileSync(path.join(root,'paper.json'),'utf8'));
@@ -26,5 +32,13 @@ if(process.argv.includes('--built')){
  const graph=JSON.parse(h.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'];
  for(const t of ['ScholarlyArticle','SoftwareSourceCode','Dataset'])assert.equal(graph.find(n=>n['@type']===t).license.description,m.licenseScope);
  assert.ok(fs.readFileSync(path.join(root,'index.md'),'utf8').includes('licenseScope: '));
+}
+if(process.argv.includes('--built')){
+ const fs=require('fs'),path=require('path');
+ for(const slug of ['txgraffiti-c3-resolution','bilateral-deficiency-regular-dim']){
+  const root=path.join(__dirname,'../dist/releases',slug),m=JSON.parse(fs.readFileSync(path.join(root,'paper.json'),'utf8')),h=fs.readFileSync(path.join(root,'index.html'),'utf8');
+  assert.equal(m.license,'CC-BY-4.0');assert.ok(h.includes('content="CC-BY-4.0"'));assert.ok(h.includes('>CC BY 4.0</a>'));assert.ok(!h.includes('content="CC0-1.0"'));
+  assert.ok(fs.readFileSync(path.join(root,'index.md'),'utf8').includes('license: CC-BY-4.0'));
+ }
 }
 console.log('License-scope tests passed: legacy defaults, scoped outputs, escaped text and validation.');
