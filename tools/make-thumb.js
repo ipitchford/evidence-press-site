@@ -648,6 +648,30 @@ const SPECS = {
     sub: 'In the symmetric class of period 4π the linearised equations at a chain of Kelvin–Stuart magnetic islands have exactly one growing mode; some arbitrarily small smooth disturbances must either leave a fixed neighbourhood of the chain or lose smoothness. Which occurs is not known.',
     tag: 'UNREFEREED CANDIDATE', hero: require('./kelvin-stuart-islands-coalescence-art').thumbnailHero()
   },
+  'implosion-nondegeneracy-condition': {
+    palette: 'auto', kicker: ['RESEARCH RELEASE · 25 DECEMBER 2026', 'FLUID DYNAMICS · IMPLOSION'],
+    head: ['When can a gas implode?', '<em>S∞ ≠ 0 in nine cases</em>'], headSize: 40,
+    sub: 'For the reading of the source\'s definitions fixed in the paper, a computer-assisted proof that the number S∞ behind smooth implosion profiles is non-zero at nine parameter pairs, and has at least one zero in dimensions five and seven.',
+    tag: 'UNREFEREED CANDIDATE', hero: require('./implosion-nondegeneracy-condition-art').thumbnailHero()
+  },
+  'plane-poiseuille-subcritical-bifurcation': {
+    palette: 'auto', kicker: ['RESEARCH RELEASE · 25 DECEMBER 2026', 'FLUID DYNAMICS · CHANNEL FLOW'],
+    head: ['Small channel waves', '<em>below the threshold</em>'], headSize: 42,
+    sub: 'A computer-assisted proof that the travelling waves branching from plane Poiseuille flow near Reynolds number 5772 are subcritical and spectrally unstable, at three wavenumbers and around a local minimum of the neutral curve.',
+    tag: 'UNREFEREED CANDIDATE', hero: require('./plane-poiseuille-subcritical-bifurcation-art').thumbnailHero()
+  },
+  'saffman-taylor-selection-simple-zero': {
+    palette: 'auto', kicker: ['RESEARCH RELEASE · 25 DECEMBER 2026', 'FLUID DYNAMICS · VISCOUS FINGERING'],
+    head: ['Saffman–Taylor fingers:', '<em>one zero, one finger</em>'], headSize: 40,
+    sub: 'On 0 ≤ C ≤ 1 the Stokes multiplier of Combescot\'s inner equation has exactly one zero, near C = 0.8158, and it is simple: one numerical hypothesis of the 2003 selection theorem, for the narrowest finger.',
+    tag: 'UNREFEREED CANDIDATE', hero: require('./saffman-taylor-selection-simple-zero-art').thumbnailHero()
+  },
+  'kinetic-undercooling-finger-selection': {
+    palette: 'auto', kicker: ['RESEARCH RELEASE · 25 DECEMBER 2026', 'FLUID DYNAMICS · KINETIC UNDERCOOLING'],
+    head: ['Kinetic undercooling:', '<em>the selection zero, certified</em>'], headSize: 40,
+    sub: 'The Stokes multiplier of the derived inner equation has exactly one zero in [1.429219, 1.4292195], and it is simple; the printed equation has two simple zeros. The finger branch is conditional on a derived-form reading of the 2018 proof.',
+    tag: 'UNREFEREED CANDIDATE', hero: require('./kinetic-undercooling-finger-selection-art').thumbnailHero()
+  },
   'when-discoveries-come-in-groups': {
     palette: 'auto', kicker: ['RESEARCH RELEASE · 11 DECEMBER 2026', 'PROBABILITY · UNSEEN SPECIES'],
     head: ['How many new kinds', '<em>will the next survey find?</em>'], headSize: 44,

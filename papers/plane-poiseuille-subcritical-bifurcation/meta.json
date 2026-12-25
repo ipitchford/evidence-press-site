@@ -1,0 +1,279 @@
+{
+ "slug": "plane-poiseuille-subcritical-bifurcation",
+ "title": "Subcritical bifurcation of travelling waves from plane Poiseuille flow: a computer-assisted proof at a fixed wavenumber and at a local minimum of the neutral curve",
+ "subtitle": "At the wavenumber 1.0205474, at α = 1 and 21/20, and over a wavenumber interval of width 3.5·10⁻⁵¹² around a local minimum of the neutral curve, the hypotheses of a bifurcation theorem of classical type hold and the real parts of σ_R and of the Landau constant are positive, so the travelling waves that branch from plane Poiseuille flow there are subcritical and spectrally unstable; nonlinear instability is not proved, and the local minimum is not identified with the critical Reynolds number of the flow",
+ "shortTitle": "Plane Poiseuille flow: subcritical travelling waves, proved by computer",
+ "oneLine": "A computer-assisted proof in ball arithmetic certifies the sign of the Landau constant of plane Poiseuille flow near Reynolds number 5772, at three wavenumbers and over an interval around a local minimum of the neutral curve, in both closures: the small travelling waves branch off below the neutral point and are spectrally unstable; the instability is spectral, not nonlinear",
+ "abstract": "The classical two-dimensional Tollmien–Schlichting eigenvalue branch of plane Poiseuille flow has a neutral point near Reynolds number 5772. Numerical calculations since the 1960s indicate that the small-amplitude travelling waves that bifurcate there form a subcritical branch. Whether the branch bends to lower or to higher Reynolds numbers is decided by the sign of the real part of a complex Landau constant Λ. Joseph and Sattinger (1972) and Bian, Grenier and Haragus (2026) state that this sign is not known theoretically. This release proves it by computer-assisted means. It gives a self-contained proof of a bifurcation theorem of Joseph–Sattinger type in the form needed here: at a neutral point where the critical Orr–Sommerfeld eigenvalue is algebraically simple, no harmonic is resonant and the eigenvalue crosses the imaginary axis transversally, a real-analytic branch of travelling waves of the same period bifurcates; near the neutral point it is unique up to translation among solutions other than the laminar flow. Its direction is given by R₂ = −Re Λ / Re σ_R. If Re Λ > 0, every non-zero small wave on the branch has a positive real eigenvalue 2 Re Λ s² + O(s⁴); if also Re σ_R > 0, the branch is subcritical. The proof covers fixed mean pressure gradient and fixed flux, and gives an exact relation between the two Landau constants. The release then certifies the hypotheses and the required constants with ball arithmetic and power series with proved tail bounds. At the rational wavenumber α₀ = 1.0205474, two separately written implementations (sharing one ball-arithmetic library) certify the hypotheses and agree on the neutral point, σ_R, the Landau constants and the bifurcation-direction coefficients. A single certificate implementation proves the same conclusions at every point of an explicit wavenumber interval of width 3.5·10⁻⁵¹², on which the neutral Reynolds number of the identified branch has a unique minimum; this is a local minimum of the neutral curve, at α_c = 1.02054744928533350624946… and R_c = 5772.22181620969823713375856640…. Walters and Bassom (2026) and Yang (2026) state that the critical Reynolds number of the flow, the minimum over all wavenumbers, lies in enclosures of width about 10⁻²⁰ and 2·10⁻¹⁴ respectively; α_c and R_c lie inside their enclosures. Their proofs are not checked here. At the certified points and in both closures, Re σ_R > 0 and Re Λ > 0. At the local minimum, for fixed mean pressure gradient, Λ = 29.68782061320760… − 143.76235656209801… i and R(s) = R_c − 17 644 998.91322718… s² + O(s⁴). Under the conversion stated in Section 12 of the paper, the certified enclosures reproduce every printed digit of the coefficients μ₁, μ₂ and μ₂^q of Hagan and Priede; of the values of the Landau constant printed or quoted there, some differ from the converted certified values between the second and the seventh significant digit, and others agree at the printed precision. Not claimed: nonlinear instability; the rest of the spectrum; the identification of R_c with the critical Reynolds number of the flow; priority. Assurance: AI-assisted; checked internally through AI-model passes, which are not independent human checks; not peer reviewed; not formalised in a proof assistant.",
+ "datePublished": "2026-12-25",
+ "version": "0.1.0-candidate",
+ "authors": [
+  "Anonymous"
+ ],
+ "status": "unrefereed-candidate",
+ "math": true,
+ "keywords": [
+  "plane Poiseuille flow",
+  "Orr–Sommerfeld equation",
+  "Tollmien–Schlichting waves",
+  "subcritical bifurcation",
+  "Landau constant",
+  "travelling waves",
+  "hydrodynamic stability",
+  "computer-assisted proof",
+  "ball arithmetic",
+  "interval arithmetic"
+ ],
+ "repoUrl": "https://github.com/ipitchford/plane-poiseuille-subcritical-bifurcation",
+ "releaseUrl": "https://github.com/ipitchford/plane-poiseuille-subcritical-bifurcation/releases/tag/v0.1.0-candidate",
+ "pdfUrl": "https://github.com/ipitchford/plane-poiseuille-subcritical-bifurcation/releases/download/v0.1.0-candidate/poiseuille-subcritical.pdf",
+ "doi": "10.5281/zenodo.25627938",
+ "conceptDoi": "10.5281/zenodo.25627937",
+ "zenodoUrl": "https://zenodo.org/records/25627938",
+ "citeText": "Anonymous (2026). Subcritical bifurcation of travelling waves from plane Poiseuille flow: a computer-assisted proof at a fixed wavenumber and at a local minimum of the neutral curve. Version 0.1.0-candidate. Evidence Press. https://doi.org/10.5281/zenodo.25627938",
+ "keyResults": [
+  "Theorems A–C (proved; classical type, no novelty claimed): at a neutral point (α, R*) where the critical Orr–Sommerfeld eigenvalue is algebraically simple (S1), no harmonic is resonant (S2) and the eigenvalue crosses the imaginary axis transversally (S3), a real-analytic branch of travelling waves of period 2π/α bifurcates, unique up to translation among nearby solutions other than the laminar flow, with R(s) = R* + R₂s² + O(s⁴) and R₂ = −Re Λ/Re σ_R. If Re Λ > 0, each non-zero small wave has the positive real eigenvalue 2 Re Λ s² + O(s⁴); if also Re σ_R > 0, the branch is subcritical. The same holds at fixed flux, with an exact relation between the two Landau constants.",
+  "Theorem D (computer-assisted; two separately written implementations sharing one arithmetic library): at α₀ = 10205474/10⁷, S1–S3 hold, Re σ_R > 0 and Re Λ > 0 in both closures; R₂ = −17 644 980.195… at fixed pressure gradient and −18 398 835.459… at fixed flux.",
+  "Theorem E (computer-assisted; one implementation): on an explicit wavenumber interval of width 3.5·10⁻⁵¹² the neutral Reynolds number of the identified branch has a unique non-degenerate minimum, a local minimum of the neutral curve, at α_c = 1.020547449285333… and R_c = 5772.221816209698…; S1–S3, Re σ_R > 0 and Re Λ > 0 hold at every neutral point over the interval, in both closures. At the minimum, at fixed pressure gradient, Λ = 29.6878206132… − 143.7623565620… i and R₂ = −17 644 998.913….",
+  "Section 10.4 (computer-assisted; one implementation): the conclusions of Theorem D hold at α = 1 and α = 21/20.",
+  "Consequence: at these points the branch is subcritical and each small wave on it is spectrally unstable, that is, the equations linearised about the wave have an exponentially growing solution. The instability is spectral, not nonlinear.",
+  "Comparison (Table 5), conditional on the conversion of notation stated in Section 12 of the paper: the certified enclosures reproduce every printed digit of the coefficients μ₁, μ₂ and μ₂^q of Hagan and Priede (2013); of the values of the Landau constant printed or quoted there, some differ from the converted certified values between the 2nd and the 7th significant digit, and others agree at the printed precision.",
+  "Credit: the abstract theorem is of the type of Joseph and Sattinger (1972) and Iooss (1972), and no novelty is claimed for it; numerical values of the Landau constant go back to Reynolds and Potter (1967). Walters and Bassom (2026) and Yang (2026) state enclosures of the critical Reynolds number of the flow that contain α_c and R_c; their proofs were not checked here, and Theorem E does not use them. No priority is claimed.",
+  "Not claimed: nonlinear instability; any stability statement; the rest of the spectrum; other periods and three-dimensional disturbances; global continuation of the branch; other wavenumbers; that R_c is the critical Reynolds number of the flow."
+ ],
+ "relatedWorks": [
+  {
+   "citation": "D. D. Joseph and D. H. Sattinger (1972), Bifurcating time periodic solutions and their stability. Archive for Rational Mechanics and Analysis 45, 79–109. For the Navier–Stokes equations in a bounded domain or a period cell, under spectral and transversality hypotheses, they state the existence of a one-sided family of time-periodic solutions that are unstable in the linearised (Floquet) sense on the subcritical side, and report that the calculations of Reynolds and Potter give the subcritical sign for plane Poiseuille flow.",
+   "url": "https://doi.org/10.1007/BF00253039"
+  },
+  {
+   "citation": "W. C. Reynolds and M. C. Potter (1967), Finite-amplitude instability of parallel shear flows. Journal of Fluid Mechanics 27, 465–492. The classical computation of the Landau constant of plane Poiseuille flow, with the subcritical sign (not read here; values as quoted by Hagan and Priede and by Joseph and Sattinger).",
+   "url": "https://doi.org/10.1017/S0022112067000485"
+  },
+  {
+   "citation": "T. S. Chen and D. D. Joseph (1973), Subcritical bifurcation of plane Poiseuille flow. Journal of Fluid Mechanics 58, 337–351. They apply the Joseph–Sattinger theory to plane Poiseuille flow, given their numerical results (only the abstract was read here).",
+   "url": "https://doi.org/10.1017/S0022112073002624"
+  },
+  {
+   "citation": "J. Hagan and J. Priede (2013), Weakly nonlinear stability analysis of magnetohydrodynamic channel flow using an efficient numerical approach. Physics of Fluids 25, 124108. Section IV gives numerical values of the Landau coefficients at the critical point and quotes the older values; the comparison on this page is conditional on the stated conversion between the two normalisations.",
+   "url": "https://doi.org/10.1063/1.4851275"
+  },
+  {
+   "citation": "D. Bian, S. Dai and E. Grenier (2026), Subcritical bifurcations of shear flows. Applied Mathematics Letters 179, 109965. They report numerical evidence that the bifurcation is subcritical on the upper marginal curve and, on the lower curve, from the critical Reynolds number up to about R = 5830, with a change of sign above.",
+   "url": "https://doi.org/10.1016/j.aml.2026.109965"
+  },
+  {
+   "citation": "D. Bian, E. Grenier and M. Haragus (2026), Bifurcations of viscous shear flows in a strip. Proceedings of the American Mathematical Society 154, 1675–1684. They prove a Hopf bifurcation at the upper marginal curve for small viscosity and state that there is no theoretical result on the sign of the real part of its cubic coefficient.",
+   "url": "https://doi.org/10.1090/proc/17518"
+  },
+  {
+   "citation": "H. Li, Y. Wang and Z. Zhang (2026), Neutral curves and traveling waves in plane Poiseuille flow. arXiv:2607.21265. They prove the existence of both branches of the neutral curve at large Reynolds number and obtain travelling waves bifurcating from it, with a real second-order coefficient whose sign is not stated; their results are stated for small wavenumber and do not reach the nose.",
+   "url": "https://arxiv.org/abs/2607.21265"
+  },
+  {
+   "citation": "S. J. Walters and A. P. Bassom (2026), The critical Reynolds number of plane Poiseuille flow: existence, rigorous enclosure, and spectral stability below it. arXiv:2612.03003. They state an enclosure of the critical point; their proofs were not checked here.",
+   "url": "https://arxiv.org/abs/2612.03003"
+  },
+  {
+   "citation": "S. J. Walters and A. P. Bassom (2026), Computer-assisted proof of the critical point of plane Poiseuille flow: technical record, code and data. Zenodo. The code and data of the preceding manuscript.",
+   "url": "https://doi.org/10.5281/zenodo.24615985"
+  },
+  {
+   "citation": "X. Yang (2026), Computer-assisted proof of the first modal instability of plane Poiseuille flow. Zenodo. Yang states an enclosure of the critical point and evaluates boundary determinants of the linear problem by Taylor series with a proved remainder bound; the proofs were not checked here.",
+   "url": "https://doi.org/10.5281/zenodo.24891797"
+  },
+  {
+   "citation": "Y. Watanabe, M. Plum and M. T. Nakao (2009), A computer-assisted instability proof for the Orr–Sommerfeld problem with Poiseuille flow. Zeitschrift für Angewandte Mathematik und Mechanik 89, 5–18. An unstable eigenvalue at one parameter point, (R, α) = (5775, 1.02).",
+   "url": "https://doi.org/10.1002/zamm.200700158"
+  },
+  {
+   "citation": "Y. Watanabe, K. Nagatou, M. Plum and M. T. Nakao (2011), A computer-assisted stability proof for the Orr–Sommerfeld problem with Poiseuille flow. Nonlinear Theory and Its Applications, IEICE 2, 123–127. Stability at one parameter point, (R, α) = (2500, 1.019).",
+   "url": "https://doi.org/10.1587/nolta.2.123"
+  },
+  {
+   "citation": "B. M. Brown, M. Langer, M. Marletta, C. Tretter and M. Wagenhofer (2010), Eigenvalue enclosures and exclosures for non-self-adjoint problems in hydrodynamics. LMS Journal of Computation and Mathematics 13, 65–81. At α = 1.020551 they show no unstable eigenvalue at R = 5772.221817 and one at R = 5772.221818.",
+   "url": "https://doi.org/10.1112/S1461157008000466"
+  },
+  {
+   "citation": "J. Chandler (2026), A Hopf bifurcation in the wake of a circular cylinder. Zenodo. A certified bifurcation result with a certified direction for a different flow and by a different method.",
+   "url": "https://doi.org/10.5281/zenodo.25445417"
+  },
+  {
+   "citation": "Z. Yan (2026), Certified supercritical oscillatory bifurcation in annular flow with a torsional rotor. Zenodo. A certified bifurcation result with a certified direction for a different flow and by a different method.",
+   "url": "https://doi.org/10.5281/zenodo.24857260"
+  },
+  {
+   "citation": "P. K. Sen and D. Venkateswarlu (1983), On the stability of plane Poiseuille flow to finite-amplitude disturbances, considering the higher-order Landau coefficients. Journal of Fluid Mechanics 133, 179–206. Numerical Landau coefficients (not read here; values as quoted by Hagan and Priede).",
+   "url": "https://doi.org/10.1017/S0022112083001858"
+  },
+  {
+   "citation": "K. Fujimura (1989), The equivalence between two perturbation methods in weakly nonlinear stability theory for parallel shear flows. Proceedings of the Royal Society of London A 424, 373–392. Numerical Landau coefficients (not read here; values as quoted by Hagan and Priede).",
+   "url": "https://doi.org/10.1098/rspa.1989.0090"
+  },
+  {
+   "citation": "K. Fujimura (1997), Centre manifold reduction and the Stuart–Landau equation for fluid motions. Proceedings of the Royal Society of London A 453, 181–203. Numerical Landau coefficients (not read here; values as quoted by Hagan and Priede).",
+   "url": "https://doi.org/10.1098/rspa.1997.0011"
+  },
+  {
+   "citation": "K. Stewartson and J. T. Stuart (1971), A non-linear instability theory for a wave system in plane Poiseuille flow. Journal of Fluid Mechanics 48, 529–545. Numerical values at the critical point (not read here; values as quoted by Hagan and Priede).",
+   "url": "https://doi.org/10.1017/S0022112071001733"
+  },
+  {
+   "citation": "S. A. Orszag (1971), Accurate solution of the Orr–Sommerfeld stability equation. Journal of Fluid Mechanics 50, 689–703. The classical numerical value 5772.22 of the critical Reynolds number.",
+   "url": "https://doi.org/10.1017/S0022112071002842"
+  },
+  {
+   "citation": "G. Iooss (1972), Existence et stabilité de la solution périodique secondaire intervenant dans les problèmes d'évolution du type Navier–Stokes. Archive for Rational Mechanics and Analysis 47, 301–329. A bifurcation framework of the same kind as that of Joseph and Sattinger (not read here).",
+   "url": "https://doi.org/10.1007/BF00281637"
+  },
+  {
+   "citation": "T. J. Bridges (1989), The Hopf bifurcation with symmetry for the Navier–Stokes equations in (L_p(Ω))^n, with application to plane Poiseuille flow. Archive for Rational Mechanics and Analysis 106, 335–376 (not read here).",
+   "url": "https://doi.org/10.1007/BF00281352"
+  },
+  {
+   "citation": "A. L. Afendikov and A. Mielke (1995), Bifurcations of Poiseuille flow between parallel plates: three-dimensional solutions with large spanwise wavelength. Archive for Rational Mechanics and Analysis 129, 101–127 (not read here).",
+   "url": "https://doi.org/10.1007/BF00379917"
+  },
+  {
+   "citation": "S. Friedlander, N. Pavlović and R. Shvydkoy (2006), Nonlinear instability for the Navier–Stokes equations. Communications in Mathematical Physics 264, 335–347. Their Theorem 2.2 states nonlinear instability for steady solutions of the forced equations whose linearisation has spectrum in the open right half-plane; it is not applied here, because not all of its hypotheses have been verified in this setting.",
+   "url": "https://doi.org/10.1007/s00220-006-1526-7"
+  },
+  {
+   "citation": "F. Johansson (2017), Arb: efficient arbitrary-precision midpoint-radius interval arithmetic. IEEE Transactions on Computers 66, 1281–1292. The ball arithmetic used by every certified computation, through python-flint 0.9.0.",
+   "url": "https://doi.org/10.1109/TC.2017.2690633"
+  },
+  {
+   "citation": "R. Krawczyk (1969), Newton-Algorithmen zur Bestimmung von Nullstellen mit Fehlerschranken (Newton-algorithms for evaluation of roots with error bounds). Computing 4, 187–201. Krawczyk's theorem, used as a black box.",
+   "url": "https://doi.org/10.1007/BF02234767"
+  },
+  {
+   "citation": "R. E. Moore (1977), A test for existence of solutions to nonlinear systems. SIAM Journal on Numerical Analysis 14, 611–615. Krawczyk's theorem, used as a black box.",
+   "url": "https://doi.org/10.1137/0714040"
+  },
+  {
+   "citation": "A. Neumaier (1990), Interval Methods for Systems of Equations. Cambridge University Press. Krawczyk's theorem, used as a black box.",
+   "url": "https://doi.org/10.1017/CBO9780511526473"
+  }
+ ],
+ "evidence": "A 36-page paper with its source and a verification package: the primary certificate at α₀ and its non-resonance check, a separately written second implementation at α₀, 1 and 21/20 that shares the arithmetic library (Arb through python-flint 0.9.0), the certificate for the local minimum with two further runs and their comparison, an exact symbolic check (SymPy), floating-point illustrations that no proof uses, six negative controls, and reference outputs for every run; a comparator with a 28-case self-test; and the dated prior-work record with its re-screen before release. CLAIM_BINDING.md maps each claim that a program checks to its run and output lines. The release replay of verify.sh full ran once from a fresh extraction of the frozen package, and all 20 runs matched their references in 444.6 seconds on a busy machine; GitHub CI on Linux runs the quick mode at every push to main.",
+ "statusDetail": "Unrefereed AI-assisted proof of a bifurcation theorem of classical type for travelling waves of plane Poiseuille flow, with its hypotheses and the sign of the Landau constant certified by computer in ball arithmetic at α₀ = 1.0205474 (two separately written implementations sharing one arithmetic library), at α = 1 and 21/20 and over an interval of width 3.5·10⁻⁵¹² around a local minimum of the neutral curve (one implementation): the branch is subcritical and the small waves are spectrally unstable. Nonlinear instability is not proved, and R_c is not identified with the critical Reynolds number of the flow. Internal AI-model passes during the work, including line-by-line readings and adversarial reviews, and a final adversarial review of the whole paper on 25 December 2026 that raised 22 points; all 22 were applied, several in a modified form after they were checked against the programs. The changes made in answer to that review were not reviewed again. AI-assisted; checked internally through AI-model passes, which are not independent human checks; not peer reviewed; not formalised in a proof assistant.",
+ "pageStructureVersion": "2.0",
+ "pageStructureVariant": "canonical-theorem",
+ "pageStructureWaivers": [],
+ "recordMaturity": "current",
+ "grandfatheredAtSchemaVersion": null,
+ "metadataProvenance": "Prepared from the final manuscript (with the release DOI), its claim binding, prior-work record and recorded outputs, and the frozen release archive. The versioned GitHub and Zenodo research archives were checked against the frozen release assets on 25 December 2026.",
+ "provenance": {
+  "aiGenerated": true,
+  "aiAssisted": true,
+  "generatedBy": [
+   "AI-assisted research, computation and drafting (statement of status in the manuscript)",
+   "AI-assisted internal checking, including line-by-line readings, adversarial reviews and a final adversarial review of the whole paper, a separately written second implementation at α₀ and six negative controls",
+   "AI publication agent: packaging, release replay and release"
+  ],
+  "humanRole": "Publication authority only; no human research contribution inferred.",
+  "reviewStatus": "Internal AI-assisted review only; not peer reviewed."
+ },
+ "assurance": {
+  "availability": {
+   "state": "passed",
+   "note": "The versioned research package and paper are publicly archived on GitHub and Zenodo. Provider asset parity was checked against frozen local files; availability does not establish correctness, and the work is not peer reviewed."
+  },
+  "internalReplay": {
+   "state": "passed",
+   "note": "The frozen package was replayed once from a fresh extraction on CPython 3.13.5 with python-flint 0.9.0, SymPy 1.14.0, mpmath 1.3.0, NumPy 2.4.4 and SciPy 1.17.1, single-threaded: verify.sh full ran all 20 runs and each matched its reference output, byte for byte apart from timing lines, in 444.6 seconds of wall time on a busy machine. After DOI insertion the PDF was rebuilt; only its last two pages changed, and no program, run list, comparator or reference output changed. The quick mode passed in Linux containers on arm64 and amd64 (CPython 3.13.18), and GitHub CI on Linux runs it at every push to main. This is a replay by the producer, not an independent reproduction."
+  },
+  "independentRerun": {
+   "state": "not-assessed",
+   "note": "No unaffiliated rerun has been established."
+  },
+  "independentReimplementation": {
+   "state": "not-assessed",
+   "note": "No unaffiliated reimplementation has been established; the second implementation at α₀ was written within the same AI-assisted workflow and shares the arithmetic library, and Theorem E has one implementation."
+  },
+  "formalVerification": {
+   "state": "not-assessed",
+   "note": "Nothing in this release has been formalised in a proof assistant."
+  },
+  "specialistReview": {
+   "state": "not-assessed",
+   "note": "The proofs and programs have had AI-assisted internal checking only; this is not external specialist review."
+  },
+  "editorialPeerReview": {
+   "state": "not-assessed",
+   "note": "Not peer reviewed: no journal or editor has assessed the work."
+  },
+  "dataEnvironmentReproducibility": {
+   "state": "passed",
+   "note": "CPython 3.13.5 with python-flint 0.9.0, SymPy 1.14.0, mpmath 1.3.0, NumPy 2.4.4 and SciPy 1.17.1 (ENVIRONMENT.md, REPLAY_RECEIPT.md, requirements.txt); CI installs these versions. Local replay on macOS; quick mode on Linux in CI and in local containers. Not a locked container."
+  }
+ },
+ "operatingModel": {
+  "version": "1.0",
+  "workId": "ep-work:plane-poiseuille-subcritical-bifurcation",
+  "attemptIds": [
+   "ep-attempt:plane-poiseuille-subcritical-bifurcation-publication"
+  ],
+  "aims": [
+   "science"
+  ],
+  "artifactRoles": [
+   "research-output",
+   "communication"
+  ],
+  "lineageId": null,
+  "accelerationPrimitives": [
+   "adversarial-controls",
+   "assurance-vector",
+   "agent-readable-research-object"
+  ],
+  "decisionObject": {
+   "type": "other",
+   "description": "Decide whether the travelling waves that bifurcate from plane Poiseuille flow at the neutral curve near Reynolds number 5772 form a subcritical or a supercritical branch, and whether the small waves are spectrally unstable, by proving the sign of the Landau constant and the hypotheses of the bifurcation theorem.",
+   "scope": "Two-dimensional plane Poiseuille flow, fixed pressure gradient and fixed flux: the wavenumbers 1.0205474, 1 and 21/20, and an interval of width 3.5·10⁻⁵¹² around a local minimum of the neutral curve. Nonlinear instability, the rest of the spectrum, other wavenumbers and periods, three-dimensional disturbances, global continuation and the identification of R_c with the critical Reynolds number are not addressed."
+  },
+  "bottleneckTargeted": [
+   "assurance",
+   "publication"
+  ],
+  "semanticBridge": {
+   "state": "explicit",
+   "description": "The page starts from layered flow in a channel and the classical question of whether small Tollmien–Schlichting waves exist below or above the neutral point, credits the bifurcation theorem to Joseph and Sattinger and Iooss and the numerical values to Reynolds and Potter and later authors, states the certified sign with its places and closures, says that the instability is spectral and that R_c is a local minimum of the neutral curve, not the critical Reynolds number, and describes the comparison with printed values as conditional on a stated conversion.",
+   "remainingRisks": [
+    "Readers may take the spectral instability of the small waves as nonlinear instability; nonlinear instability is not proved.",
+    "Readers may take R_c as the critical Reynolds number of the flow; it is a local minimum of the neutral curve of one identified branch, and the identification rests on cited results whose proofs were not checked.",
+    "Readers may carry the sign to other wavenumbers; it is proved at three wavenumbers and over one interval of width 3.5·10⁻⁵¹².",
+    "Readers may read the comparison with Hagan and Priede as a judgement on their work; it depends on a stated conversion of notation, and some printed values agree.",
+    "Readers may take the two implementations as independent reproduction; they were written in the same AI-assisted workflow and share one arithmetic library, and Theorem E has one implementation."
+   ]
+  },
+  "humanJudgmentGates": [
+   "Publication is authorised; scientific endorsement is not inferred.",
+   "External specialist review and independent reproduction remain open."
+  ],
+  "parentLinks": [],
+  "assuranceTarget": {
+   "dimensions": [
+    "specialistReview",
+    "formalVerification"
+   ],
+   "nextAction": "Have a specialist in hydrodynamic stability check Theorems A–C and the derivation of the Landau constant, and a specialist in validated numerics check the certificates, in particular the single implementation of Theorem E.",
+   "claimCeiling": "A written bifurcation theorem of classical type with its hypotheses and the sign of the Landau constant certified by replayed ball-arithmetic computation at three wavenumbers and over one interval; spectral, not nonlinear, instability; internal verification is not external assurance."
+  },
+  "impactClaims": [
+   {
+    "id": "plane-poiseuille-subcritical-bifurcation-no-impact",
+    "aim": "science",
+    "outcome": "An openly inspectable computer-assisted proof that the small travelling waves of plane Poiseuille flow near Reynolds number 5772 branch off subcritically and are spectrally unstable, with certified constants in both closures.",
+    "setting": "AI-assisted research on hydrodynamic stability of shear flows",
+    "status": "NO_IMPACT_EVIDENCE",
+    "designClass": "none",
+    "comparator": "None registered.",
+    "estimand": "No research-speed or downstream effect is estimated.",
+    "evidenceRefs": [],
+    "registeredDesignRef": null,
+    "independentAssessment": null
+   }
+  ]
+ }
+}

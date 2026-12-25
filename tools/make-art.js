@@ -2942,6 +2942,18 @@ palette['kelvin-stuart-magnetic-islands'] = kelvinStuartMagneticIslandsArt.color
 const kelvinStuartIslandsCoalescenceArt = require('./kelvin-stuart-islands-coalescence-art');
 art['kelvin-stuart-islands-coalescence'] = kelvinStuartIslandsCoalescenceArt.draw;
 palette['kelvin-stuart-islands-coalescence'] = kelvinStuartIslandsCoalescenceArt.colors;
+const implosionNondegeneracyConditionArt = require('./implosion-nondegeneracy-condition-art');
+art['implosion-nondegeneracy-condition'] = implosionNondegeneracyConditionArt.draw;
+palette['implosion-nondegeneracy-condition'] = implosionNondegeneracyConditionArt.colors;
+const planePoiseuilleSubcriticalBifurcationArt = require('./plane-poiseuille-subcritical-bifurcation-art');
+art['plane-poiseuille-subcritical-bifurcation'] = planePoiseuilleSubcriticalBifurcationArt.draw;
+palette['plane-poiseuille-subcritical-bifurcation'] = planePoiseuilleSubcriticalBifurcationArt.colors;
+const saffmanTaylorSelectionSimpleZeroArt = require('./saffman-taylor-selection-simple-zero-art');
+art['saffman-taylor-selection-simple-zero'] = saffmanTaylorSelectionSimpleZeroArt.draw;
+palette['saffman-taylor-selection-simple-zero'] = saffmanTaylorSelectionSimpleZeroArt.colors;
+const kineticUndercoolingFingerSelectionArt = require('./kinetic-undercooling-finger-selection-art');
+art['kinetic-undercooling-finger-selection'] = kineticUndercoolingFingerSelectionArt.draw;
+palette['kinetic-undercooling-finger-selection'] = kineticUndercoolingFingerSelectionArt.colors;
 const dominationTransferArt = require('./domination-transfer-art');
 art['domination-versus-maximal-matching'] = dominationTransferArt.draw;
 palette['domination-versus-maximal-matching'] = dominationTransferArt.colors;
@@ -3261,6 +3273,10 @@ for (const [slug, fn] of Object.entries(art)) {
     'couette-threshold-rayleigh-claim-proved',
     'kelvin-stuart-magnetic-islands',
     'kelvin-stuart-islands-coalescence',
+    'implosion-nondegeneracy-condition',
+    'plane-poiseuille-subcritical-bifurcation',
+    'saffman-taylor-selection-simple-zero',
+    'kinetic-undercooling-finger-selection',
   ].includes(slug)) svg = withDescription(svg, require(`./${slug}-art`).description);
   if (motifs[slug]) svg = withDescription(svg, motifs[slug].description);
   if (slug === 'ptolemaic-negative-type') {
