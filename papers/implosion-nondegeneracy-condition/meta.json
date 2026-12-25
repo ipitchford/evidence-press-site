@@ -1,0 +1,220 @@
+{
+ "slug": "implosion-nondegeneracy-condition",
+ "title": "The non-vanishing condition S∞(d,ℓ) ≠ 0 for smooth implosion profiles: a computer-assisted proof in nine cases, and two zeros",
+ "subtitle": "For the reading of the source's definitions fixed in the paper, a computer-assisted proof that the number S∞(d,ℓ) on which the smooth self-similar implosion profiles of Merle, Raphaël, Rodnianski and Szeftel depend is non-zero at nine parameter pairs at the limiting speed, and that S∞(5,·) and S∞(7,·) each have at least one zero; uniqueness of the zeros is not proved",
+ "shortTitle": "Smooth implosion profiles: S∞ ≠ 0 in nine cases, and two zeros",
+ "oneLine": "For the reading of the source's definitions fixed in the paper, the non-vanishing condition S∞(d,ℓ) ≠ 0 of the smooth implosion profiles of Merle, Raphaël, Rodnianski and Szeftel is proved at nine parameter pairs at the limiting speed, among them the four pairs of their defocusing Schrödinger blow-up theorem, by identifying S∞ with the factorial-growth constant of a formal invariant curve and checking explicit tail bounds in ball arithmetic; S∞(5,·) and S∞(7,·) each have at least one zero, whose uniqueness is not proved",
+ "abstract": "Merle, Raphaël, Rodnianski and Szeftel constructed smooth self-similar implosion profiles for the compressible Euler equations for parameters in a stated admissible set and under the hypothesis that a number S∞(d,ℓ), the limit of an explicitly defined sequence, is not zero (arXiv:1912.10998, Theorem 1.2). The source supports this hypothesis at selected parameters by numerical computation, and the hypothesis also enters companion results on singularity formation for compressible fluids and for the defocusing nonlinear Schrödinger equation. Here d ≥ 2 is the dimension and ℓ > 0 a parameter of the equation of state, ℓ = 2/(γ−1) for an adiabatic exponent γ > 1. For the reading of the source definitions specified in the paper, this release gives a computer-assisted proof of S∞(d,ℓ) ≠ 0 at nine parameter pairs with ℓ < d, at the limiting speed r*: the eight such pairs in the table of Appendix I of the source paper and one additional pair, (5, 3/5). It also proves that S∞(5,·) and S∞(7,·) each have at least one zero in an explicit interval of length at most 1e−12; uniqueness of either zero is not proved. Theorems 1 and 2 give explicit, checkable tail bounds for the leading constant K in the factorial growth of the Taylor coefficients of the formal invariant curve of a planar cubic field at a saddle-node; Theorem 3 gives continuity of K in a parameter; and Theorem 4 identifies the limit defining S∞ with an explicit positive multiple of K whenever these limits exist. For the nine pointwise certificates at r*, the hypotheses of Theorems 1 and 2 are verified in ball arithmetic by two separately written implementations using the same arithmetic library. The continuity certificates for the two zero-containing intervals, the sign certificates at 231 of 541 grid points, and the pointwise certificates at the second critical speed each have one implementation. At the second critical speed r₊, the corresponding relation is proved, under a stated continued reading of the source formulas, for d ≥ 2 and every real ℓ > 0 with ℓ ≠ d. Under condition (v) (the tail theorems at a negative growth rate, whose proofs were not re-derived for that case), K is shown positive at (d,ℓ) = (2, 0.1) and (3, 0.1). Under all five conditions (i)–(v), none of which is verified here, this implies S∞⁺(d,ℓ) ≠ 0 for d = 2, 3 at every ℓ > d outside a discrete set; for d = 3 that range is 1 < γ < 5/3. The certified values at r*, and the values at r₊ obtained under condition (v), do not reproduce the values printed in Appendix I of the source paper; the paper specifies the definitions used and records where two printed formulas differ from them. Not claimed: uniqueness of the zeros; non-vanishing between grid points or on any interval; non-vanishing at any specific ℓ > d; conditions (i)–(v); the remaining arguments of the source papers; priority. Assurance: AI-assisted; checked internally through AI-model passes, which are not independent human checks; is not peer reviewed; not formalised in a proof assistant.",
+ "datePublished": "2026-12-25",
+ "version": "0.1.0-candidate",
+ "authors": [
+  "Anonymous"
+ ],
+ "status": "unrefereed-candidate",
+ "math": true,
+ "keywords": [
+  "compressible Euler equations",
+  "implosion",
+  "self-similar blow-up",
+  "saddle-node",
+  "formal invariant manifold",
+  "Gevrey asymptotics",
+  "computer-assisted proof",
+  "ball arithmetic",
+  "interval arithmetic",
+  "nonlinear Schrödinger equation"
+ ],
+ "repoUrl": "https://github.com/ipitchford/implosion-nondegeneracy-condition",
+ "releaseUrl": "https://github.com/ipitchford/implosion-nondegeneracy-condition/releases/tag/v0.1.0-candidate",
+ "pdfUrl": "https://github.com/ipitchford/implosion-nondegeneracy-condition/releases/download/v0.1.0-candidate/implosion-nondegeneracy-condition.pdf",
+ "doi": "10.5281/zenodo.25627063",
+ "conceptDoi": "10.5281/zenodo.25627062",
+ "zenodoUrl": "https://zenodo.org/records/25627063",
+ "citeText": "Anonymous (2026). The non-vanishing condition S∞(d,ℓ) ≠ 0 for smooth implosion profiles: a computer-assisted proof in nine cases, and two zeros. Version 0.1.0-candidate. Evidence Press. https://doi.org/10.5281/zenodo.25627063",
+ "keyResults": [
+  "Theorems 1–3 (proved): for a planar cubic polynomial field with a saddle-node at the origin and its unique formal invariant curve y = Σ cₙxⁿ, four inequalities (H1)–(H4) between computable numbers at one index N imply that the normalised coefficients tₙ = cₙ/(qⁿΓ(n+β)) converge to a constant K, with the explicit tail bound |K − t_N| ≤ D_δU/(q²(N − 1 + β)); Theorem 2 narrows the enclosure by one order in 1/N, and Theorem 3 gives continuity of K in a parameter, so that a certified change of sign gives a zero.",
+  "Theorem 4 (proved): for the system of Merle, Raphaël, Rodnianski and Szeftel at the limiting speed r*(d,ℓ), with d > 1, 0 < ℓ < d and ν∞ > −2, their sequence is bounded and convergent if and only if K exists, and then S∞ is an explicit positive multiple of K, in both normalisations of the source; the polynomial identities are checked by exact computer algebra.",
+  "Theorem 5 (computer-assisted proof): for the reading of the source's definitions fixed in the paper, S∞(d,ℓ) ≠ 0 at r* at the nine pairs (2,1/10), (3,1/10), (5,1/2), (5,4/9), (6,1), (7,4/3), (8,2), (9,2) and (5,3/5), with signs and guaranteed enclosures: positive at (2,1/10), (3,1/10), (5,1/2), (5,4/9), (8,2), (9,2) and negative at (6,1), (7,4/3), (5,3/5). The eight pairs with ℓ < d of Appendix I of the source are among them, including the four pairs of the Schrödinger blow-up theorem. The hypotheses are verified at N = 12000 by two separately written implementations that share one arithmetic library.",
+  "Theorem 6 (computer-assisted proof, one implementation; existence only): S∞(5,·) has at least one zero ℓ with 0.567180005798948 ≤ ℓ ≤ 0.567180005798951, and S∞(7,·) has at least one zero ℓ with 2.091020224093 ≤ ℓ ≤ 2.091020224094; both intervals lie in the range ν∞ > 0 of the profile theorem. Uniqueness is not proved, and nothing is proved about zeros elsewhere.",
+  "Grid (computer-assisted proof at the grid points only, one implementation): at N = 600 the sign of K is certified at 231 of 541 grid points ℓ = dk/n with 2 ≤ d ≤ 10 (127 positive, 104 negative); at the 217 certified points with ν∞ > −2 this is the sign of S∞. Nothing is claimed between grid points.",
+  "Second critical speed r₊: under a stated continued reading of the source formulas, the relation between the source sequence and K is proved for d ≥ 2 and every real ℓ > 0 with ℓ ≠ d (Theorem 7); under condition (v), K > 0 at (d,ℓ) = (2, 0.1) and (3, 0.1) (Theorem 8, computer-assisted, one implementation); under all five conditions (i)–(v), none verified, S∞⁺(d,ℓ) ≠ 0 for d = 2, 3 at every ℓ > d outside a discrete set, for d = 3 the range 1 < γ < 5/3 (Corollary 10.4).",
+  "Comparison: the certified values at r*, and the values at r₊ obtained under condition (v), do not reproduce the values printed in Appendix I of the source; two printed formulas differ from the definitions that follow from the source's system (Sections 9 and 10.7 of the paper).",
+  "Credit: the profiles, the function S∞, the condition S∞ ≠ 0 and the numerical evidence for it are due to Merle, Raphaël, Rodnianski and Szeftel; the existence of such limits at saddle-nodes in general is due to Kristiansen and Szmolyan and to Kristiansen. New here, as far as dated searches of limited scope reached: the tail bounds that a finite computation can check, the identification of S∞ with K for the field of the source, the non-vanishing at the nine pairs and the two zeros. No priority is claimed.",
+  "Not claimed: uniqueness of the zeros; non-vanishing between grid points or on any interval of ℓ; non-vanishing at any specific ℓ > d; conditions (i)–(v); any other step of the three source papers, including the statements at finite distance from the limiting speed."
+ ],
+ "relatedWorks": [
+  {
+   "citation": "F. Merle, P. Raphaël, I. Rodnianski and J. Szeftel (2022), On the implosion of a compressible fluid I: smooth self-similar inviscid profiles. Annals of Mathematics 196, 567–778 (arXiv:1912.10998). The source paper: it constructs the smooth self-similar implosion profiles under the condition S∞(d, ℓ) ≠ 0 (its Theorem 1.2 and (1.16)), defines S∞ and supports the condition by numerical computation; this release reads its definitions from arXiv version 1.",
+   "url": "https://doi.org/10.4007/annals.2022.196.2.3"
+  },
+  {
+   "citation": "F. Merle, P. Raphaël, I. Rodnianski and J. Szeftel (2019), On smooth self similar solutions to the compressible Euler equations, arXiv:1912.10998 version 1, published as On the implosion of a compressible fluid I: smooth self-similar inviscid profiles. The version whose definitions, equation numbers and page numbers the paper uses, including the table of Appendix I (p. 167).",
+   "url": "https://arxiv.org/abs/1912.10998v1"
+  },
+  {
+   "citation": "F. Merle, P. Raphaël, I. Rodnianski and J. Szeftel (2022), On the implosion of a compressible fluid II: singularity formation. Annals of Mathematics 196, 779–889 (arXiv:1912.11009). Proves singularity formation for compressible fluids (d = 3) for ℓ outside a possibly empty countable set of exceptional values, the zeros of S∞.",
+   "url": "https://doi.org/10.4007/annals.2022.196.2.4"
+  },
+  {
+   "citation": "F. Merle, P. Raphaël, I. Rodnianski and J. Szeftel (2022), On blow up for the energy super critical defocusing nonlinear Schrödinger equations. Inventiones mathematicae 227, 247–413 (arXiv:1912.11005). Proves blow-up at (d, p) = (5, 9), (6, 5), (8, 3), (9, 3), that is (d, ℓ) = (5, 1/2), (6, 1), (8, 2), (9, 2), using S∞ ≠ 0 (its Remark 2.3); all four pairs are among the nine proved cases.",
+   "url": "https://doi.org/10.1007/s00222-021-01067-9"
+  },
+  {
+   "citation": "T. Buckmaster, G. Cao-Labora and J. Gómez-Serrano (2025), Smooth imploding solutions for 3D compressible fluids. Forum of Mathematics, Pi 13, e6 (arXiv:2208.09445). Constructs smooth self-similar imploding solutions for all adiabatic exponents, and for γ = 7/5 (ℓ = 5) a sequence of them by a computer-assisted route that does not pass through S∞; it remarks that the condition of the source is not proved for any specific exponent, although it may be checked numerically.",
+   "url": "https://doi.org/10.1017/fmp.2024.12"
+  },
+  {
+   "citation": "F. Shao, S. Wang, D. Wei and Z. Zhang (2025), Blow-up of the 3-D compressible Navier–Stokes equations for monatomic gases, arXiv:2501.15701. Proves blow-up for the three-dimensional compressible Navier–Stokes equations in the monatomic case ℓ = d = 3, using a numerical claim on a limiting constant of its own.",
+   "url": "https://arxiv.org/abs/2501.15701"
+  },
+  {
+   "citation": "J. Kim (2026), On smooth holosphere solutions to compressible Euler equation, arXiv:2608.30443 (version 1: On smooth self similar solution to compressible Euler equation with physical vacuum). States results near the second speed r₊ for d − 1 < ℓ < d and a numerical claim that its own function S∞ is positive for d = 2, 3 at ℓ = 0.1; the relation between that function and the S∞⁺ of the paper is not established.",
+   "url": "https://arxiv.org/abs/2608.30443"
+  },
+  {
+   "citation": "K. Buck, A. Carballeira, J. Gómez-Serrano and J. Shi (2026), Blow-up for energy supercritical defocusing nonlinear Schrödinger equations in dimensions three, four and five, arXiv:2609.23685. A computer-assisted construction of profiles asymptotically self-similar at the scaling of the Schrödinger equation, at (d, p) = (3, 27), (4, 9), (5, 7); it states that these dynamics differ from those of the source's Schrödinger paper.",
+   "url": "https://arxiv.org/abs/2609.23685"
+  },
+  {
+   "citation": "G. Cao-Labora, J. Gómez-Serrano, J. Shi and G. Staffilani (2024), Non-radial implosion for the defocusing nonlinear Schrödinger equation in T^d and R^d, arXiv:2410.04532. Starts a non-radial construction from the profiles of the source at (d, ℓ) = (8, 2), one of the nine proved cases.",
+   "url": "https://arxiv.org/abs/2410.04532"
+  },
+  {
+   "citation": "K. U. Kristiansen and P. Szmolyan (2025), Analytic weak-stable manifolds in unfoldings of saddle-nodes. Nonlinearity 38, 025019 (arXiv:2403.01488). The general theory of the limiting constant at saddle-nodes under a hypothesis a⁰ > −2: its sign decides on which side an analytic weak-stable manifold exists.",
+   "url": "https://doi.org/10.1088/1361-6544/ada67a"
+  },
+  {
+   "citation": "K. U. Kristiansen (2025), Improved Gevrey-1 estimates of formal series expansions of center manifolds. Studies in Applied Mathematics 154, e70063 (arXiv:2410.08088). Proves that the limit exists for analytic saddle-nodes in a normal form and computes it numerically for a family of Riccati equations; it records that the work with Szmolyan was inspired by the source paper.",
+   "url": "https://doi.org/10.1111/sapm.70063"
+  },
+  {
+   "citation": "F. Johansson (2017), Arb: efficient arbitrary-precision midpoint-radius interval arithmetic. IEEE Transactions on Computers 66, 1281–1292. The ball arithmetic used by every certificate, through python-flint.",
+   "url": "https://doi.org/10.1109/TC.2017.2690633"
+  },
+  {
+   "citation": "A. Meurer et al. (2017), SymPy: symbolic computing in Python. PeerJ Computer Science 3, e103. The computer algebra system used for the exact identities.",
+   "url": "https://doi.org/10.7717/peerj-cs.103"
+  }
+ ],
+ "evidence": "A 41-page paper with its source and a verification package: the certificate programs in ball arithmetic (Arb through python-flint 0.9.0) for the nine pointwise cases, the two zeros, the grid and the second speed; a separately written second implementation of the nine pointwise cases, which shares the arithmetic library; exact computer-algebra checks of the polynomial identities (SymPy, 232 checks at r* and 81 at r₊); reference outputs for every step in quick and full modes; a comparator with 2 positive and 8 negative controls; and the dated prior-work record with its re-screen before release. CLAIM_BINDING.md maps each claim to its theorem, script, output file and check label. The release replay of run.sh full ran once from a fresh extraction of the frozen package: all 81 steps ended with their expected exit status and all 82 output files matched their references, in 1718 seconds; GitHub CI on Linux (CPython 3.13.5) runs the quick mode at every push to main.",
+ "statusDetail": "Unrefereed AI-assisted computer-assisted proof, for the reading of the source's definitions fixed in the paper, that the non-vanishing condition S∞(d,ℓ) ≠ 0 of the smooth implosion profiles of Merle, Raphaël, Rodnianski and Szeftel holds at nine parameter pairs at the limiting speed (two separately written implementations sharing one arithmetic library), and that S∞(5,·) and S∞(7,·) each have at least one zero (one implementation; uniqueness not proved). The positivity at the second speed rests on condition (v), and the consequence for ℓ > d on all five conditions (i)–(v), none verified. The certified values do not reproduce the table printed in the source. Internal AI-model passes during the work, including line-by-line readings and adversarial reviews, and a final adversarial review of the whole paper on 25 December 2026 that raised 29 points; all 29 were applied, five of them in a modified form. The changes made in answer to that review were not reviewed again. AI-assisted; checked internally through AI-model passes, which are not independent human checks; is not peer reviewed; not formalised in a proof assistant.",
+ "pageStructureVersion": "2.0",
+ "pageStructureVariant": "canonical-theorem",
+ "pageStructureWaivers": [],
+ "recordMaturity": "current",
+ "grandfatheredAtSchemaVersion": null,
+ "metadataProvenance": "Prepared from the final manuscript (with the release DOI), its claim binding, prior-work record and recorded outputs, and the frozen release archive. The versioned GitHub and Zenodo research archives were checked against the frozen release assets on 25 December 2026.",
+ "provenance": {
+  "aiGenerated": true,
+  "aiAssisted": true,
+  "generatedBy": [
+   "AI-assisted research, computation and drafting (statement of status in the manuscript)",
+   "AI-assisted internal checking, including line-by-line readings, adversarial reviews and a final adversarial review of the whole paper, exact computer-algebra checks and a comparator with negative controls",
+   "AI publication agent: packaging, release replay and release"
+  ],
+  "humanRole": "Publication authority only; no human research contribution inferred.",
+  "reviewStatus": "Internal AI-assisted review only; not peer reviewed."
+ },
+ "assurance": {
+  "availability": {
+   "state": "passed",
+   "note": "The versioned research package and paper are publicly archived on GitHub and Zenodo. Provider asset parity was checked against frozen local files; availability does not establish correctness, and the work is not peer reviewed."
+  },
+  "internalReplay": {
+   "state": "passed",
+   "note": "The frozen package was replayed once from a fresh extraction on CPython 3.13.5 with python-flint 0.9.0 and SymPy 1.14.0, one thread: run.sh full ended all 81 steps with their expected exit status, the 10 comparator controls passed and all 82 output files matched their references, which are compared exactly apart from measured running times, in 1717.7 seconds. After DOI insertion the PDF was rebuilt; only its last two pages changed, and no program or reference output changed. The quick mode passed in Linux containers on arm64 and amd64 with CPython 3.13.5, and GitHub CI on Linux runs it at every push to main. This is a replay by the producer, not an independent reproduction."
+  },
+  "independentRerun": {
+   "state": "not-assessed",
+   "note": "No unaffiliated rerun has been established."
+  },
+  "independentReimplementation": {
+   "state": "not-assessed",
+   "note": "No unaffiliated reimplementation has been established; the second implementation of the nine pointwise certificates was written within the same AI-assisted workflow and shares the arithmetic library."
+  },
+  "formalVerification": {
+   "state": "not-assessed",
+   "note": "Nothing in this release has been formalised in a proof assistant."
+  },
+  "specialistReview": {
+   "state": "not-assessed",
+   "note": "The proofs and programs have had AI-assisted internal checking only; this is not external specialist review."
+  },
+  "editorialPeerReview": {
+   "state": "not-assessed",
+   "note": "Not peer reviewed: no journal or editor has assessed the work."
+  },
+  "dataEnvironmentReproducibility": {
+   "state": "passed",
+   "note": "CPython 3.13.5 with python-flint 0.9.0 and SymPy 1.14.0 (ENVIRONMENT.md, REPLAY_RECEIPT.md, requirements.txt); five outputs record the interpreter version, so the exact comparison passes under CPython 3.13.5. Local replay on macOS; quick mode on Linux in CI. Not a locked container."
+  }
+ },
+ "operatingModel": {
+  "version": "1.0",
+  "workId": "ep-work:implosion-nondegeneracy-condition",
+  "attemptIds": [
+   "ep-attempt:implosion-nondegeneracy-condition-publication"
+  ],
+  "aims": [
+   "science"
+  ],
+  "artifactRoles": [
+   "research-output",
+   "communication"
+  ],
+  "lineageId": null,
+  "accelerationPrimitives": [
+   "adversarial-controls",
+   "assurance-vector",
+   "agent-readable-research-object"
+  ],
+  "decisionObject": {
+   "type": "other",
+   "description": "Decide, for a stated reading of the source definitions, whether the number S∞(d,ℓ) on which the smooth implosion profiles of Merle, Raphaël, Rodnianski and Szeftel depend is non-zero at the parameter pairs the source lists for the limiting speed, and whether it can vanish at all.",
+   "scope": "The limiting problems at the speeds r* and r₊ of the self-similar compressible Euler system, for the reading of the source definitions fixed in the paper: nine pointwise cases at r*, two zeros (existence only), a grid of 541 points and two points at r₊ under condition (v). Uniqueness of the zeros, intervals of ℓ, conditions (i)–(v), statements at finite distance from the limiting speed and every other step of the three source papers are not addressed."
+  },
+  "bottleneckTargeted": [
+   "assurance",
+   "publication"
+  ],
+  "semanticBridge": {
+   "state": "explicit",
+   "description": "The page starts from smooth implosion of a compressible gas and the condition S∞ ≠ 0 of Merle, Raphaël, Rodnianski and Szeftel, states the nine certified pairs and the two zeros with their qualifiers, says that uniqueness of the zeros is not proved and that the second-speed results rest on unverified conditions, describes the difference from the printed table in neutral words, credits the general theory of saddle-node constants to Kristiansen and Szmolyan and to Kristiansen, and names the trusted inputs.",
+   "remainingRisks": [
+    "Readers may take the result as a check of the source's definitions as such; it holds for the reading of those definitions fixed in the paper.",
+    "Readers may take the two zeros as unique, or as the only zeros; only the existence of at least one zero in each interval is proved.",
+    "Readers may carry the grid signs between grid points; each certified sign is a statement about one grid point only.",
+    "Readers may take the positivity at the second speed, or the consequence for ℓ > d, as proved; they rest on condition (v) and on conditions (i)–(v), none verified.",
+    "Readers may read the difference from the printed table as a judgement on the source's other steps; the paper makes no claim about how the differences affect any other step."
+   ]
+  },
+  "humanJudgmentGates": [
+   "Publication is authorised; scientific endorsement is not inferred.",
+   "External specialist review and independent reproduction remain open."
+  ],
+  "parentLinks": [],
+  "assuranceTarget": {
+   "dimensions": [
+    "specialistReview",
+    "formalVerification"
+   ],
+   "nextAction": "Have a specialist in self-similar blow-up check the reading of the source definitions and Theorem 4, and a specialist in Gevrey asymptotics check Theorems 1–3 and the certificates.",
+   "claimCeiling": "A computer-assisted proof, with written tail bounds and replayed ball-arithmetic certificates, of the non-vanishing condition at nine parameter pairs and of two zeros, for a stated reading of the source definitions; internal verification is not external assurance."
+  },
+  "impactClaims": [
+   {
+    "id": "implosion-nondegeneracy-condition-no-impact",
+    "aim": "science",
+    "outcome": "An openly inspectable proof of the non-vanishing condition of smooth implosion profiles at nine parameter pairs, with signs and enclosures, and of two zeros that show the condition is a real restriction.",
+    "setting": "AI-assisted research on singularity formation in compressible fluids",
+    "status": "NO_IMPACT_EVIDENCE",
+    "designClass": "none",
+    "comparator": "None registered.",
+    "estimand": "No research-speed or downstream effect is estimated.",
+    "evidenceRefs": [],
+    "registeredDesignRef": null,
+    "independentAssessment": null
+   }
+  ]
+ }
+}

@@ -1,0 +1,190 @@
+{
+ "slug": "saffman-taylor-selection-simple-zero",
+ "title": "Saffman–Taylor finger selection: the Stokes multiplier has exactly one zero on 0 ≤ C ≤ 1, and the zero is simple",
+ "subtitle": "On 0 ≤ C ≤ 1 the Stokes multiplier of Combescot's inner equation has exactly one zero, between 0.8157916 and 0.8157959, and the zero is simple; this supplies the Stokes-multiplier hypothesis of the 2003 selection theorem of Xie and Tanveer for the branch with leading coefficient a₀, while that theorem's other hypotheses and its conclusions remain as stated there",
+ "shortTitle": "Saffman–Taylor fingers: one simple zero of the Stokes multiplier on 0 ≤ C ≤ 1",
+ "oneLine": "A sector lemma with explicit constants and a validated integration in ball arithmetic prove that, on 0 ≤ C ≤ 1, the Stokes multiplier of Combescot's inner equation has exactly one zero, near C = 0.8158, and that it is simple; this supplies one numerical hypothesis of the 2003 selection theorem of Xie and Tanveer for the narrowest finger, whose other hypotheses and conclusions remain as stated there",
+ "abstract": "A viscous finger in a Hele-Shaw channel has, at vanishing surface tension, a continuous family of possible widths. At small surface tension, selection theory predicts that only a discrete set survives, fixed by the zeros of a Stokes multiplier. The rigorous selection theorem of Xie and Tanveer (Arch. Ration. Mech. Anal. 166 (2003) 219–286) reduces the question to the zeros of the Stokes multiplier S̃(a) of Combescot's inner equation y(yG′)′ + G⁻² = y² + C, a = 2^(1/3) C, and takes from numerical computation the hypothesis that S̃ has a discrete set of zeros aₙ with S̃′(aₙ) ≠ 0. This release proves, for 0 ≤ C ≤ 1, that the Stokes multiplier has exactly one zero C₀, that C₀ ∈ (13686713/2^24, 13686783/2^24) = (0.8157916…, 0.8157958…), and that dS/dC(C₀) > 0. Equivalently S̃ has exactly one zero a₀ in [0, 2^(1/3)], with 1.027833092961 < a₀ < 1.027838349763, and it is simple. The proof has two parts: a quantitative sector lemma with explicit constants, proved by a contraction in a weighted norm, and a validated integration in ball arithmetic of the equation and its derivative in C, from the edge of the lemma's sector to the real point y = 4. The result supplies the Stokes-multiplier hypothesis of Theorem 1.11(1) of the 2003 paper for the branch with leading coefficient a₀, and its nonvanishing hypothesis in Theorem 1.11(2) for the other a in [0, 2^(1/3)]; every remaining hypothesis and every resulting existence or nonexistence conclusion remain those of that paper. Not claimed: anything for C outside [0, 1], including the higher zeros quoted in the 2003 paper; any bound on how small the surface tension must be; any other step of the 2003 paper; priority. Assurance: AI-assisted: the mathematics, the programs and the text were produced with AI assistance; every check was internal (AI-model passes, which are not independent human checks); not peer reviewed; not formalised in a proof assistant.",
+ "datePublished": "2026-12-25",
+ "version": "0.1.0-candidate",
+ "authors": [
+  "Anonymous"
+ ],
+ "status": "unrefereed-candidate",
+ "math": true,
+ "keywords": [
+  "Saffman-Taylor finger",
+  "viscous fingering",
+  "Hele-Shaw cell",
+  "selection theory",
+  "Stokes multiplier",
+  "exponential asymptotics",
+  "inner equation",
+  "computer-assisted proof",
+  "ball arithmetic",
+  "validated numerics"
+ ],
+ "repoUrl": "https://github.com/ipitchford/saffman-taylor-selection-simple-zero",
+ "releaseUrl": "https://github.com/ipitchford/saffman-taylor-selection-simple-zero/releases/tag/v0.1.0-candidate",
+ "pdfUrl": "https://github.com/ipitchford/saffman-taylor-selection-simple-zero/releases/download/v0.1.0-candidate/saffman-taylor-selection-simple-zero.pdf",
+ "doi": "10.5281/zenodo.25627816",
+ "conceptDoi": "10.5281/zenodo.25627815",
+ "zenodoUrl": "https://zenodo.org/records/25627816",
+ "citeText": "Anonymous (2026). Saffman–Taylor finger selection: the Stokes multiplier has exactly one zero on 0 ≤ C ≤ 1, and the zero is simple. Version 0.1.0-candidate. Evidence Press. https://doi.org/10.5281/zenodo.25627816",
+ "keyResults": [
+  "Main Theorem (computer-assisted): for real C in [0, 1] the Stokes multiplier S(C) of Combescot's inner equation y(yG′)′ + G⁻² = y² + C has exactly one zero C₀, with 13686713/2²⁴ < C₀ < 13686783/2²⁴ (0.8157916… < C₀ < 0.8157958…); S < 0 on [0, C₀), S > 0 on (C₀, 1], and dS/dC(C₀) > 0. In the variable a = 2^(1/3) C of the 2003 paper: exactly one zero a₀ in [0, 2^(1/3)], with 1.027833092961 < a₀ < 1.027838349763, and it is simple. Also Im ∂_C G₀(4; C) > 0 for every C in [0, 1], a statement about G₀ at y = 4, not about S′ away from C₀.",
+  "Theorems 1–7 (proved; constants computed in ball arithmetic): a quantitative sector lemma for the decaying solution G₀ with explicit constants (existence, uniqueness in an integrable class, analyticity in C, bounds), the identification with the solution of the 2003 paper (using its Lemma 4.6), start enclosures, a real-axis tail, the Stokes multiplier as an analytic function of C with a sign and derivative criterion at y = 4, and the reduction of the Main Theorem to three sign conditions at y = 4.",
+  "Conditional consequence: the result supplies the Stokes-multiplier hypothesis of Theorem 1.11(1) of Xie and Tanveer (2003) for the branch with leading coefficient a₀, and its nonvanishing hypothesis in Theorem 1.11(2) for the other a in [0, 2^(1/3)]; every remaining hypothesis and every resulting existence or nonexistence conclusion remain those of that paper. No bound is supplied for how small the surface tension must be.",
+  "Earlier statements: a 2004 report by Liu and Tanveer states a zero for C between 0.81 and 0.82, and Chapter 4 of Rosenblatt's 2013 thesis states a zero in [0.65, 1]; neither states that the zero there is the only one, or that it is simple. The bracket proved here lies inside both intervals.",
+  "Consistency evidence, not proof: a second integration path and a variant run with compatible enclosures, 367 comparisons with a separately written floating-point integrator (none outside the certified sets) and 12 refusal tests.",
+  "Credit: the selection theorem and its reduction to the zeros of the Stokes multiplier are due to Xie and Tanveer, the inner equation to Combescot and coauthors, and the finger family to Saffman and Taylor. New here, as far as dated searches of limited scope reached: uniqueness on [0, 1], simplicity and the bracket. No priority is claimed.",
+  "Not claimed: anything for C outside [0, 1], including the higher zeros a = 3.7168 and 7.0934 quoted in the 2003 paper; any bound on the surface tension; any other hypothesis, step or conclusion of the 2003 paper; finger selection as such; uniqueness of G₀ in the class \"ψ → 0 without rate\"; formal verification."
+ ],
+ "relatedWorks": [
+  {
+   "citation": "X. Xie and S. Tanveer (2003), Rigorous results in steady finger selection in viscous fingering. Archive for Rational Mechanics and Analysis 166, 219–286. The selection theorem whose Stokes-multiplier hypothesis this release supplies for the zero near C = 0.8158 on 0 ≤ C ≤ 1; its other hypotheses and its conclusions are used as stated there (the author copy was used; the journal version was not compared).",
+   "url": "https://doi.org/10.1007/s00205-002-0235-4"
+  },
+  {
+   "citation": "P. G. Saffman and G. Taylor (1958), The penetration of a fluid into a porous medium or Hele-Shaw cell containing a more viscous liquid. Proceedings of the Royal Society of London A 245, 312–329. The family of finger shapes without surface tension and the observation of fingers of about half the channel width.",
+   "url": "https://doi.org/10.1098/rspa.1958.0085"
+  },
+  {
+   "citation": "O. Costin, R. D. Costin and M. Kohut (2004), Rigorous bounds of Stokes constants for some nonlinear ordinary differential equations at rank-one irregular singularities. Proceedings of the Royal Society A 460, 3631–3641. Bounds implying nonvanishing of Stokes constants for a parameter-free equation arising in fingers below half the channel width.",
+   "url": "https://doi.org/10.1098/rspa.2004.1310"
+  },
+  {
+   "citation": "I. Baldomá, M. J. Capiński, M. Guardia and T. M. Seara (2023), Breakdown of heteroclinic connections in the analytic Hopf-zero singularity: rigorous computation of the Stokes constant. Journal of Nonlinear Science 33, 28. Explicit fixed-point estimates for an inner equation combined with a computer-assisted evaluation of a parameter-free Stokes constant.",
+   "url": "https://doi.org/10.1007/s00332-022-09882-x"
+  },
+  {
+   "citation": "I. Baldomá, M. J. Capiński, M. Giralt and M. Guardia (2025), Breakdown of homoclinic orbits to L3: nonvanishing of the Stokes constant. Discrete and Continuous Dynamical Systems 45(1), 56–88. A computer-assisted proof that a parameter-free Stokes constant does not vanish.",
+   "url": "https://doi.org/10.3934/dcds.2024086"
+  },
+  {
+   "citation": "V. Baroncini, C. García and E. García-Juárez (2026), Nontrivial Muskat traveling bubbles. arXiv:2612.22766v2. Describes the finger results of the 2003 paper as conditional on the existence of the selection parameter.",
+   "url": "https://arxiv.org/abs/2612.22766"
+  }
+ ],
+ "evidence": "A 15-page paper with its source and figure and a verification package: the lemma's constants in ball arithmetic (python-flint 0.9.0, FLINT 3.6.0) with a negative control; the validated integration of the equation and its C-jets to y = 4 and the certificate of the Main Theorem; a test of 20 properties of the arithmetic library; consistency evidence that is not proof (a second integration path, a variant run, a separately written floating-point integrator with 367 comparisons and 12 refusal tests); reference outputs for every step; an exact comparator with eight negative controls; and the dated prior-work record with its re-screen before release. CLAIM_BINDING.md maps each claim to its scripts and output lines. The release replay of run.sh full ran once from a fresh extraction of the frozen package: all 14 steps ended with the expected exit status and all 14 outputs matched their references, in 354.7 seconds on a busy machine; GitHub CI on Linux runs the quick mode at every push to main.",
+ "statusDetail": "Unrefereed AI-assisted computer-assisted proof that, on 0 ≤ C ≤ 1, the Stokes multiplier of Combescot's inner equation has exactly one zero, near C = 0.8158, and that it is simple; this supplies the Stokes-multiplier hypothesis of the 2003 selection theorem of Xie and Tanveer for the branch with leading coefficient a₀, whose other hypotheses and conclusions remain as stated there. The lemma's constants and the validated integration have one ball-arithmetic implementation each. Internal AI-model passes during the work, including line-by-line readings and adversarial reviews of the lemma and the integration code, and a final adversarial review of the whole paper with the lemma script on 25 December 2026 that raised 11 points; ten were applied, some in a modified form, and one, about the code, was found not to apply. The changes made in answer to that review were not reviewed again. AI-assisted: the mathematics, the programs and the text were produced with AI assistance; every check was internal (AI-model passes, which are not independent human checks); not peer reviewed; not formalised in a proof assistant.",
+ "pageStructureVersion": "2.0",
+ "pageStructureVariant": "canonical-theorem",
+ "pageStructureWaivers": [],
+ "recordMaturity": "current",
+ "grandfatheredAtSchemaVersion": null,
+ "metadataProvenance": "Prepared from the final manuscript (with the release DOI), its claim binding, prior-work record and recorded outputs, and the frozen release archive. The versioned GitHub and Zenodo research archives were checked against the frozen release assets on 25 December 2026.",
+ "provenance": {
+  "aiGenerated": true,
+  "aiAssisted": true,
+  "generatedBy": [
+   "AI-assisted research, computation and drafting (statement of status in the manuscript)",
+   "AI-assisted internal checking, including line-by-line readings, adversarial reviews of the lemma and the integration code and a final adversarial review of the whole paper, a refusal suite and separately written floating-point checks",
+   "AI publication agent: packaging, release replay and release"
+  ],
+  "humanRole": "Publication authority only; no human research contribution inferred.",
+  "reviewStatus": "Internal AI-assisted review only; not peer reviewed."
+ },
+ "assurance": {
+  "availability": {
+   "state": "passed",
+   "note": "The versioned research package and paper are publicly archived on GitHub and Zenodo. Provider asset parity was checked against frozen local files; availability does not establish correctness, and the work is not peer reviewed."
+  },
+  "internalReplay": {
+   "state": "passed",
+   "note": "The frozen package was replayed once from a fresh extraction on CPython 3.13.5 with python-flint 0.9.0 (FLINT 3.6.0), one thread: run.sh full ended all 14 steps with the expected exit status, and the comparator found every output equal to its reference apart from masked CPU-time fields, in 354.7 seconds of wall time on a busy machine. After DOI insertion the PDF was rebuilt; only its last page changed, and the code, the reference outputs, run.sh and verify_compare.py are byte-identical to the replayed files. The quick mode passed in Linux containers on arm64 and amd64 (CPython 3.13.18), and GitHub CI on Linux runs it at every push to main. This is a replay by the producer, not an independent reproduction."
+  },
+  "independentRerun": {
+   "state": "not-assessed",
+   "note": "No unaffiliated rerun has been established."
+  },
+  "independentReimplementation": {
+   "state": "not-assessed",
+   "note": "No unaffiliated reimplementation has been established; the lemma's constants and the validated integration have one implementation each, and the separately written floating-point checks are evidence, not proof."
+  },
+  "formalVerification": {
+   "state": "not-assessed",
+   "note": "Nothing in this release has been formalised in a proof assistant."
+  },
+  "specialistReview": {
+   "state": "not-assessed",
+   "note": "The proofs and programs have had AI-assisted internal checking only; this is not external specialist review."
+  },
+  "editorialPeerReview": {
+   "state": "not-assessed",
+   "note": "Not peer reviewed: no journal or editor has assessed the work."
+  },
+  "dataEnvironmentReproducibility": {
+   "state": "passed",
+   "note": "CPython 3.13.5 with python-flint 0.9.0 (FLINT 3.6.0), mpmath 1.3.0 and SymPy 1.14.0 (ENVIRONMENT.md, REPLAY_RECEIPT.md, requirements.txt); CI installs these versions. Local replay on macOS; quick mode on Linux in CI and in local containers. Not a locked container."
+  }
+ },
+ "operatingModel": {
+  "version": "1.0",
+  "workId": "ep-work:saffman-taylor-selection-simple-zero",
+  "attemptIds": [
+   "ep-attempt:saffman-taylor-selection-simple-zero-publication"
+  ],
+  "aims": [
+   "science"
+  ],
+  "artifactRoles": [
+   "research-output",
+   "communication"
+  ],
+  "lineageId": null,
+  "accelerationPrimitives": [
+   "adversarial-controls",
+   "assurance-vector",
+   "agent-readable-research-object"
+  ],
+  "decisionObject": {
+   "type": "other",
+   "description": "Decide whether the Stokes multiplier of Combescot's inner equation has exactly one zero on 0 ≤ C ≤ 1 and whether that zero is simple, the numerical hypothesis that the 2003 selection theorem of Xie and Tanveer takes for the narrowest Saffman–Taylor finger.",
+   "scope": "Real C in [0, 1] (0 ≤ a ≤ 2^(1/3)): the count, the bracket and the simplicity of the zero, and the hypotheses of Theorem 1.11 of the 2003 paper that this supplies. The higher zeros, a bound on the surface tension, the other hypotheses and the conclusions of the 2003 theorem, and finger selection as such are not addressed."
+  },
+  "bottleneckTargeted": [
+   "assurance",
+   "publication"
+  ],
+  "semanticBridge": {
+   "state": "explicit",
+   "description": "The page starts from a finger of air in a Hele-Shaw cell and the selection of its width by surface tension, credits the selection theorem to Xie and Tanveer and its numerical input to the computations of the 1980s, states the count, bracket and simplicity on 0 ≤ C ≤ 1, says that the theorem's other hypotheses and its conclusions remain as stated there and that no bound on the surface tension is given, and describes the 2004 report and the 2013 thesis by what they state.",
+   "remainingRisks": [
+    "Readers may take the result as a proof of finger selection or of which width is selected; it supplies one hypothesis of the 2003 theorem, whose other hypotheses and conclusions remain as stated there.",
+    "Readers may carry the count beyond 0 ≤ C ≤ 1; the higher zeros quoted in the 2003 paper are not treated.",
+    "Readers may take the positivity of Im ∂_C G₀(4; C) on [0, 1] as a statement about dS/dC away from C₀; it is a statement about G₀ at y = 4.",
+    "Readers may take the floating-point integrator and the refusal tests as part of the proof; they are consistency evidence.",
+    "Readers may expect a bound on the surface tension below which the theorem applies; none is supplied."
+   ]
+  },
+  "humanJudgmentGates": [
+   "Publication is authorised; scientific endorsement is not inferred.",
+   "External specialist review and independent reproduction remain open."
+  ],
+  "parentLinks": [],
+  "assuranceTarget": {
+   "dimensions": [
+    "specialistReview",
+    "formalVerification"
+   ],
+   "nextAction": "Have a specialist in exponential asymptotics check the sector lemma and the real-axis criterion, and a specialist in validated numerics check the integration code.",
+   "claimCeiling": "A computer-assisted proof, with a written sector lemma and a replayed ball-arithmetic integration, of the count and simplicity of the zero of the Stokes multiplier on 0 ≤ C ≤ 1, supplying one hypothesis of a cited theorem whose other parts rest on its authors' proof; internal verification is not external assurance."
+  },
+  "impactClaims": [
+   {
+    "id": "saffman-taylor-selection-simple-zero-no-impact",
+    "aim": "science",
+    "outcome": "An openly inspectable proof that the Stokes multiplier of the Saffman–Taylor inner equation has exactly one zero on 0 ≤ C ≤ 1, and that it is simple, supplying one numerical hypothesis of the 2003 selection theorem.",
+    "setting": "AI-assisted research on selection problems and exponential asymptotics in fluid mechanics",
+    "status": "NO_IMPACT_EVIDENCE",
+    "designClass": "none",
+    "comparator": "None registered.",
+    "estimand": "No research-speed or downstream effect is estimated.",
+    "evidenceRefs": [],
+    "registeredDesignRef": null,
+    "independentAssessment": null
+   }
+  ]
+ }
+}
