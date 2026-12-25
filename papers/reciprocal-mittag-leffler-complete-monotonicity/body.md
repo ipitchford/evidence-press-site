@@ -39,6 +39,8 @@ Notation: $Q=\Gamma(\beta)E_{\alpha,\beta}$, $\Phi=\log Q$, $\mathcal C_\alpha=\
 
 **Classical and new.** Bernstein-function closure properties, the Hankel contour, Rouché's and Pringsheim's theorems are classical; the band result and the hitting-time construction are Garrappa et al.'s, and the diagonal case is Patie's. Within a bounded literature search, no earlier statement of Theorem A below the band, of the exact interval in Theorem B, or of the boundary slope was found.
 
+**Status of the other half of the conjecture (note added 24 December 2026).** A claimed answer on the other equivalence in Conjecture 25, between the band and the global modulus inequality, was public from 26 October 2026, over a week before this release: issue 22376 and pull request 24047 (merged 1 November) in the repository the-omega-institute/trureturing. The search made for this release missed it. It states, with a Lean development, that for every α between 1 and 2 this inequality fails for every β in an interval at the lower edge of the band. It is not assessed here. It does not address complete monotonicity, the subject of Theorems A and B. [GGPS Conjecture 25: complete analytic refutation and closed beta family](https://github.com/the-omega-institute/trureturing/pull/24047).
+
 ## Evidence, assurance and limitations
 
 The synthetic audio briefing is explanatory, not additional evidence. Its [complete transcript](/assets/audio/reciprocal-mittag-leffler-complete-monotonicity.txt) is available for reading.
@@ -55,7 +57,7 @@ The synthetic audio briefing is explanatory, not additional evidence. Its [compl
 |---|---|---|
 | Probabilists and special-function specialists | New infinitely divisible laws from $1/E_{\alpha,\beta}$ below the band; an exact boundary near order two | Theorem B is local in $\alpha$ |
 | Modellers using Mittag–Leffler relaxation or waiting-time laws | Parameter ranges where $1/E_{\alpha,\beta}$ is a genuine probability transform | Normalise by $\Gamma(\beta)$; check the stated ranges |
-| Researchers on Conjecture 25 | Settles the complete-monotonicity direction; leaves the modulus-inequality equivalence | Conjecture 12.1 is numerical evidence only |
+| Researchers on Conjecture 25 | Settles the complete-monotonicity direction; leaves the modulus-inequality equivalence (see the status note above) | Conjecture 12.1 is numerical evidence only |
 | Research agents | Agent index, machine-readable claims and replayable checks | Finite checks only |
 
 ## Why the problem matters
@@ -80,7 +82,7 @@ python -O -I -B verify.py --output my_results_O.json      # same result: no asse
 1. Certify a concrete pair above the band, such as $(\alpha,\beta)=(1.99,2)$, with interval arithmetic, or quantify the neighbourhood in Theorem B.
 2. Prove Conjecture 12.1: $\mathcal C_\alpha=(0,b(\alpha)]$ for every $1<\alpha<2$.
 3. Decide self-decomposability below the band away from order two.
-4. Settle the remaining equivalence in Conjecture 25, between the band and the global modulus inequality.
+4. Determine exactly where the global modulus inequality holds: an earlier public item, listed in the references, claims that it fails on part of the band.
 
 ## What is in the evidence package
 

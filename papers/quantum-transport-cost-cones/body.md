@@ -12,7 +12,7 @@ charges $|x-y|^p$ when $A$ is measured at both ends of the transport plan. Two q
 
 **The question.** Bunth, Pitrik, Titkos and Virosztek collected the finite sums of such cost operators, built from observables with finitely many outcomes, into a cone $\mathcal C_p$ for each exponent, and conjectured that the cones grow with $p$ (their Conjecture 9). If they do, every cost with $p\le2$ is secretly a sum of quadratic costs, its centred cost is nonnegative, and their $p$-Wasserstein divergence is well defined for all $p\le2$.
 
-**What is new here.**
+**What is new here.** An earlier public item states the inclusion in the opening row, without the count of summands (see the note on an earlier public claim, below).
 
 | Result | In plain terms | Where |
 |---|---|---|
@@ -24,6 +24,8 @@ charges $|x-y|^p$ when $A$ is measured at both ends of the transport plan. Two q
 **A concrete example.** Take two perpendicular pure states and the limiting cost that charges one unit for moving between them. In dimension at least three, no cost operator with exponent $p\le1$ comes closer than one third in operator norm. With exponent two the best error is one fifth, with exponent three one ninth and with exponent four one seventeenth. These are also the smallest uniform errors in transport values between pure states, and no combination of noncommuting observables does better.
 
 **The classical ingredients, credited.** The proof of the conjecture rests on two facts about the real line: the "snowflake" metric $|x-y|^{p/q}$ embeds exactly in $L_q$ (Mendel and Naor), and a finite set needs only finitely many coordinates (a compression due to Ball, as recorded by Deza and Laurent). The quantum step is a short use of spectral calculus. The retraction and the exact constants are the main new contributions.
+
+**Earlier public claim (note added 24 December 2026).** A Lean development for the same conjecture was public on GitHub on 15 November 2026, about seven hours before this release: pull request 30875 in the repository the-omega-institute/trureturing, with issue 30813. The search made for this release, dated the same day, did not find it. The pull request states, in an algebraic encoding of the costs, that the cones grow with the exponent for all finite exponents on every complex Hilbert space. It is not assessed here. Its statements do not address the bound on the number of summands, the retraction or the exact distances of this release. [Settle BPTV Conjecture 9: finite-order quantum cost cones are monotone](https://github.com/the-omega-institute/trureturing/pull/30875).
 
 **How the retraction works.** Measure the given observable in one representative state of each block, independently for each block. This produces a random "block observable", and the expected cost of that random observable equals the retracted cost exactly. Averaging cannot increase the operator-norm distance to a block-shaped target, so a best approximation can always be taken block-shaped, and the quantum problem becomes a finite classical one.
 

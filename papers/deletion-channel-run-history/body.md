@@ -90,6 +90,8 @@ Two public, AI-generated notes of 3 and 7 December 2026 in the Agentic Informati
 
 Khodaiemehr, Feng and Duman (2026) optimise independent run laws numerically for lower bounds; Lemma 5 of their paper is the parity rule behind the output run law. Papailiopoulos (2026) approximates the capacity at every deletion rate, with certified error below 0.0095 bits, by a computer-assisted method. Neither of these two works addresses the small-d coefficients. The alternating-segment counting behind the run decomposition is related to Singhvi, Sabary, Bar-Lev and Yaakobi (2025). The surveys of Mitzenmacher (2009) and of Cheraghchi and Ribeiro (2021) describe the wider field. The paper makes no priority claim.
 
+**Status of the problem (note added 24 December 2026).** Since 24 December 2026 the problem collection AIM — Open Applied Problems (a GitHub repository; problem 137) has listed the exact capacity of the binary deletion channel as "solution claimed", citing a manuscript by Yutong Zhang and Yaoran Yang deposited on Hexagon on 14 December 2026, two days after this release. The manuscript states the capacity for every deletion probability as a uniformly convergent series of polynomials in the survival probability. It is not assessed here. This release does not determine the capacity; the manuscript's theorems do not address the expansion in powers of d whose convergence is left open here. [137 — Exact capacity of the binary deletion channel](https://github.com/MColbrook/AIM/blob/main/problems/137-binary-deletion-channel-capacity.md).
+
 ## Who should care, and why
 
 | Audience | Use | Caution |

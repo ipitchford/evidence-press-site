@@ -69,7 +69,9 @@ The extension and stronger replay support the stated finite classification and c
 
 ## Relationship to earlier work
 
-The graph model, character estimate, large-field theorem and zero-parameter construction are inherited from Luo–She. The sieve has established antecedents in Cohen–Prešern and Cohen–Huczynska. The candidate contributes the exception, corrected finite classification, refined independence bound and computational closure.
+**Earlier public claim (note added 24 December 2026).** The exception was public on GitHub on 8 October 2026, a little over three days before this release: issue 14536 and pull request 14581 in the repository the-omega-institute/trureturing. The search made for this release missed it. The item states, with a Lean proof, that Sun's Conjecture 3.8 fails for the field of eleven elements with fixed element two, by the same forced four-cycle, and says that it does not supply a classification of all exceptions. It is not assessed here. This release adds the classification: a computer-assisted proof that the required arrangement exists for every other pair $(q,a)$ with $q>7$. [Refute Sun Conjecture 3.8: no primitive circular permutation over F_11 with offset 2](https://github.com/the-omega-institute/trureturing/pull/14581).
+
+The graph model, character estimate, large-field theorem and zero-parameter construction are inherited from Luo–She. The sieve has established antecedents in Cohen–Prešern and Cohen–Huczynska. The candidate contributes the corrected finite classification, refined independence bound and computational closure; the exception itself had been made public three days earlier (see the note above).
 
 This is distinct from the [Sun–Hou primitive-sum release](/releases/sun-hou-primitive-sum-circle/): that problem uses every field element and adjacent sums, not shifted products on the nonzero elements.
 

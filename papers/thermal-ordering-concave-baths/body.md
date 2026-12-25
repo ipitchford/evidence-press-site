@@ -43,6 +43,8 @@ where $r_\beta=p_\beta/\pi$ is the likelihood ratio. For cooling, $r_\beta$ lies
 
 **Classical and new.** Increasing-in-mean inequalities, stochastic orders, stochastic monotonicity and invariant cones are classical tools, cited where used. The new elements, within a bounded search, are the all-time two-adjoint criterion for this divergence family, the exact concavity characterisation for the bosonic class, the standard-bath thresholds and the certified boundary examples.
 
+**Earlier public claim (note added 24 December 2026).** A claimed four-level counterexample to a conjecture of the closest antecedent (arXiv:2603.04567) was public on GitHub on 16 October 2026, eleven days before this release: pull request 17892 and issue 17871 in the repository the-omega-institute/trureturing. The search made for this release missed it. It states, with a Lean development, a system that shows the slow-mode effect although every triplet of levels fails that paper's three-level rate conditions; the conjecture is that no such system exists. It is not assessed here. Theorem 10 concerns each subsystem's dynamics, not those rate conditions; the item's example has four levels, and it does not address the all-time criterion. [Settle Avitan–Factor–Gelbwaser-Klimovsky 2026: a four-level system whose triplets all violate the three-level conditions yet shows the Markovian Mpemba effect (arXiv:2603.04567)](https://github.com/the-omega-institute/trureturing/pull/17892).
+
 ## Evidence, assurance and limitations
 
 The synthetic audio briefing is explanatory, not additional evidence. Its [complete transcript](/assets/audio/thermal-ordering-concave-baths.txt) is available for reading.

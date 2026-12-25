@@ -86,6 +86,13 @@
   {
    "citation": "H. L. Montgomery and R. C. Vaughan (1973), The large sieve. Mathematika 20, 119–134.",
    "url": "https://doi.org/10.1112/S0025579300004708"
+  },
+  {
+   "citation": "autonomy414941 (2026), Prove Weinberger's conjecture and classify all Euclidean number fields. Pull request 988 in the GitHub repository tomato414941/truth-mines, opened on 21 December 2026 and closed without merging the same day (head commit 49e464e7). A Lean formalisation, posted before this release, of the theorem that the ring of integers of a number field with infinitely many units is Euclidean exactly when it is a principal ideal domain, relative to a Lean theorem on the extended Riemann hypothesis held in that repository; not assessed here.",
+   "url": "https://github.com/tomato414941/truth-mines/pull/988",
+   "doi": null,
+   "pageOnly": true,
+   "pageOnlyReason": "Posted publicly without a DOI the day before this release and not cited by the frozen note; listed so that readers can compare the two works."
   }
  ],
  "evidence": "A 6-page note with written proofs. Its single external dependency is stated exactly: the Lean statement ExtendedRiemannHypothesis.Statement at commit d4095ece07abc1a29b3b774a14932f72dc158b13 of github.com/AndrewVSutherland/alpoge-anon-claude, with the SHA-256 digests of the statement and proof files in the package README; the Lean project was not rebuilt here. CLAIM_BINDING.md maps every claim to its hypotheses, proof location and inputs. The only program, verify/check.py (standard library, run with -O, no assert), reproduces the numerical illustration of Section 6 for Q(√14); it is not evidence for any theorem. The release replay of verify.sh full ran once from a fresh extraction on one thread and reproduced both recorded outputs; GitHub CI on Linux runs the quick mode.",
