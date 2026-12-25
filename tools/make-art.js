@@ -2939,6 +2939,9 @@ palette['couette-threshold-rayleigh-claim-proved'] = couetteThresholdRayleighCla
 const kelvinStuartMagneticIslandsArt = require('./kelvin-stuart-magnetic-islands-art');
 art['kelvin-stuart-magnetic-islands'] = kelvinStuartMagneticIslandsArt.draw;
 palette['kelvin-stuart-magnetic-islands'] = kelvinStuartMagneticIslandsArt.colors;
+const kelvinStuartIslandsCoalescenceArt = require('./kelvin-stuart-islands-coalescence-art');
+art['kelvin-stuart-islands-coalescence'] = kelvinStuartIslandsCoalescenceArt.draw;
+palette['kelvin-stuart-islands-coalescence'] = kelvinStuartIslandsCoalescenceArt.colors;
 const dominationTransferArt = require('./domination-transfer-art');
 art['domination-versus-maximal-matching'] = dominationTransferArt.draw;
 palette['domination-versus-maximal-matching'] = dominationTransferArt.colors;
@@ -3257,6 +3260,7 @@ for (const [slug, fn] of Object.entries(art)) {
     'kelvin-stuart-vortex-rows-instability-complete-proofs',
     'couette-threshold-rayleigh-claim-proved',
     'kelvin-stuart-magnetic-islands',
+    'kelvin-stuart-islands-coalescence',
   ].includes(slug)) svg = withDescription(svg, require(`./${slug}-art`).description);
   if (motifs[slug]) svg = withDescription(svg, motifs[slug].description);
   if (slug === 'ptolemaic-negative-type') {
