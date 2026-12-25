@@ -67,6 +67,18 @@
   {
    "citation": "F. Johansson (2017), Arb: efficient arbitrary-precision midpoint-radius interval arithmetic. IEEE Transactions on Computers 66, 1281–1292. The ball arithmetic used by every verifier.",
    "url": "https://doi.org/10.1109/TC.2017.2690633"
+  },
+  {
+   "citation": "Z. Li (2025), Mode stability for self-similar blowup of slightly supercritical NLS: II. high-energy spectrum. arXiv:2507.11259. For 1 ≤ d ≤ 10 it relies on the coercivity of the virial operators L1 and L2 under the six orthogonality conditions (its Proposition 2.1(2)), which is the spectral property certified here.",
+   "url": "https://arxiv.org/abs/2507.11259",
+   "pageOnly": true,
+   "pageOnlyReason": "Found after the paper of this release was frozen; listed so that readers can see where the certified inequality is used."
+  },
+  {
+   "citation": "Z. Li (2025), Mode stability for self-similar blowup of slightly supercritical NLS: I. low-energy spectrum. arXiv:2507.11248. The companion paper; it does not use the spectral property.",
+   "url": "https://arxiv.org/abs/2507.11248",
+   "pageOnly": true,
+   "pageOnlyReason": "Found after the paper of this release was frozen; listed with its companion for context."
   }
  ],
  "evidence": "An 11-page paper with the proofs, and a verification bundle that replays every computer-assisted step: the failure certificate in exact rational functions of d with two independent exact re-derivations and a ball-arithmetic confirmation for d = 11 to 16; the validity verifiers for d = 1 to 11 in Arb ball arithmetic (python-flint 0.9.0) with their inputs and the proofs of the analytic lemmas; negative controls throughout; reference logs and two independent floating-point cross-checks. CLAIM_BINDING.md maps each statement and lemma to its proof, verifier and command. The release replay of verify.sh full ran once from a fresh read-only extraction and every check printed its pass marker; GitHub CI on Linux runs the quick mode.",

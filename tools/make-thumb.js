@@ -642,6 +642,12 @@ const SPECS = {
     sub: 'For every 0 < ε < 1 a chain of Kelvin–Stuart magnetic islands has a growing mode under every period and every modulation, which answers a question of Liao, Lin and Zhu; the flat Harris sheet is spectrally stable.',
     tag: 'UNREFEREED CANDIDATE', hero: require('./kelvin-stuart-magnetic-islands-art').thumbnailHero()
   },
+  'kelvin-stuart-islands-coalescence': {
+    palette: 'auto', kicker: ['RESEARCH RELEASE · 25 DECEMBER 2026', 'PLASMA PHYSICS · MAGNETIC ISLANDS'],
+    head: ['Merging magnetic islands:', '<em>one growing mode</em>'], headSize: 40,
+    sub: 'In the symmetric class of period 4π the linearised equations at a chain of Kelvin–Stuart magnetic islands have exactly one growing mode; some arbitrarily small smooth disturbances must either leave a fixed neighbourhood of the chain or lose smoothness. Which occurs is not known.',
+    tag: 'UNREFEREED CANDIDATE', hero: require('./kelvin-stuart-islands-coalescence-art').thumbnailHero()
+  },
   'when-discoveries-come-in-groups': {
     palette: 'auto', kicker: ['RESEARCH RELEASE · 11 DECEMBER 2026', 'PROBABILITY · UNSEEN SPECIES'],
     head: ['How many new kinds', '<em>will the next survey find?</em>'], headSize: 44,
