@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Explore Chang's family-tree model | Evidence Press</title>
+<meta name="claude:search" content="An illustrated explainer of Joseph Chang's 1999 paper on recent common ancestors, applied to English history. A live random family-tree simulation shows how quickly everyone comes to share the same ancestors, and a calculator places the model's dates against a timeline of English history. Companion to the Evidence Press article “Everyone’s English Ancestors”.">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#141012);--ink:light-dark(#1b1617,#f1ece9);--soft:light-dark(#5a5153,#b9b0ad);
+--rule:light-dark(#e4dcd8,#3a3033);--panel:light-dark(#f6f1ee,#1e1719);
+--gules:light-dark(#9b1b30,#5e0f1d);--gules2:light-dark(#7d1426,#470b16);
+--or:#e5b53d;--azure:light-dark(#24539f,#7fa6e6);--onred:#fff6f0}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.05;margin:0 0 .4em}
+h1{font-size:clamp(34px,5vw,52px);font-weight:800}
+h2{font-size:clamp(28px,3.6vw,40px);font-weight:800}
+h3{font-size:22px;font-weight:700;line-height:1.15}
+p{margin:0 0 1em;max-width:68ch}
+a{color:var(--azure)}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{background:var(--gules);color:var(--onred)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(20px,4vw,56px);align-items:start}
+.hero p{color:#f7e3df}
+.lede{font-size:19px}
+.src{font-size:14px;color:#f0cfc9}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:24px 0 8px;border-top:1px solid #ffffff40;padding-top:16px}
+.figs b{display:block;font:800 clamp(24px,2.6vw,34px)/1 Georgia,serif;color:var(--or);white-space:nowrap}
+.figs span{font-size:15px;line-height:1.35;display:block;margin-top:6px;color:#f7e3df}
+.sim{background:var(--gules2);border-radius:6px;padding:14px 14px 10px}
+.sim svg{display:block;width:100%}
+.ctl{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-bottom:10px;font-size:15px}
+.ctl label{display:flex;gap:8px;align-items:center}
+button{font:500 16px system-ui,sans-serif;min-height:44px;padding:0 16px;border-radius:4px;border:0;cursor:pointer}
+.hero button{background:var(--or);color:#2a1a05}
+button:focus-visible,input:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+input[type=range]{width:150px;accent-color:var(--or);height:44px}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:#f0d6d1;margin-top:8px}
+.key i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+#note{font-size:15px;color:#fff;min-height:1.5em;margin:6px 0 0}
+.ln{stroke:#ffffff;stroke-opacity:.16;stroke-width:1}
+.dot{cursor:pointer}
+.mk{stroke:var(--or);stroke-dasharray:4 4;stroke-width:1.2}
+.mk.u{stroke:#fff}
+#run{font-size:15px;color:#f7e3df;margin:8px 0 0}
+#run b{color:var(--or)}
+.lbl{fill:#f0d6d1;font:13px system-ui,sans-serif}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px)}
+.calc{background:var(--panel)}
+.calc .ctl label{font-size:16px}
+.calc input[type=range]{accent-color:var(--gules);width:200px}
+.pre{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 14px}
+.pre button{background:transparent;color:var(--ink);border:1px solid var(--rule);font-size:15px}
+.pre button[aria-pressed=true]{background:var(--gules);color:var(--onred);border-color:var(--gules)}
+.out{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin:12px 0 18px}
+.out b{display:block;font:800 clamp(32px,4vw,46px)/1 Georgia,serif;color:var(--gules)}
+:root[data-theme=dark] .out b{color:var(--or)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .out b{color:var(--or)}}
+.out span{font-size:15px;color:var(--soft);display:block;margin-top:4px;line-height:1.35}
+.tl{list-style:none;margin:0;padding:0;border-left:2px solid var(--rule);margin-left:6px}
+.tl li{position:relative;padding:5px 0 5px 18px;display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:10px;font-size:16px}
+.tl li::before{content:"";position:absolute;left:-6px;top:12px;width:10px;height:10px;border-radius:50%;background:var(--rule)}
+.tl .yr{font-weight:700;font-variant-numeric:tabular-nums}
+.tl .m{background:var(--gules);color:var(--onred);border-radius:4px;margin:3px 0}
+.tl .m::before{background:var(--or);left:-7px;width:12px;height:12px}
+.tl .m.u{background:var(--azure);color:#fff}
+.tl .m.t{}
+.rows{display:grid;gap:8px;margin-top:12px}
+.row{display:grid;grid-template-columns:5.6em minmax(0,1fr);gap:12px;align-items:center;font-size:15px}
+.row .yr{font-weight:700;white-space:nowrap}
+.bars{display:grid;gap:3px}
+.bar{height:14px;border-radius:2px;position:relative}
+.bar.s{background:var(--gules)}
+.bar.p{background:var(--azure)}
+.bar em{position:absolute;left:calc(100% + 6px);top:-2px;font-style:normal;font-size:13px;white-space:nowrap;color:var(--soft)}
+.rk{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--soft);margin-top:10px}
+.rk i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.pts{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:8px 40px;margin-top:20px}
+.pts section{border-top:3px solid var(--gules);padding-top:12px}
+.pts p{font-size:16px}
+.warn{background:var(--azure);color:#fff}
+:root .warn{--azure2:light-dark(#24539f,#1b3766);background:var(--azure2)}
+.warn p,.warn li{color:#eef3fb}
+.warn ul{padding-left:1.2em;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:6px 40px}
+.warn li{margin-bottom:10px;max-width:60ch}
+.warn b{color:#fff}
+footer{font-size:15px;color:var(--soft)}
+footer p{max-width:90ch;margin-bottom:.5em}
+small{font-size:14px;color:var(--soft)}
+@media(max-width:860px){.hero .wrap,.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.figs{grid-template-columns:minmax(0,1fr)}.figs b{display:inline;margin-right:8px}.out{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="band hero">
+<div class="wrap">
+<div>
+<p class="src"><a href="/articles/everyones-english-ancestors/" style="color:#fff">← Back to the article: Everyone’s English Ancestors</a></p>
+<h1>Trace back a few dozen generations and every English family tree meets the same people</h1>
+<p class="lede">Joseph Chang (1999) proved that when every person has two parents, family trees in a randomly mixing population fuse astonishingly fast. Someone who is an ancestor of <em>everyone</em> alive today turns up after only about log<sub>2</sub>&nbsp;n generations. A little further back, everyone who left any descendants at all is an ancestor of every one of us.</p>
+<div class="figs">
+<div><b>log₂ n</b><span>generations back to the most recent common ancestor of everyone</span></div>
+<div><b>1.77 log₂ n</b><span>generations back to the point where everyone is an ancestor of all, or of none</span></div>
+<div><b>~80%</b><span>of people at that point are ancestors of all; ~20% have no living descendants</span></div>
+</div>
+<p class="src">Chang, J. T. (1999). Recent common ancestors of all present-day individuals. <i>Advances in Applied Probability</i> 31, 1002–1026.</p>
+</div>
+
+<div class="sim" aria-label="Simulated two-parent family tree">
+<div class="ctl">
+<button id="again" type="button">Draw another random tree</button>
+<label for="n">Population <input id="n" type="range" min="8" max="64" step="1" value="24"> <output id="nv">24</output></label>
+</div>
+<svg id="tree" role="img" aria-label="Rows of people, today at the bottom, older generations above, with lines to their two parents"></svg>
+<div class="key">
+<span><i style="background:#fff"></i>ancestor of some people today (brighter = more)</span>
+<span><i style="background:var(--or)"></i>ancestor of everyone today</span>
+<span><i style="border:1.5px solid #ffffff70"></i>no descendants today</span>
+</div>
+<p id="run"></p>
+<p id="note">Tap anyone in an older row to see which present-day people descend from them.</p>
+</div>
+</div>
+</header>
+
+<main>
+<section class="band">
+<div class="wrap two">
+<div>
+<h2>Two parents change everything</h2>
+<p>Most earlier work followed a single line of descent: mother to mother, as with “mitochondrial Eve”. With one parent each, lines merge slowly. In Chang’s model population of size n, the wait for a common ancestor along one line is about <b>2n generations</b>. For a million people, that is about two million generations.</p>
+<p>Give everyone two parents, chosen at random from the generation before, and the picture flips. The number of your ancestor slots doubles each generation, while the population stays fixed. Within roughly log<sub>2</sub>&nbsp;n generations, some lineage has reached all of today’s population. For a million people, that is about <b>20 generations</b>, and the time barely varies from one random history to the next.</p>
+<p>Keep going back, to about 1.77&nbsp;log<sub>2</sub>&nbsp;n generations, and there is no one left “in between”. Each person then is either an ancestor of all present-day people or of none. From there back, the ancestries of everyone alive today are identical.</p>
+</div>
+<div>
+<h3>Chang’s own simulations</h3>
+<p>Typical results from his 25 random trials at each size. Even in small populations the theorem holds closely.</p>
+<div id="simtab" class="rows"></div>
+<div class="rk"><span><i style="background:var(--gules)"></i>generations to a common ancestor of all</span><span><i style="background:var(--azure)"></i>generations until all-or-nothing</span></div>
+<small>Typical values (most common) from Table 1 of the paper; log₂ n shown for comparison.</small>
+</div>
+</div>
+</section>
+
+<section class="band calc" id="england">
+<div class="wrap two">
+<div>
+<h2>What the model says about England</h2>
+<p>Set a population and a generation length. The dates are what Chang’s idealised model gives, counting back from 2025. Real England was far from random mating, so the real dates are probably earlier. The article explains why.</p>
+<div class="pre" id="pre"></div>
+<div class="ctl">
+<label for="pop">Population <input id="pop" type="range" min="0" max="100" step="1" value="35"></label>
+<output id="popv"></output>
+</div>
+<div class="ctl">
+<label for="gen">Years per generation <input id="gen" type="range" min="22" max="34" step="1" value="30"></label>
+<output id="genv"></output>
+</div>
+<div class="out">
+<div><b id="tY"></b><span id="tS"></span></div>
+<div><b id="uY"></b><span id="uS"></span></div>
+</div>
+<h3>Ancestor slots against people available</h3>
+<p style="font-size:16px">Each generation back doubles your slots. Once slots outnumber the people then living, the same individuals must fill many of them: pedigree collapse.</p>
+<div id="slots" class="rows"></div>
+<div class="rk"><span><i style="background:var(--gules)"></i>your ancestor slots</span><span><i style="background:var(--azure)"></i>population of England, about</span></div>
+<small>Log scale. Populations: Broadberry, Campbell and van Leeuwen (2011) for 1086–1541; censuses from 1801.</small>
+</div>
+<div>
+<h3>Placed against English history</h3>
+<ol class="tl" id="tl"></ol>
+</div>
+</div>
+</section>
+
+</main>
+
+<footer class="band">
+<div class="wrap">
+<p>Chang, J. T. (1999). Recent common ancestors of all present-day individuals. <i>Adv. Appl. Prob.</i> 31, 1002–1026. Theorem 1: T<sub>n</sub>/log₂ n → 1. Theorem 2: U<sub>n</sub>/((1+ζ) log₂ n) → 1, with ζ ≈ 0.7698.</p>
+<p>Broadberry, S., Campbell, B. M. S. &amp; van Leeuwen, B. (2011). English medieval population: reconciling time series and cross sectional evidence. Working paper, Table 6.</p>
+<p>Text, code and figures: CC0. The simulation above uses Chang’s model exactly: each person picks two parents at random from the previous generation, and both picks can fall on the same person.</p>
+</div>
+</footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const L2=Math.log2, Z=1.7698, NOW=2025;
+
+/* ---------- simulation ---------- */
+const svg=$('tree'), nIn=$('n'), note=$('note');
+let S=null, sel=null;
+function simulate(n){
+  const mk=()=>({d:new Uint8Array(n),c:0,p:null});
+  let cur=Array.from({length:n},(_,i)=>{const x=mk();x.d[i]=1;x.c=1;return x});
+  const rows=[cur]; let T=null,U=null;
+  for(let t=1;t<80;t++){
+    const nx=Array.from({length:n},mk);
+    for(const ch of rows[t-1]){
+      const a=Math.floor(Math.random()*n), b=Math.floor(Math.random()*n);
+      ch.p=[a,b];
+      for(const q of (a===b?[a]:[a,b])){const d=nx[q].d;for(let k=0;k<n;k++)if(ch.d[k])d[k]=1}
+    }
+    for(const x of nx){let c=0;for(let k=0;k<n;k++)c+=x.d[k];x.c=c}
+    rows.push(nx);
+    if(T===null&&nx.some(x=>x.c===n))T=t;
+    if(nx.every(x=>x.c===0||x.c===n)){U=t;break}
+  }
+  return {rows,T,U,n};
+}
+function draw(){
+  if(!S)return;
+  const W=svg.clientWidth||600, {rows,T,U,n}=S, R=rows.length;
+  const rh=Math.max(18,Math.min(30,360/R)), top=22, H=top+(R-1)*rh+30;
+  const px=14, x=i=>px+i*(W-2*px)/(n-1), y=t=>top+(R-1-t)*rh;
+  const r=Math.max(2.2,Math.min(5,(W-2*px)/(n-1)/2.6));
+  let s='';
+  for(let t=0;t<R-1;t++)rows[t].forEach((ch,i)=>{if(ch.p)for(const q of ch.p)s+=`<line class="ln" x1="${x(i)}" y1="${y(t)}" x2="${x(q)}" y2="${y(t+1)}"/>`});
+  const mark=(t,c)=>{s+=`<line class="${c}" x1="0" x2="${W}" y1="${y(t)+rh/2}" y2="${y(t)+rh/2}"/>`};
+  if(T!==null)mark(T,'mk');
+  if(U!==null&&U!==T)mark(U,'mk u');
+  $('run').innerHTML=`In this run: the first ancestor of everyone appears <b>${T}</b> generations back (gold line, log₂ ${n} ≈ ${L2(n).toFixed(1)}); everyone is an ancestor of all or none by <b>${U}</b> (white line, 1.77 log₂ ${n} ≈ ${(Z*L2(n)).toFixed(1)}).`;
+  const hl=sel?rows[sel[0]][sel[1]].d:null;
+  rows.forEach((row,t)=>row.forEach((p,i)=>{
+    let f,st='none',op=1,rr=r;
+    if(t===0){f='#fff';op=hl?(hl[i]?1:.25):.9; if(hl&&hl[i]){f='var(--or)';rr=r*1.3}}
+    else if(p.c===n)f='var(--or)';
+    else if(p.c===0){f='none';st='#ffffff70'}
+    else {f='#fff';op=.25+.75*p.c/n}
+    if(sel&&sel[0]===t&&sel[1]===i){st='#fff';rr=r*1.6}
+    s+=`<circle class="dot" data-t="${t}" data-i="${i}" cx="${x(i)}" cy="${y(t)}" r="${rr}" fill="${f}" fill-opacity="${op}" stroke="${st}" stroke-width="1.5"/>`;
+  }));
+  s+=`<text class="lbl" x="${px}" y="${H-6}">Today: ${n} people</text>`;
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.setAttribute('height',H);
+  svg.innerHTML=s;
+}
+function run(){S=simulate(+nIn.value);sel=null;note.textContent='Tap anyone in an older row to see which present-day people descend from them.';draw()}
+svg.addEventListener('click',e=>{
+  const c=e.target.closest('circle');if(!c)return;
+  const t=+c.dataset.t,i=+c.dataset.i;
+  if(t===0){sel=null;draw();return}
+  sel=[t,i];const k=S.rows[t][i].c;
+  note.textContent=k===S.n?`${t} generations back: this person is an ancestor of all ${S.n} people today.`
+    :k===0?`${t} generations back: this person has no descendants today.`
+    :`${t} generations back: this person is an ancestor of ${k} of the ${S.n} people today.`;
+  draw();
+});
+$('again').addEventListener('click',run);
+nIn.addEventListener('input',()=>{$('nv').textContent=nIn.value;run()});
+const ro=new ResizeObserver(draw);ro.observe(svg);
+run();
+
+/* ---------- Chang's Table 1 ---------- */
+const tab=[[500,9,19],[1000,11,21],[2000,12,22],[4000,13,24]];
+const mx=26;
+$('simtab').innerHTML=tab.map(([n,t,u])=>`<div class="row"><span class="yr">n = ${n.toLocaleString('en-GB')}</span><div class="bars">
+<div class="bar s" style="width:${t/mx*55}%"><em>${t} (log₂ n ≈ ${L2(n).toFixed(1)})</em></div>
+<div class="bar p" style="width:${u/mx*55}%"><em>${u} (1.77 log₂ n ≈ ${(Z*L2(n)).toFixed(1)})</em></div></div></div>`).join('');
+
+/* ---------- England calculator ---------- */
+const pop=$('pop'), gen=$('gen');
+const toN=v=>1e6*Math.pow(60,v/100), toV=n=>100*Math.log(n/1e6)/Math.log(60);
+const presets=[['Domesday, 1086',1.71e6],['c. 1290',4.75e6],['c. 1400',2.08e6],['England today',56.5e6]];
+$('pre').innerHTML=presets.map(([l,n],k)=>`<button type="button" data-k="${k}" aria-pressed="false">${l}</button>`).join('');
+$('pre').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pop.value=toV(presets[+b.dataset.k][1]).toFixed(0);calc()});
+const fmtN=n=>n>=1e9?(n/1e9).toFixed(n>=1e10?0:1)+' billion':n>=1e6?(n/1e6).toFixed(n>=1e7?0:1)+' million':Math.round(n).toLocaleString('en-GB');
+const yr=y=>y<0?`${Math.round(-y/10)*10} BC`:`c. ${Math.round(y/10)*10}`;
+const events=[[597,'Augustine’s mission lands in Kent'],[793,'Viking raid on Lindisfarne'],[878,'Alfred defeats Guthrum at Edington'],[1066,'Norman Conquest'],[1086,'Domesday survey'],[1215,'Magna Carta'],[1348,'Black Death reaches England'],[1485,'Battle of Bosworth'],[1538,'Parish registers ordered'],[1801,'First national census'],[2025,'Today']];
+const popHist=[[1086,1.71e6],[1290,4.75e6],[1400,2.08e6],[1450,1.9e6],[1541,2.83e6],[1801,8.3e6],[1901,30.5e6]];
+function calc(){
+  const n=toN(+pop.value), g=+gen.value;
+  $('popv').textContent=fmtN(n); $('genv').textContent=g+' years';
+  document.querySelectorAll('#pre button').forEach((b,k)=>b.setAttribute('aria-pressed',Math.abs(toV(presets[k][1])-pop.value)<.6));
+  const tg=L2(n), ug=Z*tg, ty=NOW-tg*g, uy=NOW-ug*g;
+  $('tY').textContent=yr(ty); $('tS').textContent=`Most recent common ancestor of everyone: about ${tg.toFixed(0)} generations back`;
+  $('uY').textContent=yr(uy); $('uS').textContent=`Everyone then is an ancestor of all, or of none: about ${ug.toFixed(0)} generations back`;
+  const items=events.map(([y,t])=>({y,t,c:''}));
+  items.push({y:ty,t:'Model: a common ancestor of all present-day English people lives',c:'m t'});
+  items.push({y:uy,t:'Model: everyone alive with descendants is an ancestor of all',c:'m u'});
+  items.sort((a,b)=>a.y-b.y);
+  $('tl').innerHTML=items.map(e=>`<li class="${e.c}"><span class="yr">${e.c?yr(e.y).replace('c. ',''):e.y}</span><span>${e.t}</span></li>`).join('');
+  const lg=v=>Math.max(2,Math.log10(Math.max(v,1))/11*60);
+  $('slots').innerHTML=popHist.map(([y,p])=>{const k=(NOW-y)/g, sl=Math.pow(2,k);
+    return `<div class="row"><span class="yr">${y}</span><div class="bars"><div class="bar s" style="width:${lg(sl)}%"><em>${fmtN(sl)} slots (${k.toFixed(0)} gens)</em></div><div class="bar p" style="width:${lg(p)}%"><em>${fmtN(p)} people</em></div></div></div>`}).join('');
+}
+pop.addEventListener('input',calc); gen.addEventListener('input',calc);
+pop.value=toV(2.5e6).toFixed(0);
+calc();
+}
+</script>
+</body>
+</html>
