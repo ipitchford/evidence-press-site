@@ -196,6 +196,21 @@ check('explicit AI authorship remains a credit, not a fictitious Person', () => 
   assert.strictEqual(articleAttribution({ ...valid, byline: 'Named Author' }, 'Evidence Press', 'https://evidencepress.org').author['@type'], 'Person');
 });
 
+check('an explicit empty byline publishes no author; a missing byline fails', () => {
+  const meta = { ...valid, byline: '' };
+  assert.deepStrictEqual(validateMeta(meta, 'fixture'), []);
+  assert.deepStrictEqual(articleAttribution(meta, 'Evidence Press', 'https://evidencepress.org'), {});
+  const { byline, ...missing } = valid;
+  assert.ok(validateMeta(missing, 'fixture').some(error => error.includes('byline')));
+  assert.ok(validateMeta({ ...valid, byline: ' ' }, 'fixture').some(error => error.includes('byline')));
+  assert.ok(validateMeta({ ...meta, bylineType: 'organization' }, 'fixture').some(error => error.includes('bylineType')));
+  const fixture = { ...exportFixture, byline: '' };
+  assert.strictEqual(exportsHarness.articleRecord(fixture).byline, 'No byline');
+  assert.ok(!Object.hasOwn(exportsHarness.articleJsonldNode(fixture), 'author'));
+  assert.ok(!/^byline:/m.test(exportsHarness.articleMarkdown(fixture)));
+  assert.ok(/^byline: Evidence Press$/m.test(exportsHarness.articleMarkdown(exportFixture)));
+});
+
 check('misspelled or invented metadata fields fail closed', () => {
   const bad = { ...valid, assuranceLevel: 'peer-reviewed' };
   assert.ok(validateMeta(bad, 'fixture').some(error => error.includes('unknown field assuranceLevel')));
