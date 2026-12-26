@@ -1,7 +1,7 @@
 'use strict';
 // Banner for phi4-kink-averaged-local-relaxation.
 // "This image helps the reader understand" what Theorem 1 measures and why the problem is hard: the kink h = tanh x
-// drawn to scale with the observation window |z| < R_* d^{-2} for one sample size (d = 0.3, R_* = 1, radius 11.1,
+// drawn to scale with the observation window |z| < R* d⁻² for one sample size (d = 0.3, R_* = 1, radius 11.1,
 // against a kink core of width about 2), and, below, the three special profiles of the linearized operator
 // L = -d^2/dx^2 + 4 - 6 sech^2 x: the translation mode V = sech^2 x (eigenvalue 0, even), the internal mode
 // Y = tanh x sech x (eigenvalue 3, frequency sqrt 3, odd) and the threshold resonance R = 1 - (3/2) sech^2 x
@@ -9,7 +9,7 @@
 // No solution is drawn: the theorem is about time averages, and no simulated data appear.
 // Layout: house banner layout (headline, plain text and caveat on the left; labelled diagram on the right), with the
 // module structure, text helpers and column checks of the 24 Dec research modules.
-// Source: paper/phi4-kink-averaged-relaxation.md, Section 1 (units, h = tanh x, V = h', the window radius R_* d^{-2},
+// Source: paper/phi4-kink-averaged-relaxation.md, Section 1 (units, h = tanh x, V = h', the window radius R* d⁻²,
 // Theorem 1 and (1.1)), Section 2 (L = -d^2 + 4 - 6 sech^2 x, eigenvalues 0 and 3, threshold 4) and Section 5.3
 // (Y = h sech x, R = 1 - 3V/2, L V = 0, L Y = 3Y, L R = 4R). check() verifies these facts numerically.
 const ink = '#f4f0e8', dim = '#c9ced6', faint = '#9aa3af';
@@ -24,7 +24,7 @@ const h = (x) => Math.tanh(x);
 const V = (x) => sech(x) ** 2;
 const Yf = (x) => Math.tanh(x) * sech(x);
 const Rf = (x) => 1 - 1.5 * sech(x) ** 2;
-const D = 0.3, RSTAR = 1, RAD = RSTAR / (D * D);    // window radius R_* d^{-2} = 11.1 at the sample size
+const D = 0.3, RSTAR = 1, RAD = RSTAR / (D * D);    // window radius R* d⁻² = 11.1 at the sample size
 const XMAX = 14;                                     // top panel: x in [-14, 14]
 
 // top panel (kink and window), to scale in x
@@ -84,7 +84,7 @@ const curve = (g, X, Yy, a, b, n = 240) => {
 function diagram() {
   let o = '';
   o += text(586, HEAD1, 'THE KINK h = tanh x AND THE WINDOW OF THEOREM 1, TO SCALE (d = 0.3, R* = 1)', 10.5, PROVED, 'start', 'bold', 'R');
-  // window |x| < R_* d^{-2}
+  // window |x| < R* d⁻²
   const wx0 = TX(-RAD), wx1 = TX(RAD);
   o += `<rect x="${f(wx0)}" y="${WIN_TOP}" width="${f(wx1 - wx0)}" height="${WIN_BOT - WIN_TOP}" fill="${PROVED}" fill-opacity="0.10" stroke="${PROVED}" stroke-width="1.3" stroke-dasharray="5 4"/>`;
   // axes: the vacua and the centre line
