@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UK place-name strata</title>
+<meta name="claude:search" content="An interactive dot map of 43,701 UK place-names, each coloured by the language of its telltale word: Old Norse, Old English, Brittonic (Welsh, Cornish, Pictish) or Gaelic. Hover or search to read any name and what its word means. Charts show old frontiers that reappear in the names, such as the Danelaw along Watling Street, the Tamar and the Landsker, with small-multiple maps for sixteen words like -by, llan- and inver-. Also called a place-name etymology map or linguistic map of Britain and Northern Ireland.">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f171c);--ink:light-dark(#16222b,#e8eef1);--muted:light-dark(#53606a,#a2b0b8);
+--sea:light-dark(#d3e3eb,#0b141a);--land:light-dark(#fbfbf8,#1a262e);--ctx:light-dark(#e5edf1,#121c22);
+--coast:light-dark(#9db4c1,#3d5664);--rule:light-dark(#cbd8de,#2b3b45);--alt:light-dark(#f1f5f7,#131d23);
+--n:light-dark(#9e141e,#d73337);--e:light-dark(#cd8d18,#d0901e);--b:light-dark(#0056cf,#5e8cf9);--g:light-dark(#0e8c6d,#22b988);
+--m:light-dark(#8b8f93,#8a9399);--u:light-dark(rgba(22,34,43,.30),rgba(214,226,232,.26));--l:light-dark(#16222b,#e8eef1)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "system-ui",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Georgia,'Times New Roman',serif;line-height:1.05;margin:0;font-weight:800}
+h1{font-size:clamp(34px,4.4vw,52px);letter-spacing:-.01em}
+h2{font-size:clamp(30px,3.4vw,44px);max-width:22ch}
+h3{font-size:24px;font-weight:700}
+p{margin:0}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:3px}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin-inline:auto}
+.alt{background:var(--alt)}
+/* hero */
+.hero{background:var(--sea)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(24px,4vw,56px);align-items:start}
+.htext{display:grid;gap:22px;padding-top:clamp(0px,2vw,24px);max-width:600px}
+.lede{font-size:clamp(18px,1.6vw,20px);line-height:1.5}
+.lede em{font-family:Georgia,'Times New Roman',serif;font-style:italic}
+.legend{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:flex;align-items:center;gap:9px;min-height:44px;padding:6px 14px 6px 10px;border:1px solid var(--rule);border-radius:22px;background:var(--land);color:var(--ink);font:inherit;font-size:16px;cursor:pointer;text-align:left}
+.chip b{font-weight:700}
+.chip span.c{color:var(--muted);font-variant-numeric:tabular-nums}
+.chip i{width:14px;height:14px;border-radius:50%;flex:none;background:var(--k)}
+.chip i.ring{background:none;border:2px solid var(--k)}
+.chip[aria-pressed=false]{opacity:.45}
+.chip[aria-pressed=false] i{background:none;border:2px solid var(--k)}
+.chip:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--b);outline-offset:2px}
+.search{position:relative;max-width:420px}
+.search label{display:block;font-weight:500;margin-bottom:6px}
+.search input{width:100%;font:inherit;font-size:16px;min-height:44px;padding:8px 14px;border:1px solid var(--rule);border-radius:10px;background:var(--land);color:var(--ink)}
+.search ul{position:absolute;z-index:5;left:0;right:0;top:100%;margin:4px 0 0;padding:4px;list-style:none;background:var(--land);border:1px solid var(--rule);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.search li{padding:9px 10px;border-radius:7px;cursor:pointer;display:flex;justify-content:space-between;gap:12px}
+.search li small{color:var(--muted);text-align:right}
+.search li[aria-selected=true],.search li:hover{background:var(--alt)}
+.hint{color:var(--muted);font-size:15px}
+.mapwrap{position:relative;margin:0;height:min(92vh,1150px);aspect-ratio:730/1240;max-width:100%}
+.mapwrap canvas{display:block;width:100%;height:100%;touch-action:pan-y;cursor:crosshair}
+.mapwrap.zoomed canvas{touch-action:none;cursor:grab}
+.zoom{position:absolute;right:8px;top:8px;display:grid;gap:6px}
+.zoom button{width:44px;height:44px;border-radius:10px;border:1px solid var(--rule);background:var(--land);color:var(--ink);font:700 22px/1 "system-ui",sans-serif;cursor:pointer}
+.zoom button#zr{font-size:13px;font-weight:500}
+.tip{position:absolute;z-index:4;pointer-events:none;max-width:280px;padding:10px 12px;border-radius:10px;background:var(--land);color:var(--ink);border:1px solid var(--rule);box-shadow:0 6px 20px rgba(0,0,0,.2);font-size:15px;line-height:1.35}
+.tip strong{font-family:Georgia,'Times New Roman',serif;font-size:20px;display:block}
+.tip .where{color:var(--muted);display:block;margin-bottom:6px}
+.tip .el{display:flex;gap:8px;align-items:baseline;margin-top:3px}
+.tip .el i{width:10px;height:10px;border-radius:50%;flex:none;background:var(--k);transform:translateY(1px)}
+.load{position:absolute;inset:auto 0 45% 0;text-align:center;color:var(--muted);font-size:16px}
+/* accuracy */
+.tblwrap{overflow-x:auto}
+.acc{border-collapse:collapse;width:100%;min-width:620px;font-size:16px}
+.acc caption{text-align:left;color:var(--muted);font-size:15px;padding-bottom:8px}
+.acc th,.acc td{text-align:left;padding:12px 14px 12px 0;border-top:1px solid var(--rule);vertical-align:top}
+.acc td b{font-variant-numeric:tabular-nums;font-size:19px}.acc td small{display:block;color:var(--muted);font-size:14px}
+.acc th i{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--k);margin-right:8px}
+.notes{margin:24px 0 0;padding-left:1.1em;display:grid;gap:8px;max-width:760px}
+/* sections */
+.head{display:grid;gap:14px;margin-bottom:28px;max-width:760px}
+.head p{font-size:18px}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);gap:clamp(20px,4vw,56px);align-items:start}
+.big{font-family:Georgia,'Times New Roman',serif;font-weight:800;font-size:clamp(64px,9vw,120px);line-height:.9;color:var(--n);font-variant-numeric:lining-nums}
+.big span{font-size:.38em;color:var(--ink);font-weight:500;font-style:italic;padding-inline:.15em}
+.bigcap{margin-top:10px;font-size:17px}
+#profile{display:block;width:100%;height:300px;overflow:visible}
+#profile text{font:14px "system-ui",sans-serif;fill:var(--muted)}
+#profile .ax{stroke:var(--rule)}
+#profile .road{stroke:var(--ink);stroke-width:2;stroke-dasharray:6 4}
+#profile text.rl{fill:var(--ink);font-weight:700}
+.cap{color:var(--muted);font-size:15px;margin-top:10px;max-width:70ch}
+.ptip{position:fixed;z-index:9;pointer-events:none;padding:8px 10px;border-radius:8px;background:var(--land);border:1px solid var(--rule);box-shadow:0 6px 18px rgba(0,0,0,.18);font-size:15px}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2.4vw,32px)}
+@media(max-width:1099px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:599px){.cards{grid-template-columns:minmax(0,1fr)}}
+.card{display:grid;gap:12px;align-content:start}
+.card h3 small{display:block;font:500 15px "system-ui",sans-serif;color:var(--muted);margin-top:6px}
+.row{display:grid;grid-template-columns:6.8em minmax(0,1fr) 3.4em;gap:10px;align-items:center;font-size:16px}
+.row .bar{height:14px;background:var(--rule);border-radius:7px;overflow:hidden}
+.row .bar i{display:block;height:100%;background:var(--k);border-radius:7px}
+.row b{text-align:right;font-variant-numeric:tabular-nums}
+.card p{font-size:16px}
+.card p.n{color:var(--muted);font-size:14px}
+.multi{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:clamp(14px,2vw,24px)}
+.mini{display:grid;gap:6px;align-content:start}
+.mini canvas{width:100%;aspect-ratio:730/1240;display:block;background:var(--sea);border-radius:6px}
+.mini h3{font-size:26px;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.mini h3 i{width:12px;height:12px;border-radius:50%;background:var(--k);flex:none;align-self:center}
+.mini h3 small{font:500 15px "system-ui",sans-serif;color:var(--muted)}
+.mini p{font-size:15px;line-height:1.45}
+.mini p em{font-family:Georgia,'Times New Roman',serif}
+.method{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,3vw,40px)}
+@media(max-width:699px){.method{grid-template-columns:minmax(0,1fr)}}
+p em,li em,p b,.bigcap b{white-space:nowrap}
+.method section{display:grid;gap:12px;align-content:start}
+.method h3{font-size:22px}
+.method ul{margin:0;padding-left:1.1em;display:grid;gap:6px}
+details{margin-top:28px;border-top:1px solid var(--rule);padding-top:16px}
+summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+.dict{columns:3 240px;column-gap:32px;font-size:15px;margin-top:12px}
+.dict h4{font:700 17px Georgia,serif;margin:14px 0 6px;break-after:avoid}
+.dict div{break-inside:avoid;padding:2px 0}
+.dict b{font-family:Georgia,'Times New Roman',serif}
+.dict span{color:var(--muted)}
+footer{font-size:14px;color:var(--muted)}
+footer p+p{margin-top:8px}
+.k-n{--k:var(--n)}.k-e{--k:var(--e)}.k-b{--k:var(--b)}.k-g{--k:var(--g)}.k-l{--k:var(--l)}.k-m{--k:var(--m)}.k-u{--k:var(--u)}
+#swatch{position:absolute;width:0;height:0;overflow:hidden}
+@media(max-width:899px){.hero .wrap{display:flex;flex-direction:column;gap:20px}.htext{display:contents}.hero h1{order:1}.mapwrap{order:2;height:auto;width:100%}.legend{order:3}.lede{order:4}.search{order:5}.hint{order:6}.split{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<p style="margin:0;padding:10px 16px;font:15px/1.4 system-ui,sans-serif;background:#1b1b1b"><a href="/articles/old-borders-in-place-names/" style="color:#f3efe6">&larr; Read the article: Old borders in place-names (Evidence Press)</a></p>
+<header class="band hero">
+ <div class="wrap">
+  <div class="htext">
+   <h1>Old frontiers still show in the UK’s place-names</h1>
+   <p class="lede">Sort 43,701 place-names by the language of one telltale word, such as the <em>-by</em> of Grimsby or the <em>Llan-</em> of Llandudno, and old frontiers come back: the edge of the Danelaw, Cornwall at the Tamar, a Norse Hebrides, an English south Pembrokeshire. Scholars have mapped these patterns for generations. Here you can see them all at once, and see how often spelling alone <a href="#accuracy">gets a name wrong</a>.</p>
+   <div class="legend" id="legend" role="group" aria-label="Show or hide each language">
+    <button class="chip k-n" data-s="0" aria-pressed="true"><i></i><b>Old Norse</b> <span class="c" data-c="0"></span></button>
+    <button class="chip k-e" data-s="1" aria-pressed="true"><i></i><b>Old English and Scots</b> <span class="c" data-c="1"></span></button>
+    <button class="chip k-b" data-s="2" aria-pressed="true"><i></i><b>Brittonic: Welsh, Cornish, Cumbric, Pictish</b> <span class="c" data-c="2"></span></button>
+    <button class="chip k-g" data-s="3" aria-pressed="true"><i></i><b>Gaelic: Irish and Scottish</b> <span class="c" data-c="3"></span></button>
+    <button class="chip k-l" data-s="4" aria-pressed="true"><i class="ring"></i><b>Roman fort, -chester</b> <span class="c" data-c="4"></span></button>
+    <button class="chip k-m" data-s="5" aria-pressed="true"><i></i><b>Mixed</b> <span class="c" data-c="5"></span></button>
+    <button class="chip k-u" data-s="6" aria-pressed="true"><i></i><b>No word from the list</b> <span class="c" data-c="6"></span></button>
+   </div>
+   <div class="search">
+    <label for="q">Find a place</label>
+    <input id="q" type="search" autocomplete="off" placeholder="Try Grimsby, Penzance or Ballymena" role="combobox" aria-expanded="false" aria-controls="qlist" aria-autocomplete="list">
+    <ul id="qlist" role="listbox" hidden></ul>
+   </div>
+   <p class="hint">Point at or tap any dot to read its name and the word that dates it. Zoom with the buttons, a double-click or a pinch on a trackpad; drag to move once zoomed.</p>
+  </div>
+  <figure class="mapwrap" id="mapwrap" aria-label="Map of the UK with one dot per place, coloured by the language of its telltale word">
+   <canvas id="map"></canvas>
+   <div class="zoom"><button id="zi" aria-label="Zoom in">+</button><button id="zo" aria-label="Zoom out">−</button><button id="zr" aria-label="Show the whole map">All</button></div>
+   <div class="tip" id="tip" hidden></div>
+   <p class="load" id="load">Loading 43,701 places…</p>
+  </figure>
+ </div>
+</header>
+
+<section class="band" id="watling">
+ <div class="wrap">
+  <div class="head">
+   <h2>Norse names fade out around a Roman road</h2>
+   <p>A treaty between Alfred and Guthrum, made between 878 and 890, ran a border up the Thames and the Lea, across to Bedford, and up the Ouse “to Watling Street”. There it stops. The road north-west of that point, near Stony Stratford, is usually drawn as the rest of the frontier.</p>
+  </div>
+  <div class="split">
+   <div>
+    <p class="big">71<span>to</span>9</p>
+    <p class="bigcap">Names ending in Norse <b>-by</b> within 50 km of the road from Stony Stratford to Wroxeter: 71 to its north-east, 9 to its south-west. Eight of those 9 are within 10 km of it, and two, Rugby and Badby, only look Norse: both were Old English <em>burh</em>, ‘fortified place’.</p>
+   </div>
+   <div>
+    <svg id="profile" role="img" aria-label="Bar chart: share of Norse place-names by distance from Watling Street. Below 2 percent from 20 kilometres south-west of the road outwards, 5 percent just south-west of it, 7 percent just north-east, and over 20 percent beyond 110 kilometres north-east."></svg>
+    <p class="cap">Share of classified names that carry a Norse word, in 10 km strips either side of the road (England, places level with the road between Stony Stratford and Wroxeter). Within 50 km: 1.7% on the south-west side, 8.6% on the north-east. It is a slope, not a wall. The names cannot say exactly where it begins: the best fit is 42 km south-west of the road, but anywhere from 70 km south-west to 10 km north-east is consistent with them.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band alt" id="borders">
+ <div class="wrap">
+  <div class="head">
+   <h2>Four frontiers you can still read on the signposts</h2>
+   <p>Each pair sits either side of a line where one language met another. The shares count only names with a word from the list.</p>
+  </div>
+  <div class="cards">
+   <article class="card">
+    <h3>Watling Street, now the A5<small>Share of names that are Norse</small></h3>
+    <div class="row k-n"><span>Leicestershire</span><span class="bar"><i style="width:28.2%"></i></span><b>28.2%</b></div>
+    <div class="row k-n"><span>Warwickshire</span><span class="bar"><i style="width:1.7%"></i></span><b>1.7%</b></div>
+    <p>For much of its length the A5 is the boundary between the two counties.</p>
+    <p class="n">82 of 291 names against 5 of 297.</p>
+   </article>
+   <article class="card">
+    <h3>The River Tamar<small>Share of names that are Brittonic</small></h3>
+    <div class="row k-b"><span>Cornwall</span><span class="bar"><i style="width:56.8%"></i></span><b>56.8%</b></div>
+    <div class="row k-b"><span>Devon</span><span class="bar"><i style="width:0.3%"></i></span><b>0.3%</b></div>
+    <p>Cornish was spoken west of the river into the 18th century. Devon’s names are almost wholly English.</p>
+    <p class="n">250 of 440 names against 2 of 748.</p>
+   </article>
+   <article class="card">
+    <h3>The Landsker, Pembrokeshire<small>Share of names that are Welsh</small></h3>
+    <div class="row k-b"><span>North</span><span class="bar"><i style="width:68.5%"></i></span><b>68.5%</b></div>
+    <div class="row k-b"><span>South</span><span class="bar"><i style="width:20.5%"></i></span><b>20.5%</b></div>
+    <p>By tradition the Normans settled the south with Flemings in the early 12th century, though the details are disputed. Its villages carry English names such as Cosheston and Gumfreston.</p>
+    <p class="n">63 of 92 names against 17 of 83. The line runs through Newgale, Roch, Wiston, Llawhaden, Narberth and Laugharne. Most of these had castles set a little south of the frontier, so names just north of the line are still mixed.</p>
+   </article>
+   <article class="card">
+    <h3>The Minch<small>Share of names that are Norse</small></h3>
+    <div class="row k-n"><span>Western Isles</span><span class="bar"><i style="width:54.7%"></i></span><b>54.7%</b></div>
+    <div class="row k-n"><span>Highland</span><span class="bar"><i style="width:13.0%"></i></span><b>13.0%</b></div>
+    <p>Norway ruled the Hebrides until 1266. Gaelic replaced Norse speech, but the farm names stayed: Habost, Shawbost, Leurbost.</p>
+    <p class="n">35 of 64 names against 71 of 548.</p>
+   </article>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="words">
+ <div class="wrap">
+  <div class="head">
+   <h2>Sixteen words, sixteen maps</h2>
+   <p>Each word has its own territory. The Celtic pairs tell the oldest story: Welsh and Pictish <em>aber-</em> and Gaelic <em>inver-</em> both mean ‘river mouth’, and the line between them is the line between the two branches of Celtic.</p>
+  </div>
+  <div class="multi" id="multi">
+   <article class="mini k-n" data-els="-by,-bie"><canvas></canvas><h3><i></i>-by <small></small></h3><p>Old Norse <em>bý</em>, ‘farmstead, village’: Grimsby, Derby, Whitby. Thick across the old Danelaw, almost absent south-west of Watling Street.</p></article>
+   <article class="mini k-n" data-els="-thorpe,-thorp"><canvas></canvas><h3><i></i>-thorpe <small></small></h3><p>Old Norse <em>þorp</em>, ‘outlying farmstead’: Scunthorpe, Mablethorpe. Daughter farms set up from an older village.</p></article>
+   <article class="mini k-n" data-els="-thwaite,-thwaites"><canvas></canvas><h3><i></i>-thwaite <small></small></h3><p>Old Norse <em>þveit</em>, ‘clearing’: Braithwaite. Gathered in Cumbria and the Dales, where many settlers were Norwegian rather than Danish.</p></article>
+   <article class="mini k-n" data-els="-bost,-sta,-ster,-setter,-shader"><canvas></canvas><h3><i></i>-bost, -sta, -setter <small></small></h3><p>Old Norse words for a farm: Habost, Mangersta, Aithsetter. The Northern Isles and Lewis, ruled from Norway for centuries.</p></article>
+   <article class="mini k-e" data-els="-ham"><canvas></canvas><h3><i></i>-ham <small></small></h3><p>Old English <em>hām</em>, ‘homestead’. Among the earliest English names, thickest in the south and east.</p></article>
+   <article class="mini k-e" data-els="-ton,-ington"><canvas></canvas><h3><i></i>-ton <small></small></h3><p>Old English <em>tūn</em>, ‘farmstead, estate’. The commonest word on the map, from Lowland Scotland to south Pembrokeshire.</p></article>
+   <article class="mini k-e" data-els="-ing,-ings"><canvas></canvas><h3><i></i>-ing, -ings <small></small></h3><p>Old English <em>-ingas</em>, ‘the people of’: Reading, Hastings, Woking. Some later names end the same way by chance.</p></article>
+   <article class="mini k-l" data-els="-chester,-caster,-cester,-xeter,-caister,-craster"><canvas></canvas><h3><i></i>-chester, -caster <small></small></h3><p>Old English <em>ceaster</em>, from Latin <em>castra</em>: Manchester, Lancaster, Gloucester. Places the English knew had been Roman.</p></article>
+   <article class="mini k-b" data-els="llan-"><canvas></canvas><h3><i></i>Llan- <small></small></h3><p>Welsh <em>llan</em>, ‘church enclosure’: Llandudno, Llanelli. The few in England lie along the border, 9 of them in Herefordshire.</p></article>
+   <article class="mini k-b" data-els="tre-,tref-"><canvas></canvas><h3><i></i>Tre- <small></small></h3><p>Brittonic <em>tref</em>, ‘farmstead’: Treorchy, Tredegar, and hundreds of Cornish farms.</p></article>
+   <article class="mini k-b" data-els="pen-"><canvas></canvas><h3><i></i>Pen- <small></small></h3><p>Brittonic <em>pen</em>, ‘head, end’: Penzance, Penrith, Penicuik. Cornish, Welsh, and the lost Cumbric of the north.</p></article>
+   <article class="mini k-b" data-els="aber-"><canvas></canvas><h3><i></i>Aber- <small></small></h3><p>Brittonic <em>aber</em>, ‘river mouth’: Aberystwyth, Aberdeen. In Scotland 17 of 21 lie east of 4°W, in Pictish country.</p></article>
+   <article class="mini k-b" data-els="pit-"><canvas></canvas><h3><i></i>Pit- <small></small></h3><p>Pictish <em>pett</em>, ‘portion of land’: Pitlochry, Pittenweem. The clearest trace of the Picts’ language; 21 of 25 lie east of 4°W.</p></article>
+   <article class="mini k-g" data-els="bal-"><canvas></canvas><h3><i></i>Bal- <small></small></h3><p>Gaelic <em>baile</em>, ‘farmstead’: Ballymena, Balmoral. The commonest Gaelic word on the map.</p></article>
+   <article class="mini k-g" data-els="kil-"><canvas></canvas><h3><i></i>Kil- <small></small></h3><p>Gaelic <em>cill</em>, ‘church’: Kilmarnock, Kilkeel. The Gaelic counterpart of Welsh <em>llan-</em>.</p></article>
+   <article class="mini k-g" data-els="inver-"><canvas></canvas><h3><i></i>Inver- <small></small></h3><p>Gaelic <em>inbhir</em>, ‘river mouth’: Inverness, Inveraray. The Gaelic counterpart of <em>aber-</em>, centred further west: half lie west of 4.7°W, against 3.3°W for <em>aber-</em>.</p></article>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="accuracy">
+ <div class="wrap">
+  <div class="head">
+   <h2>How often spelling gets it wrong</h2>
+   <p>Each name was compared with what place-name scholars say, wherever a reference book or database lists it. A name counts as right if the source gives that part of it the language shown on the map. Sorting by spelling works best where a language was widely spoken, and worst where it was rare.</p>
+  </div>
+  <div class="tblwrap"><table class="acc">
+   <caption>Names sorted correctly, out of those that could be checked</caption>
+   <thead><tr><th scope="col">Sorted as</th><th scope="col">England</th><th scope="col">Scotland</th><th scope="col">Wales</th><th scope="col">Northern Ireland</th></tr></thead>
+   <tbody>
+    <tr><th scope="row" class="k-n"><i></i>Old Norse</th><td><b>90%</b><small>596 of 665</small></td><td><b>78%</b><small>60 of 77</small></td><td><b>too few</b><small>0 of 2</small></td><td><b>too few</b><small>0 of 1</small></td></tr>
+    <tr><th scope="row" class="k-e"><i></i>Old English and Scots</th><td><b>99%</b><small>7,840 of 7,922</small></td><td><b>74%</b><small>89 of 120</small></td><td><b>87%</b><small>88 of 101</small></td><td><b>88%</b><small>46 of 52</small></td></tr>
+    <tr><th scope="row" class="k-b"><i></i>Brittonic</th><td><b>74%</b><small>34 of 46</small></td><td><b>79%</b><small>27 of 34</small></td><td><b>99%</b><small>79 of 80, random sample</small></td><td>–</td></tr>
+    <tr><th scope="row" class="k-g"><i></i>Gaelic</th><td><b>0%</b><small>0 of 27</small></td><td><b>97%</b><small>445 of 459</small></td><td><b>too few</b><small>0 of 1</small></td><td><b>100%</b><small>140 of 140</small></td></tr>
+    <tr><th scope="row" class="k-l"><i></i>Roman fort</th><td><b>91%</b><small>39 of 43</small></td><td>–</td><td>–</td><td>–</td></tr>
+   </tbody>
+  </table></div>
+  <ul class="notes">
+   <li><b>No “Gaelic” name in England was confirmed.</b> Rathmell, Kildale and Culgaith only look Gaelic. None of the 27 that could be checked held up, so treat all 83 green dots in England with suspicion.</li>
+   <li><b>English endings mislead most in Scotland.</b> Ullapool is Norse, Paisley is ‘church’, and Edderton is Gaelic ‘between-fort’.</li>
+   <li><b>The checks have limits.</b> The English database leans towards older, parish-sized places. The Welsh books date from 1912 and 1915, and some of their explanations are fanciful. Outside England the entries were judged by AI, not a specialist. A second AI reader, not shown the first verdicts, agreed on 561 of 604. Most doubt falls on Scottish <em>aber-</em> names: without them only 11 of the 34 Brittonic names there are confirmed.</li>
+  </ul>
+ </div>
+</section>
+
+<section class="band alt" id="method">
+ <div class="wrap">
+  <div class="head">
+   <h2>How the names were sorted</h2>
+  </div>
+  <div class="method">
+   <section>
+    <h3>One word per name, read from its spelling</h3>
+    <p>Every populated place in the GeoNames gazetteer for the UK, 43,701 in all, was checked against a list of 163 well-known place-name words. Germanic languages put the word that says what a place is at the end (Ash<b>by</b>, Kings<b>ton</b>), and Celtic languages put it at the start (<b>Llan</b>dudno, <b>Bally</b>mena), so English and Norse words are matched as endings and Celtic words as beginnings.</p>
+    <p>21,585 names (49%) carry a listed word. The rest are drawn faintly, so the map still shows where people live. The rules never use a place’s location, so any border you see comes from the names themselves.</p>
+   </section>
+   <section>
+    <h3>What it cannot tell</h3>
+    <ul>
+     <li>Spelling is not etymology. Tenby looks Norse but is probably Welsh <em>Dinbych</em>, ‘little fort’. Ullapool looks English but is Norse, perhaps ‘Ulli’s farm’. Rathmell in Yorkshire looks Gaelic but is Norse, ‘red sandbank’.</li>
+     <li>English names include later English and Scots: Lowland Scottish <em>-ton</em> names, Welsh valley towns such as Tylorstown, and 17th-century plantation towns in Northern Ireland such as Cookstown.</li>
+     <li>A name that starts with a Celtic word and ends with an English one, such as Pendleton, Lisburn or Dumbarton, is shown as mixed rather than guessed. There are 419.</li>
+     <li>The gazetteer lists fewer places in Northern Ireland (687) than its size would suggest, so its dots are sparser.</li>
+    </ul>
+   </section>
+   <section>
+    <h3>What was already known</h3>
+    <p>None of these patterns is a discovery. A. H. Smith mapped Scandinavian parish names in <i>English Place-Name Elements</i> (1956). Brian John described the <a href="https://journals.library.wales/view/1041698/1041935/8">Landsker as a language border</a> in 1972. mySociety and the British Museum put about 2,000 Norse names on an <a href="https://www.mysociety.org/2014/04/15/mapping-the-vikings-influence-on-uk-place-names/">online map in 2014</a>. What this page adds is every listed place in one view, and a count of its own mistakes.</p>
+   </section>
+   <section>
+    <h3>Sources</h3>
+    <p>Places: <a href="https://www.geonames.org/">GeoNames</a> gazetteer for the UK, downloaded 24 December 2026 (CC BY 4.0). Coastline: Office for National Statistics, Countries (December 2023) Boundaries UK BGC, Open Government Licence v3.0; contains OS data © Crown copyright and database right 2023. Ireland and the continent: Natural Earth (public domain).</p>
+    <p>Accuracy checks: <a href="https://kepn.nottingham.ac.uk/">The Key to English Place-Names</a>, a resource of the Institute for Name-Studies at the University of Nottingham, read through the University of Leicester’s <a href="https://halogen.le.ac.uk/">Halogen</a>; Iain Mac an Tàilleir, <i>Placenames</i> (2003); <a href="https://www.placenamesni.org/">PlacenamesNI</a>, Queen’s University Belfast; Thomas Morgan, <i>The Place-Names of Wales</i> (1912); J. B. Johnston, <i>The Place-Names of England and Wales</i> (1915).</p>
+    <p>Borders: <a href="https://sourcebooks.web.fordham.edu/source/guthrum.asp">treaty text</a>, Fordham University; S. P. Ashby and A. G. Marriott on <a href="https://eprints.whiterose.ac.uk/id/eprint/165125/">the treaty’s boundary</a> (2020).</p>
+    <p>Map projection: Lambert azimuthal equal-area centred on 54.5°N 3.5°W, so equal areas of land take equal space. Meanings are each word’s usual dictionary sense; any single name may have its own history.</p>
+   </section>
+  </div>
+  <details>
+   <summary>The full word list, with how many places matched each</summary>
+   <div class="dict" id="dict"></div>
+  </details>
+ </div>
+</section>
+
+<footer class="band">
+ <div class="wrap"><p>Built from public data on 24 December 2026. Every count on this page is computed from the place list and the accuracy checks. Corrected the same day: the first version compared -by names at any distance from Watling Street, and split Pembrokeshire at latitudes chosen after seeing the data.</p></div>
+</footer>
+
+<div id="swatch"><span style="color:var(--n)"></span><span style="color:var(--e)"></span><span style="color:var(--b)"></span><span style="color:var(--g)"></span><span style="color:var(--l)"></span><span style="color:var(--m)"></span><span style="color:var(--u)"></span><span id="sw-land" style="color:var(--land)"></span><span id="sw-ctx" style="color:var(--ctx)"></span><span id="sw-coast" style="color:var(--coast)"></span><span id="sw-sea" style="color:var(--sea)"></span><span id="sw-ink" style="color:var(--ink)"></span><span id="sw-muted" style="color:var(--muted)"></span></div>
+<div class="ptip" id="ptip" hidden></div>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const ST_NAMES = ["Old Norse", "Old English or Scots", "Brittonic", "Gaelic", "Latin, via Old English", "Mixed", ""];
+const ST_KEYS = ["n", "e", "b", "g", "l", "m", "u"];
+const LANG = {N: 0, E: 1, B: 2, G: 3, L: 4};
+const VIEW = [-345, -525, 385, 715]; // km: x0, y0, x1, y1
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+const fmt = n => n.toLocaleString("en-GB");
+
+let col = {};
+function readColours() {
+  const sw = $("swatch");
+  ST_KEYS.forEach((k, i) => { col[i] = getComputedStyle(sw.children[i]).color; });
+  for (const k of ["land", "ctx", "coast", "sea", "ink", "muted"]) col[k] = getComputedStyle($("sw-" + k)).color;
+}
+
+// ---------- data ----------
+let meta = null, N = 0, X, Y, S, E, A, C, POP, NAMES, NORM;
+const show = [true, true, true, true, true, true, true];
+
+async function fetchText(url, onBytes) {
+  const res = await fetch(url);
+  if (!res.ok) throw new Error(url + " " + res.status);
+  const reader = res.body.getReader(), chunks = [];
+  let got = 0;
+  for (;;) {
+    const {done, value} = await reader.read();
+    if (done) break;
+    chunks.push(value); got += value.length; onBytes(got);
+  }
+  return new TextDecoder().decode(await new Blob(chunks).arrayBuffer());
+}
+
+const norm = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+
+// ---------- main map ----------
+const cv = $("map"), wrapEl = $("mapwrap"), tip = $("tip");
+let W = 0, H = 0, dpr = 1, base = 1, k = 1, cx = (VIEW[0] + VIEW[2]) / 2, cy = (VIEW[1] + VIEW[3]) / 2;
+let pinned = -1, hover = -1, grid = null;
+const GS = 4; // km per grid cell
+
+function fit() {
+  const r = cv.getBoundingClientRect();
+  W = r.width; H = r.height; dpr = Math.min(window.devicePixelRatio || 1, 2);
+  cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+  base = Math.min(W / (VIEW[2] - VIEW[0]), H / (VIEW[3] - VIEW[1]));
+}
+const sc = () => base * k;
+const toPx = (x, y) => [W / 2 + (x - cx) * sc(), H / 2 - (y - cy) * sc()];
+const toKm = (px, py) => [cx + (px - W / 2) / sc(), cy - (py - H / 2) / sc()];
+
+function clampView() {
+  k = Math.max(1, Math.min(40, k));
+  const hw = W / 2 / sc(), hh = H / 2 / sc();
+  const midx = (VIEW[0] + VIEW[2]) / 2, midy = (VIEW[1] + VIEW[3]) / 2;
+  const rx = Math.max(0, (VIEW[2] - VIEW[0]) / 2 - hw), ry = Math.max(0, (VIEW[3] - VIEW[1]) / 2 - hh);
+  cx = Math.max(midx - rx, Math.min(midx + rx, cx));
+  cy = Math.max(midy - ry, Math.min(midy + ry, cy));
+  wrapEl.classList.toggle("zoomed", k > 1.01);
+}
+
+function pathRings(ctx, rings, t) {
+  ctx.beginPath();
+  for (const r of rings) {
+    for (let i = 0; i < r.length; i += 2) {
+      const px = t[0] + (r[i] - t[2]) * t[4], py = t[1] - (r[i + 1] - t[3]) * t[4];
+      i ? ctx.lineTo(px, py) : ctx.moveTo(px, py);
+    }
+    ctx.closePath();
+  }
+}
+
+const LABELS = [
+  ["Danelaw", 210, -157, 1.25, "i"],
+  ["Wales", -10, -239, 1.15, ""],
+  ["Cornwall", -104, -507, 1, ""],
+  ["Western Isles", -234, 465, 1, ""],
+  ["Shetland", 207, 652, 1, ""],
+  ["Orkney", 109, 507, 1, ""],
+  ["Ireland", -305, -123, 1, "c"],
+];
+
+let raf = 0;
+const draw = () => { if (!raf) raf = requestAnimationFrame(render); };
+function render() {
+  raf = 0;
+  if (!meta || !W) return;
+  const ctx = cv.getContext("2d");
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, W, H);
+  const s = sc(), t = [W / 2, H / 2, cx, cy, s];
+  ctx.lineJoin = "round";
+  pathRings(ctx, meta.context, t); ctx.fillStyle = col.ctx; ctx.fill("evenodd");
+  pathRings(ctx, meta.uk, t); ctx.fillStyle = col.land; ctx.fill("evenodd");
+  ctx.strokeStyle = col.coast; ctx.lineWidth = 0.6; ctx.stroke();
+
+  const f = (0.75 + 0.55 * Math.min(1, base / 0.75)) * Math.min(3.2, Math.sqrt(k));
+  const x0 = cx - W / 2 / s - 5, x1 = cx + W / 2 / s + 5, y0 = cy - H / 2 / s - 5, y1 = cy + H / 2 / s + 5;
+  const order = [6, 1, 5, 2, 3, 0];
+  const rad = {6: 0.62, 1: 0.95, 5: 0.95, 2: 1.2, 3: 1.2, 0: 1.2};
+  for (const st of order) {
+    if (!show[st]) continue;
+    const r = rad[st] * f;
+    ctx.beginPath();
+    for (let i = 0; i < N; i++) {
+      if (S[i] !== st) continue;
+      const x = X[i], y = Y[i];
+      if (x < x0 || x > x1 || y < y0 || y > y1) continue;
+      const px = t[0] + (x - cx) * s, py = t[1] - (y - cy) * s;
+      ctx.moveTo(px + r, py); ctx.arc(px, py, r, 0, 6.2832);
+    }
+    ctx.fillStyle = col[st]; ctx.fill();
+  }
+  if (show[4]) {
+    ctx.beginPath();
+    const r = 2.0 * f;
+    for (let i = 0; i < N; i++) {
+      if (S[i] !== 4) continue;
+      const [px, py] = toPx(X[i], Y[i]);
+      ctx.moveTo(px + r, py); ctx.arc(px, py, r, 0, 6.2832);
+    }
+    ctx.strokeStyle = col[4]; ctx.lineWidth = 1.1; ctx.stroke();
+  }
+  // Watling Street
+  ctx.beginPath();
+  meta.watling.forEach(([x, y], i) => { const [px, py] = toPx(x, y); i ? ctx.lineTo(px, py) : ctx.moveTo(px, py); });
+  ctx.setLineDash([6, 4]); ctx.strokeStyle = col.ink; ctx.lineWidth = 1.8; ctx.stroke(); ctx.setLineDash([]);
+  // labels
+  const halo = (txt, px, py, size, style, colour, rot = 0) => {
+    ctx.save(); ctx.translate(px, py); ctx.rotate(rot);
+    ctx.font = `${style === "i" ? "italic " : ""}700 ${size}px Georgia, serif`;
+    ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.lineWidth = 4; ctx.strokeStyle = col.land; ctx.strokeText(txt, 0, 0);
+    ctx.fillStyle = colour; ctx.fillText(txt, 0, 0); ctx.restore();
+  };
+  const ls = Math.max(12, Math.min(19, 15 * Math.sqrt(base / 0.7)));
+  for (const [txt, x, y, m, style] of LABELS) {
+    const [px, py] = toPx(x, y);
+    if (px < -60 || px > W + 60 || py < -20 || py > H + 20) continue;
+    halo(txt, px, py, ls * m, style, style === "c" ? col.muted : col.ink);
+  }
+  {
+    const a = meta.watling[8], b = meta.watling[5];
+    const [ax, ay] = toPx(a[0], a[1]), [bx, by] = toPx(b[0], b[1]);
+    let ang = Math.atan2(by - ay, bx - ax); if (ang > Math.PI / 2 || ang < -Math.PI / 2) ang += Math.PI;
+    const mx = (ax + bx) / 2 - Math.sin(ang) * -(ls * 0.9), my = (ay + by) / 2 + Math.cos(ang) * -(ls * 0.9);
+    halo("Watling Street", mx, my, ls * 0.85, "i", col.ink, ang);
+  }
+  // selection
+  const sel = pinned >= 0 ? pinned : hover;
+  if (sel >= 0) {
+    const [px, py] = toPx(X[sel], Y[sel]);
+    ctx.beginPath(); ctx.arc(px, py, 6 + f, 0, 6.2832);
+    ctx.lineWidth = 2.5; ctx.strokeStyle = col.land; ctx.stroke();
+    ctx.lineWidth = 1.5; ctx.strokeStyle = col.ink; ctx.stroke();
+  }
+}
+
+function buildGrid() {
+  grid = new Map();
+  for (let i = 0; i < N; i++) {
+    const key = Math.floor(X[i] / GS) * 100000 + Math.floor(Y[i] / GS);
+    let a = grid.get(key); if (!a) grid.set(key, a = []); a.push(i);
+  }
+}
+function nearest(px, py, maxPx) {
+  const [x, y] = toKm(px, py), rk = maxPx / sc();
+  let best = -1, bd = rk * rk, bp = 99;
+  const pri = [0, 2, 0, 0, 0, 1, 3]; // prefer named-language dots over faint ones
+  for (let gx = Math.floor((x - rk) / GS); gx <= Math.floor((x + rk) / GS); gx++)
+    for (let gy = Math.floor((y - rk) / GS); gy <= Math.floor((y + rk) / GS); gy++) {
+      const a = grid.get(gx * 100000 + gy); if (!a) continue;
+      for (const i of a) {
+        if (!show[S[i]]) continue;
+        const d = (X[i] - x) ** 2 + (Y[i] - y) ** 2;
+        if (d > rk * rk) continue;
+        const p = pri[S[i]];
+        if (p < bp || (p === bp && d < bd)) { bp = p; bd = d; best = i; }
+      }
+    }
+  return best;
+}
+
+function elLine(ei) {
+  const e = meta.elements[ei]; if (!e) return "";
+  const li = LANG[e[2]];
+  return `<span class="el k-${ST_KEYS[li]}"><i></i><span><b>${esc(e[0])}</b> · ${esc(e[1])}</span></span>`;
+}
+function showTip(i) {
+  if (i < 0) { tip.hidden = true; return; }
+  const c = meta.counties[C[i]];
+  let body = "";
+  if (S[i] === 6) body = `<span class="where">No word from the list</span>`;
+  else if (S[i] === 5) body = elLine(A[i]) + elLine(E[i]) + `<span class="where" style="margin:6px 0 0">Celtic start, English ending: shown as mixed</span>`;
+  else body = elLine(E[i]);
+  tip.innerHTML = `<strong>${esc(NAMES[i])}</strong><span class="where">${esc(c[0])}${c[0] === c[1] ? "" : ", " + esc(c[1])}</span>${body}`;
+  tip.hidden = false;
+  const [px, py] = toPx(X[i], Y[i]);
+  const tw = tip.offsetWidth, th = tip.offsetHeight;
+  let lx = px + 14, ly = py - th - 10;
+  if (lx + tw > W - 4) lx = px - tw - 14;
+  if (lx < 4) lx = 4;
+  if (ly < 4) ly = py + 14;
+  tip.style.left = lx + "px"; tip.style.top = ly + "px";
+}
+
+// pointer handling: hover, tap to pin, drag to pan, pinch to zoom
+const ptrs = new Map();
+let drag = null, moved = 0, pinch = null;
+function zoomAt(px, py, factor) {
+  const [x, y] = toKm(px, py);
+  k *= factor; clampView();
+  const [nx, ny] = toKm(px, py);
+  cx += x - nx; cy += y - ny; clampView();
+  draw(); if (pinned >= 0) showTip(pinned); else tip.hidden = true;
+}
+const local = e => { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+cv.addEventListener("pointerdown", e => {
+  ptrs.set(e.pointerId, local(e));
+  moved = 0;
+  if (ptrs.size === 2 && k > 1.01) {
+    const [a, b] = [...ptrs.values()];
+    pinch = {d: Math.hypot(a[0] - b[0], a[1] - b[1]), k};
+  } else if (k > 1.01) { drag = local(e); cv.setPointerCapture(e.pointerId); }
+});
+cv.addEventListener("pointermove", e => {
+  const p = local(e);
+  if (ptrs.has(e.pointerId)) ptrs.set(e.pointerId, p);
+  if (pinch && ptrs.size === 2) {
+    const [a, b] = [...ptrs.values()];
+    const d = Math.hypot(a[0] - b[0], a[1] - b[1]);
+    zoomAt((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (pinch.k * d / pinch.d) / k);
+    moved = 99; return;
+  }
+  if (drag) {
+    const dx = p[0] - drag[0], dy = p[1] - drag[1];
+    moved += Math.abs(dx) + Math.abs(dy);
+    cx -= dx / sc(); cy += dy / sc(); clampView(); drag = p;
+    draw(); if (pinned >= 0) showTip(pinned);
+    return;
+  }
+  if (e.pointerType === "mouse" && meta && pinned < 0) {
+    const i = nearest(p[0], p[1], 10);
+    if (i !== hover) { hover = i; showTip(i); draw(); }
+  }
+});
+const end = e => {
+  ptrs.delete(e.pointerId);
+  if (ptrs.size < 2) pinch = null;
+  const wasDrag = drag; drag = null;
+  if (e.type === "pointerup" && moved < 6 && meta) {
+    const [px, py] = local(e);
+    const i = nearest(px, py, e.pointerType === "mouse" ? 10 : 18);
+    pinned = i === pinned ? -1 : i; hover = -1;
+    showTip(pinned); draw();
+  } else if (wasDrag && e.type === "pointerup") { /* pan finished */ }
+};
+cv.addEventListener("pointerup", end);
+cv.addEventListener("pointercancel", end);
+cv.addEventListener("pointerleave", () => { if (pinned < 0 && hover >= 0) { hover = -1; tip.hidden = true; draw(); } });
+cv.addEventListener("wheel", e => {
+  if (!(e.ctrlKey || e.metaKey)) return;
+  e.preventDefault();
+  const [px, py] = local(e);
+  zoomAt(px, py, Math.exp(-e.deltaY * 0.01));
+}, {passive: false});
+cv.addEventListener("dblclick", e => { const [px, py] = local(e); zoomAt(px, py, 2); });
+$("zi").addEventListener("click", () => zoomAt(W / 2, H / 2, 2));
+$("zo").addEventListener("click", () => zoomAt(W / 2, H / 2, 0.5));
+$("zr").addEventListener("click", () => { k = 1; cx = (VIEW[0] + VIEW[2]) / 2; cy = (VIEW[1] + VIEW[3]) / 2; clampView(); pinned = -1; tip.hidden = true; draw(); });
+
+// legend toggles
+for (const b of document.querySelectorAll(".chip")) {
+  b.addEventListener("click", () => {
+    const s = +b.dataset.s; show[s] = !show[s];
+    b.setAttribute("aria-pressed", show[s]);
+    if (pinned >= 0 && !show[S[pinned]]) { pinned = -1; tip.hidden = true; }
+    draw();
+  });
+}
+
+// search
+const q = $("q"), ql = $("qlist");
+let hits = [], cur = -1;
+function renderList() {
+  ql.innerHTML = hits.map((i, j) => {
+    const c = meta.counties[C[i]];
+    return `<li role="option" id="qo${j}" data-i="${i}" aria-selected="${j === cur}"><span>${esc(NAMES[i])}</span><small>${esc(c[0])}</small></li>`;
+  }).join("");
+  ql.hidden = !hits.length; q.setAttribute("aria-expanded", !!hits.length);
+  if (cur >= 0) q.setAttribute("aria-activedescendant", "qo" + cur); else q.removeAttribute("aria-activedescendant");
+}
+function choose(i) {
+  hits = []; cur = -1; renderList();
+  q.value = NAMES[i];
+  if (!show[S[i]]) { show[S[i]] = true; document.querySelector(`.chip[data-s="${S[i]}"]`).setAttribute("aria-pressed", "true"); }
+  k = 8; cx = X[i]; cy = Y[i]; clampView();
+  pinned = i; hover = -1; draw();
+  requestAnimationFrame(() => showTip(i));
+  const mr = wrapEl.getBoundingClientRect();
+  if (mr.bottom < 120 || mr.top > innerHeight - 120) wrapEl.scrollIntoView({block: "center"});
+}
+q.addEventListener("input", () => {
+  if (!meta) return;
+  const t = norm(q.value.trim());
+  hits = []; cur = -1;
+  if (t.length >= 2) {
+    const pre = [], mid = [];
+    for (let i = 0; i < N; i++) {
+      const n = NORM[i];
+      if (n.startsWith(t)) pre.push(i); else if (n.includes(t)) mid.push(i);
+    }
+    const rank = (a, b) => (NORM[b] === t) - (NORM[a] === t) || POP[b] - POP[a] || NAMES[a].length - NAMES[b].length;
+    hits = pre.sort(rank).concat(mid.sort(rank)).slice(0, 8);
+  }
+  renderList();
+});
+q.addEventListener("keydown", e => {
+  if (e.key === "ArrowDown" && hits.length) { cur = (cur + 1) % hits.length; renderList(); e.preventDefault(); }
+  else if (e.key === "ArrowUp" && hits.length) { cur = (cur - 1 + hits.length) % hits.length; renderList(); e.preventDefault(); }
+  else if (e.key === "Enter" && hits.length) { choose(hits[Math.max(0, cur)]); e.preventDefault(); }
+  else if (e.key === "Escape") { hits = []; renderList(); }
+});
+ql.addEventListener("pointerdown", e => { const li = e.target.closest("li"); if (li) { e.preventDefault(); choose(+li.dataset.i); } });
+q.addEventListener("blur", () => setTimeout(() => { hits = []; renderList(); }, 150));
+
+// ---------- profile chart ----------
+const svg = $("profile"), ptip = $("ptip");
+function drawProfile() {
+  if (!meta) return;
+  const w = svg.clientWidth, h = svg.clientHeight, ml = 40, mr = 8, mt = 30, mb = 42;
+  const P = meta.profile, ymax = 35;
+  const bw = (w - ml - mr) / P.length;
+  const xk = km => ml + (km + 150) / 300 * (w - ml - mr);
+  const yv = v => mt + (1 - v / ymax) * (h - mt - mb);
+  let o = "";
+  for (const v of [0, 10, 20, 30]) o += `<line class="ax" x1="${ml}" x2="${w - mr}" y1="${yv(v)}" y2="${yv(v)}"/><text x="${ml - 6}" y="${yv(v) + 5}" text-anchor="end">${v}%</text>`;
+  P.forEach((p, j) => {
+    const x = ml + j * bw, y = yv(p.norse_pct || 0);
+    o += `<rect x="${x + 1}" y="${y}" width="${Math.max(1, bw - 2)}" height="${yv(0) - y}" rx="2" fill="var(--n)"/>`;
+    o += `<rect class="hit" data-j="${j}" x="${x}" y="${mt}" width="${bw}" height="${h - mt - mb}" fill="transparent"/>`;
+  });
+  o += `<line class="road" x1="${xk(0)}" x2="${xk(0)}" y1="${mt - 18}" y2="${yv(0)}"/>`;
+  o += `<text class="rl" x="${xk(0)}" y="${mt - 22}" text-anchor="middle">Watling Street</text>`;
+  for (const v of [-150, -100, -50, 0, 50, 100, 150]) o += `<text x="${Math.min(w - mr - 14, xk(v))}" y="${h - mb + 20}" text-anchor="middle">${Math.abs(v)}${v ? "" : " km"}</text>`;
+  o += `<text x="${ml}" y="${h - 4}">← south-west, English side</text><text x="${w - mr}" y="${h - 4}" text-anchor="end">north-east, Danelaw side →</text>`;
+  svg.innerHTML = o;
+}
+svg.addEventListener("pointermove", e => {
+  const r = e.target.closest("rect.hit");
+  if (!r) { ptip.hidden = true; return; }
+  const p = meta.profile[+r.dataset.j], a = p.km, b = p.km + 10;
+  const side = b <= 0 ? `${-b}–${-a} km south-west` : `${a}–${b} km north-east`;
+  ptip.innerHTML = `<b>${side}</b><br>${p.norse_pct}% Norse · ${fmt(p.N)} of ${fmt(p.n)} names`;
+  ptip.hidden = false;
+  ptip.style.left = Math.min(e.clientX + 14, innerWidth - ptip.offsetWidth - 8) + "px";
+  ptip.style.top = (e.clientY - ptip.offsetHeight - 12) + "px";
+});
+svg.addEventListener("pointerleave", () => { ptip.hidden = true; });
+
+// ---------- small multiples ----------
+function drawMinis() {
+  if (!meta) return;
+  const elIndex = new Map(meta.elements.map((e, i) => [e[0], i]));
+  for (const card of document.querySelectorAll(".mini")) {
+    const want = new Set(card.dataset.els.split(",").map(s => elIndex.get(s)).filter(i => i !== undefined));
+    const c = card.querySelector("canvas"), r = c.getBoundingClientRect();
+    const d = Math.min(window.devicePixelRatio || 1, 2);
+    c.width = Math.round(r.width * d); c.height = Math.round(r.height * d);
+    const ctx = c.getContext("2d"); ctx.setTransform(d, 0, 0, d, 0, 0);
+    const s = Math.min(r.width / (VIEW[2] - VIEW[0]), r.height / (VIEW[3] - VIEW[1]));
+    const t = [r.width / 2, r.height / 2, (VIEW[0] + VIEW[2]) / 2, (VIEW[1] + VIEW[3]) / 2, s];
+    pathRings(ctx, meta.uk, t); ctx.fillStyle = col.land; ctx.fill("evenodd");
+    const li = ST_KEYS.indexOf([...card.classList].find(x => x.startsWith("k-")).slice(2));
+    let n = 0;
+    ctx.beginPath();
+    const rr = li === 4 ? 2.2 : 1.35;
+    for (let i = 0; i < N; i++) {
+      // a mixed name is counted by its Celtic opening word only
+      if (!(S[i] !== 5 && want.has(E[i])) && !want.has(A[i])) continue;
+      n++;
+      const px = t[0] + (X[i] - t[2]) * s, py = t[1] - (Y[i] - t[3]) * s;
+      ctx.moveTo(px + rr, py); ctx.arc(px, py, rr, 0, 6.2832);
+    }
+    if (li === 4) { ctx.strokeStyle = col[4]; ctx.lineWidth = 1.2; ctx.stroke(); }
+    else { ctx.fillStyle = col[li]; ctx.fill(); }
+    card.querySelector("h3 small").textContent = fmt(n) + " places";
+  }
+}
+
+// ---------- word list ----------
+function buildDict() {
+  const count = new Map();
+  for (let i = 0; i < N; i++) { if (E[i] >= 0) count.set(E[i], (count.get(E[i]) || 0) + 1); if (A[i] >= 0) count.set(A[i], (count.get(A[i]) || 0) + 1); }
+  const groups = [["N", "Old Norse"], ["E", "Old English"], ["L", "Latin, via Old English"], ["B", "Brittonic"], ["G", "Gaelic"]];
+  const seen = new Set();
+  $("dict").innerHTML = groups.map(([code, title]) => `<h4>${title}</h4>` + meta.elements
+    .map((e, i) => [e, i]).filter(([e, i]) => e[2] === code && !seen.has(e[0] + e[2]) && seen.add(e[0] + e[2]))
+    .sort((a, b) => (count.get(b[1]) || 0) - (count.get(a[1]) || 0))
+    .map(([e, i]) => `<div><b>${esc(e[0])}</b> ${fmt(count.get(i) || 0)} <span>· ${esc(e[1].replace(/^[^:]*:\s*/, ""))}</span></div>`).join("")).join("");
+}
+
+// ---------- boot ----------
+function redrawAll() { readColours(); fit(); clampView(); draw(); drawProfile(); drawMinis(); }
+const ro = new ResizeObserver(() => { fit(); clampView(); draw(); drawProfile(); drawMinis(); });
+const mo = new MutationObserver(() => redrawAll());
+mo.observe(document.documentElement, {attributes: true, attributeFilter: ["data-theme", "class", "style"]});
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", redrawAll);
+
+(async () => {
+  readColours();
+  try {
+    const mt = await fetchText("meta.json", () => {});
+    meta = JSON.parse(mt);
+    const pt = await fetchText("places.json", got => { $("load").textContent = `Loading places… ${Math.round(got / 1024)} KB of about 1,665 KB`; });
+    const rec = JSON.parse(pt);
+    N = rec.length;
+    X = new Float32Array(N); Y = new Float32Array(N); S = new Uint8Array(N);
+    E = new Int16Array(N); A = new Int16Array(N); C = new Uint16Array(N); POP = new Uint8Array(N); NAMES = new Array(N); NORM = new Array(N);
+    const counts = [0, 0, 0, 0, 0, 0, 0];
+    rec.forEach((r, i) => { X[i] = r[0] / 10; Y[i] = r[1] / 10; S[i] = r[2]; E[i] = r[3]; A[i] = r[4]; C[i] = r[5]; NAMES[i] = r[6]; POP[i] = r[7]; NORM[i] = norm(r[6]); counts[r[2]]++; });
+    for (const el of document.querySelectorAll("[data-c]")) el.textContent = fmt(counts[+el.dataset.c]);
+    $("load").remove();
+    buildGrid(); buildDict();
+    fit(); clampView(); draw(); drawProfile(); drawMinis();
+    ro.observe(cv); ro.observe(svg); ro.observe($("multi"));
+    document.fonts && document.fonts.ready.then(draw);
+  } catch (err) {
+    $("load").textContent = "The map data could not be loaded. " + err.message;
+  }
+})();
+}
+</script>
+</body>
+</html>

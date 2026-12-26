@@ -14,6 +14,8 @@ About half the names, 21,585, contain a word from one language. Another 419 mix 
 
 [Open the map at full size](/assets/articles/old-borders-map.webp).
 
+Or [explore the interactive map](/assets/articles/old-borders-map/). Zoom in, search for a place, hover over a dot to see its name and telltale word, and switch each language on or off.
+
 Some of the sharpest changes fall between neighbours:
 
 - **Cornwall and Devon.** In Cornwall 250 of 440 sorted names come out as Cornish. In Devon, across the Tamar, the same words appear in 2 of 748.
