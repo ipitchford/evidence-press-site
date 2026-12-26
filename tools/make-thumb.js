@@ -672,6 +672,12 @@ const SPECS = {
     sub: 'The Stokes multiplier of the derived inner equation has exactly one zero in [1.429219, 1.4292195], and it is simple; the printed equation has two simple zeros. The finger branch is conditional on a derived-form reading of the 2018 proof.',
     tag: 'UNREFEREED CANDIDATE', hero: require('./kinetic-undercooling-finger-selection-art').thumbnailHero()
   },
+  'phi4-kink-averaged-local-relaxation': {
+    palette: 'auto', kicker: ['RESEARCH RELEASE · 26 DECEMBER 2026', 'MATHEMATICAL PHYSICS · KINK STABILITY'],
+    head: ['The φ⁴ kink settles,', '<em>on average, either parity</em>'], headSize: 42,
+    sub: 'For every small energy perturbation of the φ⁴ kink, odd or even, the long-time mean of the local distance to the moving kink is o(d²) on windows of radius R* d⁻². Not asymptotic stability: PC-90524 remains open.',
+    tag: 'UNREFEREED CANDIDATE', hero: require('./phi4-kink-averaged-local-relaxation-art').thumbnailHero()
+  },
   'when-discoveries-come-in-groups': {
     palette: 'auto', kicker: ['RESEARCH RELEASE · 11 DECEMBER 2026', 'PROBABILITY · UNSEEN SPECIES'],
     head: ['How many new kinds', '<em>will the next survey find?</em>'], headSize: 44,
