@@ -42,7 +42,7 @@ function contained(root, candidate) {
 function validateMeta(meta, context) {
   const errors = [];
   const bad = message => errors.push(`${context}: ${message}`);
-  const requiredText = ['title', 'standfirst', 'summary', 'byline', 'claimBoundary'];
+  const requiredText = ['title', 'standfirst', 'summary', 'claimBoundary'];
 
   for (const field of Object.keys(meta)) if (!META_FIELDS.has(field)) bad(`unknown field ${field}`);
   if (meta.schemaVersion !== '1.0') bad('schemaVersion must be 1.0');
@@ -50,6 +50,10 @@ function validateMeta(meta, context) {
   requiredText.forEach(field => {
     if (typeof meta[field] !== 'string' || !meta[field].trim()) bad(`${field} must be a non-empty string`);
   });
+  // An explicit empty string publishes without a byline; omission is an error.
+  if (typeof meta.byline !== 'string' || (meta.byline !== '' && !meta.byline.trim()))
+    bad('byline must be a string (use "" to publish without one)');
+  if (meta.byline === '' && meta.bylineType != null) bad('bylineType requires a byline');
   if (!ARTICLE_CLASSES.includes(meta.articleClass)) bad(`articleClass must be one of ${ARTICLE_CLASSES.join(', ')}`);
   if (!STATUSES.includes(meta.status)) bad(`status must be one of ${STATUSES.join(', ')}`);
   if (meta.bylineType != null && !['person', 'organization', 'ai-systems'].includes(meta.bylineType))
@@ -219,6 +223,7 @@ function loadArticles(root, options = {}) {
 }
 
 function articleAttribution(article, publisher, baseUrl) {
+  if (!article.byline) return {};
   // Schema.org's author range is Person/Organization. A named model is neither:
   // preserve the agreed authorship as creditText, not a fictional human author.
   if (article.bylineType === 'ai-systems') return { creditText: article.byline };

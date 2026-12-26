@@ -1842,8 +1842,7 @@ function generatedArticlePage(article) {
       <dt>Type</dt><dd>${esc(article.articleClass)}</dd>
       <dt>Published</dt><dd>${esc(niceDate(article.datePublished))}</dd>
       <dt>Reading time</dt><dd>About ${article.readingMinutes} minute${article.readingMinutes === 1 ? '' : 's'}</dd>
-      <dt>Byline</dt><dd>${esc(article.byline)}</dd>
-      <dt>Status</dt><dd>${esc(article.status)}</dd>
+${article.byline ? `      <dt>Byline</dt><dd>${esc(article.byline)}</dd>\n` : ''}      <dt>Status</dt><dd>${esc(article.status)}</dd>
       <dt>Machine-readable</dt><dd><a href="${record.url}article.json">article.json</a> · <a href="${record.url}index.md">Markdown</a></dd>
       <dt>Edit</dt><dd><a href="${escAttr(record.editUrl)}" rel="noopener">Article text</a> · <a href="${escAttr(record.metadataEditUrl)}" rel="noopener">Details</a></dd>
       <dt>Licence</dt><dd><a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="noopener">CC0 1.0</a></dd>
@@ -1865,8 +1864,7 @@ function generatedArticlePage(article) {
   <p class="kicker">Article · ${esc(article.articleClass)} · ${esc(niceDate(article.datePublished))}</p>
   <h1>${esc(article.title)}</h1>
   <p class="standfirst">${inline(article.standfirst)}</p>
-  <p class="note">By ${esc(article.byline)}</p>
-  ${articleBoundaryHtml(article)}
+${article.byline ? `  <p class="note">By ${esc(article.byline)}</p>\n` : ''}  ${articleBoundaryHtml(article)}
   <div class="release-grid"><div class="body">
     ${article.audio ? `<section class="article-audio" aria-labelledby="article-audio-title">
       <h2 id="article-audio-title">Listen to the article</h2>
@@ -1894,7 +1892,7 @@ ${foot}`;
 
 function articleMarkdown(article) {
   const banner = article.banner ? `![${article.banner.alt.replace(/[\\\[\]]/g, '\\$&').replace(/[\r\n]+/g, ' ')}](${BASE}${article.banner.src})\n\n${article.banner.caption.replace(/[\\`*_{}\[\]()#+.!<>|~-]/g, '\\$&').replace(/[\r\n]+/g, ' ')}\n\n` : '';
-  return `---\ntitle: "${article.title.replace(/"/g, '\\"')}"\nurl: ${articleUrl(article)}\ndate: ${article.datePublished}\nmodified: ${article.dateModified}\ntype: ${article.articleClass}\nbyline: ${article.byline}\nlicense: CC0-1.0\nstatus: ${article.status}\nclaim_boundary: "${article.claimBoundary.replace(/"/g, '\\"')}"\n---\n\n${banner}# ${article.title}\n\n${article.standfirst}\n\n> Publication boundary: ${article.claimBoundary}\n\n${article.video ? `Watch the film: [${article.video.title.replace(/[\[\]]/g, '')}](${article.video.url})\n\n` : ''}${article.body.trim()}\n\n## Selected source anchors\n\n${article.sources.map(source => `- ${source.citation} <${source.url}>`).join('\n')}\n`;
+  return `---\ntitle: "${article.title.replace(/"/g, '\\"')}"\nurl: ${articleUrl(article)}\ndate: ${article.datePublished}\nmodified: ${article.dateModified}\ntype: ${article.articleClass}${article.byline ? `\nbyline: ${article.byline}` : ''}\nlicense: CC0-1.0\nstatus: ${article.status}\nclaim_boundary: "${article.claimBoundary.replace(/"/g, '\\"')}"\n---\n\n${banner}# ${article.title}\n\n${article.standfirst}\n\n> Publication boundary: ${article.claimBoundary}\n\n${article.video ? `Watch the film: [${article.video.title.replace(/[\[\]]/g, '')}](${article.video.url})\n\n` : ''}${article.body.trim()}\n\n## Selected source anchors\n\n${article.sources.map(source => `- ${source.citation} <${source.url}>`).join('\n')}\n`;
 }
 
 function writeArticleRecord(article) {
@@ -2827,7 +2825,7 @@ function simplePage(rel, title, description, mdFile, type, opts = {}) {
     <dl>${opts.resources.map(resource => `<dt>${esc(resource.label)}</dt><dd>${resource.url ? `<a href="${escAttr(resource.url)}" rel="noopener">${esc(resource.linkText || resource.url)}</a>` : '<span class="pending-link">Pending final publication metadata</span>'}${resource.detail ? `<small class="fact-detail">${esc(resource.detail)}</small>` : ''}</dd>`).join('')}
       <dt>Licence</dt><dd><a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="noopener">CC0 1.0</a></dd>
       ${opts.sidebarStatus ? `<dt>Status</dt><dd>${esc(opts.sidebarStatus)}</dd>` : ''}
-      ${opts.article ? `<dt>Article details</dt><dd>${esc(opts.article.articleClass)} · about ${opts.article.readingMinutes} minutes · by ${esc(opts.article.byline)}</dd><dt>Edit</dt><dd><a href="${escAttr(articleRecord(opts.article).editUrl)}" rel="noopener">Article text</a> · <a href="${escAttr(articleRecord(opts.article).metadataEditUrl)}" rel="noopener">Title, dates or sources</a></dd><dt>Article record</dt><dd><a href="${url}article.json">article.json</a></dd>` : ''}
+      ${opts.article ? `<dt>Article details</dt><dd>${esc(opts.article.articleClass)} · about ${opts.article.readingMinutes} minutes${opts.article.byline ? ` · by ${esc(opts.article.byline)}` : ''}</dd><dt>Edit</dt><dd><a href="${escAttr(articleRecord(opts.article).editUrl)}" rel="noopener">Article text</a> · <a href="${escAttr(articleRecord(opts.article).metadataEditUrl)}" rel="noopener">Title, dates or sources</a></dd><dt>Article record</dt><dd><a href="${url}article.json">article.json</a></dd>` : ''}
     </dl>
   </aside>` : '';
   const sourceRel = opts.sourcePath || path.join('pages', mdFile);
