@@ -557,7 +557,7 @@ check('article records expose GitHub editing and preserve the explicitly authore
   articlesDoc.articles.every(article =>
     article.editUrl.startsWith('https://github.com/ipitchford/evidence-press-site/edit/main/') &&
     article.metadataEditUrl.startsWith('https://github.com/ipitchford/evidence-press-site/edit/main/') &&
-    article.byline === JSON.parse(fs.readFileSync(path.join(ROOT, 'articles', article.slug, 'meta.json'), 'utf8')).byline));
+    article.byline === (JSON.parse(fs.readFileSync(path.join(ROOT, 'articles', article.slug, 'meta.json'), 'utf8')).byline || 'No byline')));
 
 const sourceBySlug = new Map(sourcePapers.map(paper => [paper.slug, paper]));
 const operatingDrift = [];

@@ -46,7 +46,8 @@ anchors and exact publication boundary. The article will appear at
 The byline defaults to **Evidence Press**. Name a person or model only when that
 attribution has been deliberately agreed and recorded; never infer a byline
 from the repository owner or publisher. When the owner asks for no byline, set
-`"byline": ""`: the page, Markdown export and structured data then name no author.
+`"byline": ""`: the page, Markdown export and structured data then name no author, and
+`article.json` records "No byline".
 
 When the agreed byline credits AI models, set `bylineType` to `ai-systems`.
 The visible byline and article JSON retain that exact credit. Structured web

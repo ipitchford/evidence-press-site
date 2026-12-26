@@ -205,7 +205,7 @@ check('an explicit empty byline publishes no author; a missing byline fails', ()
   assert.ok(validateMeta({ ...valid, byline: ' ' }, 'fixture').some(error => error.includes('byline')));
   assert.ok(validateMeta({ ...meta, bylineType: 'organization' }, 'fixture').some(error => error.includes('bylineType')));
   const fixture = { ...exportFixture, byline: '' };
-  assert.strictEqual(exportsHarness.articleRecord(fixture).byline, '');
+  assert.strictEqual(exportsHarness.articleRecord(fixture).byline, 'No byline');
   assert.ok(!Object.hasOwn(exportsHarness.articleJsonldNode(fixture), 'author'));
   assert.ok(!/^byline:/m.test(exportsHarness.articleMarkdown(fixture)));
   assert.ok(/^byline: Evidence Press$/m.test(exportsHarness.articleMarkdown(exportFixture)));

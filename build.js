@@ -1710,7 +1710,8 @@ function articleRecord(article) {
     dateModified: article.dateModified,
     articleClass: article.articleClass,
     status: article.status,
-    byline: article.byline,
+    // The public v1 schema requires a non-empty string here.
+    byline: article.byline || 'No byline',
     ...(article.bylineType ? { bylineType: article.bylineType } : {}),
     ...(article.banner ? { banner: { ...article.banner } } : {}),
     ...(article.audio ? { audio: { ...article.audio } } : {}),
