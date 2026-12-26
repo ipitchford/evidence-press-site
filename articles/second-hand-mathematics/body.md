@@ -20,7 +20,7 @@ Whole numbers offer an obvious translation. A nonzero integer takes the place of
 
 The two machine proofs buy it in different currencies. Alpöge and Claude use a chain of theta lifts, operations that carry one space of highly symmetric functions to another, and each lift does the work of one order of vanishing. This bounds the excess in a weighted sum over certain primes, and a classical argument of Landau's converts the bound into a statement about zeros. OpenAI's proof starts from the other end. A zero in the wrong place would produce a surplus of primes that persists as the ranges of summation are stretched. The proof replaces the integer with a tensor, an array with many indices, extracts the repetition from congruences between powers, and shows that no such surplus can be paid for.
 
-| | What is counted | Source of the repetition | Repetition achieved |
+| | What is counted | Source of the repetition | Repeats |
 |---|---|---|---|
 | Stepanov and Bombieri | Points on a curve over a field of *Q* elements, *Q* a square | A function that is already a high power | √*Q* |
 | Alpöge and Claude, November | Certain primes up to about *x*, weighted | A chain of theta lifts | between √*x* and 2√*x* |
@@ -144,17 +144,17 @@ Generating proofs needs little help, since the companies will do it and the pric
 
 These are judgements, and the record argues against timid ones. In the summer of 2025 the median expert on [a standing panel](https://leap.forecastingresearch.org/reports/wave13) gave a 10% chance that AI would help to solve a Millennium Prize problem by the end of 2027. It probably happened in September 2026.
 
-| By the end of | What will have happened | Chance |
-|---|---|---|
-| 2027 | Eto's question whether every homogeneous geometric measure must satisfy Alpöge's arithmetic estimate (his Question L(a)) is settled, with a formal proof | 80% |
-| 2028 | The mass gap in four-dimensional Yang–Mills theory has a formally checked proof | 60% |
-| 2028 | At least half of new mathematics papers on arXiv credit AI with some of the main results | 85% |
-| 2028 | A second theory originated by AI has settled at least five conjectures that were each open for 25 years | 75% |
-| 2030 | Most papers in that year's *Annals of Mathematics* credit AI with a main idea | 70% |
-| 2030 | No paper in that year's *Annals of Mathematics* settles a conjecture open for 25 years and declares that no AI was used | 85% |
-| 2030 | At least one of the top twenty mathematics departments in the QS ranking awards doctorates mainly on an unaided oral examination rather than on new theorems | 25% |
-| 2030 | Journal articles linked to arXiv mathematics papers number less than half of that year's arXiv submissions | 85% |
-| 2030 | New mathematics doctoral students in the United States number at least a third fewer than in 2025, whatever the cause | 45% |
+| Chance | What will have happened |
+|---|---|
+| 80% | By the end of 2027, Eto's question whether every homogeneous geometric measure must satisfy Alpöge's arithmetic estimate (Question L(a) in the paper) is settled, with a formal proof |
+| 60% | By the end of 2028, the mass gap in four-dimensional Yang–Mills theory has a formally checked proof |
+| 85% | By the end of 2028, at least half of new mathematics papers on arXiv credit AI with some of the main results |
+| 75% | By the end of 2028, a second theory originated by AI has settled at least five conjectures that were each open for 25 years |
+| 70% | By the end of 2030, most papers in that year's *Annals of Mathematics* credit AI with a main idea |
+| 85% | By the end of 2030, no paper in that year's *Annals of Mathematics* settles a conjecture open for 25 years and declares that no AI was used |
+| 25% | By the end of 2030, at least one of the top twenty mathematics departments in the QS ranking awards doctorates mainly on an unaided oral examination rather than on new theorems |
+| 85% | By the end of 2030, journal articles linked to arXiv mathematics papers number less than half of that year's arXiv submissions |
+| 45% | By the end of 2030, new mathematics doctoral students in the United States number at least a third fewer than in 2025, whatever the cause |
 
 By 2030, I think, people will no longer be the first to prove the theorems that matter most (85%), nor the main source of new theories (about two in three). The second figure is higher than my simulation would give, and the tensor theory is the reason. Choosing the questions will stay with them longest, because it partly depends on what people care to know.
 

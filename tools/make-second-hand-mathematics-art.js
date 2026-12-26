@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 'use strict';
 // One dot per work in Kimball Martin's December 2026 list of declared
-// AI-generated mathematics (4,002); lit dots are the 688 for which he found a
+// AI-generated mathematics (4,002); lit dots are the 688 for which it records a
 // later work that uses, extends, explains or checks them. Counts are exact;
 // which dots are lit is arbitrary (seeded shuffle).
 const fs = require('fs');
@@ -30,7 +30,7 @@ const text = (y, s, size, fill, weight = 400) =>
   `<text x="44" y="${y}" fill="${fill}" font-size="${size}" font-weight="${weight}">${s}</text>`;
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" role="img" aria-labelledby="title desc" data-banner-palette="${name}">
 <title id="title">4,002 mathematical works made by AI, 688 followed up</title>
-<desc id="desc">A field of 4,002 dots, one for each work in Kimball Martin's December 2026 list of declared AI-generated mathematics. 688 are lit: those for which he found a later work that uses, extends, explains or checks them.</desc>
+<desc id="desc">A field of 4,002 dots, one for each work in Kimball Martin's December 2026 list of declared AI-generated mathematics. 688 are lit: those for which the list records a later work that uses, extends, explains or checks them.</desc>
 <defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="${bg1}"/><stop offset="1" stop-color="${bg2}"/></linearGradient></defs>
 <rect width="1200" height="400" fill="url(#bg)"/>
 <g fill="none" stroke-linecap="round"><path stroke="#b9a5c9" stroke-opacity=".42" stroke-width="4" d="${dots(unlit)}"/><path stroke="#ffc861" stroke-width="6.4" d="${dots(lit)}"/></g>
