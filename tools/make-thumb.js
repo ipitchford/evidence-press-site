@@ -678,6 +678,12 @@ const SPECS = {
     sub: 'For every small energy perturbation of the φ⁴ kink, odd or even, the long-time mean of the local distance to the moving kink is o(d²) on windows of radius R* d⁻². Not asymptotic stability: PC-90524 remains open.',
     tag: 'UNREFEREED CANDIDATE', hero: require('./phi4-kink-averaged-local-relaxation-art').thumbnailHero()
   },
+  'phi4-kink-secant-speeds-pointwise-relaxation': {
+    palette: 'auto', kicker: ['RESEARCH RELEASE · 26 DECEMBER 2026', 'MATHEMATICAL PHYSICS · KINK STABILITY'],
+    head: ['The φ⁴ kink has', '<em>a long-run speed</em>'], headSize: 42,
+    sub: 'For every small energy perturbation of the φ⁴ kink, odd or even, its mean speed over long intervals converges, and at late times it stays within o(d²) of a moving kink on each window. Not asymptotic stability: PC-90524 remains open.',
+    tag: 'UNREFEREED CANDIDATE', hero: require('./phi4-kink-secant-speeds-pointwise-relaxation-art').thumbnailHero()
+  },
   'when-discoveries-come-in-groups': {
     palette: 'auto', kicker: ['RESEARCH RELEASE · 11 DECEMBER 2026', 'PROBABILITY · UNSEEN SPECIES'],
     head: ['How many new kinds', '<em>will the next survey find?</em>'], headSize: 44,

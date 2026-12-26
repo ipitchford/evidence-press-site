@@ -2957,6 +2957,9 @@ palette['kinetic-undercooling-finger-selection'] = kineticUndercoolingFingerSele
 const phi4KinkAveragedLocalRelaxationArt = require('./phi4-kink-averaged-local-relaxation-art');
 art['phi4-kink-averaged-local-relaxation'] = phi4KinkAveragedLocalRelaxationArt.draw;
 palette['phi4-kink-averaged-local-relaxation'] = phi4KinkAveragedLocalRelaxationArt.colors;
+const phi4KinkSecantSpeedsPointwiseRelaxationArt = require('./phi4-kink-secant-speeds-pointwise-relaxation-art');
+art['phi4-kink-secant-speeds-pointwise-relaxation'] = phi4KinkSecantSpeedsPointwiseRelaxationArt.draw;
+palette['phi4-kink-secant-speeds-pointwise-relaxation'] = phi4KinkSecantSpeedsPointwiseRelaxationArt.colors;
 const dominationTransferArt = require('./domination-transfer-art');
 art['domination-versus-maximal-matching'] = dominationTransferArt.draw;
 palette['domination-versus-maximal-matching'] = dominationTransferArt.colors;
@@ -3281,6 +3284,7 @@ for (const [slug, fn] of Object.entries(art)) {
     'saffman-taylor-selection-simple-zero',
     'kinetic-undercooling-finger-selection',
     'phi4-kink-averaged-local-relaxation',
+    'phi4-kink-secant-speeds-pointwise-relaxation',
   ].includes(slug)) svg = withDescription(svg, require(`./${slug}-art`).description);
   if (motifs[slug]) svg = withDescription(svg, motifs[slug].description);
   if (slug === 'ptolemaic-negative-type') {
