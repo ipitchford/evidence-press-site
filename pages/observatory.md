@@ -15,7 +15,7 @@ A completed audit should tell decision-makers:
 
 The unit of work is therefore not commentary. It is a versioned research case with a claim, an evidence boundary, a mathematical result, an assurance status, and a replay path.
 
-> **Current status, December 2026:** the foundational build was completed on 2 August 2026 and the first live audit was published on 11 August. The audit examined the [fall in road casualties after the Welsh 20 mph limit](/releases/wales-20mph-casualty-attribution/). It confirmed the 28% first-year fall as a description. It also found that the published totals cannot show how large the policy's effect was on the roads that changed, or even whether it raised or lowered casualties there. The case closed as `PUBLICATION_READY_NONIDENTIFICATION`. No later release is recorded as an Observatory case.
+> **Current status, December 2026:** the foundational build was completed on 2 August 2026 and the first live audit was published on 11 August. The audit examined the [fall in road casualties after the Welsh 20 mph limit](/releases/wales-20mph-casualty-attribution/). It confirmed the 28% first-year fall as a description. It also found that the published totals cannot show how large the policy's effect was on the roads that changed, or even whether it raised or lowered casualties there. The case closed as `PUBLICATION_READY_NONIDENTIFICATION`, and it is still the only registered case. On 27 December the Observatory also published a policy report, [Stones Turned](/releases/stones-turned/), on what became of the growth proposals made for England in 2012 and what to do next. A report of that kind reviews many policies, so it carries no case verdict.
 
 ## The founding example
 
@@ -188,6 +188,10 @@ These identify the smallest new measurement or design change likely to distingui
 ### Formal audits of rules and systems
 
 Some policy questions concern legislation, tax and benefit rules, procurement criteria, allocation systems, queues or networks rather than causal attribution. Agents can encode these systems and search for contradictions, cliff edges, infeasible cases, gaming opportunities, bottlenecks and unintended interactions.
+
+### Policy reports
+
+These look across many policies and end in recommendations, which an audit does not. Each recommendation says how strong the evidence is that the action itself works, and carries two dated tests: one of whether it was carried out and one of whether it worked. Where nobody knows what a policy did, the report says so. [Stones Turned](/releases/stones-turned/), on growth policy in England, is the only one so far.
 
 ### Stop receipts
 
