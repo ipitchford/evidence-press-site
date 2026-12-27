@@ -75,11 +75,11 @@ It is published through the [Policy Identification Observatory](/observatory/), 
 | Ministers and officials preparing the Spending Review of 2027 | Three policies ready to carry out, a table of eleven decisions that fall due, and dated tests for each recommendation | No department has agreed to the tests, and most of the recommendations rest on judgement |
 | Mayors, councils and combined authorities | What can be done without waiting for Whitehall, and which results the money could visibly move | Effects on local growth are mostly unknown, which is not the same as absent |
 | Parliamentary committees and auditors | A record of what was promised, what was done and what was never evaluated | Some figures cover more than England, and are labelled |
-| Researchers and evaluators | Every statement with its passage, the data, and the code of eleven analyses to test or replace | The analyses are observational, and later changes to them have not all been rebuilt independently |
+| Researchers and evaluators | Every statement with its passage, the data, and the code of eleven analyses to test or replace | The analyses are observational, and not all of the later changes to them have been rebuilt |
 
 ## Why the problem matters
 
-England has replaced its national strategy for growth every few years, and money for local growth has passed through a succession of funds. By 2021 the body that watched over the industrial strategy of 2017 was unable to find out what had become of 21 of its 142 policies. A review published in 2025 found a good plan for evaluation for only 34% of the government's major projects of 2023–24.
+England has replaced its national strategy for growth every few years, and money for local growth has passed through a succession of funds. By 2021 the body that watched over the industrial strategy of 2017 was unable to find out what had become of 21 of its 142 policies. A review published in 2025 found evidence of a good plan for evaluation for only 34% of the government's major projects of 2023–24.
 
 By 2028 every part of England is meant to have a devolution deal. After that there may be nowhere left to compare with, so the plan for finding out whether devolution works has to be ready before then.
 
@@ -116,6 +116,6 @@ Evaluators in government, the What Works centres, and academic economists who wo
 - The report as a PDF of 151 pages, an e-book and plain text, with an index and a linked list of sources.
 - *Stones Turned: the tests in full*, a companion of 39 pages with the complete tests for all 35 recommendations.
 - Every statement, with the passages it rests on, the verdicts of both readers and the exceptions allowed.
-- The plans, code, results and reviews of the analyses, with the independent rebuilds.
+- The plans, code, results and reviews of the analyses, with the rebuilds by AI agents that had not seen the results.
 - 242 files of official data, with their publishers, terms and checksums.
 - Programs that repeat the checks, and what is needed to build the report again.
