@@ -18,7 +18,7 @@ The paper also gives a conditional statement for more than three points and an e
 
 Consider
 
-$$u_{tt}-u_{xx}+4u=\sum_{r=1}^{3}\delta(x-x_r)\,F_r\bigl(u(t,x_r)\bigr),\qquad x_1<x_2<x_3,$$
+$$\begin{gathered}u_{tt}-u_{xx}+4u\\=\sum_{r=1}^{3}\delta(x-x_r)\,F_r\bigl(u(t,x_r)\bigr),\\ x_1<x_2<x_3,\end{gathered}$$
 
 with gaps $d_1=x_2-x_1$, $d_2=x_3-x_2$ (a general positive mass reduces to this by scaling). A *localized periodic solution* is a real distributional solution, $2\pi/\Omega$-periodic in $t$, bounded in $H^1(\mathbb R)$ uniformly in $t$, with continuous traces $q_r(t)=u(t,x_r)$; it is *static* if it does not depend on $t$. Throughout, $F_1$ and $F_3$ are real rational functions, finite on the ranges of $q_1$ and $q_3$, and not polynomials.
 
@@ -35,11 +35,11 @@ with gaps $d_1=x_2-x_1$, $d_2=x_3-x_2$ (a general positive mass reduces to this 
 
 **Reduction to harmonics (Section 2).** Write $u=\sum_ju_j(x)\mathrm e^{\mathrm ij\Omega t}$. Outside $[x_1,x_3]$ a square-integrable row with $|j|\Omega\ge2$ vanishes, so the outer traces are trigonometric polynomials and the outer forces $f_1$, $f_3$ are rational functions of $z=\mathrm e^{\mathrm i\Omega t}$. By partial fractions their high coefficients are finite sums $\sum_\zeta Q_r(\zeta;j)\zeta^j$ with polynomial $Q_r$, and a nonconstant outer trace gives a nonzero term, because a pole of $F_r$ is reached at complex times. Between the points each high row is a sine wave, and matching at $x_2$ gives
 
-$$f_{1,j}\sin(k_jd_1)=f_{3,j}\sin(k_jd_2)=-k_jq_{2,j},\qquad k_j=\sqrt{\Omega^2j^2-4}.$$
+$$\begin{gathered}f_{1,j}\sin(k_jd_1)=f_{3,j}\sin(k_jd_2)\\=-k_jq_{2,j},\\ k_j=\sqrt{\Omega^2j^2-4}.\end{gathered}$$
 
 **Uniformization.** Put $w=k_j-\Omega j$. Then
 
-$$\Omega j=-\tfrac12\Bigl(w+\frac4w\Bigr),\qquad k_j=\tfrac12\Bigl(w-\frac4w\Bigr),$$
+$$\begin{gathered}\Omega j=-\tfrac12\Bigl(w+\frac4w\Bigr),\\ k_j=\tfrac12\Bigl(w-\frac4w\Bigr),\end{gathered}$$
 
 so $j$ and $k_j$ are rational in $w$ and $\mathrm e^{\pm\mathrm ik_jd}=\mathrm e^{\pm\mathrm i\Omega dj}\mathrm e^{\pm\mathrm idw}$. The matching condition becomes an exponential sum in $w$ with rational coefficients, and such a sum vanishes only if every coefficient does. For unequal gaps the four frequencies $\pm d_1$, $\pm d_2$ are distinct, which forces the outer traces to be constant (Theorem 3.1). At leading order in $j$ the phases could still agree; only the $1/j$ term of $k_j-\Omega j$, that is, dispersion, excludes these configurations.
 
