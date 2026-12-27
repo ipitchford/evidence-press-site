@@ -696,6 +696,12 @@ const SPECS = {
     sub: 'On a massive Klein–Gordon string with rational forces at the outer points, unequal gaps or a meromorphic middle force allow only static states; a real-analytic middle force can trap infinitely many radiating harmonics, for any gap.',
     tag: 'UNREFEREED CANDIDATE', hero: require('./klein-gordon-three-point-oscillators-art').thumbnailHero()
   },
+  'cubic-schrodinger-blow-up-mode-stability': {
+    palette: 'auto', kicker: ['RESEARCH RELEASE · 27 DECEMBER 2026', 'MATHEMATICAL PHYSICS · DISPERSIVE PDE'],
+    head: ['Cubic NLS blowup:', '<em>only the symmetry modes</em>'], headSize: 40,
+    sub: 'For the self-similar blowup profile of the three-dimensional cubic Schrödinger equation, a computer-assisted proof finds only the phase, translation and scaling eigenvalues below the essential line, so Li\'s stability theorems hold for it.',
+    tag: 'UNREFEREED CANDIDATE', hero: require('./cubic-schrodinger-blow-up-mode-stability-art').thumbnailHero()
+  },
   'when-discoveries-come-in-groups': {
     palette: 'auto', kicker: ['RESEARCH RELEASE · 11 DECEMBER 2026', 'PROBABILITY · UNSEEN SPECIES'],
     head: ['How many new kinds', '<em>will the next survey find?</em>'], headSize: 44,

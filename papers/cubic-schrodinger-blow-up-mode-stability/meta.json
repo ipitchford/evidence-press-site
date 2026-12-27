@@ -1,0 +1,219 @@
+{
+ "slug": "cubic-schrodinger-blow-up-mode-stability",
+ "title": "Full mode stability of a self-similar blowup profile for the three-dimensional cubic NLS",
+ "subtitle": "For the Donninger–Schörkhuber self-similar blowup profile of the focusing cubic Schrödinger equation in three dimensions, the linearized operator has, below the essential line, only the phase, translation and scaling eigenvalues 0, −ib and −2ib, with Riesz ranks 1, 3 and 1; this verifies Li's Assumption 1.2, so Li's stability theorems hold for this profile without a further spectral hypothesis",
+ "shortTitle": "Mode stability of cubic NLS self-similar blowup",
+ "oneLine": "A computer-assisted proof that the linearization around the Donninger–Schörkhuber self-similar blowup profile of the 3D cubic NLS has only the three symmetry eigenvalues below the essential line, with ranks 1, 3, 1, so that Li's asymptotic stability theorems hold for this profile without a further spectral hypothesis; finite-codimension stability is Li's",
+ "abstract": "Is self-similar blowup of the focusing cubic Schrödinger equation in three dimensions stable for all small perturbations, up to the symmetries? Donninger and Schörkhuber (Comm. Pure Appl. Math. 79 (2026)) proved that a self-similar profile Q exists, with a computer-assisted enclosure. Zexing Li's general theory (arXiv:2304.02078v2) gives asymptotic stability on a manifold of finite codimension; his unrestricted Theorems 1.4 and 1.5 assume a spectral hypothesis, Assumption 1.2. Theorem 1.1: for the linearized operator H around the Donninger–Schörkhuber profile on Li's spaces (Ḣ^σ(R³))², with 0 < σ − 1/2 < min{δ₁, 10⁻⁴}, the discrete spectrum in {Im z < b(σ − 1/2)} is exactly {0, −ib, −2ib}, from phase, translation and scaling, with Riesz projections of complex ranks 1, 3 and 1; thus Assumption 1.2 holds at d = p = 3, with no restriction to radial perturbations. Corollary 1.2: Li's Theorems 1.4 and 1.5 hold for this profile without a further spectral hypothesis, removing the finite-codimension restriction. The proof is computer-assisted: an energy (commutator) identity excludes every spherical harmonic of degree at least two and confines the eigenvalues of degrees 0 and 1 to the rectangle [−24, 24] + i[−33/8, 1/8]; there the zeros of two holomorphic matching determinants are counted by a validated winding computation in Arb ball arithmetic, with a validated exterior graph and a radial transfer of planes in moving frames (1,738,225 checks, windings 2 and 1); the symmetry modes account for every zero, and a differentiation argument excludes Jordan chains. Not claimed: the first stability result for this profile (finite-codimension stability is Li's, and mode stability slightly above the mass-critical exponent is Li's arXiv:2507.11248 and arXiv:2507.11259); anything at σ = 1/2 or above the essential line; other cubic profiles; a numerical radius for Li's neighbourhoods. The Donninger–Schörkhuber enclosure and Li's nonlinear theorems are used as published. Assurance: AI-assisted; computer-assisted proof; checked internally through AI-model passes, which are not independent human checks; not peer reviewed; not formally verified.",
+ "datePublished": "2026-12-27",
+ "version": "0.1.0-candidate",
+ "authors": [
+  "Anonymous"
+ ],
+ "status": "unrefereed-candidate",
+ "math": true,
+ "keywords": [
+  "nonlinear Schrödinger equation",
+  "self-similar blowup",
+  "mode stability",
+  "spectral stability",
+  "computer-assisted proof",
+  "ball arithmetic",
+  "interval arithmetic",
+  "winding number",
+  "Riesz projection",
+  "asymptotic stability"
+ ],
+ "repoUrl": "https://github.com/ipitchford/cubic-schrodinger-blow-up-mode-stability",
+ "releaseUrl": "https://github.com/ipitchford/cubic-schrodinger-blow-up-mode-stability/releases/tag/v0.1.0-candidate",
+ "pdfUrl": "https://github.com/ipitchford/cubic-schrodinger-blow-up-mode-stability/releases/download/v0.1.0-candidate/cubic-schrodinger-blow-up-mode-stability.pdf",
+ "doi": "10.5281/zenodo.25698402",
+ "conceptDoi": "10.5281/zenodo.25698401",
+ "zenodoUrl": "https://zenodo.org/records/25698402",
+ "citeText": "Anonymous (2026). Full mode stability of a self-similar blowup profile for the three-dimensional cubic NLS. Version 0.1.0-candidate. Evidence Press. https://doi.org/10.5281/zenodo.25698402",
+ "keyResults": [
+  "Theorem 1.1, full mode stability (computer-assisted proof): for the linearized operator H = −J(L + I) + ibD, L = −ΔI − V, around the Donninger–Schörkhuber profile on (Ḣ^σ(R³))² with 0 < σ − 1/2 < min{δ₁, 10⁻⁴}, the discrete spectrum in {Im z < b(σ − 1/2)} is exactly {0, −ib, −2ib}, and the Riesz projections have complex ranks 1, 3, 1. This is Li's Assumption 1.2 at d = p = 3, for perturbations of every angular type.",
+  "Corollary 1.2 (Li, Theorems 1.4 and 1.5): without a further spectral hypothesis, every small Ḣ^σ perturbation of Q has unique modulation parameters for which the solution blows up with the self-similar decomposition; the finite-codimension statement of Theorem 1.5(i) holds with σ fixed before the manifold; and a nonempty open set of H¹ data blows up self-similarly. The corollary rests on the Donninger–Schörkhuber theorem, Li's theorems and the computation.",
+  "Propositions 3.2 and 4.3, reduction (written proof with interval estimates): an energy (commutator) identity excludes eigenvectors with spherical-harmonic components of degree j ≥ 2 below the essential line and confines eigenvalues of degrees 0 and 1 to the open rectangle [−24, 24] + i[−33/8, 1/8].",
+  "Proposition 8.1, certified count: two holomorphic matching determinants are nonzero on the boundary of the rectangle and have two zeros (degree 0) and one zero (degree 1, each of the three harmonics) inside, certified by 364 validated discs per degree on a half-contour, a reflection symmetry giving the other half.",
+  "Section 9, ranks: the symmetry solutions give the zeros at 0 and −2ib in degree 0 and −ib in degree 1, so they exhaust the counts and are simple; a Jordan chain would force the derivative of the determinant to vanish (Jacobi's formula), so the Riesz ranks are 1, 3, 1.",
+  "Method: the computation does not propagate a fundamental matrix, which would amplify the profile uncertainty; it encloses the plane of regular solutions in moving coordinates, keeping the phase of every change of basis, and meets it with a validated graph for the plane at infinity.",
+  "Machine checks: a python-flint (Arb, 120 and 400 bits) verifier makes 1,738,225 checks of the interval inequalities of Sections 4–8 and Appendix A, with built-in controls that must be rejected for their expected reasons; it acquires and hash-checks the Donninger–Schörkhuber coefficient data from arXiv. Domain, energy identity, ranks and the corollary are written proofs.",
+  "Relationship to earlier work: finite-codimension stability is Li's, as Donninger and Schörkhuber observed; slightly above mass criticality, stable self-similar dynamics are due to Merle, Raphaël and Szeftel, and mode stability to Li (arXiv:2507.11248, arXiv:2507.11259). A search for earlier work of 27 December 2026 found no earlier proof or claim of Assumption 1.2 for this profile; no priority is claimed beyond it.",
+  "Not claimed: the first stability result for this profile; anything at σ = 1/2 or above the essential line; a classification of cubic self-similar profiles; a numerical radius for Li's neighbourhoods; a recheck of the Donninger–Schörkhuber fixed-point argument; formal verification."
+ ],
+ "relatedWorks": [
+  {
+   "citation": "Roland Donninger and Birgit Schörkhuber (2026), Self-similar blowup for the cubic Schrödinger equation. Comm. Pure Appl. Math. 79 (2026), no. 8, 1831–1918; numbering and profile data from arXiv:2406.16597v3.",
+   "url": "https://doi.org/10.1002/cpa.70042"
+  },
+  {
+   "citation": "Zexing Li (2024), On stability of self-similar blowup for mass supercritical NLS. arXiv:2304.02078v2.",
+   "url": "https://doi.org/10.48550/arXiv.2304.02078"
+  },
+  {
+   "citation": "Zexing Li (2025), Mode stability for self-similar blowup of slightly supercritical NLS: I. Low-energy spectrum. arXiv:2507.11248.",
+   "url": "https://doi.org/10.48550/arXiv.2507.11248"
+  },
+  {
+   "citation": "Zexing Li (2025), Mode stability for self-similar blowup of slightly supercritical NLS: II. High-energy spectrum. arXiv:2507.11259.",
+   "url": "https://doi.org/10.48550/arXiv.2507.11259"
+  },
+  {
+   "citation": "Zexing Li (2025), Asymptotic stability for self-similar blowup of mass-supercritical NLS. Séminaire Laurent Schwartz — EDP et applications, Exposé XVII (2024–2025).",
+   "url": "https://doi.org/10.5802/slsedp.181"
+  },
+  {
+   "citation": "Frank Merle, Pierre Raphaël and Jérémie Szeftel (2010), Stable self-similar blow-up dynamics for slightly L² super-critical NLS equations. Geom. Funct. Anal. 20 (2010), no. 4, 1028–1071.",
+   "url": "https://doi.org/10.1007/s00039-010-0081-8"
+  },
+  {
+   "citation": "Yakine Bahri, Yvan Martel and Pierre Raphaël (2021), Self-similar blow-up profiles for slightly supercritical nonlinear Schrödinger equations. Ann. Henri Poincaré 22 (2021), no. 5, 1701–1749.",
+   "url": "https://doi.org/10.1007/s00023-020-01006-z"
+  },
+  {
+   "citation": "Roland Donninger and Lorenz Lichtnecker (2026), Self-similar blowup for mass supercritical Schrödinger equations. SIAM J. Math. Anal. 58 (2026), no. 5, 5780–5807.",
+   "url": "https://doi.org/10.1137/25M1807484"
+  },
+  {
+   "citation": "Joel Dahné and Jordi-Lluís Figueras (2026), Self-similar singular solutions to the nonlinear Schrödinger and the complex Ginzburg–Landau equations. arXiv:2410.05480v3.",
+   "url": "https://doi.org/10.48550/arXiv.2410.05480"
+  },
+  {
+   "citation": "Joel Dahné and Vladimír Šverák (2026), Non-uniqueness for the complex Ginzburg–Landau equation. arXiv:2609.08985v2.",
+   "url": "https://doi.org/10.48550/arXiv.2609.08985"
+  },
+  {
+   "citation": "Petr Plecháč and Vladimír Šverák (2001), On self-similar singular solutions of the complex Ginzburg–Landau equation. Comm. Pure Appl. Math. 54 (2001), no. 10, 1215–1242.",
+   "url": "https://doi.org/10.1002/cpa.3006"
+  },
+  {
+   "citation": "Kai Yang, Svetlana Roudenko and Yanxiang Zhao (2019), Blow-up dynamics in the mass super-critical NLS equations. Physica D 396 (2019), 47–69.",
+   "url": "https://doi.org/10.1016/j.physd.2019.02.015"
+  },
+  {
+   "citation": "Fredrik Johansson (2017), Arb: Efficient arbitrary-precision midpoint-radius interval arithmetic. IEEE Trans. Comput. 66 (2017), no. 8, 1281–1292.",
+   "url": "https://doi.org/10.1109/TC.2017.2690633"
+  }
+ ],
+ "evidence": "A 22-page paper with its LaTeX source and bibliography, and a verification package: a python-flint 0.9.0 (FLINT 3.6.0) ball-arithmetic verifier of the interval inequalities of Sections 4–8 and Appendix A (1,738,225 checks, 728 discs, windings 2 and 1, built-in controls), its reference transcripts, an assurance record, a claim record and a prior-work comparison. verify.sh acquires the arXiv source of Donninger–Schörkhuber (v3) and checks its SHA-256 and all 51 coefficient pairs, confirms that an archive with one changed byte is refused, and runs the computation, which must print PASS 1738225/1738225 checks, 728 discs, windings 2 1. The release replay of the frozen package from a fresh extraction passed in about six minutes, with a transcript identical to the reference; GitHub CI on Linux checks digests, acquisition and the negative control at every push, and a full Linux run passed on a commit with a byte-identical verifier.",
+ "statusDetail": "Unrefereed computer-assisted proof that the linearization around the Donninger–Schörkhuber self-similar blowup profile of the three-dimensional focusing cubic Schrödinger equation has, below the essential line in Li's spaces, only the phase, translation and scaling eigenvalues, with Riesz ranks 1, 3 and 1, verifying Li's Assumption 1.2 at d = p = 3; Li's Theorems 1.4 and 1.5 then hold for this profile without a further spectral hypothesis. Not the first stability result for the profile: finite-codimension stability is Li's. The interval inequalities are checked in ball arithmetic; the reduction, ranks and corollary rest on the written proofs, the Donninger–Schörkhuber enclosure and Li's theorems as published. AI-assisted adversarial review: a second, separately written implementation of the zero count, all in ball arithmetic, found the same windings, 2 and 1; a fresh adversarial audit of the proof and the code replayed the computation, rejected deliberate breakages and found that the proof holds; two final audits of the paper text asked for listed fixes, all of which were applied before release, with the verifier code unchanged from the audited version. AI-assisted; computer-assisted proof; checked internally through AI-model passes, which are not independent human checks; not peer reviewed; not formally verified.",
+ "pageStructureVersion": "2.0",
+ "pageStructureVariant": "canonical-theorem",
+ "pageStructureWaivers": [],
+ "recordMaturity": "current",
+ "grandfatheredAtSchemaVersion": null,
+ "metadataProvenance": "Prepared from the final manuscript, its claim record, assurance record and prior-work comparison, the recorded outputs and the frozen release archive. The versioned GitHub and Zenodo research archives were checked against the frozen release assets on 27 December 2026.",
+ "provenance": {
+  "aiGenerated": true,
+  "aiAssisted": true,
+  "generatedBy": [
+   "AI-assisted research, proof and drafting (statement of status in the manuscript)",
+   "AI-assisted internal checking, including a second, separately written implementation of the zero count, an adversarial audit of the proof and code with deliberate breakages, and two final audits of the paper text",
+   "AI publication agent: packaging, release replay and release"
+  ],
+  "humanRole": "Publication authority only; no human research contribution inferred.",
+  "reviewStatus": "Internal AI-assisted review only; not peer reviewed."
+ },
+ "assurance": {
+  "availability": {
+   "state": "passed",
+   "note": "The versioned research package and paper are publicly archived on GitHub and Zenodo. Provider asset parity was checked against frozen local files; availability does not establish correctness, and the work is not peer reviewed."
+  },
+  "internalReplay": {
+   "state": "passed",
+   "note": "The frozen package was replayed once from a fresh extraction on CPython 3.12.11 with python-flint 0.9.0, FLINT 3.6.0 and NumPy 2.5.5 (macOS, arm64): verify.sh passed acquisition from a pinned local copy of the arXiv archive, the negative control and the full computation, PASS 1738225/1738225 checks, 728 discs, windings 2 1, with a transcript identical to the reference apart from the timing line. GitHub CI on Linux (Python 3.12) checks every digest and runs acquisition from arXiv and the negative control at every push, and passed on the tagged commit; a full Linux run passed on a commit whose verifier is byte-identical. This is a replay by the producer, not an independent reproduction."
+  },
+  "independentRerun": {
+   "state": "not-assessed",
+   "note": "No unaffiliated rerun has been established."
+  },
+  "independentReimplementation": {
+   "state": "not-assessed",
+   "note": "No unaffiliated reimplementation has been established; a second implementation of the zero count, written within the same AI-assisted workflow, found the same windings and is not shipped."
+  },
+  "formalVerification": {
+   "state": "not-assessed",
+   "note": "Nothing in this release has been formalised in a proof assistant."
+  },
+  "specialistReview": {
+   "state": "not-assessed",
+   "note": "The proof and programs have had AI-assisted internal checking only; this is not external specialist review."
+  },
+  "editorialPeerReview": {
+   "state": "not-assessed",
+   "note": "Not peer reviewed: no journal or editor has assessed the work."
+  },
+  "dataEnvironmentReproducibility": {
+   "state": "passed",
+   "note": "CPython 3.12.11 with python-flint 0.9.0, FLINT 3.6.0 and NumPy 2.5.5 (ENVIRONMENT.md, REPLAY_RECEIPT.md, requirements.txt); CI installs the same pinned versions on Linux with Python 3.12. The arXiv input is pinned by SHA-256. Not a locked container."
+  }
+ },
+ "operatingModel": {
+  "version": "1.0",
+  "workId": "ep-work:cubic-schrodinger-blow-up-mode-stability",
+  "attemptIds": [
+   "ep-attempt:cubic-schrodinger-blow-up-mode-stability-publication"
+  ],
+  "aims": [
+   "science"
+  ],
+  "artifactRoles": [
+   "research-output",
+   "communication"
+  ],
+  "lineageId": null,
+  "accelerationPrimitives": [
+   "adversarial-controls",
+   "assurance-vector",
+   "agent-readable-research-object"
+  ],
+  "decisionObject": {
+   "type": "other",
+   "description": "Decide whether the Donninger–Schörkhuber self-similar blowup profile of the three-dimensional cubic Schrödinger equation satisfies Li's spectral Assumption 1.2, so that Li's unconditional stability theorems apply to it.",
+   "scope": "Discrete spectrum below the essential line of the operator linearized around the profile in the Donninger–Schörkhuber enclosure, in Li's spaces with 0 < σ − 1/2 < min{δ₁, 10⁻⁴}, for every angular degree; the nonlinear consequences through Li's Theorems 1.4 and 1.5. The endpoint σ = 1/2, the spectrum above the essential line and other cubic profiles are not addressed."
+  },
+  "bottleneckTargeted": [
+   "assurance",
+   "publication"
+  ],
+  "semanticBridge": {
+   "state": "explicit",
+   "description": "The page starts from self-similar collapse of the cubic Schrödinger equation and Li's conditional stability theory, states the spectral theorem and its consequence exactly, says plainly that finite-codimension stability is Li's and that this is not the first stability result, and separates what the ball-arithmetic verifier checks from what rests on the written proofs, the Donninger–Schörkhuber enclosure and Li's theorems.",
+   "remainingRisks": [
+    "Readers may take this as the first stability result for the profile; finite-codimension stability and near-mass-critical mode stability are Li's.",
+    "Readers may take the result to cover every cubic self-similar profile; it concerns the profile in the Donninger–Schörkhuber enclosure.",
+    "Readers may take the verifier as checking the whole proof; it checks the stated interval inequalities, and the reduction, ranks and corollary are written proofs.",
+    "Readers may read stability for all small perturbations as a quantitative basin; no radius for Li's neighbourhoods is given."
+   ]
+  },
+  "humanJudgmentGates": [
+   "Publication is authorised; scientific endorsement is not inferred.",
+   "External specialist review and independent reproduction remain open."
+  ],
+  "parentLinks": [],
+  "assuranceTarget": {
+   "dimensions": [
+    "specialistReview",
+    "formalVerification"
+   ],
+   "nextAction": "Have a specialist in dispersive blowup check the energy identity and the rank argument, and obtain an independent reimplementation of the zero count.",
+   "claimCeiling": "A computer-assisted proof, resting on the Donninger–Schörkhuber enclosure and Li's theorems as published and on FLINT/Arb, of full mode stability of one self-similar cubic NLS profile; internal verification is not external assurance."
+  },
+  "impactClaims": [
+   {
+    "id": "cubic-schrodinger-blow-up-mode-stability-no-impact",
+    "aim": "science",
+    "outcome": "An openly inspectable, unconditional stability statement for self-similar blowup of the three-dimensional cubic Schrödinger equation, with a replayable eigenvalue count.",
+    "setting": "AI-assisted computer-assisted proof on self-similar blowup of nonlinear Schrödinger equations and validated spectral computation",
+    "status": "NO_IMPACT_EVIDENCE",
+    "designClass": "none",
+    "comparator": "None registered.",
+    "estimand": "No research-speed or downstream effect is estimated.",
+    "evidenceRefs": [],
+    "registeredDesignRef": null,
+    "independentAssessment": null
+   }
+  ]
+ }
+}
