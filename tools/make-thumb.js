@@ -684,6 +684,12 @@ const SPECS = {
     sub: 'For every small energy perturbation of the φ⁴ kink, odd or even, its mean speed over long intervals converges, and at late times it stays within o(d²) of a moving kink on each window. Not asymptotic stability: PC-90524 remains open.',
     tag: 'UNREFEREED CANDIDATE', hero: require('./phi4-kink-secant-speeds-pointwise-relaxation-art').thumbnailHero()
   },
+  'stones-turned': {
+    palette: 'auto', kicker: ['POLICY REPORT · 27 DECEMBER 2026', 'POLICY IDENTIFICATION OBSERVATORY'],
+    head: ['What became of the', '<em>2012 growth proposals</em>'], headSize: 40,
+    sub: 'Most of Michael Heseltine’s main proposals were carried out only in part. This report follows them up, asks which policies for growth in England have been shown to work, and gives 35 recommendations with dated tests.',
+    tag: 'UNREFEREED CANDIDATE', hero: require('./stones-turned-art').thumbnailHero()
+  },
   'when-discoveries-come-in-groups': {
     palette: 'auto', kicker: ['RESEARCH RELEASE · 11 DECEMBER 2026', 'PROBABILITY · UNSEEN SPECIES'],
     head: ['How many new kinds', '<em>will the next survey find?</em>'], headSize: 44,
