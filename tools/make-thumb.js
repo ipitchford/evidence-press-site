@@ -690,6 +690,12 @@ const SPECS = {
     sub: 'Most of Michael Heseltine’s main proposals were carried out only in part. This report follows them up, asks which policies for growth in England have been shown to work, and gives 35 recommendations with dated tests.',
     tag: 'UNREFEREED CANDIDATE', hero: require('./stones-turned-art').thumbnailHero()
   },
+  'klein-gordon-three-point-oscillators': {
+    palette: 'auto', kicker: ['RESEARCH RELEASE · 27 DECEMBER 2026', 'MATHEMATICAL PHYSICS · NONLINEAR WAVES'],
+    head: ['Three point oscillators', '<em>can trap radiating waves</em>'], headSize: 40,
+    sub: 'On a massive Klein–Gordon string with rational forces at the outer points, unequal gaps or a meromorphic middle force allow only static states; a real-analytic middle force can trap infinitely many radiating harmonics, for any gap.',
+    tag: 'UNREFEREED CANDIDATE', hero: require('./klein-gordon-three-point-oscillators-art').thumbnailHero()
+  },
   'when-discoveries-come-in-groups': {
     palette: 'auto', kicker: ['RESEARCH RELEASE · 11 DECEMBER 2026', 'PROBABILITY · UNSEEN SPECIES'],
     head: ['How many new kinds', '<em>will the next survey find?</em>'], headSize: 44,

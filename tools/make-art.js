@@ -2963,6 +2963,9 @@ palette['phi4-kink-secant-speeds-pointwise-relaxation'] = phi4KinkSecantSpeedsPo
 const stonesTurnedArt = require('./stones-turned-art');
 art['stones-turned'] = stonesTurnedArt.draw;
 palette['stones-turned'] = stonesTurnedArt.colors;
+const kleinGordonThreePointOscillatorsArt = require('./klein-gordon-three-point-oscillators-art');
+art['klein-gordon-three-point-oscillators'] = kleinGordonThreePointOscillatorsArt.draw;
+palette['klein-gordon-three-point-oscillators'] = kleinGordonThreePointOscillatorsArt.colors;
 const dominationTransferArt = require('./domination-transfer-art');
 art['domination-versus-maximal-matching'] = dominationTransferArt.draw;
 palette['domination-versus-maximal-matching'] = dominationTransferArt.colors;
@@ -3289,6 +3292,7 @@ for (const [slug, fn] of Object.entries(art)) {
     'phi4-kink-averaged-local-relaxation',
     'phi4-kink-secant-speeds-pointwise-relaxation',
     'stones-turned',
+    'klein-gordon-three-point-oscillators',
   ].includes(slug)) svg = withDescription(svg, require(`./${slug}-art`).description);
   if (motifs[slug]) svg = withDescription(svg, motifs[slug].description);
   if (slug === 'ptolemaic-negative-type') {

@@ -1,0 +1,227 @@
+{
+ "slug": "klein-gordon-three-point-oscillators",
+ "title": "Time-periodic waves trapped by three nonlinear point oscillators in a Klein–Gordon field",
+ "subtitle": "For a one-dimensional massive Klein–Gordon field with nonlinear forces at three points, the outer two rational and not polynomials, there is no nonstatic localized time-periodic solution when the gaps are unequal, whatever acts at the middle point, or when the gaps are equal and the middle force is single-valued meromorphic; for equal gaps of any length a real-analytic middle force can trap a wave with infinitely many radiating harmonics",
+ "shortTitle": "Klein–Gordon waves trapped by three point oscillators",
+ "oneLine": "Analytic proofs that three nonlinear point oscillators with rational outer forces on a massive Klein–Gordon string trap no nonstatic periodic wave for unequal gaps or a meromorphic middle force, and explicit trapped waves for equal gaps of any length with a real-analytic middle force; the Komech–Komech attraction problem is not answered in general",
+ "abstract": "Can finitely many point nonlinearities sustain an exact localized periodic motion when the forces generate infinitely many radiating harmonics? The paper studies a one-dimensional massive Klein–Gordon field, u_tt − u_xx + 4u equal to nonlinear forces at three points x1 < x2 < x3. The two outer forces are rational functions of the field and not polynomials, so a nonconstant motion of an outer point excites infinitely many harmonics above the mass threshold, and all of them must be confined between the outer points. Theorem 3.1: if the gaps are unequal there is no nonstatic localized periodic solution, whatever acts at the middle point. Theorems 4.2 and 4.3: if the gaps are equal there is none when the middle force is rational or the restriction of a single-valued meromorphic function on the complex plane. There is no smallness condition on the distances or the amplitude. Real-analyticity of the middle force is not enough: Theorem 5.1 gives an explicit trapped wave for the outer force v/(1 + v²), frequency 3/2 and gaps π, and Theorem 5.3 gives, for equal gaps of any length, rational outer forces and an odd middle force real-analytic on the whole line, all with potentials bounded below, for which an exact localized periodic solution with infinitely many trapped harmonics exists. These forces satisfy the well-posedness hypotheses of Komech and Komech (2010), and the solution is not attracted to the set of solitary waves (Remark 5.4). The proofs use the dispersion relation through a rational uniformization and the monodromy of a logarithmic singularity in complex time. The paper also gives a conditional statement for more than three points (Proposition 6.1) and an exclusion for weak nonlinear layers (Theorem 6.2). A ball-arithmetic script checks the identities and numerical statements of the explicit example. Not claimed: an answer to the Komech–Komech open problem on attraction for nonpolynomial nonlinearities; statements for fixed globally real-analytic forces and short gaps; priority beyond the comparison made. The two-point cubic cavity is due to Komech and Komech. Assurance: AI-assisted; checked internally through AI-model passes, which are not independent human checks; not peer reviewed; not formalised in a proof assistant.",
+ "datePublished": "2026-12-27",
+ "version": "0.1.0-candidate",
+ "authors": [
+  "Anonymous"
+ ],
+ "status": "unrefereed-candidate",
+ "math": true,
+ "keywords": [
+  "Klein-Gordon equation",
+  "point interaction",
+  "nonlinear oscillator",
+  "breather",
+  "periodic solution",
+  "radiation",
+  "dispersion",
+  "global attraction",
+  "solitary waves",
+  "monodromy"
+ ],
+ "repoUrl": "https://github.com/ipitchford/klein-gordon-three-point-oscillators",
+ "releaseUrl": "https://github.com/ipitchford/klein-gordon-three-point-oscillators/releases/tag/v0.1.0-candidate",
+ "pdfUrl": "https://github.com/ipitchford/klein-gordon-three-point-oscillators/releases/download/v0.1.0-candidate/klein-gordon-three-point-oscillators.pdf",
+ "doi": "10.5281/zenodo.25693333",
+ "conceptDoi": "10.5281/zenodo.25693332",
+ "zenodoUrl": "https://zenodo.org/records/25693333",
+ "citeText": "Anonymous (2026). Time-periodic waves trapped by three nonlinear point oscillators in a Klein–Gordon field. Version 0.1.0-candidate. Evidence Press. https://doi.org/10.5281/zenodo.25693333",
+ "keyResults": [
+  "Theorem 3.1, unequal gaps (proved here, analytic): with real rational, nonpolynomial outer forces finite on the ranges of the outer traces, a nonstatic localized periodic solution has equal gaps and equal high harmonics of the two outer forces. This holds even if the middle force is replaced by an arbitrary periodic distribution in time acting at x2.",
+  "Theorems 4.2 and 4.3, equal gaps (proved here, analytic): if the middle force is real rational, or the restriction to the real line of a single-valued meromorphic function on the complex plane, finite on the range of the middle trace, every localized periodic solution is static. No condition on the frequency, the gap or the order of the poles of the outer forces.",
+  "Theorem 5.1, explicit trapped wave (proved here): for outer forces v/(1 + v²), frequency 3/2 and gaps π there is a middle force, odd and real-analytic on the real line, with a nonstatic localized periodic solution whose outer traces are ½ cos(3t/2); every odd harmonic of the outer forces is nonzero. The middle force grows like 4πv + e with e ≈ −479.8, so its potential is not bounded below, and it has no single-valued meromorphic continuation.",
+  "Theorem 5.3, arbitrarily short gaps (proved here): for every gap d > 0 and frequency in (2/3, 2) with Ωd not a multiple of π/2 there are a rational, nonpolynomial outer force finite on the real line and an odd real-analytic middle force, with potentials bounded below and growing at infinity, carrying a nonstatic localized periodic solution with infinitely many nonzero harmonics. The forces depend on d; by Remark 5.4 no gap bound independent of the forces restores attraction for real-analytic nonpolynomial forces.",
+  "Proposition 6.1 (conditional) and Theorem 6.2: for n points, every localized periodic solution is static if the interior forces continue analytically and boundedly to the strip below the nearest poles of the outer forces; a weak nonlinear layer V(x)N(u) with small ∫|V| excludes nonstatic solutions of frequency in (1, 2) with traces bounded by M and kept 1/M from the real poles, with the smallness depending on M.",
+  "Method: a rational uniformization of the dispersion relation k_j = √(Ω²j² − 4), which turns the matching conditions into exponential sums with rational coefficients; only the 1/j term of k_j − Ωj, that is dispersion, excludes the equal-phase configurations; for equal gaps, the monodromy of a logarithmic singularity of the middle trace in complex time.",
+  "Machine checks of statements, not of the proofs: a python-flint ball-arithmetic script makes 34 checks, five of them deliberate faults that count as rejected only when the opposite inequality is certified, and a fault mode must fail at exactly one check. It checks the uniformization identities, the logarithmic germ for single powers, the coefficients and the bound G′ > 21 of Theorem 5.1, the outer force of Theorem 5.3 for two parameter choices and the example of Remark 6.3.",
+  "Relationship to earlier work: the two-point cubic cavity and the attraction theorem for polynomial forces and small gaps are due to Komech and Komech (2010); their open problem on nonpolynomial nonlinearities (SIGMA 2008) is not answered in general. The construction by inverting a monotone profile has a precedent in Comech (2022, Appendix A). No conflicting result was found in the comparison made, which is limited to the works cited in Section 1 of the paper; no priority is claimed beyond it.",
+  "Not claimed: attraction or its failure for general initial data; statements for fixed globally real-analytic forces and short gaps; Proposition 6.1 without its interior hypothesis; a weak-layer bound independent of M; homogeneous nonlinear Klein–Gordon equations; formal verification."
+ ],
+ "relatedWorks": [
+  {
+   "citation": "Alexander Komech and Andrew Komech, On global attraction to solitary waves for the Klein–Gordon field coupled to several nonlinear oscillators, J. Math. Pures Appl. 93 (2010), no. 1, 91–111, doi:10.1016/j.matpur.2009.08.011; arXiv:math/0702660.",
+   "url": "https://doi.org/10.1016/j.matpur.2009.08.011"
+  },
+  {
+   "citation": "Alexander I. Komech and Andrew A. Komech, Global attraction to solitary waves in models based on the Klein–Gordon equation, SIGMA Symmetry Integrability Geom. Methods Appl. 4 (2008), Paper 010, 23 pp., doi:10.3842/SIGMA.2008.010; arXiv:0711.0041.",
+   "url": "https://doi.org/10.3842/SIGMA.2008.010"
+  },
+  {
+   "citation": "Alexander Komech and Andrew Komech, Global attractor for a nonlinear oscillator coupled to the Klein–Gordon field, Arch. Ration. Mech. Anal. 185 (2007), no. 1, 105–142, doi:10.1007/s00205-006-0039-z.",
+   "url": "https://doi.org/10.1007/s00205-006-0039-z"
+  },
+  {
+   "citation": "Elena Kopylova and Alexander Komech, On global attractor of 3D Klein–Gordon equation with several concentrated nonlinearities, Dyn. Partial Differ. Equ. 16 (2019), no. 2, 105–124, doi:10.4310/DPDE.2019.v16.n2.a1.",
+   "url": "https://doi.org/10.4310/DPDE.2019.v16.n2.a1"
+  },
+  {
+   "citation": "Andrew Comech, On solutions with compact spectrum to nonlinear Klein–Gordon and Schrödinger equations, SIAM J. Math. Anal. 54 (2022), no. 2, 2128–2141, doi:10.1137/21M1411330; arXiv:2109.02187.",
+   "url": "https://doi.org/10.1137/21M1411330"
+  },
+  {
+   "citation": "Fredrik Johansson, Arb: efficient arbitrary-precision midpoint-radius interval arithmetic, IEEE Trans. Comput. 66 (2017), no. 8, 1281–1292, doi:10.1109/TC.2017.2690633.",
+   "url": "https://doi.org/10.1109/TC.2017.2690633"
+  },
+  {
+   "citation": "Simon Kohler and Wolfgang Reichel, Breather solutions for a quasi-linear (1+1)-dimensional wave equation, Stud. Appl. Math. 148 (2022), no. 2, 689–714, doi:10.1111/sapm.12455.",
+   "url": "https://doi.org/10.1111/sapm.12455"
+  },
+  {
+   "citation": "R. S. MacKay and S. Aubry, Proof of existence of breathers for time-reversible or Hamiltonian networks of weakly coupled oscillators, Nonlinearity 7 (1994), no. 6, 1623–1643, doi:10.1088/0951-7715/7/6/006.",
+   "url": "https://doi.org/10.1088/0951-7715/7/6/006"
+  },
+  {
+   "citation": "Dmitry Pelinovsky and Anton Sakovich, Multi-site breathers in Klein–Gordon lattices: stability, resonances and bifurcations, Nonlinearity 25 (2012), no. 12, 3423–3451, doi:10.1088/0951-7715/25/12/3423.",
+   "url": "https://doi.org/10.1088/0951-7715/25/12/3423"
+  },
+  {
+   "citation": "I. M. Sigal, Non-linear wave and Schrödinger equations. I. Instability of periodic and quasiperiodic solutions, Comm. Math. Phys. 153 (1993), no. 2, 297–320, doi:10.1007/BF02096645.",
+   "url": "https://doi.org/10.1007/BF02096645"
+  },
+  {
+   "citation": "A. Soffer and M. I. Weinstein, Resonances, radiation damping and instability in Hamiltonian nonlinear wave equations, Invent. Math. 136 (1999), no. 1, 9–74, doi:10.1007/s002220050303.",
+   "url": "https://doi.org/10.1007/s002220050303"
+  },
+  {
+   "citation": "M. I. Weinstein, Excitation thresholds for nonlinear localized modes on lattices, Nonlinearity 12 (1999), no. 3, 673–691, doi:10.1088/0951-7715/12/3/314.",
+   "url": "https://doi.org/10.1088/0951-7715/12/3/314"
+  },
+  {
+   "citation": "Anonymous (2026). Uniform time-averaged local relaxation of the one-dimensional φ⁴ kink for arbitrary small energy perturbations. Evidence Press.",
+   "url": "https://doi.org/10.5281/zenodo.25650369",
+   "pageOnly": true,
+   "pageOnlyReason": "Earlier Evidence Press release on the one-dimensional φ⁴ kink, the work in which this problem arose; linked from the page for readers, not cited by the manuscript."
+  },
+  {
+   "citation": "Anonymous (2026). Long secant speeds and pointwise local relaxation of the one-dimensional φ⁴ kink. Evidence Press.",
+   "url": "https://doi.org/10.5281/zenodo.25653650",
+   "pageOnly": true,
+   "pageOnlyReason": "Earlier Evidence Press release on the one-dimensional φ⁴ kink, the work in which this problem arose; linked from the page for readers, not cited by the manuscript."
+  }
+ ],
+ "evidence": "A 12-page paper with its LaTeX source and bibliography, and a verification package: a python-flint 0.9.0 ball-arithmetic script for the identities and numerical statements of the explicit example (34 checks at 80 to 400 bits, five deliberate faults, a fault mode), its reference output, an assurance record, a claim record and a prior-work comparison. verify.sh runs the script as python -I -O, requires 34 passing checks and output byte-identical to the reference log, then runs the fault mode, which must fail at exactly one check. The release replay of the frozen package from a fresh extraction passed in a few seconds; GitHub CI on Linux runs the same replay at every push to main.",
+ "statusDetail": "Unrefereed AI-assisted analytic proofs, for a one-dimensional massive Klein–Gordon field with nonlinear forces at three points and rational, nonpolynomial outer forces, that no nonstatic localized time-periodic solution exists for unequal gaps or for equal gaps with a rational or single-valued meromorphic middle force, and explicit constructions of trapped waves with infinitely many radiating harmonics for equal gaps of any length with a real-analytic middle force; a conditional n-point statement and a weak-layer exclusion. The Komech–Komech open problem on attraction for nonpolynomial forces is not answered in general. The identities and numbers of the explicit example are checked in ball arithmetic; the theorems rest on the written proofs. AI-assisted adversarial review in three rounds on successive versions: the earliest found the main exclusion theorems and the explicit wave correct, asked for a weak-layer theorem uniform in the size of the oscillation and found a lower bound in the script that ignored a sign; the second supplied the argument extending the exclusion to meromorphic middle forces and proposed the globally real-analytic trapped wave; the third, a line-by-line check of the LaTeX text, found every numbered theorem correct and asked for a corrected argument and a narrower open question in Remark 5.4, a corrected domain in the proof of Theorem 5.3, clarifications in the proof of Theorem 6.2, narrower novelty wording and a signed bound in the script; every finding was addressed in the released text and script. AI-assisted; checked internally through AI-model passes, which are not independent human checks; not peer reviewed; not formalised in a proof assistant.",
+ "pageStructureVersion": "2.0",
+ "pageStructureVariant": "canonical-theorem",
+ "pageStructureWaivers": [],
+ "recordMaturity": "current",
+ "grandfatheredAtSchemaVersion": null,
+ "metadataProvenance": "Prepared from the final manuscript, its claim record, assurance record and prior-work comparison, the recorded outputs and the frozen release archive. The versioned GitHub and Zenodo research archives were checked against the frozen release assets on 27 December 2026.",
+ "provenance": {
+  "aiGenerated": true,
+  "aiAssisted": true,
+  "generatedBy": [
+   "AI-assisted research, proof and drafting (statement of status in the manuscript)",
+   "AI-assisted internal checking, including three adversarial reviews of successive versions, the last a line-by-line check of the LaTeX text, and a ball-arithmetic script with deliberate faults and a fault mode",
+   "AI publication agent: packaging, release replay and release"
+  ],
+  "humanRole": "Publication authority only; no human research contribution inferred.",
+  "reviewStatus": "Internal AI-assisted review only; not peer reviewed."
+ },
+ "assurance": {
+  "availability": {
+   "state": "passed",
+   "note": "The versioned research package and paper are publicly archived on GitHub and Zenodo. Provider asset parity was checked against frozen local files; availability does not establish correctness, and the work is not peer reviewed."
+  },
+  "internalReplay": {
+   "state": "passed",
+   "note": "The frozen package was replayed once from a fresh extraction on CPython 3.13.5 with python-flint 0.9.0 (macOS, arm64): verify.sh passed 34 of 34 checks with output byte-identical to the reference log, and the fault mode failed at exactly one check, as required. The script gave the same output on CPython 3.14.7. GitHub CI on Linux (Python 3.13) runs the same verify.sh at every push to main and passed on the tagged commit. This is a replay by the producer, not an independent reproduction."
+  },
+  "independentRerun": {
+   "state": "not-assessed",
+   "note": "No unaffiliated rerun has been established."
+  },
+  "independentReimplementation": {
+   "state": "not-assessed",
+   "note": "No unaffiliated reimplementation has been established; the script was written within the same AI-assisted workflow, and the nonexistence theorems have no machine check."
+  },
+  "formalVerification": {
+   "state": "not-assessed",
+   "note": "Nothing in this release has been formalised in a proof assistant."
+  },
+  "specialistReview": {
+   "state": "not-assessed",
+   "note": "The proof and programs have had AI-assisted internal checking only; this is not external specialist review."
+  },
+  "editorialPeerReview": {
+   "state": "not-assessed",
+   "note": "Not peer reviewed: no journal or editor has assessed the work."
+  },
+  "dataEnvironmentReproducibility": {
+   "state": "passed",
+   "note": "CPython 3.13.5 or 3.14.7 with python-flint 0.9.0 (ENVIRONMENT.md, REPLAY_RECEIPT.md, requirements.txt); CI installs python-flint 0.9.0 on Linux with Python 3.13. Not a locked container."
+  }
+ },
+ "operatingModel": {
+  "version": "1.0",
+  "workId": "ep-work:klein-gordon-three-point-oscillators",
+  "attemptIds": [
+   "ep-attempt:klein-gordon-three-point-oscillators-publication"
+  ],
+  "aims": [
+   "science"
+  ],
+  "artifactRoles": [
+   "research-output",
+   "communication"
+  ],
+  "lineageId": null,
+  "accelerationPrimitives": [
+   "adversarial-controls",
+   "assurance-vector",
+   "agent-readable-research-object"
+  ],
+  "decisionObject": {
+   "type": "other",
+   "description": "Decide when three nonlinear point oscillators with rational, nonpolynomial outer forces on a massive Klein–Gordon string can hold an exact localized time-periodic wave whose above-threshold harmonics are all trapped.",
+   "scope": "Exactly periodic, localized real solutions of the one-dimensional massive Klein–Gordon equation with three point nonlinearities, rational nonpolynomial outer forces and general, rational, meromorphic or real-analytic middle forces; a conditional n-point statement and weak nonlinear layers. Attraction for general initial data and homogeneous nonlinearities are not addressed."
+  },
+  "bottleneckTargeted": [
+   "assurance",
+   "publication"
+  ],
+  "semanticBridge": {
+   "state": "explicit",
+   "description": "The page starts from the radiation threshold of a massive string and the two-point cubic cavity of Komech and Komech, states the exclusion theorems and the trapped-wave constructions with their hypotheses, says plainly that the Komech–Komech open problem on attraction is not answered in general, and separates what the ball-arithmetic script checks from what rests on the written proofs and AI-assisted review.",
+   "remainingRisks": [
+    "Readers may take the exclusions as a theorem about long-time attraction; they concern exactly periodic solutions only.",
+    "Readers may read the constructions as natural physical forces; the middle force is designed for the wave and depends on the gap.",
+    "Readers may read the paper as answering the Komech–Komech open problem; it does not, in general.",
+    "Readers may take the ball-arithmetic checks as checking the proofs; they check identities and numbers of the explicit example, not the nonexistence theorems."
+   ]
+  },
+  "humanJudgmentGates": [
+   "Publication is authorised; scientific endorsement is not inferred.",
+   "External specialist review and independent reproduction remain open."
+  ],
+  "parentLinks": [],
+  "assuranceTarget": {
+   "dimensions": [
+    "specialistReview",
+    "formalVerification"
+   ],
+   "nextAction": "Have a specialist in nonlinear wave equations check the monodromy argument for equal gaps and the weak-layer proof.",
+   "claimCeiling": "Analytic proofs, with ball-arithmetic checks of the explicit example, of exclusion and construction theorems for exactly periodic waves at three point oscillators; not a result on attraction; internal verification is not external assurance."
+  },
+  "impactClaims": [
+   {
+    "id": "klein-gordon-three-point-oscillators-no-impact",
+    "aim": "science",
+    "outcome": "An openly inspectable line between point forces that cannot and can trap infinitely many radiating harmonics on a massive Klein–Gordon string.",
+    "setting": "AI-assisted research on nonlinear Klein–Gordon equations with point interactions, breathers and global attraction",
+    "status": "NO_IMPACT_EVIDENCE",
+    "designClass": "none",
+    "comparator": "None registered.",
+    "estimand": "No research-speed or downstream effect is estimated.",
+    "evidenceRefs": [],
+    "registeredDesignRef": null,
+    "independentAssessment": null
+   }
+  ]
+ }
+}
