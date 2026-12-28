@@ -708,6 +708,12 @@ const SPECS = {
     sub: 'Near an unstable self-similar wave map, a smooth surface of starting states separates earlier collapse from no collapse at that point. A local theorem with a computer-assisted proof.',
     tag: 'UNREFEREED CANDIDATE', hero: require('./wave-map-blow-up-threshold-art').thumbnailHero()
   },
+  'larson-penston-collapse-without-symmetry': {
+    palette: 'auto', kicker: ['RESEARCH RELEASE · 28 DECEMBER 2026', 'MATHEMATICAL PHYSICS · GRAVITATIONAL COLLAPSE'],
+    head: ['What must be', '<em>exactly right</em>', 'to collapse'], headSize: 44,
+    sub: 'How many things must balance for a nearly round gas cloud to collapse in the classic way? 5, 11 or 16, depending on the question. A local theorem with a computer-assisted proof.',
+    tag: 'UNREFEREED CANDIDATE', hero: require('./larson-penston-collapse-without-symmetry-art').thumbnailHero()
+  },
   'when-discoveries-come-in-groups': {
     palette: 'auto', kicker: ['RESEARCH RELEASE · 11 DECEMBER 2026', 'PROBABILITY · UNSEEN SPECIES'],
     head: ['How many new kinds', '<em>will the next survey find?</em>'], headSize: 44,
