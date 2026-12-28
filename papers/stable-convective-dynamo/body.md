@@ -22,7 +22,7 @@
 
 The equations are those of rotating Boussinesq magnetohydrodynamics in $0<z<1$, with $\nabla\cdot v=\nabla\cdot B=0$. Time is measured in magnetic diffusion times:
 
-$$\begin{gathered}v_t+v\cdot\nabla v=-\nabla\Pi+pq(\Delta v-\sqrt T\,\hat z\times v)\\ {}+pq^2R\,\tau\hat z+B\cdot\nabla B,\\ \tau_t+v\cdot\nabla\tau=q\Delta\tau+v_z,\\ B_t=\Delta B+B\cdot\nabla v-v\cdot\nabla B.\end{gathered}$$
+$$\begin{gathered}v_t+v\cdot\nabla v=-\nabla\Pi+B\cdot\nabla B\\ {}+pq(\Delta v-\sqrt T\,\hat z\times v)\\ {}+pq^2R\,\tau\hat z,\\ \tau_t+v\cdot\nabla\tau=q\Delta\tau+v_z,\\ B_t=\Delta B+B\cdot\nabla v-v\cdot\nabla B.\end{gathered}$$
 
 The walls are stress-free, perfectly conducting and held at fixed temperatures. Fields have period $2\pi/k_c(T)$ in both horizontal directions, where $k_c$ is the critical wavenumber of stationary convection. The net horizontal momentum and the net horizontal magnetic flux are zero. The Prandtl number $p>1/3$ and the ratio $q>0$ of thermal to magnetic diffusivity are fixed.
 
@@ -37,7 +37,7 @@ To our knowledge Theorem A is the first proof, without assuming a secondary magn
 
 **The reduced system (Section 3).** For rapid rotation the horizontal mean field $Q(t,z)$, written as a complex number, and the imbalance $D(t)$ between the two sets of rolls satisfy
 
-$$\begin{gathered}Q_t=Q''+i\lambda\,\partial_z\bigl[\sin(2\pi z)\,(Q+D\bar Q)\bigr],\\ D_t=(1-D^2)\int_0^1(1+3\cos2\pi z)\operatorname{Re}(Q^2)\,dz.\end{gathered}$$
+$$\begin{gathered}Q_t=Q''+i\lambda\,\partial_z\bigl[\sin(2\pi z)\,(Q+D\bar Q)\bigr],\\ D_t=(1-D^2)\int_0^1w\operatorname{Re}(Q^2)\,dz,\\ w(z)=1+3\cos2\pi z.\end{gathered}$$
 
 Here $D$ is the difference of the two energies divided by their sum, and $Q$ has zero mean and zero slope at the walls. The map $(Q,D)\mapsto(iQ,-D)$ is a symmetry: turn the field by a right angle and exchange the rolls. On the orbit of Theorem 3.1 this is what happens in each quarter of the period.
 
