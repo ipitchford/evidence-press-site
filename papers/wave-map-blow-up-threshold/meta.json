@@ -1,0 +1,276 @@
+{
+ "slug": "wave-map-blow-up-threshold",
+ "title": "The first excited self-similar wave map as a local threshold",
+ "subtitle": "Near the first excited self-similar solution f₁ of corotational wave maps from (3+1)-dimensional Minkowski space into the three-sphere, a smooth surface of starting states separates earlier collapse with the stable profile f₀ from evolution that stays regular where f₁ would have become singular",
+ "shortTitle": "The first excited wave map as a threshold",
+ "oneLine": "A computer-assisted proof that the unstable self-similar wave map f₁ sits, locally, on a smooth dividing surface: data on it collapse with profile f₁, data on one side collapse earlier with the stable profile f₀, and data on the other side stay regular where f₁ would have become singular",
+ "abstract": "Corotational wave maps from (3+1)-dimensional Minkowski space into the three-sphere have a stable self-similar collapse, with profile f₀(y) = 2 arctan y, and a first excited self-similar collapse, with profile f₁ and one genuine instability. Numerical work of Bizoń, Chmaj and Tabor, and of Liebling, Hirschmann and Isenberg, suggested that f₁ sits on the threshold of singularity formation. The paper proves a local form of this picture. Near f₁, in H⁴ × H³ on a ball slightly larger than the base of the light cone, a C¹ hypersurface separates two open sets of corotational data. Data on the hypersurface collapse with profile f₁. Data on one side collapse earlier with profile f₀, and the gain in time is c(v) a(v)^(1/λ*) T(v), where a is a transverse coordinate, λ* ≈ 6.3336 is the growth rate of the instability and 0.63895162 < c(v) < 0.63895323. Data on the other side stay regular in a full neighbourhood of the point where f₁ would have become singular. The proof is computer-assisted: interval arithmetic encloses f₁, its unstable mode and both branches of its unstable manifold, up to entry into explicit regions of capture and of regularity, and written arguments extend this to all nearby data. Nothing is asserted about global existence, dispersion, data far from f₁, maps without the symmetry or gravitational collapse. Assurance: AI-assisted; computer-assisted proof; checked internally through AI-assisted reviews, which are not independent human checks; not peer reviewed; not formally verified.",
+ "datePublished": "2026-12-28",
+ "version": "0.1.0-candidate",
+ "authors": [
+  "Anonymous"
+ ],
+ "status": "unrefereed-candidate",
+ "math": true,
+ "keywords": [
+  "wave maps",
+  "self-similar blow-up",
+  "threshold",
+  "unstable manifold",
+  "codimension one",
+  "computer-assisted proof",
+  "interval arithmetic",
+  "ball arithmetic",
+  "critical collapse",
+  "nonlinear wave equations"
+ ],
+ "licenseScope": "Original text, figures and data: CC0-1.0. Original programs (the .py files and replay.sh in certificates/): MIT. The fonts embedded in the PDF keep their own licences (licences/FONTS.txt).",
+ "repoUrl": "https://github.com/ipitchford/wave-map-blow-up-threshold",
+ "releaseUrl": "https://github.com/ipitchford/wave-map-blow-up-threshold/releases/tag/v0.1.0-candidate",
+ "pdfUrl": "https://github.com/ipitchford/wave-map-blow-up-threshold/releases/download/v0.1.0-candidate/wave-map-blow-up-threshold.pdf",
+ "doi": "10.5281/zenodo.25704856",
+ "conceptDoi": "10.5281/zenodo.25704853",
+ "zenodoUrl": "https://zenodo.org/records/25704856",
+ "citeText": "Anonymous (2026). The first excited self-similar wave map as a local threshold. Version 0.1.0-candidate. Evidence Press. https://doi.org/10.5281/zenodo.25704856",
+ "keyResults": [
+  "Theorem 1.1, on the surface: there are C¹ functions T(v) and a(v) of a small perturbation v of the data of f₁, in H⁴ × H³ on a ball slightly larger than the unit ball, such that data with a(v) = 0 form a C¹ hypersurface and blow up at (T(v), 0) with profile f₁.",
+  "Theorem 1.1, one side: if a(v) > 0, there is a unique central blow-up time, earlier than T(v), and the profile is f₀ = 2 arctan y. The gain in time is c(v) a(v)^(1/λ*) T(v) with 0.63895162 < c(v) < 0.63895323 and 6.33362532 < λ* < 6.33362533; c is continuous there and has a positive limit as v → 0.",
+  "Theorem 1.1, the other side: if a(v) < 0, the solution is regular in a neighbourhood of (T(v), 0), and it exists in the backward cone of a slightly later point. It is smooth there if the data are smooth.",
+  "Corollary 1.2: the alternative and the lifetime law hold along every C¹ curve of data that crosses the hypersurface with nonzero speed.",
+  "Proposition 3.5: for Re λ ≥ −1/32 the linearization at f₁ has only the gauge mode 1 and λ*, both algebraically simple. The count for Re λ > 1 is due to Bizoń and to Donninger and Aichelburg.",
+  "Theorem 7.1: an explicit test on a state that guarantees blow-up with profile f₀, with rate exponent 9/20.",
+  "Method: a convergent series for the unstable orbit with all orders bounded, rigorous time stepping of both branches with a comparison equation that uses the positive wave kernel, and entry into an explicit region of capture (positive branch) or passage beyond the vertex (negative branch).",
+  "Machine checks: four components of Arb ball-arithmetic programs, with controls that must be rejected, run in about nine minutes and end with PASS full | spectrum, f0, plus, minus.",
+  "Not claimed: a global threshold or the size of the neighbourhood; global existence, dispersion or scattering; uniqueness of f₁; anything about maps without the symmetry or gravitational collapse; formal verification; priority."
+ ],
+ "relatedWorks": [
+  {
+   "citation": "P. Bizoń (2000), Equivariant self-similar wave maps from Minkowski spacetime into 3-sphere. Comm. Math. Phys. 215 (2000), no. 1, 45–56.",
+   "url": "https://doi.org/10.1007/s002200000291"
+  },
+  {
+   "citation": "P. Bizoń, T. Chmaj and Z. Tabor (2000), Dispersion and collapse of wave maps. Nonlinearity 13 (2000), no. 4, 1411–1423.",
+   "url": "https://doi.org/10.1088/0951-7715/13/4/323"
+  },
+  {
+   "citation": "R. Donninger and P. C. Aichelburg (2009), Spectral properties and linear stability of self-similar wave maps. J. Hyperbolic Differ. Equ. 6 (2009), no. 2, 359–370.",
+   "url": "https://doi.org/10.1142/S0219891609001812"
+  },
+  {
+   "citation": "R. Donninger and P. C. Aichelburg (2008), On the mode stability of a self-similar wave map. J. Math. Phys. 49 (2008), no. 4, 043515.",
+   "url": "https://doi.org/10.1063/1.2908159"
+  },
+  {
+   "citation": "O. Costin, R. Donninger and X. Xia (2016), A proof for the mode stability of a self-similar wave map. Nonlinearity 29 (2016), no. 8, 2451–2473.",
+   "url": "https://doi.org/10.1088/0951-7715/29/8/2451"
+  },
+  {
+   "citation": "R. Donninger, B. Schörkhuber and P. C. Aichelburg (2012), On stable self-similar blow up for equivariant wave maps: the linearized problem. Ann. Henri Poincaré 13 (2012), no. 1, 103–144.",
+   "url": "https://doi.org/10.1007/s00023-011-0125-0"
+  },
+  {
+   "citation": "R. Donninger (2011), On stable self-similar blowup for equivariant wave maps. Comm. Pure Appl. Math. 64 (2011), no. 8, 1095–1147.",
+   "url": "https://doi.org/10.1002/cpa.20366"
+  },
+  {
+   "citation": "A. Chatzikaleas, R. Donninger and I. Glogić (2017), On blowup of co-rotational wave maps in odd space dimensions. J. Differential Equations 263 (2017), no. 8, 5090–5119.",
+   "url": "https://doi.org/10.1016/j.jde.2017.06.011"
+  },
+  {
+   "citation": "I. Glogić (2025), Globally stable blowup profile for supercritical wave maps in all dimensions. Calc. Var. Partial Differential Equations 64 (2025), no. 2, Paper No. 46.",
+   "url": "https://doi.org/10.1007/s00526-024-02901-7"
+  },
+  {
+   "citation": "R. Donninger and M. Ostermann (2024), On stable self-similar blowup for corotational wave maps and equivariant Yang–Mills connections. arXiv:2409.14733.",
+   "url": "https://doi.org/10.48550/arXiv.2409.14733"
+  },
+  {
+   "citation": "I. Glogić (2022), Stable blowup for the supercritical hyperbolic Yang–Mills equations. Adv. Math. 408 (2022), 108633.",
+   "url": "https://doi.org/10.1016/j.aim.2022.108633"
+  },
+  {
+   "citation": "P. Biernat, P. Bizoń and M. Maliborski (2017), Threshold for blowup for equivariant wave maps in higher dimensions. Nonlinearity 30 (2017), no. 4, 1513–1522.",
+   "url": "https://doi.org/10.1088/1361-6544/aa61ab"
+  },
+  {
+   "citation": "J. Krieger, K. Nakanishi and W. Schlag (2014), Threshold phenomenon for the quintic wave equation in three dimensions. Comm. Math. Phys. 327 (2014), no. 1, 309–332.",
+   "url": "https://doi.org/10.1007/s00220-014-1900-9"
+  },
+  {
+   "citation": "I. Glogić and B. Schörkhuber (2021), Co-dimension one stable blowup for the supercritical cubic wave equation. Adv. Math. 390 (2021), 107930.",
+   "url": "https://doi.org/10.1016/j.aim.2021.107930"
+  },
+  {
+   "citation": "J. Matuzas (2026), Choptuik's mass law at the threshold of black hole formation: a computer-assisted proof. Preprint, version 1.0.0, Zenodo.",
+   "url": "https://doi.org/10.5281/zenodo.25566023"
+  },
+  {
+   "citation": "J. Jaquette, J.-P. Lessard and A. Takayasu (2022), Singularities and heteroclinic connections in complex-valued evolutionary equations with a quadratic nonlinearity. Commun. Nonlinear Sci. Numer. Simul. 107 (2022), 106188.",
+   "url": "https://doi.org/10.1016/j.cnsns.2021.106188"
+  },
+  {
+   "citation": "J. Chen and T. Y. Hou (2022), Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler equations with smooth data I: Analysis. arXiv:2210.07191.",
+   "url": "https://doi.org/10.48550/arXiv.2210.07191"
+  },
+  {
+   "citation": "J. Chen and T. Y. Hou (2025), Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler equations with smooth data II: Rigorous numerics. Multiscale Model. Simul. 23 (2025), no. 1, 25–130.",
+   "url": "https://doi.org/10.1137/23M1580395"
+  },
+  {
+   "citation": "J. Shatah (1988), Weak solutions and development of singularities of the SU(2) σ-model. Comm. Pure Appl. Math. 41 (1988), no. 4, 459–469.",
+   "url": "https://doi.org/10.1002/cpa.3160410405"
+  },
+  {
+   "citation": "N. Turok and D. Spergel (1990), Global texture and the microwave background. Phys. Rev. Lett. 64 (1990), no. 23, 2736–2739.",
+   "url": "https://doi.org/10.1103/PhysRevLett.64.2736"
+  },
+  {
+   "citation": "F. John (1979), Blow-up of solutions of nonlinear wave equations in three space dimensions. Manuscripta Math. 28 (1979), no. 1–3, 235–268.",
+   "url": "https://doi.org/10.1007/BF01647974"
+  },
+  {
+   "citation": "F. Johansson (2017), Arb: efficient arbitrary-precision midpoint-radius interval arithmetic. IEEE Trans. Comput. 66 (2017), no. 8, 1281–1292.",
+   "url": "https://doi.org/10.1109/TC.2017.2690633"
+  },
+  {
+   "citation": "R. Donninger and D. Wallauch (2025), Optimal blowup stability for three-dimensional wave maps. Anal. PDE 18 (2025), no. 4, 895–962.",
+   "url": "https://doi.org/10.2140/apde.2025.18.895"
+  },
+  {
+   "citation": "S. L. Liebling, E. W. Hirschmann and J. Isenberg (2000), Critical phenomena in nonlinear sigma models. J. Math. Phys. 41 (2000), no. 8, 5691–5700.",
+   "url": "https://doi.org/10.1063/1.533432"
+  },
+  {
+   "citation": "Y. Angelopoulos, C. Kehle and R. Unger (2026), The moduli space of dynamical spherically symmetric black hole spacetimes and the extremal threshold. arXiv:2603.10378.",
+   "url": "https://doi.org/10.48550/arXiv.2603.10378"
+  },
+  {
+   "citation": "S. Cicortas and I. Rodnianski (2026), On critical collapse in the (2+1)-dimensional Einstein-scalar field system. arXiv:2612.15843.",
+   "url": "https://doi.org/10.48550/arXiv.2612.15843"
+  },
+  {
+   "citation": "R. Donninger and P. C. Aichelburg (2006), A note on the eigenvalues for equivariant maps of the SU(2) sigma-model. arXiv:math-ph/0601019.",
+   "url": "https://doi.org/10.48550/arXiv.math-ph/0601019"
+  }
+ ],
+ "evidence": "A 29-page paper with its LaTeX source and bibliography, and a certificate archive of python-flint 0.9.0 (FLINT 3.6.0) ball-arithmetic programs in four components: the profile, its modes and growth rate; the region of capture around f₀; and the two branches of the unstable orbit. It includes input data, notes, controls, reference logs, an assurance record, a claim record and a comparison with earlier work. The release replay of the frozen package from a fresh extraction with ./replay.sh full -O exited with status 0 and the final line PASS full | spectrum, f0, plus, minus. GitHub CI on Linux checks every digest and runs the quick replay at every push.",
+ "statusDetail": "Unrefereed computer-assisted proof that the first excited self-similar corotational wave map from (3+1)-dimensional Minkowski space into the three-sphere is a local threshold between earlier collapse with the stable profile and regular evolution past the reference vertex. The threshold picture was found numerically by Bizoń, Chmaj and Tabor and by Liebling, Hirschmann and Isenberg (2000); the count of modes above the gauge mode is due to Bizoń and to Donninger and Aichelburg. The interval inequalities are checked in ball arithmetic; the invariant-manifold, comparison and exit arguments are written proofs. AI-assisted adversarial review covered each component of the computation, the argument that joins them and the paper; the defects found in earlier drafts were repaired before release, and the final text changes were checked by the producer only. AI-assisted; computer-assisted proof; checked internally through AI-assisted reviews, which are not independent human checks; not peer reviewed; not formally verified.",
+ "pageStructureVersion": "2.0",
+ "pageStructureVariant": "canonical-theorem",
+ "pageStructureWaivers": [],
+ "recordMaturity": "current",
+ "grandfatheredAtSchemaVersion": null,
+ "metadataProvenance": "Prepared from the final manuscript, its claim record, assurance record and prior-work comparison, the recorded outputs and the frozen release archive. The versioned GitHub and Zenodo research archives were checked against the frozen release assets on 28 December 2026.",
+ "provenance": {
+  "aiGenerated": true,
+  "aiAssisted": true,
+  "generatedBy": [
+   "AI-assisted research, proof and drafting (statement of status in the manuscript)",
+   "AI-assisted internal checking of each component, of the assembled argument and of the paper, including a second program for the mode count and separate numerical evolutions of both orbits",
+   "AI publication agent: packaging, release replay and release"
+  ],
+  "humanRole": "Publication authority only; no human research contribution inferred.",
+  "reviewStatus": "Internal AI-assisted review only; not peer reviewed."
+ },
+ "assurance": {
+  "availability": {
+   "state": "passed",
+   "note": "The versioned research package and paper are publicly archived on GitHub and Zenodo. Provider asset parity was checked against frozen local files; availability does not establish correctness, and the work is not peer reviewed."
+  },
+  "internalReplay": {
+   "state": "passed",
+   "note": "The frozen package was replayed once from a fresh extraction on CPython 3.14.7 with python-flint 0.9.0 and FLINT 3.6.0 (macOS, arm64): ./replay.sh full -O exited with status 0 and the final line PASS full | spectrum, f0, plus, minus. GitHub CI on Linux (Python 3.14) checks every digest and runs the quick replay at every push, and passed on the tagged commit. This is a replay by the producer, not an independent reproduction."
+  },
+  "independentRerun": {
+   "state": "not-assessed",
+   "note": "No unaffiliated rerun has been established."
+  },
+  "independentReimplementation": {
+   "state": "not-assessed",
+   "note": "No unaffiliated reimplementation has been established. Within the same AI-assisted workflow, a second program for the mode count and separate numerical evolutions of both orbits agreed with the shipped results; they are not shipped."
+  },
+  "formalVerification": {
+   "state": "not-assessed",
+   "note": "Nothing in this release has been formalised in a proof assistant."
+  },
+  "specialistReview": {
+   "state": "not-assessed",
+   "note": "The proof and programs have had AI-assisted internal checking only; this is not external specialist review."
+  },
+  "editorialPeerReview": {
+   "state": "not-assessed",
+   "note": "Not peer reviewed: no journal or editor has assessed the work."
+  },
+  "dataEnvironmentReproducibility": {
+   "state": "passed",
+   "note": "CPython 3.14.7 with python-flint 0.9.0 and FLINT 3.6.0 (ENVIRONMENT.md, REPLAY_RECEIPT.md, certificates/requirements.txt); CI installs the same pinned package on Linux with Python 3.14. The driver binds programs and data by SHA-256. Not a locked container."
+  }
+ },
+ "operatingModel": {
+  "version": "1.0",
+  "workId": "ep-work:wave-map-blow-up-threshold",
+  "attemptIds": [
+   "ep-attempt:wave-map-blow-up-threshold-publication"
+  ],
+  "aims": [
+   "science"
+  ],
+  "artifactRoles": [
+   "research-output",
+   "communication"
+  ],
+  "lineageId": null,
+  "accelerationPrimitives": [
+   "adversarial-controls",
+   "assurance-vector",
+   "agent-readable-research-object"
+  ],
+  "decisionObject": {
+   "type": "other",
+   "description": "Decide whether the first excited self-similar corotational wave map into the three-sphere is, locally, a threshold between collapse with the stable profile and regular evolution past the reference vertex.",
+   "scope": "Corotational data close to those of f₁ in H⁴ × H³ on a ball slightly larger than the base of the light cone; behaviour in the backward cones named in the theorem. The size of the neighbourhood, long-time behaviour and maps without the symmetry are not addressed."
+  },
+  "bottleneckTargeted": [
+   "assurance",
+   "publication"
+  ],
+  "semanticBridge": {
+   "state": "explicit",
+   "description": "The page starts from a wave balanced between two fates, states the local theorem and its three cases, credits the numerical picture and the mode count to earlier authors, and separates what the interval-arithmetic programs check from what rests on written proofs.",
+   "remainingRisks": [
+    "Readers may take the theorem as global; it concerns an unquantified neighbourhood of one solution.",
+    "Readers may take the regular side to mean dispersion or global existence; only regularity near the reference vertex is proved.",
+    "Readers may take the comparison with black-hole formation as a result about gravity; nothing is proved about gravity.",
+    "Readers may take the programs as checking the whole proof; the analytic arguments are written proofs."
+   ]
+  },
+  "humanJudgmentGates": [
+   "Publication is authorised; scientific endorsement is not inferred.",
+   "External specialist review and independent reproduction remain open."
+  ],
+  "parentLinks": [],
+  "assuranceTarget": {
+   "dimensions": [
+    "specialistReview",
+    "formalVerification"
+   ],
+   "nextAction": "Have a specialist in nonlinear wave equations check the exit argument, the comparison principles and the capture theorem, and obtain an independent reimplementation of the two orbits.",
+   "claimCeiling": "A computer-assisted proof, resting on written arguments and on Arb and python-flint, of a local two-sided theorem at one self-similar corotational wave map; internal verification is not external assurance."
+  },
+  "impactClaims": [
+   {
+    "id": "wave-map-blow-up-threshold-no-impact",
+    "aim": "science",
+    "outcome": "An openly inspectable local threshold theorem for a self-similar wave map, with a replayable computation.",
+    "setting": "AI-assisted computer-assisted proof on self-similar blow-up of wave maps and validated integration of unstable orbits",
+    "status": "NO_IMPACT_EVIDENCE",
+    "designClass": "none",
+    "comparator": "None registered.",
+    "estimand": "No research-speed or downstream effect is estimated.",
+    "evidenceRefs": [],
+    "registeredDesignRef": null,
+    "independentAssessment": null
+   }
+  ]
+ }
+}
