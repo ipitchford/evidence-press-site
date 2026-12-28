@@ -702,6 +702,12 @@ const SPECS = {
     sub: 'For the self-similar blowup profile of the three-dimensional cubic Schrödinger equation, a computer-assisted proof finds only the phase, translation and scaling eigenvalues below the essential line, so Li\'s stability theorems hold for it.',
     tag: 'UNREFEREED CANDIDATE', hero: require('./cubic-schrodinger-blow-up-mode-stability-art').thumbnailHero()
   },
+  'wave-map-blow-up-threshold': {
+    palette: 'auto', kicker: ['RESEARCH RELEASE · 28 DECEMBER 2026', 'MATHEMATICAL PHYSICS · NONLINEAR WAVES'],
+    head: ['A wave on a', '<em>knife edge</em>'], headSize: 46,
+    sub: 'Near an unstable self-similar wave map, a smooth surface of starting states separates earlier collapse from no collapse at that point. A local theorem with a computer-assisted proof.',
+    tag: 'UNREFEREED CANDIDATE', hero: require('./wave-map-blow-up-threshold-art').thumbnailHero()
+  },
   'when-discoveries-come-in-groups': {
     palette: 'auto', kicker: ['RESEARCH RELEASE · 11 DECEMBER 2026', 'PROBABILITY · UNSEEN SPECIES'],
     head: ['How many new kinds', '<em>will the next survey find?</em>'], headSize: 44,

@@ -2969,6 +2969,9 @@ palette['klein-gordon-three-point-oscillators'] = kleinGordonThreePointOscillato
 const cubicSchrodingerBlowUpModeStabilityArt = require('./cubic-schrodinger-blow-up-mode-stability-art');
 art['cubic-schrodinger-blow-up-mode-stability'] = cubicSchrodingerBlowUpModeStabilityArt.draw;
 palette['cubic-schrodinger-blow-up-mode-stability'] = cubicSchrodingerBlowUpModeStabilityArt.colors;
+const waveMapBlowUpThresholdArt = require('./wave-map-blow-up-threshold-art');
+art['wave-map-blow-up-threshold'] = waveMapBlowUpThresholdArt.draw;
+palette['wave-map-blow-up-threshold'] = waveMapBlowUpThresholdArt.colors;
 const dominationTransferArt = require('./domination-transfer-art');
 art['domination-versus-maximal-matching'] = dominationTransferArt.draw;
 palette['domination-versus-maximal-matching'] = dominationTransferArt.colors;
@@ -3297,6 +3300,7 @@ for (const [slug, fn] of Object.entries(art)) {
     'stones-turned',
     'klein-gordon-three-point-oscillators',
     'cubic-schrodinger-blow-up-mode-stability',
+    'wave-map-blow-up-threshold',
   ].includes(slug)) svg = withDescription(svg, require(`./${slug}-art`).description);
   if (motifs[slug]) svg = withDescription(svg, motifs[slug].description);
   if (slug === 'ptolemaic-negative-type') {
