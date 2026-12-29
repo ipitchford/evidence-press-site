@@ -2990,6 +2990,12 @@ palette['random-network-unstable-rest-states'] = randomNetworkUnstableRestStates
 const faradayWavesInATankArt = require('./faraday-waves-in-a-tank-art');
 art['faraday-waves-in-a-tank'] = faradayWavesInATankArt.draw;
 palette['faraday-waves-in-a-tank'] = faradayWavesInATankArt.colors;
+const rotatingConvectionNoAverageHeatFluxArt = require('./rotating-convection-no-average-heat-flux-art');
+art['rotating-convection-no-average-heat-flux'] = rotatingConvectionNoAverageHeatFluxArt.draw;
+palette['rotating-convection-no-average-heat-flux'] = rotatingConvectionNoAverageHeatFluxArt.colors;
+const lorenzAttractorSmoothAveragesArt = require('./lorenz-attractor-smooth-averages-art');
+art['lorenz-attractor-smooth-averages'] = lorenzAttractorSmoothAveragesArt.draw;
+palette['lorenz-attractor-smooth-averages'] = lorenzAttractorSmoothAveragesArt.colors;
 const dominationTransferArt = require('./domination-transfer-art');
 art['domination-versus-maximal-matching'] = dominationTransferArt.draw;
 palette['domination-versus-maximal-matching'] = dominationTransferArt.colors;
@@ -3325,6 +3331,8 @@ for (const [slug, fn] of Object.entries(art)) {
     'king-cluster-oscillation-threshold',
     'random-network-unstable-rest-states',
     'faraday-waves-in-a-tank',
+    'rotating-convection-no-average-heat-flux',
+    'lorenz-attractor-smooth-averages',
   ].includes(slug)) svg = withDescription(svg, require(`./${slug}-art`).description);
   if (motifs[slug]) svg = withDescription(svg, motifs[slug].description);
   if (slug === 'ptolemaic-negative-type') {

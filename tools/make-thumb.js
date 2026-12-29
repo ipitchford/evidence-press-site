@@ -744,6 +744,18 @@ const SPECS = {
     sub: 'Past a definite strength of shaking, waves can appear that repeat only every two shakes. A proof of when they start, and of whether the first small wave attracts nearby motions.',
     tag: 'UNREFEREED CANDIDATE', hero: require('./faraday-waves-in-a-tank-art').thumbnailHero()
   },
+  'rotating-convection-no-average-heat-flux': {
+    palette: 'auto', kicker: ['RESEARCH RELEASE · 29 DECEMBER 2026', 'MATHEMATICS · FLUID DYNAMICS'],
+    head: ['An average that', '<em>never settles</em>'], headSize: 50,
+    sub: 'Three patterns of rolls take turns in a warmed, rotating layer of fluid, for longer and longer spells. A proof that the average heat current then has no limit.',
+    tag: 'UNREFEREED CANDIDATE', hero: require('./rotating-convection-no-average-heat-flux-art').thumbnailHero()
+  },
+  'lorenz-attractor-smooth-averages': {
+    palette: 'auto', kicker: ['RESEARCH RELEASE · 29 DECEMBER 2026', 'MATHEMATICS · CHAOS'],
+    head: ['Can the averages', '<em>of chaos jump?</em>'], headSize: 48,
+    sub: 'Nobody can say far ahead what the Lorenz equations will do. But their long-run averages change smoothly when the heating changes a little. A computer-assisted proof.',
+    tag: 'UNREFEREED CANDIDATE', hero: require('./lorenz-attractor-smooth-averages-art').thumbnailHero()
+  },
   'when-discoveries-come-in-groups': {
     palette: 'auto', kicker: ['RESEARCH RELEASE · 11 DECEMBER 2026', 'PROBABILITY · UNSEEN SPECIES'],
     head: ['How many new kinds', '<em>will the next survey find?</em>'], headSize: 44,
