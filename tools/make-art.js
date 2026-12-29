@@ -2996,6 +2996,9 @@ palette['rotating-convection-no-average-heat-flux'] = rotatingConvectionNoAverag
 const lorenzAttractorSmoothAveragesArt = require('./lorenz-attractor-smooth-averages-art');
 art['lorenz-attractor-smooth-averages'] = lorenzAttractorSmoothAveragesArt.draw;
 palette['lorenz-attractor-smooth-averages'] = lorenzAttractorSmoothAveragesArt.colors;
+const steadyInputSingleRestingStateArt = require('./steady-input-single-resting-state-art');
+art['steady-input-single-resting-state'] = steadyInputSingleRestingStateArt.draw;
+palette['steady-input-single-resting-state'] = steadyInputSingleRestingStateArt.colors;
 const dominationTransferArt = require('./domination-transfer-art');
 art['domination-versus-maximal-matching'] = dominationTransferArt.draw;
 palette['domination-versus-maximal-matching'] = dominationTransferArt.colors;
@@ -3333,6 +3336,7 @@ for (const [slug, fn] of Object.entries(art)) {
     'faraday-waves-in-a-tank',
     'rotating-convection-no-average-heat-flux',
     'lorenz-attractor-smooth-averages',
+    'steady-input-single-resting-state',
   ].includes(slug)) svg = withDescription(svg, require(`./${slug}-art`).description);
   if (motifs[slug]) svg = withDescription(svg, motifs[slug].description);
   if (slug === 'ptolemaic-negative-type') {

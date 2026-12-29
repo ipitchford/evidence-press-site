@@ -1,0 +1,278 @@
+{
+ "slug": "steady-input-single-resting-state",
+ "title": "How much steady input does a random circuit need before it has a single resting state?",
+ "subtitle": "With enough steady input there is exactly one, and it is stable; with slightly too little, a typical circuit has exponentially many, all of them unstable",
+ "shortTitle": "Steady input and a single resting state",
+ "oneLine": "A proof of the critical amount of steady input at which a large random circuit changes from exponentially many unstable resting states to exactly one stable one",
+ "abstract": "How strong must a steady input be before a large random circuit with strong connections has a single state in which it can rest? The paper answers this for a standard model with N units, the response tanh, independent Gaussian weights of variance g²/N, and an input of variance v that is drawn once and held fixed. If the gain g is at most one, every positive input variance is enough. If g > 1, there is an explicit critical value. Above it, with probability tending to one as N grows, the circuit has exactly one resting state, and this state is stable; even the mean number of resting states tends to one. Below it, for positive input variance, every resting state is unstable in a number of directions proportional to N, except with exponentially small probability, and the starting states from which the circuit comes to rest have volume zero. A typical circuit then has exponentially many resting states, with an explicit lower bound for the growth rate; the mean number is larger by an exponential factor, because rare circuits carry it. Much stronger input, or a gain below 1/√2, makes every trajectory settle. The line was predicted before by calculation (Cessac and Samuelides; Schuecker, Goedeke and Helias; Stubenrauch and co-authors). The weighted second-moment method for the typical number is due to Atashbar and was used before for Lotka–Volterra systems by Domínguez García de Viedma; this is not the first result on typical numbers of equilibria in a random network. It remains open whether the number in a typical circuit has a definite growth rate, what happens on the line, and where chaos begins. The circuit is a model, and nothing is claimed about real brains. Assurance: AI-assisted; written proof with one scalar inequality proved by computer; checked internally through AI-assisted reviews, which are not independent human checks; not peer reviewed; not formally verified.",
+ "datePublished": "2026-12-29",
+ "version": "0.1.1-candidate",
+ "authors": [
+  "Anonymous"
+ ],
+ "status": "unrefereed-candidate",
+ "math": true,
+ "keywords": [
+  "random neural networks",
+  "steady input",
+  "number of equilibria",
+  "fixed points",
+  "topology trivialization",
+  "random matrices",
+  "Kac-Rice formula",
+  "quenched and annealed complexity",
+  "second moment method",
+  "stability",
+  "computer-assisted proof"
+ ],
+ "repoUrl": "https://github.com/ipitchford/steady-input-single-resting-state",
+ "releaseUrl": "https://github.com/ipitchford/steady-input-single-resting-state/releases/tag/v0.1.1-candidate",
+ "pdfUrl": "https://github.com/ipitchford/steady-input-single-resting-state/releases/download/v0.1.1-candidate/steady-input-single-resting-state.pdf",
+ "doi": "10.5281/zenodo.25754670",
+ "conceptDoi": "10.5281/zenodo.25753194",
+ "zenodoUrl": "https://zenodo.org/records/25754670",
+ "citeText": "Anonymous (2026). How much steady input does a random circuit need before it has a single resting state?. Version 0.1.1-candidate. Evidence Press. https://doi.org/10.5281/zenodo.25754670",
+ "keyResults": [
+  "Theorem A (enough input): above an explicit critical variance v_c(g) the mean number of resting states tends to one. With probability tending to one there is exactly one, and it is locally exponentially stable.",
+  "Theorem B (too little input): for gain above one and 0 < v < v_c, every resting state has a number of unstable directions proportional to N, except with exponentially small probability, and the starting states from which the circuit comes to rest have measure zero.",
+  "Theorem C (how many): below the line a typical circuit has at least exp(N(L* − ε)) resting states for every ε > 0, with probability tending to one, where L* > 0 is explicit. The mean number is larger by an exponential factor.",
+  "Theorem D: under an explicit condition of much stronger input every trajectory converges to the single resting state, with probability tending to one; for gain below 1/√2 this holds for all inputs at once.",
+  "Theorem E treats the case without input, partly from the companion paper.",
+  "Values of the critical input variance: 0.18614… at gain 1.5, 1.63595… at gain 2 and 15.0806… at gain 3.",
+  "Credit: the line was predicted by calculation. The weighted second-moment method is due to Atashbar and was used before for Lotka–Volterra systems by Domínguez García de Viedma. This is not the first result on typical numbers of equilibria in a random network.",
+  "Open: whether the number in a typical circuit has a definite growth rate, and its value (the paper gives a lower and an upper bound); the behaviour on the line; the onset of chaos; whether every trajectory settles just above the line.",
+  "Not claimed: a size from which the statements hold; anything about real brains; formal verification."
+ ],
+ "relatedWorks": [
+  {
+   "citation": "T. Atashbar, The typical number of Nash equilibria in Gaussian bimatrix games, preprint, Hexagon, December 2026. Hexagon 2612.03577.",
+   "url": "https://hexagonmath.org/abs/2612.03577"
+  },
+  {
+   "citation": "G. Ben Arous, Y. V. Fyodorov and B. A. Khoruzhenko, Counting equilibria of large complex systems by instability index, Proc. Natl. Acad. Sci. USA 118 (2021), e2023719118.",
+   "url": "https://doi.org/10.1073/pnas.2023719118"
+  },
+  {
+   "citation": "C. Bordenave, D. Chafaï and D. García-Zelada, Convergence of the spectral radius of a random matrix through its characteristic polynomial, Probab. Theory Related Fields 182 (2022), 1163–1181. arXiv:2012.05602.",
+   "url": "https://doi.org/10.1007/s00440-021-01079-9"
+  },
+  {
+   "citation": "B. Cessac, Occurrence of chaos and AT line in random neural networks, Europhys. Lett. 26 (1994), 577–582.",
+   "url": "https://doi.org/10.1209/0295-5075/26/8/004"
+  },
+  {
+   "citation": "B. Cessac and M. Samuelides, From neuron to neural networks dynamics, Eur. Phys. J. Special Topics 142 (2007), 7–88. arXiv:nlin/0609038.",
+   "url": "https://doi.org/10.1140/epjst/e2007-00058-2"
+  },
+  {
+   "citation": "A. Dembo and O. Zeitouni, Large Deviations Techniques and Applications, 2nd ed., Springer, 2010.",
+   "url": "https://doi.org/10.1007/978-3-642-03311-7"
+  },
+  {
+   "citation": "P. Domínguez García de Viedma, Exponential concentration of the uninvadable equilibrium count in elliptic Gaussian Lotka–Volterra systems, version 2.0, preprint, Zenodo, 2026.",
+   "url": "https://doi.org/10.5281/zenodo.25153383"
+  },
+  {
+   "citation": "P. Domínguez García de Viedma, A phase transition for uninvadable equilibria in Gaussian Lotka–Volterra systems, preprint, Zenodo, 2026.",
+   "url": "https://doi.org/10.5281/zenodo.25481566"
+  },
+  {
+   "citation": "Y. V. Fyodorov, Topology trivialization transition in random non-gradient autonomous ODEs on a sphere, J. Stat. Mech. (2016), 124003.",
+   "url": "https://doi.org/10.1088/1742-5468/aa511a"
+  },
+  {
+   "citation": "Y. V. Fyodorov and B. A. Khoruzhenko, Nonlinear analogue of the May–Wigner instability transition, Proc. Natl. Acad. Sci. USA 113 (2016), 6827–6832.",
+   "url": "https://doi.org/10.1073/pnas.1601136113"
+  },
+  {
+   "citation": "W. Hachem and M. Louvaris, On the spectral radius and the characteristic polynomial of a random matrix with independent elements and a variance profile, Ann. Appl. Probab. 36 (2026), 877–900. arXiv:2501.03657.",
+   "url": "https://doi.org/10.1214/25-AAP2251"
+  },
+  {
+   "citation": "F. Johansson, Arb: efficient arbitrary-precision midpoint-radius interval arithmetic, IEEE Trans. Comput. 66 (2017), 1281–1292.",
+   "url": "https://doi.org/10.1109/TC.2017.2690633"
+  },
+  {
+   "citation": "P. Kivimae, Concentration of equilibria and relative instability in disordered non-relaxational dynamics, Commun. Math. Phys. 405 (2024), 289.",
+   "url": "https://doi.org/10.1007/s00220-024-05158-5"
+  },
+  {
+   "citation": "B. Lacroix-A-Chez-Toine, P. Le Doussal and V. Ros, Typical number and stability of equilibria in large non-reciprocal complex systems, preprint, November 2026. arXiv:2611.08324.",
+   "url": "https://arxiv.org/abs/2611.08324"
+  },
+  {
+   "citation": "L. Molgedey, J. Schuchhardt and H. G. Schuster, Suppressing chaos in neural networks by noise, Phys. Rev. Lett. 69 (1992), 3717–3719.",
+   "url": "https://doi.org/10.1103/PhysRevLett.69.3717"
+  },
+  {
+   "citation": "E. Nelson, The free Markoff field, J. Funct. Anal. 12 (1973), 211–227.",
+   "url": "https://doi.org/10.1016/0022-1236(73)90025-6"
+  },
+  {
+   "citation": "K. Rajan, L. F. Abbott and H. Sompolinsky, Stimulus-dependent suppression of chaos in recurrent neural networks, Phys. Rev. E 82 (2010), 011903.",
+   "url": "https://doi.org/10.1103/PhysRevE.82.011903"
+  },
+  {
+   "citation": "Anonymous, With high probability, every rest state and every short discrete-time cycle of a large random network above threshold is unstable, Zenodo, 2026.",
+   "url": "https://doi.org/10.5281/zenodo.25744030"
+  },
+  {
+   "citation": "J. Schuecker, S. Goedeke and M. Helias, Optimal sequence memory in driven random networks, Phys. Rev. X 8 (2018), 041029.",
+   "url": "https://doi.org/10.1103/PhysRevX.8.041029"
+  },
+  {
+   "citation": "S. Senge, Exactly one uninvadable equilibrium in large random Lotka–Volterra communities, preprint, Hexagon, December 2026. Hexagon 2612.07869.",
+   "url": "https://hexagonmath.org/abs/2612.07869"
+  },
+  {
+   "citation": "H. Sompolinsky, A. Crisanti and H. J. Sommers, Chaos in random neural networks, Phys. Rev. Lett. 61 (1988), 259–262.",
+   "url": "https://doi.org/10.1103/PhysRevLett.61.259"
+  },
+  {
+   "citation": "J. Stubenrauch, C. Keup, A. C. Kurth, M. Helias and A. van Meegen, Fixed point geometry in chaotic neural networks, Phys. Rev. Research 7 (2025), 023203. arXiv:2210.07877.",
+   "url": "https://doi.org/10.1103/PhysRevResearch.7.023203"
+  },
+  {
+   "citation": "S. Takeuchi, T. Takahashi and Y. Kabashima, Counting fixed points in partially symmetric randomly coupled dynamics: a replica approach, preprint, December 2026. arXiv:2612.36818.",
+   "url": "https://arxiv.org/abs/2612.36818"
+  },
+  {
+   "citation": "J. D. Touboul, On the number of equilibria of random recurrent neural networks, preprint, 27 December 2026. arXiv:2612.43803v1.",
+   "url": "https://arxiv.org/abs/2612.43803"
+  },
+  {
+   "citation": "R. Vershynin, High-Dimensional Probability, Cambridge University Press, 2018.",
+   "url": "https://doi.org/10.1017/9781108231596"
+  },
+  {
+   "citation": "G. Wainrib and J. Touboul, Topological and dynamical complexity of random neural networks, Phys. Rev. Lett. 110 (2013), 118101.",
+   "url": "https://doi.org/10.1103/PhysRevLett.110.118101"
+  },
+  {
+   "citation": "X. Yang, G. La Camera and G. Mongillo, On the relationship between equilibria and dynamics in large, random neuronal networks, preprint, version 2, September 2026. arXiv:2510.19091.",
+   "url": "https://arxiv.org/abs/2510.19091"
+  }
+ ],
+ "evidence": "A 37-page paper with its LaTeX source, figure and bibliography, the programs that prove one scalar inequality and compute the tables, their recorded output, three stored circuits, and a script that runs the programs again, compares the output and checks that eleven altered copies are caught. The package also holds an assurance record with the review record, a claim record and a comparison with earlier work. The complete replay ran on macOS from the unpacked release package, and GitHub CI repeats it on Linux at every push. No program checks the probabilistic arguments.",
+ "statusDetail": "Unrefereed proof, for a standard random network with steady random input, of the line between exponentially many unstable equilibria and a single stable one. The line was predicted before by calculation (Cessac and Samuelides; Schuecker, Goedeke and Helias; Stubenrauch and co-authors). The weighted second-moment method for the typical number is due to Atashbar and was used before for Lotka–Volterra systems by Domínguez García de Viedma; this is not the first result on typical numbers of equilibria in a random network. It remains open whether the number in a typical circuit has a definite growth rate, what happens on the line, and where chaos begins. AI-assisted adversarial reviewers checked the proof before the paper was written, a first version of the paper, and the lower bound for a typical circuit, which was added later. A further reviewer read a complete draft of the paper, and then every passage that was changed in the next draft, including the repairs to Section 11. This reviewer found every theorem supported and asked for four changes of wording. Three concern the text. The fourth replaced an auxiliary sentence in Appendix A.4 that was not true as it stood and on which nothing depends. These changes, and small later changes to the account of earlier work, were not read by a further reviewer. No human specialist has read the work. AI-assisted; written proof with one scalar inequality proved by computer; checked internally through AI-assisted reviews, which are not independent human checks; not peer reviewed; not formally verified.",
+ "pageStructureVersion": "2.0",
+ "pageStructureVariant": "canonical-theorem",
+ "pageStructureWaivers": [],
+ "recordMaturity": "current",
+ "grandfatheredAtSchemaVersion": null,
+ "metadataProvenance": "Prepared from the final manuscript, its claim record, assurance record and prior-work comparison, the recorded outputs and the frozen release archive. The versioned GitHub and Zenodo research archives were checked against the frozen release assets on 29 December 2026.",
+ "provenance": {
+  "aiGenerated": true,
+  "aiAssisted": true,
+  "generatedBy": [
+   "AI-assisted research, proof and drafting (statement of status in the manuscript)",
+   "AI-assisted internal checking of the proof, of the scalar inequality and of the paper",
+   "AI publication agent: packaging, release replay and release"
+  ],
+  "humanRole": "Publication authority only; no human research contribution inferred.",
+  "reviewStatus": "Internal AI-assisted review only; not peer reviewed."
+ },
+ "assurance": {
+  "availability": {
+   "state": "passed",
+   "note": "The versioned research package and paper are publicly archived on GitHub and Zenodo. Provider asset parity was checked against frozen local files; availability does not establish correctness, and the work is not peer reviewed."
+  },
+  "internalReplay": {
+   "state": "passed",
+   "note": "With CPython 3.13.5, python-flint 0.9.0, NumPy 2.4.4 and SciPy 1.17.1 (macOS, arm64) the complete replay ran on a fresh extraction of the package: eight programs agreed with the recorded output and eleven altered copies were caught. GitHub CI on Linux passed on the tagged commit with the same command. These runs by the producer concern inequalities between numbers and tables; no program checks the probabilistic arguments."
+  },
+  "independentRerun": {
+   "state": "not-assessed",
+   "note": "No unaffiliated rerun has been established."
+  },
+  "independentReimplementation": {
+   "state": "not-assessed",
+   "note": "No unaffiliated reimplementation has been established. The scalar inequality is proved by three programs of the producer; two of them share the library Arb/FLINT."
+  },
+  "formalVerification": {
+   "state": "not-assessed",
+   "note": "Nothing in this release has been formalised in a proof assistant."
+  },
+  "specialistReview": {
+   "state": "not-assessed",
+   "note": "The proof and programs have had AI-assisted internal checking only; this is not external specialist review."
+  },
+  "editorialPeerReview": {
+   "state": "not-assessed",
+   "note": "Not peer reviewed: no journal or editor has assessed the work."
+  },
+  "dataEnvironmentReproducibility": {
+   "state": "passed",
+   "note": "Python 3.13 with python-flint 0.9.0, NumPy 2.4.4 and SciPy 1.17.1 (ENVIRONMENT.md). Seven programs must reproduce the recorded output exactly, and one floating-point table within a stated tolerance. Not a locked container."
+  }
+ },
+ "operatingModel": {
+  "version": "1.0",
+  "workId": "ep-work:steady-input-single-resting-state",
+  "attemptIds": [
+   "ep-attempt:steady-input-single-resting-state-publication"
+  ],
+  "aims": [
+   "science"
+  ],
+  "artifactRoles": [
+   "research-output",
+   "communication"
+  ],
+  "lineageId": null,
+  "accelerationPrimitives": [
+   "adversarial-controls",
+   "assurance-vector",
+   "agent-readable-research-object"
+  ],
+  "decisionObject": {
+   "type": "other",
+   "description": "Decide for which strength of a steady random input a large random network has a single, stable equilibrium.",
+   "scope": "Networks with the response tanh, independent centred Gaussian weights and independent Gaussian input, fixed in time, in the limit of large size with gain and input variance fixed. The onset of chaos, the behaviour on the line, the existence and value of a typical growth rate, finite sizes and real nervous systems are not addressed."
+  },
+  "bottleneckTargeted": [
+   "assurance",
+   "publication"
+  ],
+  "semanticBridge": {
+   "state": "explicit",
+   "description": "The page starts from the question how much steady input a random circuit needs before it has a single resting state, gives the two-sided answer in ordinary words, says what was predicted before and what is proved, and names what stays open.",
+   "remainingRisks": [
+    "Readers may take the line as the onset of chaos; the paper concerns resting states only.",
+    "Readers may conclude that every circuit above the line comes to rest from every starting state; this is proved only for much stronger input or weak connections.",
+    "Readers may credit this paper with the critical line or with the weighted second-moment method; both have earlier sources.",
+    "Readers may take the lower bound for the typical number as its growth rate; whether a definite rate exists is open.",
+    "Readers may read the result as a statement about real brains; the circuit is a strongly simplified model.",
+    "Readers may apply the limits to small circuits; exceptions occur at every size."
+   ]
+  },
+  "humanJudgmentGates": [
+   "Publication is authorised; scientific endorsement is not inferred.",
+   "External specialist review and independent reproduction remain open."
+  ],
+  "parentLinks": [],
+  "assuranceTarget": {
+   "dimensions": [
+    "specialistReview",
+    "formalVerification"
+   ],
+   "nextAction": "Have specialists in random matrices and in the counting of equilibria check the proof, above all Sections 6, 9 and 11.",
+   "claimCeiling": "A proof about the equilibria of an idealised random network in the limit of large size; internal verification is not external assurance."
+  },
+  "impactClaims": [
+   {
+    "id": "steady-input-single-resting-state-no-impact",
+    "aim": "science",
+    "outcome": "An openly inspectable proof of the threshold at which steady input leaves a random network with a single resting state.",
+    "setting": "AI-assisted mathematical proof on random recurrent networks",
+    "status": "NO_IMPACT_EVIDENCE",
+    "designClass": "none",
+    "comparator": "None registered.",
+    "estimand": "No research-speed or downstream effect is estimated.",
+    "evidenceRefs": [],
+    "registeredDesignRef": null,
+    "independentAssessment": null
+   }
+  ]
+ }
+}
