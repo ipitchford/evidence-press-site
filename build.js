@@ -2984,7 +2984,8 @@ function mathematicsPage() {
   if (!script) throw Error('Missing chronology script');
   write('mathematics/app.js', script[1].replaceAll("one('nav')", "one('#find')"));
   const groups = new Set();
-  const hosted = source.replace(script[0], '<script src="/mathematics/app.js"></script>')
+  // Match the HTTPS links served by the edge for legacy DOI references.
+  const hosted = source.replaceAll('href="http://', 'href="https://').replace(script[0], '<script src="/mathematics/app.js"></script>')
     .replace('</head>', '<link rel="canonical" href="' + BASE + '/mathematics/"><meta name="description" content="A searchable chronology of mathematical discoveries, claims, corrections and verification records since July 2026."><meta http-equiv="Content-Security-Policy" content="' + PAGE_CSP + '"><link rel="stylesheet" href="/assets/ep-bar.css?v=' + assetV('ep-bar.css') + '"></head>')
     .replace(/<article [^>]*data-result="(R[0-9]+)"[^>]*>/g, (tag, group) => {
       if (groups.has(group)) return tag;
