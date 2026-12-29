@@ -118818,9 +118818,9 @@
       "question": "Can the approved candidate \"When a star cluster stops ringing: a sharp transition in King's models\" complete explanatory media and canonical Evidence Press delivery while preserving its evidence, credit, scope and assurance boundaries?",
       "selectionBasis": "Authorised site integration and canonical readback of the archived candidate. Earlier research, review and archive work fall outside this measurement.",
       "taskClass": "full-candidate-publication",
-      "status": "active",
-      "statusAt": "2026-12-29T07:19:00Z",
-      "resultClass": "pending",
+      "status": "published",
+      "statusAt": "2026-12-29T08:15:44Z",
+      "resultClass": "positive",
       "statusHistory": [
         {
           "at": "2026-12-29T07:19:00Z",
@@ -118828,6 +118828,17 @@
           "resultClass": "pending",
           "reason": "Registered site integration and canonical readback. Archive work is outside the measurement window.",
           "evidenceRefs": []
+        },
+        {
+          "at": "2026-12-29T08:15:44Z",
+          "status": "published",
+          "resultClass": "positive",
+          "reason": "Closed on 2026-12-29, after the live release page and its paper.json were read and matched to this entry's release and DOI. The release is dated 2026-12-29; this entry had stayed open since then. Positive means that the scoped, unrefereed candidate was delivered. It does not mean independent confirmation, peer review, priority or impact.",
+          "evidenceRefs": [
+            "https://evidencepress.org/releases/king-cluster-oscillation-threshold/",
+            "https://evidencepress.org/releases/king-cluster-oscillation-threshold/paper.json",
+            "https://doi.org/10.5281/zenodo.25741038"
+          ]
         }
       ],
       "decisionObjectTarget": "Decide whether King's models of star clusters lose their undamped spherical oscillation at one definite depth, where that depth lies, and what becomes of a disturbance on each side.",
@@ -118840,12 +118851,17 @@
       },
       "measurement": {
         "status": "measured-partial",
-        "missingnessReason": "Registration is observed; public-release readback is pending. Earlier scientific work is left-censored; active effort, waiting, compute, token and rework telemetry were not instrumented and remain unknown.",
+        "missingnessReason": "Registration is observed; public release was not recorded when it happened. Earlier scientific work is left-censored; active effort, waiting, compute, token and rework telemetry were not instrumented and remain unknown. Closed on 2026-12-29 from a live check of the release; effort, waiting time and cost were not fully recorded.",
         "milestones": [
           {
             "event": "work-opened",
             "at": "2026-12-29T07:19:00Z",
             "basis": "Contemporaneous registration of the site-delivery stage; earlier scientific, review and archive work is excluded and left-censored."
+          },
+          {
+            "event": "public-release",
+            "at": "2026-12-29T08:15:44Z",
+            "basis": "The time at which the live release was checked, on 2026-12-29. The release was already public and is dated 2026-12-29; the time of publication was not recorded here and is not reconstructed."
           }
         ],
         "activeHumanMinutes": null,
@@ -118870,6 +118886,10 @@
         {
           "date": "2026-12-29",
           "summary": "Registered the public-delivery stage prospectively; all prior scientific, review and archive work remains left-censored."
+        },
+        {
+          "date": "2026-12-29",
+          "summary": "Closed as published after a live check of the release; earlier status events, forecasts and assurance records are unchanged."
         }
       ],
       "metrics": {
@@ -118878,6 +118898,346 @@
         "scopeBoundary": "Only site integration, guarded delivery and canonical readback from registration are prospective. Earlier research, review, revision and archive publication are left-censored.",
         "forecast": {
           "frozenAt": "2026-12-29T07:19:00Z",
+          "procedureClass": "full-candidate-publication",
+          "targetOutcome": "A canonical Evidence Press release with a checked diagram, working archive links and public readback.",
+          "expectedActiveMinutes": 45,
+          "plausibleLowMinutes": 30,
+          "plausibleHighMinutes": 90,
+          "expectedUnattendedWaitMinutes": 40,
+          "referenceClass": {
+            "label": "Site delivery of an archived research preprint",
+            "sampleSize": 0,
+            "basis": "Planning estimates for the two site-delivery tasks below."
+          },
+          "fermiComponents": [
+            {
+              "component": "Page, metadata and media integration",
+              "count": 1,
+              "lowMinutesPerUnit": 15,
+              "centralMinutesPerUnit": 25,
+              "highMinutesPerUnit": 40,
+              "basis": "One release page written for readers, in a multi-release site round, drafted during Stage A."
+            },
+            {
+              "component": "Guarded deployment and canonical readback",
+              "count": 1,
+              "lowMinutesPerUnit": 15,
+              "centralMinutesPerUnit": 20,
+              "highMinutesPerUnit": 50,
+              "basis": "Mandatory site tests and one merge cycle shared by the releases of the round, zero-cost deployment and public checks."
+            }
+          ],
+          "probabilityPositiveSignal": 0.9,
+          "probabilityTargetClosure": 0.85,
+          "probabilityHorizonMinutes": 300,
+          "assumptions": [
+            "The approved scientific package remains valid and configured providers remain available."
+          ],
+          "reforecastTriggers": [
+            "A publication gate reveals a scientific or integrity defect, or a provider outage blocks delivery."
+          ],
+          "stopRule": "Do not weaken assurance, integrity or cost gates to meet the forecast."
+        },
+        "outcome": {
+          "status": "unavailable",
+          "policyVersion": "2.0",
+          "recordedAt": "2026-12-29T08:15:44Z",
+          "reason": "Effort, waiting time, compute and cost were not fully recorded for this publication stage. The entry was closed later from a live check of the release, and no missing value is reconstructed.",
+          "missingFields": [
+            {
+              "field": "calendarElapsedMinutes",
+              "reason": "The closing time is when the live release was checked, not when it was published, so no elapsed time is given."
+            },
+            {
+              "field": "activeAgentMinutes",
+              "reason": "Not recorded; unknown is not zero."
+            },
+            {
+              "field": "unattendedWaitMinutes",
+              "reason": "Not recorded; unknown is not zero."
+            },
+            {
+              "field": "blockedMinutes",
+              "reason": "Not recorded; unknown is not zero."
+            },
+            {
+              "field": "reworkMinutes",
+              "reason": "Not recorded; unknown is not zero."
+            },
+            {
+              "field": "agentRuns",
+              "reason": "Not recorded; unknown is not zero."
+            },
+            {
+              "field": "maxParallelAgents",
+              "reason": "Not recorded; unknown is not zero."
+            },
+            {
+              "field": "modelTurns",
+              "reason": "Not recorded; unknown is not zero."
+            },
+            {
+              "field": "researchCycles",
+              "reason": "Not recorded; unknown is not zero."
+            },
+            {
+              "field": "falsificationGatesRun",
+              "reason": "Not recorded; unknown is not zero."
+            },
+            {
+              "field": "candidateArchitecturesTested",
+              "reason": "Not recorded; unknown is not zero."
+            },
+            {
+              "field": "candidateArchitecturesRejected",
+              "reason": "Not recorded; unknown is not zero."
+            },
+            {
+              "field": "substantiveReviewRounds",
+              "reason": "Not recorded; unknown is not zero."
+            },
+            {
+              "field": "p0Findings",
+              "reason": "Not recorded; unknown is not zero."
+            },
+            {
+              "field": "p1Findings",
+              "reason": "Not recorded; unknown is not zero."
+            },
+            {
+              "field": "prepublicationClaimCorrections",
+              "reason": "Not recorded; unknown is not zero."
+            },
+            {
+              "field": "resultState",
+              "reason": "Publication is recorded in statusHistory; missing measurements do not undo it."
+            },
+            {
+              "field": "positiveSignalObserved",
+              "reason": "No calibrated signal was recorded."
+            },
+            {
+              "field": "targetReached",
+              "reason": "Publication is recorded in statusHistory; no calibrated target measure was recorded."
+            },
+            {
+              "field": "forecastErrorMinutes",
+              "reason": "Active effort was not fully recorded, so the forecast cannot be scored."
+            },
+            {
+              "field": "forecastRatio",
+              "reason": "Active effort was not fully recorded, so the forecast cannot be scored."
+            },
+            {
+              "field": "withinForecastInterval",
+              "reason": "Active effort was not fully recorded, so the forecast cannot be scored."
+            },
+            {
+              "field": "activeHumanMinutes",
+              "reason": "Not recorded; unknown is not zero."
+            },
+            {
+              "field": "computeMinutes",
+              "reason": "Not recorded; unknown is not zero."
+            },
+            {
+              "field": "deduplicatedModelTokens",
+              "reason": "Not recorded; unknown is not zero."
+            },
+            {
+              "field": "uncachedInputTokens",
+              "reason": "Not recorded; unknown is not zero."
+            }
+          ],
+          "calibration": null
+        }
+      }
+    },
+    {
+      "attemptId": "ep-attempt:random-network-unstable-rest-states-publication",
+      "workId": "ep-work:random-network-unstable-rest-states",
+      "cohort": "prospective",
+      "registeredAt": "2026-12-29T08:15:44Z",
+      "aims": [
+        "science"
+      ],
+      "question": "Can the approved candidate \"With high probability, every rest state and every short discrete-time cycle of a large random network above threshold is unstable\" complete explanatory media and canonical Evidence Press delivery while preserving its evidence, credit, scope and assurance boundaries?",
+      "selectionBasis": "Authorised site integration and canonical readback of the archived candidate. Earlier research, review and archive work fall outside this measurement.",
+      "taskClass": "full-candidate-publication",
+      "status": "active",
+      "statusAt": "2026-12-29T08:15:44Z",
+      "resultClass": "pending",
+      "statusHistory": [
+        {
+          "at": "2026-12-29T08:15:44Z",
+          "status": "active",
+          "resultClass": "pending",
+          "reason": "Registered site integration and canonical readback. Archive work is outside the measurement window.",
+          "evidenceRefs": []
+        }
+      ],
+      "decisionObjectTarget": "Decide whether a large random network with independent Gaussian weights and a gain above one can settle at a state of rest or, in discrete time, on a cycle of bounded period.",
+      "comparisonPlan": {
+        "status": "not-applicable",
+        "comparator": "No matched workflow comparator.",
+        "estimand": "No acceleration, cost-saving or scientific-impact effect is estimated.",
+        "matchedAssuranceEndpoint": "Unrefereed candidate with scoped producer checks and exact public delivery.",
+        "reason": "Selected publication task, not a registered comparative experiment."
+      },
+      "measurement": {
+        "status": "measured-partial",
+        "missingnessReason": "Registration is observed; public-release readback is pending. Earlier scientific work is left-censored; active effort, waiting, compute, token and rework telemetry were not instrumented and remain unknown.",
+        "milestones": [
+          {
+            "event": "work-opened",
+            "at": "2026-12-29T08:15:44Z",
+            "basis": "Contemporaneous registration of the site-delivery stage; earlier scientific, review and archive work is excluded and left-censored."
+          }
+        ],
+        "activeHumanMinutes": null,
+        "computeMinutes": null,
+        "computeCost": null,
+        "agentRuns": null,
+        "reworkMinutes": null,
+        "correctionCount": null
+      },
+      "assuranceEndpoint": {
+        "status": "not-recorded",
+        "assessedAt": null,
+        "dimensions": [],
+        "claimCeiling": null,
+        "evidenceRefs": [],
+        "missingnessReason": "The terminal public assurance endpoint will be appended only after canonical readback."
+      },
+      "releaseSlug": "random-network-unstable-rest-states",
+      "stopReason": null,
+      "corrections": [],
+      "revisions": [
+        {
+          "date": "2026-12-29",
+          "summary": "Registered the public-delivery stage prospectively; all prior scientific, review and archive work remains left-censored."
+        }
+      ],
+      "metrics": {
+        "schemaVersion": "1.0",
+        "measurementScope": "publication-only",
+        "scopeBoundary": "Only site integration, guarded delivery and canonical readback from registration are prospective. Earlier research, review, revision and archive publication are left-censored.",
+        "forecast": {
+          "frozenAt": "2026-12-29T08:15:44Z",
+          "procedureClass": "full-candidate-publication",
+          "targetOutcome": "A canonical Evidence Press release with a checked diagram, working archive links and public readback.",
+          "expectedActiveMinutes": 45,
+          "plausibleLowMinutes": 30,
+          "plausibleHighMinutes": 90,
+          "expectedUnattendedWaitMinutes": 40,
+          "referenceClass": {
+            "label": "Site delivery of an archived research preprint",
+            "sampleSize": 0,
+            "basis": "Planning estimates for the two site-delivery tasks below."
+          },
+          "fermiComponents": [
+            {
+              "component": "Page, metadata and media integration",
+              "count": 1,
+              "lowMinutesPerUnit": 15,
+              "centralMinutesPerUnit": 25,
+              "highMinutesPerUnit": 40,
+              "basis": "One release page written for readers, in a multi-release site round, drafted during Stage A."
+            },
+            {
+              "component": "Guarded deployment and canonical readback",
+              "count": 1,
+              "lowMinutesPerUnit": 15,
+              "centralMinutesPerUnit": 20,
+              "highMinutesPerUnit": 50,
+              "basis": "Mandatory site tests and one merge cycle shared by the releases of the round, zero-cost deployment and public checks."
+            }
+          ],
+          "probabilityPositiveSignal": 0.9,
+          "probabilityTargetClosure": 0.85,
+          "probabilityHorizonMinutes": 300,
+          "assumptions": [
+            "The approved scientific package remains valid and configured providers remain available."
+          ],
+          "reforecastTriggers": [
+            "A publication gate reveals a scientific or integrity defect, or a provider outage blocks delivery."
+          ],
+          "stopRule": "Do not weaken assurance, integrity or cost gates to meet the forecast."
+        },
+        "outcome": null
+      }
+    },
+    {
+      "attemptId": "ep-attempt:faraday-waves-in-a-tank-publication",
+      "workId": "ep-work:faraday-waves-in-a-tank",
+      "cohort": "prospective",
+      "registeredAt": "2026-12-29T08:17:43Z",
+      "aims": [
+        "science"
+      ],
+      "question": "Can the approved candidate \"Faraday waves in a tank: the first instability and the wave it creates, for the Navier-Stokes equations\" complete explanatory media and canonical Evidence Press delivery while preserving its evidence, credit, scope and assurance boundaries?",
+      "selectionBasis": "Authorised site integration and canonical readback of the archived candidate. Earlier research, review and archive work fall outside this measurement.",
+      "taskClass": "full-candidate-publication",
+      "status": "active",
+      "statusAt": "2026-12-29T08:17:43Z",
+      "resultClass": "pending",
+      "statusHistory": [
+        {
+          "at": "2026-12-29T08:17:43Z",
+          "status": "active",
+          "resultClass": "pending",
+          "reason": "Registered site integration and canonical readback. Archive work is outside the measurement window.",
+          "evidenceRefs": []
+        }
+      ],
+      "decisionObjectTarget": "Decide at which strength of vertical shaking the flat surface of a viscous liquid in an idealised tank first loses stability, and whether the small wave of doubled period that branches off attracts nearby motions.",
+      "comparisonPlan": {
+        "status": "not-applicable",
+        "comparator": "No matched workflow comparator.",
+        "estimand": "No acceleration, cost-saving or scientific-impact effect is estimated.",
+        "matchedAssuranceEndpoint": "Unrefereed candidate with scoped producer checks and exact public delivery.",
+        "reason": "Selected publication task, not a registered comparative experiment."
+      },
+      "measurement": {
+        "status": "measured-partial",
+        "missingnessReason": "Registration is observed; public-release readback is pending. Earlier scientific work is left-censored; active effort, waiting, compute, token and rework telemetry were not instrumented and remain unknown.",
+        "milestones": [
+          {
+            "event": "work-opened",
+            "at": "2026-12-29T08:17:43Z",
+            "basis": "Contemporaneous registration of the site-delivery stage; earlier scientific, review and archive work is excluded and left-censored."
+          }
+        ],
+        "activeHumanMinutes": null,
+        "computeMinutes": null,
+        "computeCost": null,
+        "agentRuns": null,
+        "reworkMinutes": null,
+        "correctionCount": null
+      },
+      "assuranceEndpoint": {
+        "status": "not-recorded",
+        "assessedAt": null,
+        "dimensions": [],
+        "claimCeiling": null,
+        "evidenceRefs": [],
+        "missingnessReason": "The terminal public assurance endpoint will be appended only after canonical readback."
+      },
+      "releaseSlug": "faraday-waves-in-a-tank",
+      "stopReason": null,
+      "corrections": [],
+      "revisions": [
+        {
+          "date": "2026-12-29",
+          "summary": "Registered the public-delivery stage prospectively; all prior scientific, review and archive work remains left-censored."
+        }
+      ],
+      "metrics": {
+        "schemaVersion": "1.0",
+        "measurementScope": "publication-only",
+        "scopeBoundary": "Only site integration, guarded delivery and canonical readback from registration are prospective. Earlier research, review, revision and archive publication are left-censored.",
+        "forecast": {
+          "frozenAt": "2026-12-29T08:17:43Z",
           "procedureClass": "full-candidate-publication",
           "targetOutcome": "A canonical Evidence Press release with a checked diagram, working archive links and public readback.",
           "expectedActiveMinutes": 45,
@@ -121156,6 +121516,10 @@
     {
       "date": "2026-12-29",
       "summary": "Closed 1 entry opened on 2026-12-28 as published, after reading each release live. Publication times, effort and costs that were not recorded then are not reconstructed."
+    },
+    {
+      "date": "2026-12-29",
+      "summary": "Closed 1 entry opened on 2026-12-29 as published, after reading each release live. Publication times, effort and costs that were not recorded then are not reconstructed."
     },
     {
       "date": "2026-12-29",
