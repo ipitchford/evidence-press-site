@@ -3011,6 +3011,9 @@ palette['lorenz-weak-periodic-heating-response'] = lorenzWeakPeriodicHeatingResp
 const hopfieldNetworkDamageRepairArt = require('./hopfield-network-damage-repair-art');
 art['hopfield-network-damage-repair'] = hopfieldNetworkDamageRepairArt.draw;
 palette['hopfield-network-damage-repair'] = hopfieldNetworkDamageRepairArt.colors;
+const equalTrafficWavesInstabilityArt = require('./equal-traffic-waves-instability-art');
+art['equal-traffic-waves-instability'] = equalTrafficWavesInstabilityArt.draw;
+palette['equal-traffic-waves-instability'] = equalTrafficWavesInstabilityArt.colors;
 const dominationTransferArt = require('./domination-transfer-art');
 art['domination-versus-maximal-matching'] = dominationTransferArt.draw;
 palette['domination-versus-maximal-matching'] = dominationTransferArt.colors;
@@ -3353,6 +3356,7 @@ for (const [slug, fn] of Object.entries(art)) {
     'typical-number-of-resting-states',
     'lorenz-weak-periodic-heating-response',
     'hopfield-network-damage-repair',
+    'equal-traffic-waves-instability',
   ].includes(slug)) svg = withDescription(svg, require(`./${slug}-art`).description);
   if (motifs[slug]) svg = withDescription(svg, motifs[slug].description);
   if (slug === 'ptolemaic-negative-type') {
