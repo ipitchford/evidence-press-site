@@ -1,0 +1,262 @@
+{
+ "slug": "lorenz-permanent-chaos-threshold",
+ "title": "Where chaos becomes permanent in the Lorenz equations",
+ "subtitle": "For the classical values σ = 10 and b = 8/3, a computer-assisted proof locates the value of r at which chaos stops being temporary, finds a chaotic attractor just above it, and gives the law of the lifetime just below it",
+ "shortTitle": "Where chaos becomes permanent",
+ "oneLine": "A computer-assisted proof of where chaos in the Lorenz equations stops being temporary: the border is at r = 24.0579…, with a chaotic attractor just above it and extremely long but finite chaos just below it",
+ "abstract": "In the Lorenz equations with σ = 10 and b = 8/3, irregular motion can last for an enormously long time and still end in a steady state. As the parameter r increases, this temporary chaos becomes permanent. The paper proves that the transition takes place and locates it. In the interval from 24.0578 to 24.0580 there is exactly one value r* at which the two branches of the unstable manifold of the origin tend to a specified symmetric pair of saddle cycles, and 24.057900388010 < r* < 24.057900388011. For every r above r* and up to 24.741 there is a trapping region with a transitive singular hyperbolic attractor and a unique physical measure; for r below 470/19 it coexists with two stable equilibria. For r slightly below r*, almost every orbit from two explicit narrow strips ends at an equilibrium. For starting densities between fixed bounds the mean number of turns is comparable to the power −3.99382550897… of the distance r* − r, with constants that depend on the bounds; for a fixed smooth positive density it is asymptotic to a constant times this power, and the normalised number of turns has an exponential law in the limit. At r = 24.0578, for uniform starts in the strips, more than 99.687% of the orbits have not left after a billion turns, although almost all of them leave. The transition near 24.06 has been known from computations since the 1970s: Afraimovich, Bykov and Shil'nikov described the mechanism, Kaplan and Yorke the temporary chaos, and Yorke and Yorke derived the exponent under an assumption on the density of surviving orbits. No value is proved for the constant in the limit law, and nothing is claimed about typical orbits at r*, about r = 28, or about weather or real fluids. Assurance: AI-assisted; computer-assisted proof; checked internally through AI-assisted reviews, which are not independent human checks; not peer reviewed; not formally verified.",
+ "datePublished": "2026-12-29",
+ "version": "0.1.0-candidate",
+ "authors": [
+  "Anonymous"
+ ],
+ "status": "unrefereed-candidate",
+ "math": true,
+ "keywords": [
+  "Lorenz equations",
+  "transient chaos",
+  "preturbulence",
+  "metastable chaos",
+  "boundary crisis",
+  "Lorenz attractor",
+  "singular hyperbolic attractor",
+  "heteroclinic connection",
+  "escape rate",
+  "exponential law",
+  "computer-assisted proof",
+  "interval arithmetic"
+ ],
+ "repoUrl": "https://github.com/ipitchford/lorenz-permanent-chaos-threshold",
+ "releaseUrl": "https://github.com/ipitchford/lorenz-permanent-chaos-threshold/releases/tag/v0.1.0-candidate",
+ "pdfUrl": "https://github.com/ipitchford/lorenz-permanent-chaos-threshold/releases/download/v0.1.0-candidate/lorenz-permanent-chaos-threshold.pdf",
+ "doi": "10.5281/zenodo.25737945",
+ "conceptDoi": "10.5281/zenodo.25737944",
+ "zenodoUrl": "https://zenodo.org/records/25737945",
+ "citeText": "Anonymous (2026). Where chaos becomes permanent in the Lorenz equations. Version 0.1.0-candidate. Evidence Press. https://doi.org/10.5281/zenodo.25737945",
+ "keyResults": [
+  "Theorem A (the threshold): for 24.0578 ≤ r ≤ 24.0580 there is exactly one value r* at which a branch of the unstable manifold of the origin tends to one of two specified saddle cycles; there one branch tends to each, and 24.057900388010 < r* < 24.057900388011.",
+  "Theorem B (permanent chaos): for every r with r* < r ≤ 24.741 there is a trapping region whose maximal invariant set is a transitive singular hyperbolic attractor containing the origin, with a unique physical measure. For r < 470/19 two stable equilibria exist as well, outside the region.",
+  "Theorem C (temporary chaos): for r slightly below r*, almost every orbit from two explicit narrow strips ends at an equilibrium. For starting densities between fixed bounds the mean number of turns lies between two constants, which depend on the bounds, times (r* − r) to the power −γ, with γ = 3.99382550897….",
+  "Theorem D (the limit law): for a fixed smooth positive starting density the mean is asymptotic to a constant times this power, and the number of turns divided by its mean has an exponential law in the limit as r tends to r* from below.",
+  "Theorem E (an explicit case): at r = 24.0578, for uniform starts in the strips, more than 99.687% of the orbits have not left after a billion turns; the mean is above 3.19·10¹¹ turns and finite.",
+  "Numerical estimate, not proved: the mean at r = 24.0578 is near 10¹⁸ turns.",
+  "Machine checks: 48 computations with interval arithmetic; a second program with its own code repeats those for Theorems A to D; 116 damaged records must be rejected.",
+  "Not claimed: discovery of the transition or of the exponent; that the attractor is the only one or continues to r = 28; typical orbits at r*; a rate of convergence or a value of the constant; anything about weather or real fluids; formal verification."
+ ],
+ "relatedWorks": [
+  {
+   "citation": "V. S. Afraimovich, V. V. Bykov, and L. P. Shil'nikov. On the origin and structure of the Lorenz attractor. Doklady Akademii Nauk SSSR, 234(2):336–339, 1977. In Russian.",
+   "url": "https://www.mathnet.ru/eng/dan40990"
+  },
+  {
+   "citation": "V. S. Afraimovich, V. V. Bykov, and L. P. Shil'nikov. On attracting structurally unstable limit sets of Lorenz attractor type. Trudy Moskovskogo Matematicheskogo Obshchestva, 44:150–212, 1982. In Russian.",
+   "url": "https://www.mathnet.ru/eng/mmo420"
+  },
+  {
+   "citation": "V. Araújo, M. J. Pacifico, E. R. Pujals, and M. Viana. Singular-hyperbolic attractors are chaotic. Transactions of the American Mathematical Society, 361(5):2431–2485, 2009. Numbering as in arXiv:math/0511352v3.",
+   "url": "https://doi.org/10.1090/S0002-9947-08-04595-9"
+  },
+  {
+   "citation": "H. Barge and J. M. R. Sanjurjo. A Conley index study of the evolution of the Lorenz strange set. Physica D, 401:132162, 2020.",
+   "url": "https://doi.org/10.1016/j.physd.2019.132162"
+  },
+  {
+   "citation": "J. L. Creaser, B. Krauskopf, and H. M. Osinga. Finding first foliation tangencies in the Lorenz system. SIAM Journal on Applied Dynamical Systems, 16(4):2127–2164, 2017.",
+   "url": "https://doi.org/10.1137/17M1112716"
+  },
+  {
+   "citation": "L. Dieci and J. Rebaza. Point-to-periodic and periodic-to-periodic connections. BIT Numerical Mathematics, 44(1):41–62, 2004.",
+   "url": "https://doi.org/10.1023/B:BITN.0000025093.38710.f6"
+  },
+  {
+   "citation": "E. J. Doedel, B. Krauskopf, and H. M. Osinga. Global bifurcations of the Lorenz manifold. Nonlinearity, 19(12):2947–2972, 2006.",
+   "url": "https://doi.org/10.1088/0951-7715/19/12/013"
+  },
+  {
+   "citation": "E. J. Doedel, B. Krauskopf, and H. M. Osinga. Global organization of phase space in the transition to chaos in the Lorenz system. Nonlinearity, 28(11):R113–R139, 2015.",
+   "url": "https://doi.org/10.1088/0951-7715/28/11/R113"
+  },
+  {
+   "citation": "E. J. Doedel, B. W. Kooi, G. A. K. van Voorn, and Y. A. Kuznetsov. Continuation of connecting orbits in 3D-ODEs (I): point-to-cycle connections. International Journal of Bifurcation and Chaos, 18(7):1889–1903, 2008.",
+   "url": "https://doi.org/10.1142/S0218127408021439"
+  },
+  {
+   "citation": "C. Grebogi, E. Ott, F. Romeiras, and J. A. Yorke. Critical exponents for crisis-induced intermittency. Physical Review A, 36(11):5365–5380, 1987.",
+   "url": "https://doi.org/10.1103/PhysRevA.36.5365"
+  },
+  {
+   "citation": "C. Grebogi, E. Ott, and J. A. Yorke. Chaotic attractors in crisis. Physical Review Letters, 48(22):1507–1510, 1982.",
+   "url": "https://doi.org/10.1103/PhysRevLett.48.1507"
+  },
+  {
+   "citation": "C. Grebogi, E. Ott, and J. A. Yorke. Crises, sudden changes in chaotic attractors, and transient chaos. Physica D, 7:181–200, 1983.",
+   "url": "https://doi.org/10.1016/0167-2789(83)90126-4"
+  },
+  {
+   "citation": "C. Grebogi, E. Ott, and J. A. Yorke. Critical exponent of chaotic transients in nonlinear dynamical systems. Physical Review Letters, 57(11):1284–1287, 1986.",
+   "url": "https://doi.org/10.1103/PhysRevLett.57.1284"
+  },
+  {
+   "citation": "C. Grebogi, E. Ott, and J. A. Yorke. Super persistent chaotic transients. Ergodic Theory and Dynamical Systems, 5(3):341–372, 1985.",
+   "url": "https://doi.org/10.1017/S014338570000300X"
+  },
+  {
+   "citation": "J. L. Kaplan and J. A. Yorke. Preturbulence: a regime observed in a fluid flow model of Lorenz. Communications in Mathematical Physics, 67(2):93–108, 1979.",
+   "url": "https://doi.org/10.1007/BF01221359"
+  },
+  {
+   "citation": "G. Keller and C. Liverani. Rare events, escape rates and quasistationarity: some exact formulae. Journal of Statistical Physics, 135(3):519–534, 2009.",
+   "url": "https://doi.org/10.1007/s10955-009-9747-8"
+  },
+  {
+   "citation": "E. N. Lorenz. Deterministic nonperiodic flow. Journal of the Atmospheric Sciences, 20(2):130–141, 1963.",
+   "url": "https://doi.org/10.1175/1520-0469(1963)020<0130:DNF>2.0.CO;2"
+  },
+  {
+   "citation": "M. Mrozek, R. Srzednicki, and T. Wanner. On detecting periodic orbits and Lorenz-like chaotic dynamics. arXiv:2612.02185, 2026.",
+   "url": "https://doi.org/10.48550/arXiv.2612.02185"
+  },
+  {
+   "citation": "G. Pianigiani and J. A. Yorke. Expanding maps on sets which are almost invariant. Decay and chaos. Transactions of the American Mathematical Society, 252:351–366, 1979.",
+   "url": "https://doi.org/10.1090/S0002-9947-1979-0534126-2"
+  },
+  {
+   "citation": "K. A. Robbins. A new approach to subcritical instability and turbulent transitions in a simple dynamo. Mathematical Proceedings of the Cambridge Philosophical Society, 82(2):309–325, 1977.",
+   "url": "https://doi.org/10.1017/S0305004100053950"
+  },
+  {
+   "citation": "A. Tantet, V. Lucarini, and H. A. Dijkstra. Resonances in a chaotic attractor crisis of the Lorenz flow. Journal of Statistical Physics, 170(3):584–616, 2018.",
+   "url": "https://doi.org/10.1007/s10955-017-1938-0"
+  },
+  {
+   "citation": "W. Tucker. A rigorous ODE solver and Smale’s 14th problem. Foundations of Computational Mathematics, 2(1):53–117, 2002.",
+   "url": "https://doi.org/10.1007/s002080010018"
+  },
+  {
+   "citation": "J. A. Yorke and E. D. Yorke. Metastable chaos: the transition to sustained chaotic behavior in the Lorenz model. Journal of Statistical Physics, 21(3):263–277, 1979.",
+   "url": "https://doi.org/10.1007/BF01011469"
+  }
+ ],
+ "evidence": "A 51-page paper with its LaTeX source, bibliography and figures, and the programs with the complete output of one run and a checker. The package also holds an assurance record with the review record, a claim record and a comparison with earlier work. Complete runs were made on macOS (arm64) and on Linux (aarch64, CPython 3.14.11, GCC 14.2); the Linux run ended with ALL COMPUTATIONS AND CHECKS SUCCEEDED. The stored records and the quick selection were checked again on macOS from the files unpacked from the release package. GitHub CI on Linux checks every digest and the stored records and makes the quick selection at every push.",
+ "statusDetail": "Unrefereed computer-assisted proof, for the Lorenz equations with σ = 10 and b = 8/3, of the threshold between temporary and permanent chaos: exactly one connection value r* in [24.0578, 24.0580], a transitive singular hyperbolic attractor for r* < r ≤ 24.741, and the lifetime law just below r* for starts in two narrow strips. The transition near 24.06 has been known from computations since the 1970s: Afraimovich, Bykov and Shil'nikov described the mechanism, Kaplan and Yorke the temporary chaos, and Yorke and Yorke derived the exponent under an assumption on the density of surviving orbits. Programs with guaranteed bounds prove the inequalities; the theorems follow by written arguments. Theorem E rests on one program, Theorems A to D on two that share the mathematical reduction. AI-assisted adversarial review made five checks of parts and then two of a draft of the paper. It found one statement that was false as printed (the order of the constants in Theorem C), missing arguments in the proof of Theorem D and claims about the checker that went too far, and no false inequality; all were repaired. A new review of the changed proofs found no major defect. The last changes were checked by the producer only. No human specialist has checked the work. AI-assisted; computer-assisted proof; checked internally through AI-assisted reviews, which are not independent human checks; not peer reviewed; not formally verified.",
+ "pageStructureVersion": "2.0",
+ "pageStructureVariant": "canonical-theorem",
+ "pageStructureWaivers": [],
+ "recordMaturity": "current",
+ "grandfatheredAtSchemaVersion": null,
+ "metadataProvenance": "Prepared from the final manuscript, its claim record, assurance record and prior-work comparison, the recorded outputs and the frozen release archive. The versioned GitHub and Zenodo research archives were checked against the frozen release assets on 29 December 2026.",
+ "provenance": {
+  "aiGenerated": true,
+  "aiAssisted": true,
+  "generatedBy": [
+   "AI-assisted research, proof and drafting (statement of status in the manuscript)",
+   "AI-assisted internal checking of parts of the proof and of a draft of the paper, with a second program for the computations behind Theorems A to D",
+   "AI publication agent: packaging, release replay and release"
+  ],
+  "humanRole": "Publication authority only; no human research contribution inferred.",
+  "reviewStatus": "Internal AI-assisted review only; not peer reviewed."
+ },
+ "assurance": {
+  "availability": {
+   "state": "passed",
+   "note": "The versioned research package and paper are publicly archived on GitHub and Zenodo. Provider asset parity was checked against frozen local files; availability does not establish correctness, and the work is not peer reviewed."
+  },
+  "internalReplay": {
+   "state": "passed",
+   "note": "On a fresh extraction of the frozen package, with CPython 3.14.7 (macOS, arm64), check_records.py accepted all 48 stored records, normally and optimised, and the quick selection of run_all.py exited with status 0. A complete run on Linux (aarch64, CPython 3.14.11, GCC 14.2) of the same programs ended with ALL COMPUTATIONS AND CHECKS SUCCEEDED. GitHub CI on Linux passed on the tagged commit. These are runs by the producer, not an independent reproduction."
+  },
+  "independentRerun": {
+   "state": "not-assessed",
+   "note": "No unaffiliated rerun has been established."
+  },
+  "independentReimplementation": {
+   "state": "not-assessed",
+   "note": "No unaffiliated reimplementation has been established. Within the same AI-assisted workflow, a second program with separate code repeats the computations for Theorems A to D; it shares the mathematical reduction. Theorem E has one program only."
+  },
+  "formalVerification": {
+   "state": "not-assessed",
+   "note": "Nothing in this release has been formalised in a proof assistant."
+  },
+  "specialistReview": {
+   "state": "not-assessed",
+   "note": "The proof and programs have had AI-assisted internal checking only; this is not external specialist review."
+  },
+  "editorialPeerReview": {
+   "state": "not-assessed",
+   "note": "Not peer reviewed: no journal or editor has assessed the work."
+  },
+  "dataEnvironmentReproducibility": {
+   "state": "passed",
+   "note": "A C++17 compiler, Python 3.9 or later and python-flint (ENVIRONMENT.md). Runs are accepted by exit status and exact last lines, and printed bounds are compared with the bounds the paper uses. Not a locked container."
+  }
+ },
+ "operatingModel": {
+  "version": "1.0",
+  "workId": "ep-work:lorenz-permanent-chaos-threshold",
+  "attemptIds": [
+   "ep-attempt:lorenz-permanent-chaos-threshold-publication"
+  ],
+  "aims": [
+   "science"
+  ],
+  "artifactRoles": [
+   "research-output",
+   "communication"
+  ],
+  "lineageId": null,
+  "accelerationPrimitives": [
+   "adversarial-controls",
+   "assurance-vector",
+   "agent-readable-research-object"
+  ],
+  "decisionObject": {
+   "type": "other",
+   "description": "Decide whether, in the Lorenz equations with the classical values 10 and 8/3, there is a definite value of r at which temporary chaos becomes permanent, what exists just above it, and how the lifetime behaves just below it.",
+   "scope": "σ = 10 and b = 8/3; r from 24.0578 to 24.0580 for the threshold, up to 24.741 for the attractor; starts in two explicit narrow strips for the lifetimes. Other parameters, typical orbits exactly at the threshold and the classical value r = 28 are not addressed."
+  },
+  "bottleneckTargeted": [
+   "assurance",
+   "publication"
+  ],
+  "semanticBridge": {
+   "state": "explicit",
+   "description": "The page starts from a plain question, whether a motion that has been irregular for a very long time will go on for ever, answers where, what and how long in ordinary words, names the limits, credits the work of the 1970s, and separates what programs check from what rests on written proof.",
+   "remainingRisks": [
+    "Readers may take the transition or the exponent as a new discovery; both have been known since the 1970s, and the paper adds proofs.",
+    "Readers may take the mean near 10^18 turns as proved; it is a numerical estimate, and the proved mean is above 3.19·10^11.",
+    "Readers may extend the attractor to the classical value r = 28; the proof stops at 24.741.",
+    "Readers may apply the lifetime law to all starting points; it concerns two explicit narrow strips.",
+    "Readers may take the programs as checking the whole proof; the attractor and the lifetime laws rest on written arguments.",
+    "Readers may take the result as a statement about the weather or a real fluid; it concerns three equations."
+   ]
+  },
+  "humanJudgmentGates": [
+   "Publication is authorised; scientific endorsement is not inferred.",
+   "External specialist review and independent reproduction remain open."
+  ],
+  "parentLinks": [],
+  "assuranceTarget": {
+   "dimensions": [
+    "specialistReview",
+    "formalVerification"
+   ],
+   "nextAction": "Have specialists in dynamical systems check the written arguments, above all Sections 4, 7 and 10, and obtain an independent reimplementation of the programs.",
+   "claimCeiling": "A computer-assisted proof, resting on written arguments and on a C++ compiler, a processor, Python and FLINT, about three equations with two fixed parameters; internal verification is not external assurance."
+  },
+  "impactClaims": [
+   {
+    "id": "lorenz-permanent-chaos-threshold-no-impact",
+    "aim": "science",
+    "outcome": "An openly inspectable proof of the transition from temporary to permanent chaos in the Lorenz equations, with programs that can be run again.",
+    "setting": "AI-assisted computer-assisted proof on transient chaos in the Lorenz equations",
+    "status": "NO_IMPACT_EVIDENCE",
+    "designClass": "none",
+    "comparator": "None registered.",
+    "estimand": "No research-speed or downstream effect is estimated.",
+    "evidenceRefs": [],
+    "registeredDesignRef": null,
+    "independentAssessment": null
+   }
+  ]
+ }
+}

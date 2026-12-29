@@ -720,6 +720,12 @@ const SPECS = {
     sub: 'In an idealised rotating layer heated from below, convection amplifies a faint field, and the field then settles into a lasting rhythm. Stable within the periodic cell; computer-assisted proof.',
     tag: 'UNREFEREED CANDIDATE', hero: require('./stable-convective-dynamo-art').thumbnailHero()
   },
+  'lorenz-permanent-chaos-threshold': {
+    palette: 'auto', kicker: ['RESEARCH RELEASE · 29 DECEMBER 2026', 'MATHEMATICS · DYNAMICAL SYSTEMS'],
+    head: ['When does chaos', '<em>last for ever?</em>'], headSize: 46,
+    sub: 'In the Lorenz equations the border is at r ≈ 24.0579. Just below it, chaos can outlast a billion turns and still end. Just above it, a chaotic attractor remains. Computer-assisted proof.',
+    tag: 'UNREFEREED CANDIDATE', hero: require('./lorenz-permanent-chaos-threshold-art').thumbnailHero()
+  },
   'when-discoveries-come-in-groups': {
     palette: 'auto', kicker: ['RESEARCH RELEASE · 11 DECEMBER 2026', 'PROBABILITY · UNSEEN SPECIES'],
     head: ['How many new kinds', '<em>will the next survey find?</em>'], headSize: 44,
