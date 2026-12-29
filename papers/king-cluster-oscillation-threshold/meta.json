@@ -1,0 +1,272 @@
+{
+ "slug": "king-cluster-oscillation-threshold",
+ "title": "When a star cluster stops ringing: a sharp transition in King's models",
+ "subtitle": "A computer-assisted proof, for small spherical disturbances of King's models: below a critical depth between 2.03 and 2.07 one lasting oscillation is possible, and from there up to depth 2.75 the pull of every disturbance dies away",
+ "shortTitle": "When a star cluster stops ringing",
+ "oneLine": "A computer-assisted proof that King's models of star clusters lose their one lasting spherical oscillation at a single critical depth, between 2.03 and 2.07, for all depths up to 2.75",
+ "abstract": "Disturb a star cluster slightly. Nothing is dissipated in the idealised equations, yet the pull of the disturbance can fade, because the stars swing in and out at different rates and drift out of step. The paper studies King's models, the standard truncated models of star clusters. Up to units they depend on one number, the central depth k, usually called W0. For the linearised collisionless equations and spherical disturbances of finite weighted norm it proves that for 0 < k <= 2.75 there is exactly one critical depth, between 2.03 and 2.07. Below it exactly one undamped oscillation is possible, with a single frequency; whether it is excited depends on the disturbance. From the critical depth up to 2.75 there is none. After the stationary part and the oscillation are removed, the force of the disturbance tends to zero in the mean-square sense over space. The gap between the oscillation and the lowest radial orbital frequency closes with a logarithmic law. A general theorem gives three laws of merging according to how the density of stars vanishes at the energy cutoff, and the transition of the mode below the orbital frequencies persists for laws close to King's. For 2.5 <= k <= 6 only oscillations at or below the lowest radial orbital frequency are excluded. The oscillation and the criterion for it are not new: the criterion goes back to Antonov and Mathur, simulations by Straub showed the transition, and unrefereed drafts by Flanagan claim the oscillation for depths up to 1 and estimate numerically that it disappears near depth 2. Nothing is claimed about real clusters, the nonlinear equations, disturbances that are not spherical, or a rate of decay at a fixed depth. Assurance: AI-assisted; computer-assisted proof; checked internally through AI-assisted reviews, which are not independent human checks; not peer reviewed; not formally verified.",
+ "datePublished": "2026-12-29",
+ "version": "0.1.0-candidate",
+ "authors": [
+  "Anonymous"
+ ],
+ "status": "unrefereed-candidate",
+ "math": true,
+ "keywords": [
+  "King models",
+  "star clusters",
+  "stellar dynamics",
+  "Vlasov-Poisson system",
+  "Antonov operator",
+  "collisionless oscillations",
+  "gravitational Landau damping",
+  "phase mixing",
+  "spectral theory",
+  "threshold eigenvalue",
+  "computer-assisted proof",
+  "interval arithmetic"
+ ],
+ "repoUrl": "https://github.com/ipitchford/king-cluster-oscillation-threshold",
+ "releaseUrl": "https://github.com/ipitchford/king-cluster-oscillation-threshold/releases/tag/v0.1.0-candidate",
+ "pdfUrl": "https://github.com/ipitchford/king-cluster-oscillation-threshold/releases/download/v0.1.0-candidate/king-cluster-oscillation-threshold.pdf",
+ "doi": "10.5281/zenodo.25741038",
+ "conceptDoi": "10.5281/zenodo.25741037",
+ "zenodoUrl": "https://zenodo.org/records/25741038",
+ "citeText": "Anonymous (2026). When a star cluster stops ringing: a sharp transition in King's models. Version 0.1.0-candidate. Evidence Press. https://doi.org/10.5281/zenodo.25741038",
+ "keyResults": [
+  "Theorem A (King's models, 0 < k ≤ 2.75): there is exactly one critical depth k*, and 2.03 < k* < 2.07. Below it there is exactly one undamped spherical frequency, below all radial orbital frequencies; from k* on there is none.",
+  "Fading: apart from a stationary part and the one oscillation, the force of a disturbance tends to zero in the mean-square sense over space, and its density tends to zero weakly. No rate is given at a fixed depth.",
+  "The closing gap: if the eigenvalue is (1 − δ) times the lower edge of the squared orbital frequencies, then δ log(1/δ) is asymptotic to a positive constant times k* − k.",
+  "Theorem B (three laws of merging): if the derivative of the distribution vanishes like the power p − 1 of the energy below the cutoff, then under stated conditions k* − k behaves like δ to the power p for 1/2 < p < 1, like δ log(1/δ) for p = 1 and like δ for p > 1.",
+  "Theorem C: for laws close enough to King's, with depths from 1.5 to 2.5, the mode in the gap again has exactly one critical depth between 2.03 and 2.07. No size of the neighbourhood is given.",
+  "Theorem D: near the critical depth a windowed coefficient of the kinetic energy, at a suitably scaled time, tends to a constant from below and to an exponentially reduced constant from above.",
+  "Deeper models: for 2.5 ≤ k ≤ 6 there is no undamped oscillation at or below the lowest radial orbital frequency. At five depths from 7.25 to 9 the radial orbit at the cutoff is not the slowest.",
+  "Not claimed: anything about real clusters, the nonlinear equations or disturbances that are not spherical; a rate of decay at a fixed depth; complete results above depth 2.75; discovery of the oscillation or of the criterion; formal verification."
+ ],
+ "relatedWorks": [
+  {
+   "citation": "J. Barré and Y. Y. Yamaguchi. On algebraic damping close to inhomogeneous Vlasov equilibria in multi-dimensional spaces. Journal of Physics A, 46:225501, 2013.",
+   "url": "https://doi.org/10.1088/1751-8113/46/22/225501"
+  },
+  {
+   "citation": "M. B. Erdoğan, M. Goldberg, and W. R. Green. Dispersive estimates for four dimensional Schrödinger and wave equations with obstructions at zero energy. Communications in Partial Differential Equations, 39:1936–1964, 2014.",
+   "url": "https://doi.org/10.1080/03605302.2014.921928"
+  },
+  {
+   "citation": "M. Flanagan. Forward rigidity of regular gravitating stars. Unrefereed draft of 12 December 2026, commit ba3e374. The same repository holds the draft \"A radial gap in the pure Lane–Emden star\" of 18 December 2026.",
+   "url": "https://github.com/mfflanag1/nonlinear-3d-damping"
+  },
+  {
+   "citation": "M. Flanagan. Linear gravitational Landau damping and oscillating modes for isotropic steady states: a computer-assisted proof for the k = 3/2 polytrope without a central point mass. Unrefereed draft of 6 December 2026, commit a529d60. The same repository holds the draft \"Pointwise gravitational Landau damping for the isotropic three-halves polytrope\".",
+   "url": "https://github.com/mfflanag1/gravitational-landau-damping-polytrope"
+  },
+  {
+   "citation": "M. Flanagan. Radial exclusion in two compact Lane–Emden stars: resonances at fixed pericentre. Unrefereed draft of 17 December 2026, commit cd35ad1.",
+   "url": "https://github.com/mfflanag1/all-degree-mode-stability-vp"
+  },
+  {
+   "citation": "M. Gieles and A. Zocchi. A family of lowered isothermal models. Monthly Notices of the Royal Astronomical Society, 454:576–592, 2015.",
+   "url": "https://doi.org/10.1093/mnras/stv1848"
+  },
+  {
+   "citation": "M. Hadžić and M. Schrecker. On quantitative linear gravitational relaxation. arXiv:2505.14856, 2025.",
+   "url": "https://doi.org/10.48550/arXiv.2505.14856"
+  },
+  {
+   "citation": "M. Hadžić, G. Rein, M. Schrecker, and C. Straub. Damping versus oscillations for a gravitational Vlasov–Poisson system. Archive for Rational Mechanics and Analysis, 249:45, 2025. Remark 4.8 is in the published version.",
+   "url": "https://doi.org/10.1007/s00205-025-02114-y"
+  },
+  {
+   "citation": "M. Hadžić, G. Rein, and C. Straub. On the existence of linearly oscillating galaxies. Archive for Rational Mechanics and Analysis, 243:611–696, 2022. Theorem numbers refer to arXiv:2102.11672.",
+   "url": "https://doi.org/10.1007/s00205-021-01734-4"
+  },
+  {
+   "citation": "S. Kholmatov, A. Khalkhuzhaev, and M. Pardabaev. Expansion of eigenvalues of the perturbed discrete bilaplacian. Monatshefte für Mathematik, 197:607–633, 2022.",
+   "url": "https://doi.org/10.1007/s00605-022-01678-1"
+  },
+  {
+   "citation": "I. R. King. The structure of star clusters. III. Some simple dynamical models. The Astronomical Journal, 71:64–75, 1966.",
+   "url": "https://doi.org/10.1086/109857"
+  },
+  {
+   "citation": "M. Klaus and B. Simon. Coupling constant thresholds in nonrelativistic quantum mechanics. I. Short-range two-body case. Annals of Physics, 130:251–281, 1980.",
+   "url": "https://doi.org/10.1016/0003-4916(80)90338-3"
+  },
+  {
+   "citation": "M. Kunze. A Birman–Schwinger Principle in Galactic Dynamics. Progress in Mathematical Physics. Birkhäuser, 2021.",
+   "url": "https://doi.org/10.1007/978-3-030-75186-9"
+  },
+  {
+   "citation": "M. Kunze. A Birman–Schwinger principle in galactic dynamics. Lecture notes, arXiv:2202.04555, 2022.",
+   "url": "https://doi.org/10.48550/arXiv.2202.04555"
+  },
+  {
+   "citation": "P. D. Louis and O. E. Gerhard. Can galaxies oscillate? A self-consistent model of a non-stationary stellar system. Monthly Notices of the Royal Astronomical Society, 233:337–365, 1988.",
+   "url": "https://doi.org/10.1093/mnras/233.2.337"
+  },
+  {
+   "citation": "M. Miyamoto. Zero energy resonance and the logarithmically slow decay of unstable multilevel systems. Journal of Mathematical Physics, 47, 2006. arXiv:quant-ph/0609177.",
+   "url": "https://doi.org/10.1063/1.2227260"
+  },
+  {
+   "citation": "M. Moreno, P. Rioseco, and H. Van Den Bosch. Spectrum of the linearized Vlasov–Poisson equation around steady states from galactic dynamics. Journal of Mathematical Physics, 67:091501, 2026.",
+   "url": "https://doi.org/10.1063/5.0321833"
+  },
+  {
+   "citation": "R. Schaaf. Global Solution Branches of Two Point Boundary Value Problems, volume 1458 of Lecture Notes in Mathematics. Springer, 1990.",
+   "url": "https://doi.org/10.1007/BFb0098346"
+  },
+  {
+   "citation": "J. A. Sellwood and C. Pryor. Pulsation modes of spherical stellar systems. Highlights of Astronomy, 11:638–642, 1998.",
+   "url": "https://doi.org/10.1017/S1539299600018311"
+  },
+  {
+   "citation": "Y. V. Skrypnyk and V. M. Loktev. Local density of states subject to finite impurity concentration in graphene. arXiv:cond-mat/0610811, 2006.",
+   "url": "https://doi.org/10.48550/arXiv.cond-mat/0610811"
+  },
+  {
+   "citation": "C. Straub. Numerical experiments on stationary, oscillating, and damped spherical galaxy models. Physica D, 470:134351, 2024. Numbers refer to arXiv:2405.01235.",
+   "url": "https://doi.org/10.1016/j.physd.2024.134351"
+  },
+  {
+   "citation": "C. Straub. Pulsating Galaxies. PhD thesis, Universität Bayreuth, 2024.",
+   "url": "https://doi.org/10.15495/EPub_UBT_00007639"
+  },
+  {
+   "citation": "R. Weder. Galaxy dynamics, gravitational Vlasov–Poisson system, Landau damping, and scattering theory. Physica Scripta, 101:275216, 2026.",
+   "url": "https://doi.org/10.1088/1402-4896/ae79b8"
+  },
+  {
+   "citation": "M. D. Weinberg. Weakly damped modes in star clusters and galaxies. The Astrophysical Journal, 421:481, 1994.",
+   "url": "https://doi.org/10.1086/173665"
+  },
+  {
+   "citation": "Maeda, Y. (2026). A sharp bound on the central depth for the linear stability of isotropic star clusters with regular, strictly decreasing distribution functions, and the loss of stability along families of steady states of the Einstein–Vlasov system. Zenodo.",
+   "url": "https://doi.org/10.5281/zenodo.25568063",
+   "pageOnly": true,
+   "pageOnlyReason": "Concerns a different question, the loss of linear stability of relativistic clusters, King models among them; named on the page for context and not cited in the paper."
+  }
+ ],
+ "evidence": "A 52-page paper with its LaTeX source and bibliography, and the programs with the bounds they must meet, a checker and damaged inputs that must be rejected. The package also holds an assurance record with the review record, a claim record and a comparison with earlier work. The 768 computations were made in two parts, 169 and 599, each in full on macOS (arm64, GCC 16.1) and on Linux (aarch64, GCC 14.2); there has been no single run of all 768. The records of these runs are not included. GitHub CI on Linux checks every digest and makes the quick run at every push.",
+ "statusDetail": "Unrefereed computer-assisted proof, for the linearised Vlasov-Poisson equation, spherical perturbations and isolated King models, that for depths up to 2.75 there is exactly one critical depth, between 2.03 and 2.07, below which exactly one undamped oscillation is possible and from which on there is none. The oscillation and the criterion for it are not new: the criterion goes back to Antonov and Mathur, simulations by Straub showed the transition, and unrefereed drafts by Flanagan claim the oscillation for depths up to 1 and estimate numerically that it disappears near depth 2. Programs with guaranteed bounds prove inequalities; the theorems follow by written arguments. AI-assisted adversarial reviews checked parts of the argument and then successive drafts of the paper; the points they raised were repaired. The last one read the whole of a draft, reran 11 of the 768 computations and asked for six small changes, all made. No human specialist has checked the work. AI-assisted; computer-assisted proof; checked internally through AI-assisted reviews, which are not independent human checks; not peer reviewed; not formally verified.",
+ "pageStructureVersion": "2.0",
+ "pageStructureVariant": "canonical-theorem",
+ "pageStructureWaivers": [],
+ "recordMaturity": "current",
+ "grandfatheredAtSchemaVersion": null,
+ "metadataProvenance": "Prepared from the final manuscript, its claim record, assurance record and prior-work comparison, the recorded outputs and the frozen release archive. The versioned GitHub and Zenodo research archives were checked against the frozen release assets on 29 December 2026.",
+ "provenance": {
+  "aiGenerated": true,
+  "aiAssisted": true,
+  "generatedBy": [
+   "AI-assisted research, proof and drafting (statement of status in the manuscript)",
+   "AI-assisted internal checking of parts of the proof and of drafts of the paper, with separately written programs for the first eight groups of inequalities",
+   "AI publication agent: packaging, release replay and release"
+  ],
+  "humanRole": "Publication authority only; no human research contribution inferred.",
+  "reviewStatus": "Internal AI-assisted review only; not peer reviewed."
+ },
+ "assurance": {
+  "availability": {
+   "state": "passed",
+   "note": "The versioned research package and paper are publicly archived on GitHub and Zenodo. Provider asset parity was checked against frozen local files; availability does not establish correctness, and the work is not peer reviewed."
+  },
+  "internalReplay": {
+   "state": "passed",
+   "note": "On a fresh extraction of the frozen package, with CPython 3.14.7 (macOS, arm64), the quick run of run_all.py exited with status 0 in optimised mode, and check_records.py accepted the 768 records of the two complete runs on macOS, normally and optimised. Both parts were also run in full on Linux (aarch64, CPython 3.14.11, GCC 14.2), with identical printed numbers. GitHub CI on Linux passed on the tagged commit. These are runs by the producer, not an independent reproduction."
+  },
+  "independentRerun": {
+   "state": "not-assessed",
+   "note": "No unaffiliated rerun has been established."
+  },
+  "independentReimplementation": {
+   "state": "not-assessed",
+   "note": "No unaffiliated reimplementation has been established. Within the same AI-assisted workflow, separately written programs confirm what the proofs take from the first eight of nine groups of inequalities; they share the written reductions and are not in the package. The ninth group was compared with ordinary numerical values only."
+  },
+  "formalVerification": {
+   "state": "not-assessed",
+   "note": "Nothing in this release has been formalised in a proof assistant."
+  },
+  "specialistReview": {
+   "state": "not-assessed",
+   "note": "The proof and programs have had AI-assisted internal checking only; this is not external specialist review."
+  },
+  "editorialPeerReview": {
+   "state": "not-assessed",
+   "note": "Not peer reviewed: no journal or editor has assessed the work."
+  },
+  "dataEnvironmentReproducibility": {
+   "state": "passed",
+   "note": "A C++17 compiler and Python 3.9 or later, with the standard libraries only (ENVIRONMENT.md). Runs are accepted by exit status and exact last lines, and printed bounds are compared with the bounds the paper uses. Not a locked container."
+  }
+ },
+ "operatingModel": {
+  "version": "1.0",
+  "workId": "ep-work:king-cluster-oscillation-threshold",
+  "attemptIds": [
+   "ep-attempt:king-cluster-oscillation-threshold-publication"
+  ],
+  "aims": [
+   "science"
+  ],
+  "artifactRoles": [
+   "research-output",
+   "communication"
+  ],
+  "lineageId": null,
+  "accelerationPrimitives": [
+   "adversarial-controls",
+   "assurance-vector",
+   "agent-readable-research-object"
+  ],
+  "decisionObject": {
+   "type": "other",
+   "description": "Decide whether King's models of star clusters lose their undamped spherical oscillation at one definite depth, where that depth lies, and what becomes of a disturbance on each side.",
+   "scope": "Linearised collisionless equations, spherical disturbances, isolated King models without a central mass; depths up to 2.75 for the full statement, up to 6 for oscillations at or below the lowest radial orbital frequency. Real clusters, collisions and nonlinear motion are not addressed."
+  },
+  "bottleneckTargeted": [
+   "assurance",
+   "publication"
+  ],
+  "semanticBridge": {
+   "state": "explicit",
+   "description": "The page starts from a plain question, whether a disturbed star cluster goes on ringing, answers it in ordinary words, names the limits, credits the earlier theory, simulations and drafts, and separates what programs check from what rests on written proof.",
+   "remainingRisks": [
+    "Readers may take the result as a statement about observed clusters; it concerns a linearised, collisionless, spherical model, and observed clusters are often fitted with larger depths.",
+    "Readers may take the oscillation or its criterion as a new discovery; both were known, and the paper adds the proof of one transition.",
+    "Readers may think that every disturbance of a shallow model rings for ever; this depends on the disturbance.",
+    "Readers may extend the full statement beyond depth 2.75; there the paper excludes only oscillations at or below the lowest radial orbital frequency, up to depth 6.",
+    "Readers may expect a rate of fading; none is proved at a fixed depth.",
+    "Readers may take the programs as checking the whole proof; the reduction and the spectral arguments are written."
+   ]
+  },
+  "humanJudgmentGates": [
+   "Publication is authorised; scientific endorsement is not inferred.",
+   "External specialist review and independent reproduction remain open."
+  ],
+  "parentLinks": [],
+  "assuranceTarget": {
+   "dimensions": [
+    "specialistReview",
+    "formalVerification"
+   ],
+   "nextAction": "Have specialists in stellar dynamics and spectral theory check the written arguments, above all Sections 4 to 7 and Appendix A, and obtain an independent reimplementation of the programs.",
+   "claimCeiling": "A computer-assisted proof, resting on written arguments and on a C++ compiler, a processor and Python, about small spherical disturbances of one family of idealised models; internal verification is not external assurance."
+  },
+  "impactClaims": [
+   {
+    "id": "king-cluster-oscillation-threshold-no-impact",
+    "aim": "science",
+    "outcome": "An openly inspectable proof of the transition from one lasting oscillation to none in King's models, with programs that can be run again.",
+    "setting": "AI-assisted computer-assisted proof on spherical disturbances of stellar systems",
+    "status": "NO_IMPACT_EVIDENCE",
+    "designClass": "none",
+    "comparator": "None registered.",
+    "estimand": "No research-speed or downstream effect is estimated.",
+    "evidenceRefs": [],
+    "registeredDesignRef": null,
+    "independentAssessment": null
+   }
+  ]
+ }
+}
