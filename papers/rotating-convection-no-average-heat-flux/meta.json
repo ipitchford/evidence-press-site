@@ -6,7 +6,8 @@
  "oneLine": "A computer-assisted proof that in certain warmed, rotating layers of fluid the running average of the heat current moves for ever between two values, for an open set of starting states and without chaos",
  "abstract": "How much heat passes, on average, through a warmed and rotating layer of fluid if one measures for ever? One expects a number. The paper gives an exact case in which there is none. In certain rotating layers, slightly above the point at which the fluid begins to move, the running average of the heat current rises and falls for ever between two different values. The gap is more than 2% of the heat that the motion carries, and about 6% in one example. Rolls in three directions replace one another in a fixed order, successive spells eventually grow by factors above 3/2, and one pattern carries less heat; the mechanism requires no chaotic motion. The equations are the three-dimensional rotating Boussinesq equations between rigid plates at fixed temperatures, for every finite Prandtl number at least 5 and every rotation coefficient between 95 and 105, in a horizontally periodic rectangle whose side lengths are tuned to the excess over a reference threshold. The result holds for an open set of initial states in the full phase space and is the same at both plates and throughout the layer. Nearly hexagonal cells, vanishing inertia and stress-free plates are also treated. The switching of rolls in a rotating layer, and the failure of averages along such cycles in ordinary differential equations, were known; what is added is the unequal wavelengths, which make the rolls carry different heat, and the proof in the full equations. The regime is extremely close to onset; side walls, noise and disturbances longer than the cell are not covered, and the result is not a prediction for a laboratory or for the climate. Assurance: AI-assisted; computer-assisted proof (written mathematics and inequalities proved in interval arithmetic); checked internally through AI-assisted reviews, which are not independent human checks; not peer reviewed; not formally verified.",
  "datePublished": "2026-12-29",
- "version": "0.1.0-candidate",
+ "dateModified": "2026-12-29",
+ "version": "0.1.1-candidate",
  "authors": [
   "Anonymous"
  ],
@@ -27,12 +28,12 @@
   "computer-assisted proof"
  ],
  "repoUrl": "https://github.com/ipitchford/rotating-convection-no-average-heat-flux",
- "releaseUrl": "https://github.com/ipitchford/rotating-convection-no-average-heat-flux/releases/tag/v0.1.0-candidate",
- "pdfUrl": "https://github.com/ipitchford/rotating-convection-no-average-heat-flux/releases/download/v0.1.0-candidate/rotating-convection-no-average-heat-flux.pdf",
- "doi": "10.5281/zenodo.25748603",
+ "releaseUrl": "https://github.com/ipitchford/rotating-convection-no-average-heat-flux/releases/tag/v0.1.1-candidate",
+ "pdfUrl": "https://github.com/ipitchford/rotating-convection-no-average-heat-flux/releases/download/v0.1.1-candidate/rotating-convection-no-average-heat-flux.pdf",
+ "doi": "10.5281/zenodo.25756939",
  "conceptDoi": "10.5281/zenodo.25748602",
- "zenodoUrl": "https://zenodo.org/records/25748603",
- "citeText": "Anonymous (2026). Rotating convection in which the time-averaged heat flux does not converge. Version 0.1.0-candidate. Evidence Press. https://doi.org/10.5281/zenodo.25748603",
+ "zenodoUrl": "https://zenodo.org/records/25756939",
+ "citeText": "Anonymous (2026). Rotating convection in which the time-averaged heat flux does not converge. Version 0.1.1-candidate. Evidence Press. https://doi.org/10.5281/zenodo.25756939",
  "keyResults": [
   "Theorem A: for rigid plates, all rotation coefficients 95 ≤ τ ≤ 105, all Prandtl numbers 5 ≤ Pr < ∞ and all sufficiently small μ > 0, there are rectangular cells and an open set of initial states for which the running average of the heat current has a whole interval [m₋, m₊] of limit points.",
   "Theorem A (size): m₊ − m₋ > 6.3·10⁻⁶ μ, and the interval is wider than 2% of m₊ − 1, the largest limiting part of the heat that the motion carries. In one example the fraction tends to about 6.04% as μ → 0.",
@@ -125,8 +126,8 @@
    "url": "https://doi.org/10.1137/24M1641245"
   }
  ],
- "evidence": "A 46-page paper with its LaTeX source, figure and bibliography, two sets of programs that prove the inequalities, their recorded output, and scripts that run them again and compare the output. The package also holds an assurance record with the review record, a claim record and a comparison with earlier work. All sixteen programs were repeated on macOS on the final program files, and fifteen of them again from the unpacked release package. GitHub CI on Linux checks every digest and repeats fifteen of the sixteen programs at every push; it leaves out the long one, which proves the inequalities for rigid plates a second time. No program checks the analysis.",
- "statusDetail": "Unrefereed computer-assisted proof, for the rotating Boussinesq equations extremely close to onset in a tuned periodic cell, that the running average of the heat current does not converge for an open set of initial states. The switching of rolls in a rotating layer, and the failure of averages along such cycles in ordinary differential equations, were known; what is added is the unequal wavelengths, which make the rolls carry different heat, and the proof in the full equations. An AI-assisted adversarial reviewer checked the proof before the paper was written and found no outstanding gap in the main result, and a second check proved the inequalities again with separately written programs. A reader with no part in the work then read the complete paper, found every theorem supported and recommended minor revision. The author made all requested changes. They include longer arguments for Proposition 1.1, Lemma 10.1 and parts of Appendix A, and they were not read by a further reader. No human specialist has read the work. AI-assisted; computer-assisted proof (written mathematics and inequalities proved in interval arithmetic); checked internally through AI-assisted reviews, which are not independent human checks; not peer reviewed; not formally verified.",
+ "evidence": "A 46-page paper with its LaTeX source, figure and bibliography, two sets of programs that prove the inequalities, their recorded output, and scripts that run them again and compare the output. The package also holds an assurance record with the review record, a claim record and a comparison with earlier work. All sixteen programs were repeated on macOS on the final program files, and fifteen of them again from the unpacked package of version 0.1.0, whose programs are identical. GitHub CI on Linux checks every digest and repeats fifteen of the sixteen programs at every push; it leaves out the long one, which proves the inequalities for rigid plates a second time. No program checks the analysis.",
+ "statusDetail": "Unrefereed computer-assisted proof, for the rotating Boussinesq equations extremely close to onset in a tuned periodic cell, that the running average of the heat current does not converge for an open set of initial states. The switching of rolls in a rotating layer, and the failure of averages along such cycles in ordinary differential equations, were known; what is added is the unequal wavelengths, which make the rolls carry different heat, and the proof in the full equations. An AI-assisted adversarial reviewer checked the proof for nearly hexagonal cells before the paper was written and found no outstanding gap in the main result, and a second check proved the inequalities again with separately written programs. A reader with no part in the work then read the complete paper, found every theorem supported and recommended minor revision. The author made all requested changes. They include longer arguments for Proposition 1.1, Lemma 10.1 and parts of Appendix A, and they were not read by a further reader. No human specialist has read the work. AI-assisted; computer-assisted proof (written mathematics and inequalities proved in interval arithmetic); checked internally through AI-assisted reviews, which are not independent human checks; not peer reviewed; not formally verified.",
  "pageStructureVersion": "2.0",
  "pageStructureVariant": "canonical-theorem",
  "pageStructureWaivers": [],
@@ -151,7 +152,7 @@
   },
   "internalReplay": {
    "state": "passed",
-   "note": "With CPython 3.13.5 and python-flint 0.9.0 (macOS, arm64) all sixteen programs ran again on the program files that are shipped, and fifteen of them on a fresh extraction of the package. Every inequality was proved, 27 control cases were refused, and the recorded output agreed. GitHub CI on Linux passed on the tagged commit with fifteen of the sixteen programs. These runs by the producer concern the inequalities; no program checks the analysis."
+   "note": "With CPython 3.13.5 and python-flint 0.9.0 (macOS, arm64) all sixteen programs ran again on the program files that are shipped, and fifteen of them on a fresh extraction of the package of version 0.1.0, whose programs are identical. Every inequality was proved, 27 control cases were refused, and the recorded output agreed. GitHub CI on Linux passed on the tagged commit with fifteen of the sixteen programs. These runs by the producer concern the inequalities; no program checks the analysis."
   },
   "independentRerun": {
    "state": "not-assessed",

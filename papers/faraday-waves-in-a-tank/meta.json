@@ -6,7 +6,8 @@
  "oneLine": "A proof, from the Navier–Stokes equations, of the strength of shaking at which the flat surface in an idealised tank loses stability, and of whether the first small wave attracts nearby motions or is unstable",
  "abstract": "Shake a tank of water up and down and, past a certain strength, standing waves can appear that repeat only every two shakes. When exactly does the flat surface lose its stability, and does the small wave that branches off attract nearby motions or not? The paper answers both questions with a proof, for the three-dimensional Navier–Stokes equations with a free surface, surface tension and a no-slip floor, in a rectangular tank whose side walls exert no friction. For one simple wave mode without resonant second harmonics, a scaled detuning e√ν with e fixed, and every sufficiently small viscosity ν, the flat state first loses stability at the shaking acceleration a_c = 2√ν √(e² + μ*²) + O(ν), through one mode of doubled period. One curve of small waves branches off. With an inviscid number τ, the waves lie just above the threshold and attract all sufficiently close states if eτ > 0, and lie just below it and are unstable if eτ < 0. In one explicit tank τ = −497/80. A companion theorem gives the same local conclusions at any viscosity from three conditions on linear problems. The threshold law and the rule for the direction of the branch were known from formal theory, in particular from Miles, from Decent and Craik, and from Higuera, Vega and Knobloch; the contribution is the proof. The paper does not predict the threshold of a laboratory tank, does not say how small the viscosity must be, and gives no range of wave heights uniform in the viscosity. Assurance: AI-assisted; written mathematical proof, which does not use a computer; checked internally through AI-assisted reviews, which are not independent human checks; not peer reviewed; not formally verified.",
  "datePublished": "2026-12-29",
- "version": "0.1.0-candidate",
+ "dateModified": "2026-12-29",
+ "version": "0.1.1-candidate",
  "authors": [
   "Anonymous"
  ],
@@ -28,12 +29,12 @@
   "steady streaming"
  ],
  "repoUrl": "https://github.com/ipitchford/faraday-waves-in-a-tank",
- "releaseUrl": "https://github.com/ipitchford/faraday-waves-in-a-tank/releases/tag/v0.1.0-candidate",
- "pdfUrl": "https://github.com/ipitchford/faraday-waves-in-a-tank/releases/download/v0.1.0-candidate/faraday-waves-in-a-tank.pdf",
- "doi": "10.5281/zenodo.25745196",
+ "releaseUrl": "https://github.com/ipitchford/faraday-waves-in-a-tank/releases/tag/v0.1.1-candidate",
+ "pdfUrl": "https://github.com/ipitchford/faraday-waves-in-a-tank/releases/download/v0.1.1-candidate/faraday-waves-in-a-tank.pdf",
+ "doi": "10.5281/zenodo.25756785",
  "conceptDoi": "10.5281/zenodo.25745195",
- "zenodoUrl": "https://zenodo.org/records/25745196",
- "citeText": "Anonymous (2026). Faraday waves in a tank: the first instability and the wave it creates, for the Navier-Stokes equations. Version 0.1.0-candidate. Evidence Press. https://doi.org/10.5281/zenodo.25745196",
+ "zenodoUrl": "https://zenodo.org/records/25756785",
+ "citeText": "Anonymous (2026). Faraday waves in a tank: the first instability and the wave it creates, for the Navier-Stokes equations. Version 0.1.1-candidate. Evidence Press. https://doi.org/10.5281/zenodo.25756785",
  "keyResults": [
   "Theorem 1.1 (threshold): at small viscosity ν the flat state is exponentially attracting below a_c = 2√ν √(e² + μ*²) + O(ν) and unstable just above it. One simple mode of doubled period becomes unstable first; all others are still damped.",
   "Theorem 1.1 (wave): one curve of small waves of doubled period branches off. If eτ > 0 they lie above the threshold and each is exponentially attracting; if eτ < 0 they lie below it and are unstable.",
@@ -130,7 +131,7 @@
    "url": "https://arxiv.org/abs/1703.05214"
   }
  ],
- "evidence": "A 30-page paper with its LaTeX source and bibliography, an exact check of the number τ, two programs for a numerical illustration, their output, and a script that runs them again and compares the output. The package also holds an assurance record with the review record, a claim record and a comparison with earlier work. The programs were repeated on macOS from the files unpacked from the release package. GitHub CI on Linux checks every digest and repeats the programs at every push. The programs are not part of the proof.",
+ "evidence": "A 30-page paper with its LaTeX source and bibliography, an exact check of the number τ, two programs for a numerical illustration, their output, and a script that runs them again and compares the output. The package also holds an assurance record with the review record, a claim record and a comparison with earlier work. The programs were repeated on macOS from the files unpacked from the package of version 0.1.0, whose programs are identical. GitHub CI on Linux checks every digest and repeats the programs at every push. The programs are not part of the proof.",
  "statusDetail": "Unrefereed written proof, for the free-surface Navier–Stokes equations in an idealised tank at small viscosity, of the first loss of stability under vertical shaking and of the stability or instability of the small wave of doubled period. The threshold law and the rule for the direction of the branch were known from formal theory, in particular from Miles, from Decent and Craik, and from Higuera, Vega and Knobloch; the contribution is the proof. The proof does not use a computer. An AI-assisted adversarial reviewer checked the proof before the paper was written and found no blocking gap. A reader with no part in the work then read the complete paper and recommended minor revision. The author made the requested changes. The changed text was not read again by a further reader. No human specialist has checked the work. AI-assisted; written mathematical proof, which does not use a computer; checked internally through AI-assisted reviews, which are not independent human checks; not peer reviewed; not formally verified.",
  "pageStructureVersion": "2.0",
  "pageStructureVariant": "canonical-theorem",
@@ -156,7 +157,7 @@
   },
   "internalReplay": {
    "state": "passed",
-   "note": "On a fresh extraction of the frozen package, with CPython 3.13.5 (macOS, arm64), rerun.py ran all programs again, and the recorded output agreed. GitHub CI on Linux passed on the tagged commit. These runs by the producer concern the arithmetic behind τ and the numerical illustration only; no program checks the proof."
+   "note": "On a fresh extraction of the package of version 0.1.0, whose programs are identical to those of this version, with CPython 3.13.5 (macOS, arm64), rerun.py ran all programs again, and the recorded output agreed. GitHub CI on Linux passed on the tagged commit. These runs by the producer concern the arithmetic behind τ and the numerical illustration only; no program checks the proof."
   },
   "independentRerun": {
    "state": "not-assessed",

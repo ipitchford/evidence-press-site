@@ -6,7 +6,8 @@
  "oneLine": "A computer-assisted proof that King's models of star clusters lose their one lasting spherical oscillation at a single critical depth, between 2.03 and 2.07, for all depths up to 2.75",
  "abstract": "Disturb a star cluster slightly. Nothing is dissipated in the idealised equations, yet the pull of the disturbance can fade, because the stars swing in and out at different rates and drift out of step. The paper studies King's models, the standard truncated models of star clusters. Up to units they depend on one number, the central depth k, usually called W0. For the linearised collisionless equations and spherical disturbances of finite weighted norm it proves that for 0 < k <= 2.75 there is exactly one critical depth, between 2.03 and 2.07. Below it exactly one undamped oscillation is possible, with a single frequency; whether it is excited depends on the disturbance. From the critical depth up to 2.75 there is none. After the stationary part and the oscillation are removed, the force of the disturbance tends to zero in the mean-square sense over space. The gap between the oscillation and the lowest radial orbital frequency closes with a logarithmic law. A general theorem gives three laws of merging according to how the density of stars vanishes at the energy cutoff, and the transition of the mode below the orbital frequencies persists for laws close to King's. For 2.5 <= k <= 6 only oscillations at or below the lowest radial orbital frequency are excluded. The oscillation and the criterion for it are not new: the criterion goes back to Antonov and Mathur, simulations by Straub showed the transition, and unrefereed drafts by Flanagan claim the oscillation for depths up to 1 and estimate numerically that it disappears near depth 2. Nothing is claimed about real clusters, the nonlinear equations, disturbances that are not spherical, or a rate of decay at a fixed depth. Assurance: AI-assisted; computer-assisted proof; checked internally through AI-assisted reviews, which are not independent human checks; not peer reviewed; not formally verified.",
  "datePublished": "2026-12-29",
- "version": "0.1.0-candidate",
+ "dateModified": "2026-12-29",
+ "version": "0.1.1-candidate",
  "authors": [
   "Anonymous"
  ],
@@ -27,12 +28,12 @@
   "interval arithmetic"
  ],
  "repoUrl": "https://github.com/ipitchford/king-cluster-oscillation-threshold",
- "releaseUrl": "https://github.com/ipitchford/king-cluster-oscillation-threshold/releases/tag/v0.1.0-candidate",
- "pdfUrl": "https://github.com/ipitchford/king-cluster-oscillation-threshold/releases/download/v0.1.0-candidate/king-cluster-oscillation-threshold.pdf",
- "doi": "10.5281/zenodo.25741038",
+ "releaseUrl": "https://github.com/ipitchford/king-cluster-oscillation-threshold/releases/tag/v0.1.1-candidate",
+ "pdfUrl": "https://github.com/ipitchford/king-cluster-oscillation-threshold/releases/download/v0.1.1-candidate/king-cluster-oscillation-threshold.pdf",
+ "doi": "10.5281/zenodo.25756859",
  "conceptDoi": "10.5281/zenodo.25741037",
- "zenodoUrl": "https://zenodo.org/records/25741038",
- "citeText": "Anonymous (2026). When a star cluster stops ringing: a sharp transition in King's models. Version 0.1.0-candidate. Evidence Press. https://doi.org/10.5281/zenodo.25741038",
+ "zenodoUrl": "https://zenodo.org/records/25756859",
+ "citeText": "Anonymous (2026). When a star cluster stops ringing: a sharp transition in King's models. Version 0.1.1-candidate. Evidence Press. https://doi.org/10.5281/zenodo.25756859",
  "keyResults": [
   "Theorem A (King's models, 0 < k ≤ 2.75): there is exactly one critical depth k*, and 2.03 < k* < 2.07. Below it there is exactly one undamped spherical frequency, below all radial orbital frequencies; from k* on there is none.",
   "Fading: apart from a stationary part and the one oscillation, the force of a disturbance tends to zero in the mean-square sense over space, and its density tends to zero weakly. No rate is given at a fixed depth.",
@@ -79,6 +80,10 @@
   {
    "citation": "M. Hadžić, G. Rein, and C. Straub. On the existence of linearly oscillating galaxies. Archive for Rational Mechanics and Analysis, 243:611–696, 2022. Theorem numbers refer to arXiv:2102.11672.",
    "url": "https://doi.org/10.1007/s00205-021-01734-4"
+  },
+  {
+   "citation": "Z. He. Energy monotonicity and angular-momentum counterexamples for radial periods in isotropic King models. Zenodo, 3 December 2026. Record no longer available at Zenodo; abstract held by DataCite.",
+   "url": "https://doi.org/10.5281/zenodo.24793364"
   },
   {
    "citation": "S. Kholmatov, A. Khalkhuzhaev, and M. Pardabaev. Expansion of eigenvalues of the perturbed discrete bilaplacian. Monatshefte für Mathematik, 197:607–633, 2022.",
@@ -148,7 +153,7 @@
   }
  ],
  "evidence": "A 52-page paper with its LaTeX source and bibliography, and the programs with the bounds they must meet, a checker and damaged inputs that must be rejected. The package also holds an assurance record with the review record, a claim record and a comparison with earlier work. The 768 computations were made in two parts, 169 and 599, each in full on macOS (arm64, GCC 16.1) and on Linux (aarch64, GCC 14.2); there has been no single run of all 768. The records of these runs are not included. GitHub CI on Linux checks every digest and makes the quick run at every push.",
- "statusDetail": "Unrefereed computer-assisted proof, for the linearised Vlasov-Poisson equation, spherical perturbations and isolated King models, that for depths up to 2.75 there is exactly one critical depth, between 2.03 and 2.07, below which exactly one undamped oscillation is possible and from which on there is none. The oscillation and the criterion for it are not new: the criterion goes back to Antonov and Mathur, simulations by Straub showed the transition, and unrefereed drafts by Flanagan claim the oscillation for depths up to 1 and estimate numerically that it disappears near depth 2. Programs with guaranteed bounds prove inequalities; the theorems follow by written arguments. AI-assisted adversarial reviews checked parts of the argument and then successive drafts of the paper; the points they raised were repaired. The last one read the whole of a draft, reran 11 of the 768 computations and asked for six small changes, all made. No human specialist has checked the work. AI-assisted; computer-assisted proof; checked internally through AI-assisted reviews, which are not independent human checks; not peer reviewed; not formally verified.",
+ "statusDetail": "Unrefereed computer-assisted proof, for the linearised Vlasov-Poisson equation, spherical perturbations and isolated King models, that for depths up to 2.75 there is exactly one critical depth, between 2.03 and 2.07, below which exactly one undamped oscillation is possible and from which on there is none. The oscillation and the criterion for it are not new: the criterion goes back to Antonov and Mathur, simulations by Straub showed the transition, and unrefereed drafts by Flanagan claim the oscillation for depths up to 1 and estimate numerically that it disappears near depth 2. Programs with guaranteed bounds prove inequalities; the theorems follow by written arguments. AI-assisted adversarial reviews checked parts of the argument and then successive drafts of the paper; the points they raised were repaired. The last one read the whole of a draft, reran 11 of the 768 computations and asked for six small changes, all made. No reviewer read the text again after that. No human specialist has checked the work. AI-assisted; computer-assisted proof; checked internally through AI-assisted reviews, which are not independent human checks; not peer reviewed; not formally verified.",
  "pageStructureVersion": "2.0",
  "pageStructureVariant": "canonical-theorem",
  "pageStructureWaivers": [],
@@ -173,7 +178,7 @@
   },
   "internalReplay": {
    "state": "passed",
-   "note": "On a fresh extraction of the frozen package, with CPython 3.14.7 (macOS, arm64), the quick run of run_all.py exited with status 0 in optimised mode, and check_records.py accepted the 768 records of the two complete runs on macOS, normally and optimised. Both parts were also run in full on Linux (aarch64, CPython 3.14.11, GCC 14.2), with identical printed numbers. GitHub CI on Linux passed on the tagged commit. These are runs by the producer, not an independent reproduction."
+   "note": "On a fresh extraction of the package of version 0.1.0, whose programs are identical to those of this version, with CPython 3.14.7 (macOS, arm64), the quick run of run_all.py exited with status 0 in optimised mode, and check_records.py accepted the 768 records of the two complete runs on macOS, normally and optimised. Both parts were also run in full on Linux (aarch64, CPython 3.14.11, GCC 14.2), with identical printed numbers. GitHub CI on Linux passed on the tagged commit. These are runs by the producer, not an independent reproduction."
   },
   "independentRerun": {
    "state": "not-assessed",

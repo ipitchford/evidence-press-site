@@ -12,7 +12,7 @@ The average therefore never comes to rest. No chaos is needed for this. The chan
 
 **How large is the effect?** At rest the layer still conducts heat. The motion adds a further part, and all percentages here refer to that part. The average wanders over a range that is more than 2 per cent of it, and about 6 per cent in the example. The answer is the same whether the heat is measured at the lower plate, at the upper plate or throughout the layer. It holds for a whole open set of starting states, which means that a small enough change of the starting state does not matter.
 
-**Where does it apply?** Only extremely close to the point at which the fluid begins to move. There the motion carries little heat compared with conduction. The fluid is idealised: the pattern repeats exactly in the horizontal directions, in a rectangular cell about two roll wavelengths long, and the sides of the cell are finely tuned. There are no side walls and no noise, and disturbances longer than the cell are left out. Any of these may restore a well-defined average. The result shows what the equations allow. It is not a prediction for a laboratory or for the climate.
+**Where does it apply?** Only extremely close to the point at which the fluid begins to move. There the motion carries little heat compared with conduction. The fluid is idealised: the pattern repeats exactly in the horizontal directions, in a rectangular cell about two roll wavelengths long, and the sides of the cell are finely tuned. There are no side walls and no noise, and disturbances longer than the cell are left out. Any of these may restore a well-defined average. A later paper, [What heat current does a small imperfection select?](https://evidencepress.org/releases/small-imperfection-selects-heat-current/), proves that a typical slight unevenness of the heating restores one. The result shows what the equations allow. It is not a prediction for a laboratory or for the climate.
 
 **What is new.** Two parts were known. Physicists described rolls that replace one another in a rotating layer decades ago, and mathematicians showed that averages along such cycles need not settle in simpler systems of equations. In the most symmetric cell, however, all three rolls have the same width and carry the same heat. There the average heat does settle, although the rolls still take turns. The paper changes the shape of the cell slightly, so that the patterns carry different heat, and gives a proof for the full equations of the fluid. The paper knows of no earlier proof, for these equations or any other convection problem, that the long-time average of the heat transport can fail to exist for an open set of starting states.
 
@@ -80,7 +80,9 @@ with $b<1<c$.
 
 **What is added.** Unequal wavelengths, which make the switching rolls carry different heat while the connections stay protected; and a proof in the full equations, with all phases and all Fourier modes of a rectangle, and with explicit inequalities for rigid plates.
 
-**How the comparison was made.** Searches in December 2026 (arXiv listings, OpenAlex, DataCite, GitHub and the web) found no rival proof. They have a limited scope, and zbMATH and MathSciNet were not searched. Clune's thesis has not been read and is credited through Krupa's survey. Of the article by Clune and Knobloch (1993) only the abstract was read.
+**How the comparison was made.** Searches on 29 December 2026 (arXiv listings, OpenAlex, Semantic Scholar, DataCite, GitHub and the web) found no rival proof. They have a limited scope, and zbMATH and MathSciNet were not searched. Clune's thesis has not been read and is credited through Krupa's survey. Of the article by Clune and Knobloch (1993) only the abstract was read. The record in the package lists the queries that bear on the claims, each with its date, time and service.
+
+**Version 0.1.1 (29 December 2026).** This version replaces the record of searches and reading in version 0.1.0, which stays available on Zenodo. That record was not accurate: it listed ten phrases as search queries that had not been sent. The statements on dates, on reading and on the first review are also more exact now. The mathematics is unchanged: the theorems, the proofs and the programs are the same.
 
 ## Who should care, and why
 
@@ -97,7 +99,7 @@ The heat carried through a layer of fluid, measured over a long time, is the cen
 
 ## How to inspect or reproduce the recorded checks
 
-From the Zenodo record ([10.5281/zenodo.25748603](https://doi.org/10.5281/zenodo.25748603)) or the GitHub release, download these files into one folder:
+From the Zenodo record ([10.5281/zenodo.25756939](https://doi.org/10.5281/zenodo.25756939)) or the GitHub release, download these files into one folder:
 
 - `rotating-convection-no-average-heat-flux.zip`: the paper with its source, the programs with their output, and the documentation
 - `rotating-convection-no-average-heat-flux.pdf`: the paper alone
