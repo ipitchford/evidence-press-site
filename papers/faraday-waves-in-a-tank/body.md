@@ -75,7 +75,9 @@ $$a_2=\frac{2e\tau}{\sqrt{e^2+\mu_*^2}}+O(\sqrt\nu).$$
 
 **What is added.** A proof for the full equations: that this mode is the first to become unstable, that a wave of doubled period branches off there, and that the wave attracts or is unstable according to the known rule.
 
-**How the comparison was made.** Searches in December 2026 (arXiv listings, OpenAlex, DataCite, GitHub and the web) found no rival proof. They have a limited scope, and zbMATH and MathSciNet were not searched. Turyn's paper was consulted in abstract only and Lin's in part only; the proof uses no theorem from either. Several of the older sources are cited through later work.
+**How the comparison was made.** Searches on 29 December 2026 (arXiv listings, OpenAlex, DataCite, GitHub and the web) found no rival proof. They have a limited scope, and zbMATH and MathSciNet were not searched. Turyn's paper was consulted in abstract only and Lin's in part only; the proof uses no theorem from either. Several of the older sources are cited through later work. `RESEARCH_GATES.json` lists the queries that bear on the claims, each with its date and service.
+
+**Version 0.1.1 (29 December 2026).** This version replaces the record of searches and reading in version 0.1.0, which stays available on Zenodo. That record was not accurate: it listed eight phrases as search queries that had not been run. Two entries on reading are also more exact now: two papers were seen only in extracts. The mathematics is unchanged: the theorems, the proofs and the programs are the same.
 
 ## Who should care, and why
 
@@ -92,7 +94,7 @@ Faraday waves are a standard example of parametric resonance: a system that is s
 
 ## How to inspect or reproduce the recorded checks
 
-From the Zenodo record ([10.5281/zenodo.25745196](https://doi.org/10.5281/zenodo.25745196)) or the GitHub release, download these files into one folder:
+From the Zenodo record ([10.5281/zenodo.25756785](https://doi.org/10.5281/zenodo.25756785)) or the GitHub release, download these files into one folder:
 
 - `faraday-waves-in-a-tank.zip`: the paper with its source, the programs with their output, and the documentation
 - `faraday-waves-in-a-tank.pdf`: the paper alone

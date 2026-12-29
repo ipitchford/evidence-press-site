@@ -42,7 +42,7 @@ with $0<C_0<\infty$. At $k=k_*$ the limiting frequency carries no eigenfunction.
 
 **One crossing (Section 4).** The programs prove $\mu>1.0017$ at $k=2.03$ and $\mu<0.999$ at $k=2.07$. The bound $\lVert M+2\,\partial_kM\rVert<0.994$ for $1.5\le k\le2.5$ lets every level of $M$ cross 1 only downwards as $k$ grows. For depths up to 1.5, $\mu>1.0045$ and the second level stays below 1. From 2.5 to 6 the norm stays below $0.995$.
 
-**The slowest orbit (Sections 3 and 8).** The argument needs the longest period to belong, in the limit, to the plunging orbit at the energy cutoff. This is proved for every depth up to 6. It fails at the depths 7.25, 7.3125, 7.5, 8 and 9, where an orbit with some angular momentum is slower. At the first three of these depths the paper therefore finds a different slowest orbit from the one reported in an earlier numerical survey. The effect is small, about one part in ten thousand at depth 7.5.
+**The slowest orbit (Sections 3 and 8).** The argument needs the longest period to belong, in the limit, to the plunging orbit at the energy cutoff. This is proved for every depth up to 6. It fails at the depths 7.25, 7.3125, 7.5, 8 and 9, where an orbit with some angular momentum is slower. At the first three of these depths the paper therefore finds a different slowest orbit from the one reported in an earlier numerical survey. The effect is small, about one part in ten thousand at depth 7.5. The abstract of Z. He ([doi:10.5281/zenodo.24793364](https://doi.org/10.5281/zenodo.24793364), 3 December 2026) had already stated that at depth 10 an orbit with angular momentum has a longer period than the plunging orbit at the cutoff.
 
 **No mode among the orbital frequencies (Section 6).** An eigenfunction above the edge would have to be out of contact with every resonant orbit. This makes it possible to subtract the resonant part from a quadratic form. If the rest is below 1, there is no eigenvalue. The programs bound it below $0.976$ for every frequency from the edge upwards and every depth up to 2.75.
 
@@ -56,7 +56,7 @@ with $0<C_0<\infty$. At $k=k_*$ the limiting frequency carries no eigenfunction.
 - **Runs.** Every computation has been run in full on macOS, each part in a run of its own. The first part has also been run in full on Linux, and all 225,072 exact numbers agree with those from macOS. So has the second part, and all 315,574 exact numbers agree there too. There has been no single run of all 768.
 - **A second calculation.** Separately written programs confirm what the proofs take from the first eight groups. They rely on the same written reductions, come from the producer of the paper and are not in the package. For the ninth group, the five deep models of the previous section, the comparison was with ordinary numerical values only.
 - **Written proof.** The reduction to fields, the counting argument, absolute continuity, the laws of merging and the statement on the kinetic energy are written arguments. No program checks them.
-- **Review.** AI-assisted adversarial reviews checked the parts of the argument and then successive drafts of the whole paper. They found an inequality printed in the reverse direction, a missing argument, incomplete documentation of the computed tests and a gap in the checker of stored records. All of this was repaired. The last review read the whole of the fifth draft, reran 11 of the 768 computations and asked for six small changes, which were made. No human specialist has checked the work. Not peer reviewed; not formally verified.
+- **Review.** AI-assisted adversarial reviews checked the parts of the argument and then successive drafts of the whole paper. They found no gap that overturns a result. They found a uniformity statement that was too strong in a supporting estimate, an inequality printed in the reverse direction, a missing argument, incomplete documentation of the computed tests and a checker of stored records that accepted several kinds of damaged or inconsistent records. All of this was repaired. The last review read the whole of the fifth draft, reran 11 of the 768 computations and asked for six small changes, which were made. No reviewer read the text again after that. No human specialist has checked the work. Not peer reviewed; not formally verified.
 - **Limitations.** The results concern exact solutions of an idealised, linearised equation. The limits are limits of infinite time, while a real cluster changes slowly through encounters between its stars. The programs trust the C++ compiler, the processor and Python.
 - **The picture** at the top of this page shows two wells computed from King's equations in ordinary arithmetic. The two signals in it are sketches. None of it is part of the proof.
 
@@ -68,11 +68,15 @@ with $0<C_0<\infty$. At $k=k_*$ the limiting frequency carries no eigenfunction.
 
 **Damping with a central mass.** Hadžić, Rein, Schrecker and Straub (2025) proved that the cutoff exponent decides between damping and oscillation for small shells around a point mass. Hadžić and Schrecker obtained quantitative decay.
 
+**Periods and energy.** The abstract of Z. He ([doi:10.5281/zenodo.24793364](https://doi.org/10.5281/zenodo.24793364), 3 December 2026) states for every depth that, at fixed angular momentum, the radial period increases with the energy. This is Proposition B.1 of the paper, which gives a written proof. Only the abstract was seen, in the record held by DataCite; the record is no longer available at Zenodo.
+
 **A different question.** A separate December 2026 deposit (Maeda, [doi:10.5281/zenodo.25568063](https://doi.org/10.5281/zenodo.25568063)) concerns a different question: at which central depth relativistic clusters, King models among them, lose linear stability in the Einstein–Vlasov system. Only its public description was consulted for this page.
 
 **Threshold laws.** Power, logarithmic and linear laws at the edge of a continuum are well known for Schrödinger operators. The paper does not claim them as new. It proves them for a self-gravitating stellar system.
 
-**What is added.** The paper locates the change from one lasting frequency to none and proves what happens on each side. As far as it knows, it gives the first proof that an isotropic King model without a central mass has no undamped spherical modes. Searches on 28 and 29 December 2026 found no earlier claim of this. They have a limited scope: many results were judged by title or abstract, Kunze's monograph was not read, and the volume and pages of Antonov's paper were not verified.
+**What is added.** The paper locates the change from one lasting frequency to none and proves what happens on each side. As far as it knows, it gives the first proof that an isotropic King model without a central mass has no undamped spherical modes. Searches on 28 and 29 December 2026 found no earlier claim of this. They have a limited scope: many results were judged by title or abstract, Kunze's monograph was not read, the volume and pages of Antonov's paper were not verified, and GitHub code search was unreliable at the time. `RESEARCH_GATES.json` lists the queries that bear on the claims, each with its date and service.
+
+**Version 0.1.1 (29 December 2026).** This version replaces the record of searches and reading in version 0.1.0, which stays available on Zenodo. That record was not accurate: of the ten phrases it listed as search queries, eight had not been run and two had been sent only to some of the services named. Version 0.1.0 also omitted the credit to Z. He, although the searches had found the abstract. The credit is now given, and the statements on the reviews are more exact. The mathematics is unchanged: the theorems, the proofs and the programs are the same.
 
 ## Who should care, and why
 
@@ -89,7 +93,7 @@ A star cluster has no friction on the time scales considered here, yet disturban
 
 ## How to inspect or reproduce the recorded checks
 
-From the Zenodo record ([10.5281/zenodo.25741038](https://doi.org/10.5281/zenodo.25741038)) or the GitHub release, download these files into one folder:
+From the Zenodo record ([10.5281/zenodo.25756859](https://doi.org/10.5281/zenodo.25756859)) or the GitHub release, download these files into one folder:
 
 - `king-cluster-oscillation-threshold.zip`: the paper with its source, the programs and the documentation
 - `king-cluster-oscillation-threshold.pdf`: the paper alone

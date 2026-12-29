@@ -762,6 +762,30 @@ const SPECS = {
     sub: 'Enough steady input leaves a large random circuit exactly one resting state, and it is stable. Slightly too little: exponentially many, all unstable.',
     tag: 'UNREFEREED CANDIDATE', hero: require('./steady-input-single-resting-state-art').thumbnailHero()
   },
+  'small-imperfection-selects-heat-current': {
+    palette: 'auto', kicker: ['RESEARCH RELEASE · 29 DECEMBER 2026', 'MATHEMATICS · CONVECTION'],
+    head: ['What does a slight flaw', '<em>do to the average?</em>'], headSize: 46,
+    sub: 'A perfect rotating layer can have no average heat current. A typical slight flaw restores one, and as the flaw vanishes it tends to a single value.',
+    tag: 'UNREFEREED CANDIDATE', hero: require('./small-imperfection-selects-heat-current-art').thumbnailHero()
+  },
+  'typical-number-of-resting-states': {
+    palette: 'auto', kicker: ['RESEARCH RELEASE · 29 DECEMBER 2026', 'MATHEMATICS · RANDOM NETWORKS'],
+    head: ['How many resting states', '<em>does one network have?</em>'], headSize: 46,
+    sub: 'In a large random network without input the number grows at the exponential rate of the average. Rare exceptions do not carry it.',
+    tag: 'UNREFEREED CANDIDATE', hero: require('./typical-number-of-resting-states-art').thumbnailHero()
+  },
+  'lorenz-weak-periodic-heating-response': {
+    palette: 'auto', kicker: ['RESEARCH RELEASE · 29 DECEMBER 2026', 'MATHEMATICS · CHAOTIC DYNAMICS'],
+    head: ['Push chaos gently:', '<em>what does the average do?</em>'], headSize: 46,
+    sub: 'For the Lorenz equations of 1963, the average response to a weak rhythmic push follows, to first order, from the undisturbed system.',
+    tag: 'UNREFEREED CANDIDATE', hero: require('./lorenz-weak-periodic-heating-response-art').thumbnailHero()
+  },
+  'hopfield-network-damage-repair': {
+    palette: 'auto', kicker: ['RESEARCH RELEASE · 29 DECEMBER 2026', 'MATHEMATICS · ASSOCIATIVE MEMORY'],
+    head: ['How much damage can', '<em>a memory repair?</em>'], headSize: 46,
+    sub: 'With one stored pattern for every ten units, 26% random damage falls below 0.8% in four rounds. Proved for large networks.',
+    tag: 'UNREFEREED CANDIDATE', hero: require('./hopfield-network-damage-repair-art').thumbnailHero()
+  },
   'when-discoveries-come-in-groups': {
     palette: 'auto', kicker: ['RESEARCH RELEASE · 11 DECEMBER 2026', 'PROBABILITY · UNSEEN SPECIES'],
     head: ['How many new kinds', '<em>will the next survey find?</em>'], headSize: 44,

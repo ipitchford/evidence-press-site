@@ -73,6 +73,8 @@ Here $D$ is the difference of the two energies divided by their sum, and $Q$ has
 
 Searches for earlier work on 28 December 2026 (arXiv and Zenodo records through DataCite, OpenAlex, works citing Childress and Soward, GitHub, and the web) found no earlier unconditional proof. The searches have a limited scope. Of the works citing Childress and Soward, 47 were judged by title only, and the 1972 paper itself was seen in abstract only.
 
+**Version 0.1.1 (29 December 2026).** This version replaces the record of searches and reading in version 0.1.0, which stays available on Zenodo. That record was not accurate: it listed thirteen descriptions of topics as if they had been search queries, and it named Semantic Scholar for a list of citing works that came from OpenAlex only. The new record lists the queries as they were sent, with service and time. The mathematics is unchanged: the theorems, the proofs and the programs are the same. The runs reported on this page were made on version 0.1.0 and were not repeated.
+
 ## Who should care, and why
 
 | Audience | Potential use | Required caution |
@@ -88,7 +90,7 @@ Computer simulations have shown convective dynamos for decades, but a simulation
 
 ## How to inspect or reproduce the recorded checks
 
-From the Zenodo record ([10.5281/zenodo.25730913](https://doi.org/10.5281/zenodo.25730913)) or the GitHub release, download these files into one folder:
+From the Zenodo record ([10.5281/zenodo.25756562](https://doi.org/10.5281/zenodo.25756562)) or the GitHub release, download these files into one folder:
 
 - `stable-convective-dynamo.zip`: the paper with its source, the programs, their data and the documentation
 - `stable-convective-dynamo.pdf`: the paper alone

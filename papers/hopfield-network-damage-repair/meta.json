@@ -1,0 +1,293 @@
+{
+ "slug": "hopfield-network-damage-repair",
+ "title": "How much damage can a Hopfield network repair? Recall of every stored pattern at explicit loads",
+ "subtitle": "With one stored pattern for every ten units, a pattern with 26% of its units flipped at random has fewer than 0.8% wrong after four rounds, in large networks",
+ "shortTitle": "How much damage a Hopfield network repairs",
+ "oneLine": "A proof, with explicit numbers, of how much random damage a large Hopfield network repairs in every one of its stored patterns at once",
+ "abstract": "A Hopfield network is a mathematical model of a memory: many patterns are kept together in one table of connections, and a damaged pattern is repaired step by step. How badly can a pattern be damaged when many are stored? The paper proves explicit numbers for the network with Hebb weights and independent random binary patterns, as the number of units tends to infinity. With one pattern for every ten units, a pattern with 26% random errors has fewer than 0.8% errors after four rounds in which all units update together; with twelve patterns for every hundred units the same holds from 17.5%. Afterwards the error stays below 3% under every order of single updates, which is a separate and weaker bound. Each guarantee holds with probability tending to one for every stored pattern at once, and for all but a vanishing share of the randomly damaged copies. At seven loads the damage at which three rounds stop reaching the 0.8% target is located. The recursion is due to Bollé, Busquets Blanco and Verbeiren. Recall at linear load was proved by Komlós and Paturi (1988), and recall from large random damage at small load by Burshtein (1998). Damage arranged by an adversary is not covered, no usable network size follows, and some of the simulated finite networks fail. Nothing is claimed about real brains or modern AI systems. Assurance: AI-assisted; written proof with finitely many numerical inequalities verified in interval arithmetic; the checks were AI-assisted and are not independent human checks; not peer reviewed; not formally verified.",
+ "datePublished": "2026-12-29",
+ "version": "0.1.0-candidate",
+ "authors": [
+  "Anonymous"
+ ],
+ "status": "unrefereed-candidate",
+ "math": true,
+ "keywords": [
+  "Hopfield network",
+  "associative memory",
+  "storage capacity",
+  "basin of attraction",
+  "error correction",
+  "parallel dynamics",
+  "Gaussian comparison inequalities",
+  "spin glasses",
+  "interval arithmetic",
+  "computer-assisted proof"
+ ],
+ "repoUrl": "https://github.com/ipitchford/hopfield-network-damage-repair",
+ "releaseUrl": "https://github.com/ipitchford/hopfield-network-damage-repair/releases/tag/v0.1.0-candidate",
+ "pdfUrl": "https://github.com/ipitchford/hopfield-network-damage-repair/releases/download/v0.1.0-candidate/hopfield-network-damage-repair.pdf",
+ "doi": "10.5281/zenodo.25764802",
+ "conceptDoi": "10.5281/zenodo.25764801",
+ "zenodoUrl": "https://zenodo.org/records/25764802",
+ "citeText": "Anonymous (2026). How much damage can a Hopfield network repair? Recall of every stored pattern at explicit loads. Version 0.1.0-candidate. Evidence Press. https://doi.org/10.5281/zenodo.25764802",
+ "keyResults": [
+  "Theorem A: for every fixed number of parallel updates, the share of wrong units follows an explicit recursion, for all stored patterns at once and for all but an exponentially small share of the randomly damaged copies.",
+  "Theorem B (repair): at load .10, 26% random damage falls below 0.8% after four parallel updates; at load .12 this holds from 17.5%, and at load .136 from 5%. Afterwards the error stays below 3% (2.3% at load .136) under every order of single updates.",
+  "Theorem C (deadline): at seven loads the damage at which three updates stop reaching the 0.8% target is located, for example between 16.490% and 16.492% at load .12.",
+  "Theorem D: the conclusion extends to load .1365. It rests on a synchronization theorem quoted from Mourrat, whose proof was not checked.",
+  "Credit: The recursion is due to Bollé, Busquets Blanco and Verbeiren. Recall at linear load was proved by Komlós and Paturi (1988), and recall from large random damage at small load by Burshtein (1998).",
+  "Not claimed: repair of damage arranged by an adversary; perfect repair; a network size from which the numbers hold; anything about real brains or modern AI systems; formal verification."
+ ],
+ "relatedWorks": [
+  {
+   "citation": "S. Amari and K. Maginu, Statistical neurodynamics of associative memory, Neural Networks 1 (1988), 63–73.",
+   "url": "https://doi.org/10.1016/0893-6080(88)90022-6"
+  },
+  {
+   "citation": "D. J. Amit, H. Gutfreund and H. Sompolinsky, Storing infinite numbers of patterns in a spin-glass model of neural networks, Phys. Rev. Lett. 55 (1985), 1530–1533.",
+   "url": "https://doi.org/10.1103/PhysRevLett.55.1530"
+  },
+  {
+   "citation": "M. Bayati and A. Montanari, The dynamics of message passing on dense graphs, with applications to compressed sensing, IEEE Trans. Inform. Theory 57 (2011), 764–785.",
+   "url": "https://doi.org/10.1109/TIT.2010.2094817"
+  },
+  {
+   "citation": "D. Bollé, J. Busquets Blanco and T. Verbeiren, The signal-to-noise analysis of the Little–Hopfield model revisited, J. Phys. A 37 (2004), 1951–1969. arXiv:cond-mat/0307499.",
+   "url": "https://doi.org/10.1088/0305-4470/37/6/001"
+  },
+  {
+   "citation": "E. Bolthausen, An iterative construction of solutions of the TAP equations for the Sherrington–Kirkpatrick model, Comm. Math. Phys. 325 (2014), 333–366.",
+   "url": "https://doi.org/10.1007/s00220-013-1862-3"
+  },
+  {
+   "citation": "D. Bosch, A matrix Gordon inequality for non-convex min–max problems via nested Gibbs measures, arXiv:2612.20278 (2026).",
+   "url": "https://arxiv.org/abs/2612.20278"
+  },
+  {
+   "citation": "D. Burshtein, Nondirect convergence radius and number of iterations of the Hopfield associative memory, IEEE Trans. Inform. Theory 40 (1994), 838–847.",
+   "url": "https://doi.org/10.1109/18.335894"
+  },
+  {
+   "citation": "D. Burshtein, Typical error pattern recovery of the Hopfield memory under error-tolerant conditions, IEEE Trans. Inform. Theory 44 (1998), 861–865.",
+   "url": "https://doi.org/10.1109/18.661536"
+  },
+  {
+   "citation": "F. Camilli, P. Contucci and E. Mingione, The solution of the Hopfield model with Gaussian patterns, arXiv:2610.32618 (2026).",
+   "url": "https://arxiv.org/abs/2610.32618"
+  },
+  {
+   "citation": "F. Camilli, P. Contucci and E. Mingione, Interpolation is all you need: mean-field spin-glasses beyond convexity, arXiv:2612.24240 (2026).",
+   "url": "https://arxiv.org/abs/2612.24240"
+  },
+  {
+   "citation": "Y. Dandi, D. Gamarnik, F. Pernice and L. Zdeborová, Sequential dynamics in Ising spin glasses, arXiv:2506.09877 (2025).",
+   "url": "https://arxiv.org/abs/2506.09877"
+  },
+  {
+   "citation": "J. Feng, M. Shcherbina and B. Tirozzi, On the critical capacity of the Hopfield model, Comm. Math. Phys. 216 (2001), 139–177.",
+   "url": "https://doi.org/10.1007/s002200000344"
+  },
+  {
+   "citation": "E. Gardner, B. Derrida and P. Mottishaw, Zero temperature parallel dynamics for infinite range spin glasses and neural networks, J. Physique 48 (1987), 741–755.",
+   "url": "https://doi.org/10.1051/jphys:01987004805074100"
+  },
+  {
+   "citation": "E. Golikov and G. Yang, Non-Gaussian tensor programs, Advances in Neural Information Processing Systems 35 (2022).",
+   "url": "https://proceedings.neurips.cc/paper_files/paper/2022/hash/8707924df5e207fa496f729f49069446-Abstract-Conference.html"
+  },
+  {
+   "citation": "J. J. Hopfield, Neural networks and physical systems with emergent collective computational abilities, Proc. Natl. Acad. Sci. USA 79 (1982), 2554–2558.",
+   "url": "https://doi.org/10.1073/pnas.79.8.2554"
+  },
+  {
+   "citation": "F. Johansson, Arb: efficient arbitrary-precision midpoint-radius interval arithmetic, IEEE Trans. Comput. 66 (2017), 1281–1292.",
+   "url": "https://doi.org/10.1109/TC.2017.2690633"
+  },
+  {
+   "citation": "J. Komlós and R. Paturi, Convergence results in an associative memory model, Neural Networks 1 (1988), 239–250.",
+   "url": "https://doi.org/10.1016/0893-6080(88)90029-9"
+  },
+  {
+   "citation": "J. Komlós and R. Paturi, Effect of connectivity in an associative memory model, J. Comput. System Sci. 47 (1993), 350–373.",
+   "url": "https://doi.org/10.1016/0022-0000(93)90036-V"
+  },
+  {
+   "citation": "D. Loukianova, Lower bounds on the restitution error in the Hopfield model, Probab. Theory Related Fields 107 (1997), 161–176.",
+   "url": "https://doi.org/10.1007/s004400050081"
+  },
+  {
+   "citation": "M. Löwe and F. Vermet, Capacity of an associative memory model on random graph architectures, Bernoulli 21 (2015), 1884–1910.",
+   "url": "https://doi.org/10.3150/14-BEJ630"
+  },
+  {
+   "citation": "R. J. McEliece, E. C. Posner, E. R. Rodemich and S. S. Venkatesh, The capacity of the Hopfield associative memory, IEEE Trans. Inform. Theory 33 (1987), 461–482.",
+   "url": "https://doi.org/10.1109/TIT.1987.1057328"
+  },
+  {
+   "citation": "J.-C. Mourrat, Nonconvex interactions in mean-field spin glasses, Probab. Math. Phys. 2 (2021), 281–339. arXiv:2004.01679v8.",
+   "url": "https://doi.org/10.2140/pmp.2021.2.281"
+  },
+  {
+   "citation": "C. M. Newman, Memory capacity in neural network models: rigorous lower bounds, Neural Networks 1 (1988), 223–238.",
+   "url": "https://doi.org/10.1016/0893-6080(88)90028-7"
+  },
+  {
+   "citation": "D. Panchenko, The free energy in a multi-species Sherrington–Kirkpatrick model, Ann. Probab. 43 (2015), 3494–3513.",
+   "url": "https://doi.org/10.1214/14-AOP967"
+  },
+  {
+   "citation": "A. E. Patrick and V. A. Zagrebnov, On the parallel dynamics for the Little–Hopfield model, J. Stat. Phys. 63 (1991), 59–71.",
+   "url": "https://doi.org/10.1007/BF01026592"
+  },
+  {
+   "citation": "K. R. R. Ranasinghe, T. Takahashi and G. T. F. de Abreu, On the state evolution of approximate message passing with discontinuous denoisers, arXiv:2610.08256 (2026).",
+   "url": "https://arxiv.org/abs/2610.08256"
+  },
+  {
+   "citation": "C. Rush and R. Venkataramanan, Finite sample analysis of approximate message passing algorithms, IEEE Trans. Inform. Theory 64 (2018), 7264–7286.",
+   "url": "https://doi.org/10.1109/TIT.2018.2816681"
+  },
+  {
+   "citation": "M. Stojnic, Capacity of the Hebbian–Hopfield network associative memory, arXiv:2403.01907 (2024).",
+   "url": "https://arxiv.org/abs/2403.01907"
+  },
+  {
+   "citation": "M. Talagrand, Rigorous results for the Hopfield model with many patterns, Probab. Theory Related Fields 110 (1998), 177–275.",
+   "url": "https://doi.org/10.1007/s004400050148"
+  },
+  {
+   "citation": "R. A. Vitale, Some comparisons for Gaussian processes, Proc. Amer. Math. Soc. 128 (2000), 3043–3047.",
+   "url": "https://doi.org/10.1090/S0002-9939-00-05367-3"
+  },
+  {
+   "citation": "T. Wang, X. Zhong and Z. Fan, Universality of approximate message passing algorithms and tensor networks, Ann. Appl. Probab. 34 (2024), 3943–3994.",
+   "url": "https://doi.org/10.1214/24-AAP2056"
+  },
+  {
+   "citation": "G. Yang, Tensor programs III: neural matrix laws, arXiv:2009.10685v3 (2021).",
+   "url": "https://arxiv.org/abs/2009.10685"
+  }
+ ],
+ "evidence": "A 31-page paper with its LaTeX source, figures and bibliography, the programs that verify the numerical inequalities in ball arithmetic, a second calculation, simulations of finite networks, the recorded output, and a script that runs the programs again and compares their output with the record. The package also holds an assurance record with the review record, a claim record and a comparison with earlier work. The replay ran on macOS from the unpacked release package, and GitHub CI repeats it on Linux at every push. No program checks the written arguments.",
+ "statusDetail": "Unrefereed proof, for large Hopfield networks with Hebb weights and random binary patterns, of explicit amounts of random damage that are repaired in every stored pattern at once. The recursion is due to Bollé, Busquets Blanco and Verbeiren. Recall at linear load was proved by Komlós and Paturi (1988), and recall from large random damage at small load by Burshtein (1998). Residual errors are allowed; adversarial damage and finite sizes are not covered; Theorem D uses a quoted theorem whose proof was not checked. One AI-assisted reader read the complete draft, found the four theorems sound and asked for minor changes; they were made, and no further reader has read the changed version. No review by a human specialist is recorded. AI-assisted; written proof with finitely many numerical inequalities verified in interval arithmetic; the checks were AI-assisted and are not independent human checks; not peer reviewed; not formally verified.",
+ "pageStructureVersion": "2.0",
+ "pageStructureVariant": "canonical-theorem",
+ "pageStructureWaivers": [],
+ "recordMaturity": "current",
+ "grandfatheredAtSchemaVersion": null,
+ "metadataProvenance": "Prepared from the final manuscript, its claim record, assurance record and prior-work comparison, the recorded outputs and the frozen release archive. The versioned GitHub and Zenodo research archives were checked against the frozen release assets on 29 December 2026.",
+ "provenance": {
+  "aiGenerated": true,
+  "aiAssisted": true,
+  "generatedBy": [
+   "AI-assisted research, proof and drafting (statement of status in the manuscript)",
+   "AI-assisted internal checking of the complete draft and of the numerical inequalities",
+   "AI publication agent: packaging, release replay and release"
+  ],
+  "humanRole": "Publication authority only; no human research contribution inferred.",
+  "reviewStatus": "Internal AI-assisted review only; not peer reviewed."
+ },
+ "assurance": {
+  "availability": {
+   "state": "passed",
+   "note": "The versioned research package and paper are publicly archived on GitHub and Zenodo. Provider asset parity was checked against frozen local files; availability does not establish correctness, and the work is not peer reviewed."
+  },
+  "internalReplay": {
+   "state": "passed",
+   "note": "With CPython 3.13.5 and python-flint 0.9.0 (macOS, arm64) the replay ran on a fresh extraction of the package, without and with Python optimisation, and the output agreed with the record character by character. GitHub CI on Linux passed the same replay on the tagged commit. These runs by the producer concern numerical inequalities; no program checks the written arguments."
+  },
+  "independentRerun": {
+   "state": "not-assessed",
+   "note": "No unaffiliated rerun has been established."
+  },
+  "independentReimplementation": {
+   "state": "not-assessed",
+   "note": "No unaffiliated reimplementation has been established. Most of the second calculation of the producer shares no code with the first apart from the library Arb; one of its programs uses the same evaluation code."
+  },
+  "formalVerification": {
+   "state": "not-assessed",
+   "note": "Nothing in this release has been formalised in a proof assistant."
+  },
+  "specialistReview": {
+   "state": "not-assessed",
+   "note": "The proof and programs have had AI-assisted internal checking only; this is not external specialist review."
+  },
+  "editorialPeerReview": {
+   "state": "not-assessed",
+   "note": "Not peer reviewed: no journal or editor has assessed the work."
+  },
+  "dataEnvironmentReproducibility": {
+   "state": "passed",
+   "note": "Python 3.10 or later with python-flint 0.9.0 (ENVIRONMENT.md). The simulations need NumPy and a C++ compiler and are not part of the proof. Not a locked container."
+  }
+ },
+ "operatingModel": {
+  "version": "1.0",
+  "workId": "ep-work:hopfield-network-damage-repair",
+  "attemptIds": [
+   "ep-attempt:hopfield-network-damage-repair-publication"
+  ],
+  "aims": [
+   "science"
+  ],
+  "artifactRoles": [
+   "research-output",
+   "communication"
+  ],
+  "lineageId": null,
+  "accelerationPrimitives": [
+   "adversarial-controls",
+   "assurance-vector",
+   "agent-readable-research-object"
+  ],
+  "decisionObject": {
+   "type": "other",
+   "description": "Decide how much random damage a large Hopfield network repairs at given loads.",
+   "scope": "Hopfield networks with zero-diagonal Hebb weights and independent uniform binary patterns, independent random flips, in the limit of large size. Adversarial damage, finite sizes, other weights, real brains and modern AI systems are not addressed."
+  },
+  "bottleneckTargeted": [
+   "assurance",
+   "publication"
+  ],
+  "semanticBridge": {
+   "state": "explicit",
+   "description": "The page explains what a Hopfield network is and how it repairs a pattern, gives two proved amounts of damage in ordinary words, separates the bound at the end of the rounds from the later one, and lists what is not covered.",
+   "remainingRisks": [
+    "Readers may think every damaged copy is repaired; a vanishing share of the copies is excluded.",
+    "Readers may merge the two bounds; the share is below 0.8% at the end of the rounds and below 3% later.",
+    "Readers may apply the numbers to a small network; no size is given and some simulated networks fail.",
+    "Readers may assume that arranged damage is covered; the damage is random.",
+    "Readers may read the result as a statement about real brains or modern AI systems."
+   ]
+  },
+  "humanJudgmentGates": [
+   "Publication is authorised; scientific endorsement is not inferred.",
+   "External specialist review and independent reproduction remain open."
+  ],
+  "parentLinks": [],
+  "assuranceTarget": {
+   "dimensions": [
+    "specialistReview",
+    "formalVerification"
+   ],
+   "nextAction": "Have specialists in spin glasses and Gaussian processes check the proof, above all Sections 5 to 9.",
+   "claimCeiling": "A proof about an idealised memory network in the limit of large size; internal verification is not external assurance."
+  },
+  "impactClaims": [
+   {
+    "id": "hopfield-network-damage-repair-no-impact",
+    "aim": "science",
+    "outcome": "Openly inspectable proved reference values for repair in the classical Hopfield network.",
+    "setting": "AI-assisted mathematical proof on associative memory",
+    "status": "NO_IMPACT_EVIDENCE",
+    "designClass": "none",
+    "comparator": "None registered.",
+    "estimand": "No research-speed or downstream effect is estimated.",
+    "evidenceRefs": [],
+    "registeredDesignRef": null,
+    "independentAssessment": null
+   }
+  ]
+ }
+}

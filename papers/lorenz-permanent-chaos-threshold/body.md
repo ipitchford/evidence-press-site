@@ -63,7 +63,7 @@ $$\begin{gathered}\gamma_*=\frac{\lambda(r_*)}{b}\\ =\frac{3\bigl(\sqrt{81+40r_*
 - **Two programs for Theorems A to D, one for Theorem E.** A second program with its own arithmetic, integration, search for crossings and covers repeats what Theorems A to D need. It uses the same mathematical reduction, and the producer of the first program wrote it, so it is not an independent reproduction. Theorem E rests on the first program only. The interval of width $10^{-12}$ for $r_*$ comes from one high-precision program. The first program gives the wider interval from 24.0579003875 to 24.0579003885.
 - **Written proof.** The passages near the origin, the attractor, the lifetime bounds and the limit law are written arguments. No program checks them.
 - **Review.** AI-assisted adversarial reviewers made five checks of parts of the work, and two more read a draft of the paper. One statement was false as printed: Theorem C had its constants in an order that made it too strong. Arguments were missing in the proof of Theorem D, and the text claimed too much for the checker. No false inequality was found. All of this was repaired. A new review of the changed proofs found no major defect. The last changes were checked by the producer only. No human specialist has checked the work. Not peer reviewed; not formally verified.
-- **Replay.** The complete set of programs was run on macOS and on Linux before release. The Linux run ended with `ALL COMPUTATIONS AND CHECKS SUCCEEDED`. After packaging, the stored output was checked again and the quick selection was run on the files unpacked from the release package.
+- **Replay.** The complete set of programs was run on macOS and on Linux before release. The Linux run ended with `ALL COMPUTATIONS AND CHECKS SUCCEEDED`. After packaging, the stored output was checked again and the quick selection was run on the files unpacked from the package of version 0.1.0, whose programs are identical.
 - **Limitations.** The results are for exact solutions of the equations, without noise or rounding. No value is given for how close to the border Theorems C and D begin to hold. The programs trust the C++ compiler, the processor, Python and, for one program, FLINT.
 - **The picture** at the top of this page and the mean near $10^{18}$ come from ordinary floating-point computations. They are not part of the proof.
 
@@ -77,7 +77,9 @@ $$\begin{gathered}\gamma_*=\frac{\lambda(r_*)}{b}\\ =\frac{3\bigl(\sqrt{81+40r_*
 
 **Earlier proofs concern other values of $r$.** Tucker (2002) proved that the classical equations at $r=28$ have a chaotic attractor. Mrozek, Srzednicki and Wanner ([arXiv:2612.02185](https://arxiv.org/abs/2612.02185)) recently proved chaotic dynamics at $r=18$, in the regime of temporary chaos.
 
-**What is added.** Proofs for the equations themselves: that the crossing takes place once in the interval studied, what exists on each side of it, and how the lifetime behaves. The paper knows of no earlier proof of these statements. Searches on 29 December 2026 (arXiv, DataCite, OpenAlex, GitHub and the web) found none. They have a limited scope. Many results were judged by title or abstract, the paper of Robbins was seen in abstract only, and the 1982 book of Sparrow on these equations was not consulted.
+**What is added.** Proofs for the equations themselves: that the crossing takes place once in the interval studied, what exists on each side of it, and how the lifetime behaves. The paper knows of no earlier proof of these statements. Searches on 29 December 2026 (arXiv, DataCite, OpenAlex, GitHub and the web) found none. They have a limited scope. Many results were judged by title or abstract, the paper of Robbins was seen in abstract only, and the 1982 book of Sparrow on these equations was not consulted. The record in the package lists the queries that bear on the claims, each with its date, time and service.
+
+**Version 0.1.1 (29 December 2026).** This version replaces the record of searches and reading in version 0.1.0, which stays available on Zenodo. That record was not accurate: it listed eleven phrases as search queries, of which only one had been sent, and to one service. The statements on how far two papers were read are also more exact now. The mathematics is unchanged: the theorems, the proofs and the programs are the same.
 
 ## Who should care, and why
 
@@ -94,7 +96,7 @@ Long simulations are often read as evidence that a motion is permanently chaotic
 
 ## How to inspect or reproduce the recorded checks
 
-From the Zenodo record ([10.5281/zenodo.25737945](https://doi.org/10.5281/zenodo.25737945)) or the GitHub release, download these files into one folder:
+From the Zenodo record ([10.5281/zenodo.25757092](https://doi.org/10.5281/zenodo.25757092)) or the GitHub release, download these files into one folder:
 
 - `lorenz-permanent-chaos-threshold.zip`: the paper with its source, the programs, their output and the documentation
 - `lorenz-permanent-chaos-threshold.pdf`: the paper alone

@@ -6,7 +6,8 @@
  "oneLine": "A proof that a large, randomly wired network with strong enough connections has no stable state of rest and, when all cells update in steps, no stable short rhythm",
  "abstract": "Can a large, randomly wired network of cells ever come to rest, or fall into a short repeating rhythm? If the connections are strong enough, almost never. The paper proves this for the standard model with N units, independent centred Gaussian weights of variance g²/N and a response that is odd, bounded and nondecreasing with slope one at zero, such as tanh. For g > 1 and N large, outside an event whose probability is exponentially small in N, every rest state is unstable in at least a fixed fraction of all directions, and the starting points from which the continuous-time network comes to rest have volume zero. For a real analytic response the same is true of every cycle of period at most K of the network that is updated in discrete steps, for each fixed K. Both statements extend to finitely many cell types when the spectral radius of the type-to-type variance matrix exceeds one. The statements hold for all solutions of one network at once. That the rest states are unstable had been concluded before by methods of theoretical physics, in detail by Stubenrauch, Keup, Kurth, Helias and van Meegen. The method of counting is adapted from a proof by Pablo Domínguez García de Viedma for Lotka–Volterra systems (doi:10.5281/zenodo.25481566). The paper does not prove chaos, and it proves nothing about cycles whose length grows with N, about rhythms of the continuous-time network, or about real brains. Assurance: AI-assisted; written mathematical proof, no part of which uses a computer; checked internally through AI-assisted reviews, which are not independent human checks; not peer reviewed; not formally verified.",
  "datePublished": "2026-12-29",
- "version": "0.1.0-candidate",
+ "dateModified": "2026-12-29",
+ "version": "0.1.1-candidate",
  "authors": [
   "Anonymous"
  ],
@@ -27,12 +28,12 @@
   "complex systems"
  ],
  "repoUrl": "https://github.com/ipitchford/random-network-unstable-rest-states",
- "releaseUrl": "https://github.com/ipitchford/random-network-unstable-rest-states/releases/tag/v0.1.0-candidate",
- "pdfUrl": "https://github.com/ipitchford/random-network-unstable-rest-states/releases/download/v0.1.0-candidate/random-network-unstable-rest-states.pdf",
- "doi": "10.5281/zenodo.25744030",
+ "releaseUrl": "https://github.com/ipitchford/random-network-unstable-rest-states/releases/tag/v0.1.1-candidate",
+ "pdfUrl": "https://github.com/ipitchford/random-network-unstable-rest-states/releases/download/v0.1.1-candidate/random-network-unstable-rest-states.pdf",
+ "doi": "10.5281/zenodo.25757019",
  "conceptDoi": "10.5281/zenodo.25744029",
- "zenodoUrl": "https://zenodo.org/records/25744030",
- "citeText": "Anonymous (2026). With high probability, every rest state and every short discrete-time cycle of a large random network above threshold is unstable. Version 0.1.0-candidate. Evidence Press. https://doi.org/10.5281/zenodo.25744030",
+ "zenodoUrl": "https://zenodo.org/records/25757019",
+ "citeText": "Anonymous (2026). With high probability, every rest state and every short discrete-time cycle of a large random network above threshold is unstable. Version 0.1.1-candidate. Evidence Press. https://doi.org/10.5281/zenodo.25757019",
  "keyResults": [
   "Theorem A (rest states): for g > 1 and N large, outside an event of probability at most exp(−cN), every rest state, zero included, has at least εN unstable directions, and the starting points from which the continuous-time network converges to a rest state have Lebesgue measure zero.",
   "Theorem B (short cycles in discrete time): for a real analytic response and every fixed K, every cycle of period at most K has at least εN unstable directions, and the starting points whose orbit converges to such a cycle have measure zero.",
@@ -100,8 +101,8 @@
    "url": "https://arxiv.org/abs/2510.19091"
   }
  ],
- "evidence": "A 38-page paper with its LaTeX source and bibliography, two programs for a numerical illustration with their output, and a script that runs them again and compares the results. The package also holds an assurance record with the review record, a claim record and a comparison with earlier work. The illustration was repeated on macOS from the files unpacked from the release package. GitHub CI on Linux checks every digest and repeats the illustration at every push. The programs are not part of the proof.",
- "statusDetail": "Unrefereed written proof, for large networks with independent Gaussian weights above the threshold, that every rest state and, in discrete time, every cycle of bounded period is unstable in a fixed fraction of directions, with starting points of measure zero converging to them; also for finitely many cell types. That the rest states are unstable had been concluded before by methods of theoretical physics, in detail by Stubenrauch, Keup, Kurth, Helias and van Meegen. The method of counting is adapted from a proof by Pablo Domínguez García de Viedma for Lotka–Volterra systems (doi:10.5281/zenodo.25481566). No part of the proof uses a computer. AI-assisted adversarial reviewers checked the proof before the paper was written, and another worker attempted the case of short cycles separately before reading the proof. A further reviewer read a draft of the paper. They found no gap that needs a new idea. The referee of the paper recommended minor revision, with repairs to written arguments, to the description of earlier work and to two printed numbers, and all the required changes were made. A second reader with no part in the work then checked the revised paper, in particular the rewritten Section 6 and every passage changed since the first report. The proofs held, and the changes of wording that this reader asked for were made. No human specialist has checked the work. AI-assisted; written mathematical proof, no part of which uses a computer; checked internally through AI-assisted reviews, which are not independent human checks; not peer reviewed; not formally verified.",
+ "evidence": "A 38-page paper with its LaTeX source and bibliography, two programs for a numerical illustration with their output, and a script that runs them again and compares the results. The package also holds an assurance record with the review record, a claim record and a comparison with earlier work. The illustration was repeated on macOS from the files unpacked from the package of version 0.1.0, whose programs are identical. GitHub CI on Linux checks every digest and repeats the illustration at every push. The programs are not part of the proof.",
+ "statusDetail": "Unrefereed written proof, for large networks with independent Gaussian weights above the threshold, that every rest state and, in discrete time, every cycle of bounded period is unstable in a fixed fraction of directions, with starting points of measure zero converging to them; also for finitely many cell types. That the rest states are unstable had been concluded before by methods of theoretical physics, in detail by Stubenrauch, Keup, Kurth, Helias and van Meegen. The method of counting is adapted from a proof by Pablo Domínguez García de Viedma for Lotka–Volterra systems (doi:10.5281/zenodo.25481566). No part of the proof uses a computer. AI-assisted adversarial reviewers checked the proof before the paper was written, and another worker attempted the case of short cycles separately before reading the proof. A further reviewer read a draft of the paper. They found no gap that needs a new idea. The referee of the paper recommended minor revision, with repairs to written arguments, to the description of earlier work and to two printed numbers, and all the required changes were made. A second reader with no part in the work then checked the revised paper, in particular the rewritten Section 6 and every passage changed since the first report. The proofs held, but this reader advised against release until some changes of wording had been made. The author made them. No further reader has read these last changes. No human specialist has checked the work. AI-assisted; written mathematical proof, no part of which uses a computer; checked internally through AI-assisted reviews, which are not independent human checks; not peer reviewed; not formally verified.",
  "pageStructureVersion": "2.0",
  "pageStructureVariant": "canonical-theorem",
  "pageStructureWaivers": [],
@@ -126,7 +127,7 @@
   },
   "internalReplay": {
    "state": "passed",
-   "note": "On a fresh extraction of the frozen package, with CPython 3.14.7 (macOS, arm64), package/run.py ran both programs again, and the recorded results agreed. GitHub CI on Linux passed on the tagged commit. These runs by the producer concern the numerical illustration only; no program checks the proof."
+   "note": "On a fresh extraction of the package of version 0.1.0, whose programs are identical to those of this version, with CPython 3.14.7 (macOS, arm64), package/run.py ran both programs again, and the recorded results agreed. GitHub CI on Linux passed on the tagged commit. These runs by the producer concern the numerical illustration only; no program checks the proof."
   },
   "independentRerun": {
    "state": "not-assessed",

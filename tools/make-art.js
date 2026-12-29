@@ -2999,6 +2999,18 @@ palette['lorenz-attractor-smooth-averages'] = lorenzAttractorSmoothAveragesArt.c
 const steadyInputSingleRestingStateArt = require('./steady-input-single-resting-state-art');
 art['steady-input-single-resting-state'] = steadyInputSingleRestingStateArt.draw;
 palette['steady-input-single-resting-state'] = steadyInputSingleRestingStateArt.colors;
+const smallImperfectionSelectsHeatCurrentArt = require('./small-imperfection-selects-heat-current-art');
+art['small-imperfection-selects-heat-current'] = smallImperfectionSelectsHeatCurrentArt.draw;
+palette['small-imperfection-selects-heat-current'] = smallImperfectionSelectsHeatCurrentArt.colors;
+const typicalNumberOfRestingStatesArt = require('./typical-number-of-resting-states-art');
+art['typical-number-of-resting-states'] = typicalNumberOfRestingStatesArt.draw;
+palette['typical-number-of-resting-states'] = typicalNumberOfRestingStatesArt.colors;
+const lorenzWeakPeriodicHeatingResponseArt = require('./lorenz-weak-periodic-heating-response-art');
+art['lorenz-weak-periodic-heating-response'] = lorenzWeakPeriodicHeatingResponseArt.draw;
+palette['lorenz-weak-periodic-heating-response'] = lorenzWeakPeriodicHeatingResponseArt.colors;
+const hopfieldNetworkDamageRepairArt = require('./hopfield-network-damage-repair-art');
+art['hopfield-network-damage-repair'] = hopfieldNetworkDamageRepairArt.draw;
+palette['hopfield-network-damage-repair'] = hopfieldNetworkDamageRepairArt.colors;
 const dominationTransferArt = require('./domination-transfer-art');
 art['domination-versus-maximal-matching'] = dominationTransferArt.draw;
 palette['domination-versus-maximal-matching'] = dominationTransferArt.colors;
@@ -3337,6 +3349,10 @@ for (const [slug, fn] of Object.entries(art)) {
     'rotating-convection-no-average-heat-flux',
     'lorenz-attractor-smooth-averages',
     'steady-input-single-resting-state',
+    'small-imperfection-selects-heat-current',
+    'typical-number-of-resting-states',
+    'lorenz-weak-periodic-heating-response',
+    'hopfield-network-damage-repair',
   ].includes(slug)) svg = withDescription(svg, require(`./${slug}-art`).description);
   if (motifs[slug]) svg = withDescription(svg, motifs[slug].description);
   if (slug === 'ptolemaic-negative-type') {

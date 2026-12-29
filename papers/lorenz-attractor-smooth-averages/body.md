@@ -19,7 +19,7 @@ This is not a formality. For some simple chaotic systems the averages do not var
 
 **Why it was in doubt.** When $r$ changes, the set of possible sequences of left and right turns changes with it, and in simple models this can spoil smoothness. What helps here is the origin. A motion that comes close to it is delayed and then thrown out along one of two fixed paths. Such motions are spread very thinly near the edge of the attractor, and it is at this edge that the changes happen.
 
-**Companion.** This continues [Where chaos becomes permanent in the Lorenz equations](https://evidencepress.org/releases/lorenz-permanent-chaos-threshold/) (doi:[10.5281/zenodo.25737945](https://doi.org/10.5281/zenodo.25737945)), which found the value of $r$ above which the chaos never ends, 24.0579…, and described the attractor up to 24.741.
+**Companion.** This continues [Where chaos becomes permanent in the Lorenz equations](https://evidencepress.org/releases/lorenz-permanent-chaos-threshold/) (doi:[10.5281/zenodo.25757092](https://doi.org/10.5281/zenodo.25757092)), which found the value of $r$ above which the chaos never ends, 24.0579…, and described the attractor up to 24.741. A later paper, [Linear response of the Lorenz attractor to a weak periodic change of the heating](https://evidencepress.org/releases/lorenz-weak-periodic-heating-response/), treats a change that goes up and down in a steady rhythm.
 
 **Status.** A computer-assisted proof. Programs with guaranteed bounds establish inequalities, and written arguments derive the theorems from them. The work is AI-assisted. No human specialist has read it. The last changes to the paper were not read by a further reader. Not peer reviewed; not formally verified.
 
@@ -69,7 +69,7 @@ lies between 3.99 and 4.65 on the interval.
 - **Written proof.** The general theorem, the passages near the origin and the properties of the attractor are written arguments. No program checks them.
 - **Tests of the programs.** At 720 random points for each program a separate calculation with 160-bit arithmetic gave values inside the computed bounds. Forty-seven deliberate changes were each caught by the test named in advance. Eight of them pass the interval computations selected for the test and are caught only by the comparison at points.
 - **Replay.** The complete replay was made on macOS with an arm64 processor. On Linux, in a container on the same computer and with another compiler, both full computations were run once more and gave the same records. They have not been run in full on an x86 processor. There, the repository's automatic check runs only two short pieces and compares its records with the stored ones digit by digit.
-- **Review.** AI-assisted. The proof and the computed geometry were each checked before the paper was written. Then one reader who had not worked on it read the assembled paper and asked for a minor revision. All the requested changes were made, and they were not read by a further reader. No human specialist has read the work. Not peer reviewed; not formally verified.
+- **Review.** AI-assisted. The proof and the computed geometry were each checked separately, before or while the first draft was written. Then one reader who had not worked on it read the assembled paper and asked for a minor revision. All the requested changes were made, and they were not read by a further reader. No human specialist has read the work. Not peer reviewed; not formally verified.
 - **Limitations.** The constants in the proof are not computed, so there is no numerical bound for any derivative. The programs trust the C++ compiler and the processor.
 - **The picture** at the top of this page and the averages of $z$ come from ordinary floating-point computations. They are not part of the proof.
 
@@ -85,7 +85,9 @@ lies between 3.99 and 4.65 on the interval.
 
 **One paper not seen.** To judge by its title, a paper of Liao (published online in 2018) on the regularity of entropy for geometric Lorenz attractors is closely related. Only its title and bibliographic record were seen, so its results are not described here, nor whether they bear on the equations themselves.
 
-**What is added.** A proof for the equations themselves that the averages of smooth functions over the chaotic attractor are differentiable in $r$, and twice so. No earlier proof is known to the author that the averages of all smooth functions over this attractor are differentiable in $r$, even at $r=28$. Searches on 29 December 2026 (arXiv, DataCite, OpenAlex, GitHub and the web) found none. They have a limited scope, and many results were judged by title or abstract.
+**What is added.** A proof for the equations themselves that the averages of smooth functions over the chaotic attractor are differentiable in $r$, and twice so. No earlier proof is known to the author that the averages of all smooth functions over this attractor are differentiable in $r$, even at $r=28$. Searches on 29 December 2026 (arXiv, DataCite, OpenAlex, GitHub and the web) found none. They have a limited scope, and many results were judged by title or abstract. The record in the package lists the queries that bear on the claims, each with its date, time and service.
+
+**Version 0.1.1 (29 December 2026).** This version replaces the record of searches and reading in version 0.1.0, which stays available on Zenodo. That record was not accurate: it listed ten phrases as search queries that had not been sent. The statements on the order of the reviews and on how far five works were read are also more exact now. The mathematics is unchanged: the theorems, the proofs and the programs are the same.
 
 ## Who should care, and why
 
@@ -102,7 +104,7 @@ Much of what is asked of chaotic models concerns averages and how they shift whe
 
 ## How to inspect or reproduce the recorded checks
 
-From the Zenodo record ([10.5281/zenodo.25750709](https://doi.org/10.5281/zenodo.25750709)) or the GitHub release, download these files into one folder:
+From the Zenodo record ([10.5281/zenodo.25757057](https://doi.org/10.5281/zenodo.25757057)) or the GitHub release, download these files into one folder:
 
 - `lorenz-attractor-smooth-averages.zip`: the paper with its source, the programs, their records and the documentation
 - `lorenz-attractor-smooth-averages.pdf`: the paper alone
