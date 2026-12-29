@@ -76,7 +76,7 @@ $$\begin{gathered}L_*=\tfrac12\max_{0\le t\le1}\bigl\{-t\\ +\,\mathbb E\log(1+tg
 - **What the claim rests on.** A written proof with cited theorems of probability and analysis, and one scalar inequality proved by computer. Theorem B and the lower bound for a typical circuit do not use that inequality. No program checks the probabilistic arguments, and nothing has been formalised in a proof assistant.
 - **The computed step.** One program proves the inequality with integers and fractions only. Two further programs prove it again with ball arithmetic, by different quadratures; these two share the library Arb/FLINT.
 - **Tests that can fail.** Eleven copies of the programs are altered on purpose, for example by overstating a bound or leaving a gap in the range covered. Each alteration has to be caught.
-- **Review.** AI-assisted adversarial reviewers checked the proof before the paper was written and then read a first version of the paper. They asked for repairs to auxiliary statements and for credit to closely related work. The lower bound for a typical circuit was added later. Two reviewers, working separately, checked an earlier proof of it, and another checked the proof that is printed. A further reviewer read the complete final version, including the repairs to Section 11, found every theorem supported and asked for four changes of wording. Three concern the text. The fourth replaced an auxiliary sentence in Appendix A.4 that was not true as it stood and on which nothing depends. These changes, and small later changes to the account of earlier work, were not read by a further reviewer. No human specialist has read the work. Not peer reviewed; not formally verified.
+- **Review.** AI-assisted adversarial reviewers checked the proof before the paper was written and then read a first version of the paper. They asked for repairs to auxiliary statements and for credit to closely related work. The lower bound for a typical circuit was added later. Two reviewers, working separately, checked an earlier proof of it, and another checked the proof that is printed. A further reviewer read a complete draft of the paper, and then every passage that was changed in the next draft, including the repairs to Section 11. This reviewer found every theorem supported and asked for four changes of wording. Three concern the text. The fourth replaced an auxiliary sentence in Appendix A.4 that was not true as it stood and on which nothing depends. These changes, and small later changes to the account of earlier work, were not read by a further reviewer. No human specialist has read the work. Not peer reviewed; not formally verified.
 - **Limitations.** Independent Gaussian weights and inputs; the response $\tanh$; gain and input fixed while the network grows. The constants are not computed, so the theorems give no size from which they apply.
 - **The picture** at the top of this page shows the computed line and a schematic drawing of resting places. It is not part of the proof.
 
@@ -92,7 +92,9 @@ $$\begin{gathered}L_*=\tfrac12\max_{0\le t\le1}\bigl\{-t\\ +\,\mathbb E\log(1+tg
 
 **Other tools.** Counting on a mark inside the determinant is also taken from Domínguez García de Viedma. The bound for the spectral radius follows Bordenave, Chafaï and García-Zelada, and Hachem and Louvaris.
 
-**How the comparison was made.** Searches in December 2026 (recent arXiv listings, OpenAlex, DataCite, GitHub and the web) found no earlier proof of Theorem A, of Theorem B with input of fixed variance, or of the lower bound in Theorem C. They have a limited scope, and zbMATH and MathSciNet were not searched. Five of the cited papers were read in abstract only; the record in the package names them.
+**How the comparison was made.** Searches on 29 December 2026 (recent arXiv listings, OpenAlex, DataCite, GitHub and the web) found no earlier proof of Theorem A, of Theorem B with input of fixed variance, or of the lower bound in Theorem C. They have a limited scope, and zbMATH and MathSciNet were not searched. The account of five cited papers rests on their abstracts; the record in the package names them. It also lists the queries that bear on the claims, each with its date and service.
+
+**Version 0.1.1.** This version replaces the search record of version 0.1.0, which stays available on Zenodo. That record listed ten phrases as queries that had not been run. The statements on dates, on reading and on the last review are also more exact now. The theorems, the proofs and the programs are the same.
 
 ## Who should care, and why
 
@@ -109,7 +111,7 @@ Random networks with strong connections are a common model of irregular activity
 
 ## How to inspect or reproduce the recorded checks
 
-From the Zenodo record ([10.5281/zenodo.25753195](https://doi.org/10.5281/zenodo.25753195)) or the GitHub release, download these files into one folder:
+From the Zenodo record ([10.5281/zenodo.25754670](https://doi.org/10.5281/zenodo.25754670)) or the GitHub release, download these files into one folder:
 
 - `steady-input-single-resting-state.zip`: the paper with its source, the programs with their output, and the documentation
 - `steady-input-single-resting-state.pdf`: the paper alone
