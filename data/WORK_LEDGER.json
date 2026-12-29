@@ -120330,9 +120330,9 @@
       "question": "Can the approved candidate \"What heat current does a small imperfection select?\" complete explanatory media and canonical Evidence Press delivery while preserving its evidence, credit, scope and assurance boundaries?",
       "selectionBasis": "Authorised site integration and canonical readback of the archived candidate. Earlier research, review and archive work fall outside this measurement.",
       "taskClass": "full-candidate-publication",
-      "status": "active",
-      "statusAt": "2026-12-29T18:29:22Z",
-      "resultClass": "pending",
+      "status": "published",
+      "statusAt": "2026-12-29T20:35:33Z",
+      "resultClass": "positive",
       "statusHistory": [
         {
           "at": "2026-12-29T18:29:22Z",
@@ -120340,6 +120340,17 @@
           "resultClass": "pending",
           "reason": "Registered site integration and canonical readback. Archive work is outside the measurement window.",
           "evidenceRefs": []
+        },
+        {
+          "at": "2026-12-29T20:35:33Z",
+          "status": "published",
+          "resultClass": "positive",
+          "reason": "Closed on 2026-12-29, after the live release page and its paper.json were read and matched to this entry's release and DOI. The release is dated 2026-12-29; this entry had stayed open since then. Positive means that the scoped, unrefereed candidate was delivered. It does not mean independent confirmation, peer review, priority or impact.",
+          "evidenceRefs": [
+            "https://evidencepress.org/releases/small-imperfection-selects-heat-current/",
+            "https://evidencepress.org/releases/small-imperfection-selects-heat-current/paper.json",
+            "https://doi.org/10.5281/zenodo.25756732"
+          ]
         }
       ],
       "decisionObjectTarget": "Decide which average heat current a rotating convection layer shows when a weak steady imperfection is added and then made to vanish.",
@@ -120352,12 +120363,17 @@
       },
       "measurement": {
         "status": "measured-partial",
-        "missingnessReason": "Registration is observed; public-release readback is pending. Earlier scientific work is left-censored; active effort, waiting, compute, token and rework telemetry were not instrumented and remain unknown.",
+        "missingnessReason": "Registration is observed; public release was not recorded when it happened. Earlier scientific work is left-censored; active effort, waiting, compute, token and rework telemetry were not instrumented and remain unknown. Closed on 2026-12-29 from a live check of the release; effort, waiting time and cost were not fully recorded.",
         "milestones": [
           {
             "event": "work-opened",
             "at": "2026-12-29T18:29:22Z",
             "basis": "Contemporaneous registration of the site-delivery stage; earlier scientific, review and archive work is excluded and left-censored."
+          },
+          {
+            "event": "public-release",
+            "at": "2026-12-29T20:35:33Z",
+            "basis": "The time at which the live release was checked, on 2026-12-29. The release was already public and is dated 2026-12-29; the time of publication was not recorded here and is not reconstructed."
           }
         ],
         "activeHumanMinutes": null,
@@ -120382,6 +120398,10 @@
         {
           "date": "2026-12-29",
           "summary": "Registered the public-delivery stage prospectively; all prior scientific, review and archive work remains left-censored."
+        },
+        {
+          "date": "2026-12-29",
+          "summary": "Closed as published after a live check of the release; earlier status events, forecasts and assurance records are unchanged."
         }
       ],
       "metrics": {
@@ -120430,7 +120450,119 @@
           ],
           "stopRule": "Do not weaken assurance, integrity or cost gates to meet the forecast."
         },
-        "outcome": null
+        "outcome": {
+          "status": "unavailable",
+          "policyVersion": "2.0",
+          "recordedAt": "2026-12-29T20:35:33Z",
+          "reason": "Effort, waiting time, compute and cost were not fully recorded for this publication stage. The entry was closed later from a live check of the release, and no missing value is reconstructed.",
+          "missingFields": [
+            {
+              "field": "calendarElapsedMinutes",
+              "reason": "The closing time is when the live release was checked, not when it was published, so no elapsed time is given."
+            },
+            {
+              "field": "activeAgentMinutes",
+              "reason": "Not recorded; unknown is not zero."
+            },
+            {
+              "field": "unattendedWaitMinutes",
+              "reason": "Not recorded; unknown is not zero."
+            },
+            {
+              "field": "blockedMinutes",
+              "reason": "Not recorded; unknown is not zero."
+            },
+            {
+              "field": "reworkMinutes",
+              "reason": "Not recorded; unknown is not zero."
+            },
+            {
+              "field": "agentRuns",
+              "reason": "Not recorded; unknown is not zero."
+            },
+            {
+              "field": "maxParallelAgents",
+              "reason": "Not recorded; unknown is not zero."
+            },
+            {
+              "field": "modelTurns",
+              "reason": "Not recorded; unknown is not zero."
+            },
+            {
+              "field": "researchCycles",
+              "reason": "Not recorded; unknown is not zero."
+            },
+            {
+              "field": "falsificationGatesRun",
+              "reason": "Not recorded; unknown is not zero."
+            },
+            {
+              "field": "candidateArchitecturesTested",
+              "reason": "Not recorded; unknown is not zero."
+            },
+            {
+              "field": "candidateArchitecturesRejected",
+              "reason": "Not recorded; unknown is not zero."
+            },
+            {
+              "field": "substantiveReviewRounds",
+              "reason": "Not recorded; unknown is not zero."
+            },
+            {
+              "field": "p0Findings",
+              "reason": "Not recorded; unknown is not zero."
+            },
+            {
+              "field": "p1Findings",
+              "reason": "Not recorded; unknown is not zero."
+            },
+            {
+              "field": "prepublicationClaimCorrections",
+              "reason": "Not recorded; unknown is not zero."
+            },
+            {
+              "field": "resultState",
+              "reason": "Publication is recorded in statusHistory; missing measurements do not undo it."
+            },
+            {
+              "field": "positiveSignalObserved",
+              "reason": "No calibrated signal was recorded."
+            },
+            {
+              "field": "targetReached",
+              "reason": "Publication is recorded in statusHistory; no calibrated target measure was recorded."
+            },
+            {
+              "field": "forecastErrorMinutes",
+              "reason": "Active effort was not fully recorded, so the forecast cannot be scored."
+            },
+            {
+              "field": "forecastRatio",
+              "reason": "Active effort was not fully recorded, so the forecast cannot be scored."
+            },
+            {
+              "field": "withinForecastInterval",
+              "reason": "Active effort was not fully recorded, so the forecast cannot be scored."
+            },
+            {
+              "field": "activeHumanMinutes",
+              "reason": "Not recorded; unknown is not zero."
+            },
+            {
+              "field": "computeMinutes",
+              "reason": "Not recorded; unknown is not zero."
+            },
+            {
+              "field": "deduplicatedModelTokens",
+              "reason": "Not recorded; unknown is not zero."
+            },
+            {
+              "field": "uncachedInputTokens",
+              "reason": "Not recorded; unknown is not zero."
+            }
+          ],
+          "calibration": null
+        }
       }
     },
     {
@@ -120444,9 +120576,9 @@
       "question": "Can the approved candidate \"How many resting states does one large random network have?\" complete explanatory media and canonical Evidence Press delivery while preserving its evidence, credit, scope and assurance boundaries?",
       "selectionBasis": "Authorised site integration and canonical readback of the archived candidate. Earlier research, review and archive work fall outside this measurement.",
       "taskClass": "full-candidate-publication",
-      "status": "active",
-      "statusAt": "2026-12-29T18:29:22Z",
-      "resultClass": "pending",
+      "status": "published",
+      "statusAt": "2026-12-29T20:35:33Z",
+      "resultClass": "positive",
       "statusHistory": [
         {
           "at": "2026-12-29T18:29:22Z",
@@ -120454,6 +120586,17 @@
           "resultClass": "pending",
           "reason": "Registered site integration and canonical readback. Archive work is outside the measurement window.",
           "evidenceRefs": []
+        },
+        {
+          "at": "2026-12-29T20:35:33Z",
+          "status": "published",
+          "resultClass": "positive",
+          "reason": "Closed on 2026-12-29, after the live release page and its paper.json were read and matched to this entry's release and DOI. The release is dated 2026-12-29; this entry had stayed open since then. Positive means that the scoped, unrefereed candidate was delivered. It does not mean independent confirmation, peer review, priority or impact.",
+          "evidenceRefs": [
+            "https://evidencepress.org/releases/typical-number-of-resting-states/",
+            "https://evidencepress.org/releases/typical-number-of-resting-states/paper.json",
+            "https://doi.org/10.5281/zenodo.25759674"
+          ]
         }
       ],
       "decisionObjectTarget": "Decide whether the average number of resting states describes a single large random network on the exponential scale.",
@@ -120466,12 +120609,17 @@
       },
       "measurement": {
         "status": "measured-partial",
-        "missingnessReason": "Registration is observed; public-release readback is pending. Earlier scientific work is left-censored; active effort, waiting, compute, token and rework telemetry were not instrumented and remain unknown.",
+        "missingnessReason": "Registration is observed; public release was not recorded when it happened. Earlier scientific work is left-censored; active effort, waiting, compute, token and rework telemetry were not instrumented and remain unknown. Closed on 2026-12-29 from a live check of the release; effort, waiting time and cost were not fully recorded.",
         "milestones": [
           {
             "event": "work-opened",
             "at": "2026-12-29T18:29:22Z",
             "basis": "Contemporaneous registration of the site-delivery stage; earlier scientific, review and archive work is excluded and left-censored."
+          },
+          {
+            "event": "public-release",
+            "at": "2026-12-29T20:35:33Z",
+            "basis": "The time at which the live release was checked, on 2026-12-29. The release was already public and is dated 2026-12-29; the time of publication was not recorded here and is not reconstructed."
           }
         ],
         "activeHumanMinutes": null,
@@ -120496,6 +120644,10 @@
         {
           "date": "2026-12-29",
           "summary": "Registered the public-delivery stage prospectively; all prior scientific, review and archive work remains left-censored."
+        },
+        {
+          "date": "2026-12-29",
+          "summary": "Closed as published after a live check of the release; earlier status events, forecasts and assurance records are unchanged."
         }
       ],
       "metrics": {
@@ -120544,7 +120696,119 @@
           ],
           "stopRule": "Do not weaken assurance, integrity or cost gates to meet the forecast."
         },
-        "outcome": null
+        "outcome": {
+          "status": "unavailable",
+          "policyVersion": "2.0",
+          "recordedAt": "2026-12-29T20:35:33Z",
+          "reason": "Effort, waiting time, compute and cost were not fully recorded for this publication stage. The entry was closed later from a live check of the release, and no missing value is reconstructed.",
+          "missingFields": [
+            {
+              "field": "calendarElapsedMinutes",
+              "reason": "The closing time is when the live release was checked, not when it was published, so no elapsed time is given."
+            },
+            {
+              "field": "activeAgentMinutes",
+              "reason": "Not recorded; unknown is not zero."
+            },
+            {
+              "field": "unattendedWaitMinutes",
+              "reason": "Not recorded; unknown is not zero."
+            },
+            {
+              "field": "blockedMinutes",
+              "reason": "Not recorded; unknown is not zero."
+            },
+            {
+              "field": "reworkMinutes",
+              "reason": "Not recorded; unknown is not zero."
+            },
+            {
+              "field": "agentRuns",
+              "reason": "Not recorded; unknown is not zero."
+            },
+            {
+              "field": "maxParallelAgents",
+              "reason": "Not recorded; unknown is not zero."
+            },
+            {
+              "field": "modelTurns",
+              "reason": "Not recorded; unknown is not zero."
+            },
+            {
+              "field": "researchCycles",
+              "reason": "Not recorded; unknown is not zero."
+            },
+            {
+              "field": "falsificationGatesRun",
+              "reason": "Not recorded; unknown is not zero."
+            },
+            {
+              "field": "candidateArchitecturesTested",
+              "reason": "Not recorded; unknown is not zero."
+            },
+            {
+              "field": "candidateArchitecturesRejected",
+              "reason": "Not recorded; unknown is not zero."
+            },
+            {
+              "field": "substantiveReviewRounds",
+              "reason": "Not recorded; unknown is not zero."
+            },
+            {
+              "field": "p0Findings",
+              "reason": "Not recorded; unknown is not zero."
+            },
+            {
+              "field": "p1Findings",
+              "reason": "Not recorded; unknown is not zero."
+            },
+            {
+              "field": "prepublicationClaimCorrections",
+              "reason": "Not recorded; unknown is not zero."
+            },
+            {
+              "field": "resultState",
+              "reason": "Publication is recorded in statusHistory; missing measurements do not undo it."
+            },
+            {
+              "field": "positiveSignalObserved",
+              "reason": "No calibrated signal was recorded."
+            },
+            {
+              "field": "targetReached",
+              "reason": "Publication is recorded in statusHistory; no calibrated target measure was recorded."
+            },
+            {
+              "field": "forecastErrorMinutes",
+              "reason": "Active effort was not fully recorded, so the forecast cannot be scored."
+            },
+            {
+              "field": "forecastRatio",
+              "reason": "Active effort was not fully recorded, so the forecast cannot be scored."
+            },
+            {
+              "field": "withinForecastInterval",
+              "reason": "Active effort was not fully recorded, so the forecast cannot be scored."
+            },
+            {
+              "field": "activeHumanMinutes",
+              "reason": "Not recorded; unknown is not zero."
+            },
+            {
+              "field": "computeMinutes",
+              "reason": "Not recorded; unknown is not zero."
+            },
+            {
+              "field": "deduplicatedModelTokens",
+              "reason": "Not recorded; unknown is not zero."
+            },
+            {
+              "field": "uncachedInputTokens",
+              "reason": "Not recorded; unknown is not zero."
+            }
+          ],
+          "calibration": null
+        }
       }
     },
     {
@@ -120558,9 +120822,9 @@
       "question": "Can the approved candidate \"Linear response of the Lorenz attractor to a weak periodic change of the heating\" complete explanatory media and canonical Evidence Press delivery while preserving its evidence, credit, scope and assurance boundaries?",
       "selectionBasis": "Authorised site integration and canonical readback of the archived candidate. Earlier research, review and archive work fall outside this measurement.",
       "taskClass": "full-candidate-publication",
-      "status": "active",
-      "statusAt": "2026-12-29T18:29:22Z",
-      "resultClass": "pending",
+      "status": "published",
+      "statusAt": "2026-12-29T20:35:33Z",
+      "resultClass": "positive",
       "statusHistory": [
         {
           "at": "2026-12-29T18:29:22Z",
@@ -120568,6 +120832,17 @@
           "resultClass": "pending",
           "reason": "Registered site integration and canonical readback. Archive work is outside the measurement window.",
           "evidenceRefs": []
+        },
+        {
+          "at": "2026-12-29T20:35:33Z",
+          "status": "published",
+          "resultClass": "positive",
+          "reason": "Closed on 2026-12-29, after the live release page and its paper.json were read and matched to this entry's release and DOI. The release is dated 2026-12-29; this entry had stayed open since then. Positive means that the scoped, unrefereed candidate was delivered. It does not mean independent confirmation, peer review, priority or impact.",
+          "evidenceRefs": [
+            "https://evidencepress.org/releases/lorenz-weak-periodic-heating-response/",
+            "https://evidencepress.org/releases/lorenz-weak-periodic-heating-response/paper.json",
+            "https://doi.org/10.5281/zenodo.25761516"
+          ]
         }
       ],
       "decisionObjectTarget": "Decide whether the average response of the Lorenz equations to a weak periodic change of the heating is given to first order by the undisturbed statistics.",
@@ -120580,12 +120855,17 @@
       },
       "measurement": {
         "status": "measured-partial",
-        "missingnessReason": "Registration is observed; public-release readback is pending. Earlier scientific work is left-censored; active effort, waiting, compute, token and rework telemetry were not instrumented and remain unknown.",
+        "missingnessReason": "Registration is observed; public release was not recorded when it happened. Earlier scientific work is left-censored; active effort, waiting, compute, token and rework telemetry were not instrumented and remain unknown. Closed on 2026-12-29 from a live check of the release; effort, waiting time and cost were not fully recorded.",
         "milestones": [
           {
             "event": "work-opened",
             "at": "2026-12-29T18:29:22Z",
             "basis": "Contemporaneous registration of the site-delivery stage; earlier scientific, review and archive work is excluded and left-censored."
+          },
+          {
+            "event": "public-release",
+            "at": "2026-12-29T20:35:33Z",
+            "basis": "The time at which the live release was checked, on 2026-12-29. The release was already public and is dated 2026-12-29; the time of publication was not recorded here and is not reconstructed."
           }
         ],
         "activeHumanMinutes": null,
@@ -120610,6 +120890,10 @@
         {
           "date": "2026-12-29",
           "summary": "Registered the public-delivery stage prospectively; all prior scientific, review and archive work remains left-censored."
+        },
+        {
+          "date": "2026-12-29",
+          "summary": "Closed as published after a live check of the release; earlier status events, forecasts and assurance records are unchanged."
         }
       ],
       "metrics": {
@@ -120658,7 +120942,119 @@
           ],
           "stopRule": "Do not weaken assurance, integrity or cost gates to meet the forecast."
         },
-        "outcome": null
+        "outcome": {
+          "status": "unavailable",
+          "policyVersion": "2.0",
+          "recordedAt": "2026-12-29T20:35:33Z",
+          "reason": "Effort, waiting time, compute and cost were not fully recorded for this publication stage. The entry was closed later from a live check of the release, and no missing value is reconstructed.",
+          "missingFields": [
+            {
+              "field": "calendarElapsedMinutes",
+              "reason": "The closing time is when the live release was checked, not when it was published, so no elapsed time is given."
+            },
+            {
+              "field": "activeAgentMinutes",
+              "reason": "Not recorded; unknown is not zero."
+            },
+            {
+              "field": "unattendedWaitMinutes",
+              "reason": "Not recorded; unknown is not zero."
+            },
+            {
+              "field": "blockedMinutes",
+              "reason": "Not recorded; unknown is not zero."
+            },
+            {
+              "field": "reworkMinutes",
+              "reason": "Not recorded; unknown is not zero."
+            },
+            {
+              "field": "agentRuns",
+              "reason": "Not recorded; unknown is not zero."
+            },
+            {
+              "field": "maxParallelAgents",
+              "reason": "Not recorded; unknown is not zero."
+            },
+            {
+              "field": "modelTurns",
+              "reason": "Not recorded; unknown is not zero."
+            },
+            {
+              "field": "researchCycles",
+              "reason": "Not recorded; unknown is not zero."
+            },
+            {
+              "field": "falsificationGatesRun",
+              "reason": "Not recorded; unknown is not zero."
+            },
+            {
+              "field": "candidateArchitecturesTested",
+              "reason": "Not recorded; unknown is not zero."
+            },
+            {
+              "field": "candidateArchitecturesRejected",
+              "reason": "Not recorded; unknown is not zero."
+            },
+            {
+              "field": "substantiveReviewRounds",
+              "reason": "Not recorded; unknown is not zero."
+            },
+            {
+              "field": "p0Findings",
+              "reason": "Not recorded; unknown is not zero."
+            },
+            {
+              "field": "p1Findings",
+              "reason": "Not recorded; unknown is not zero."
+            },
+            {
+              "field": "prepublicationClaimCorrections",
+              "reason": "Not recorded; unknown is not zero."
+            },
+            {
+              "field": "resultState",
+              "reason": "Publication is recorded in statusHistory; missing measurements do not undo it."
+            },
+            {
+              "field": "positiveSignalObserved",
+              "reason": "No calibrated signal was recorded."
+            },
+            {
+              "field": "targetReached",
+              "reason": "Publication is recorded in statusHistory; no calibrated target measure was recorded."
+            },
+            {
+              "field": "forecastErrorMinutes",
+              "reason": "Active effort was not fully recorded, so the forecast cannot be scored."
+            },
+            {
+              "field": "forecastRatio",
+              "reason": "Active effort was not fully recorded, so the forecast cannot be scored."
+            },
+            {
+              "field": "withinForecastInterval",
+              "reason": "Active effort was not fully recorded, so the forecast cannot be scored."
+            },
+            {
+              "field": "activeHumanMinutes",
+              "reason": "Not recorded; unknown is not zero."
+            },
+            {
+              "field": "computeMinutes",
+              "reason": "Not recorded; unknown is not zero."
+            },
+            {
+              "field": "deduplicatedModelTokens",
+              "reason": "Not recorded; unknown is not zero."
+            },
+            {
+              "field": "uncachedInputTokens",
+              "reason": "Not recorded; unknown is not zero."
+            }
+          ],
+          "calibration": null
+        }
       }
     },
     {
@@ -120672,9 +121068,9 @@
       "question": "Can the approved candidate \"How much damage can a Hopfield network repair? Recall of every stored pattern at explicit loads\" complete explanatory media and canonical Evidence Press delivery while preserving its evidence, credit, scope and assurance boundaries?",
       "selectionBasis": "Authorised site integration and canonical readback of the archived candidate. Earlier research, review and archive work fall outside this measurement.",
       "taskClass": "full-candidate-publication",
-      "status": "active",
-      "statusAt": "2026-12-29T18:32:08Z",
-      "resultClass": "pending",
+      "status": "published",
+      "statusAt": "2026-12-29T20:35:33Z",
+      "resultClass": "positive",
       "statusHistory": [
         {
           "at": "2026-12-29T18:32:08Z",
@@ -120682,6 +121078,17 @@
           "resultClass": "pending",
           "reason": "Registered site integration and canonical readback. Archive work is outside the measurement window.",
           "evidenceRefs": []
+        },
+        {
+          "at": "2026-12-29T20:35:33Z",
+          "status": "published",
+          "resultClass": "positive",
+          "reason": "Closed on 2026-12-29, after the live release page and its paper.json were read and matched to this entry's release and DOI. The release is dated 2026-12-29; this entry had stayed open since then. Positive means that the scoped, unrefereed candidate was delivered. It does not mean independent confirmation, peer review, priority or impact.",
+          "evidenceRefs": [
+            "https://evidencepress.org/releases/hopfield-network-damage-repair/",
+            "https://evidencepress.org/releases/hopfield-network-damage-repair/paper.json",
+            "https://doi.org/10.5281/zenodo.25764802"
+          ]
         }
       ],
       "decisionObjectTarget": "Decide how much random damage a large Hopfield network repairs at given loads.",
@@ -120694,12 +121101,17 @@
       },
       "measurement": {
         "status": "measured-partial",
-        "missingnessReason": "Registration is observed; public-release readback is pending. Earlier scientific work is left-censored; active effort, waiting, compute, token and rework telemetry were not instrumented and remain unknown.",
+        "missingnessReason": "Registration is observed; public release was not recorded when it happened. Earlier scientific work is left-censored; active effort, waiting, compute, token and rework telemetry were not instrumented and remain unknown. Closed on 2026-12-29 from a live check of the release; effort, waiting time and cost were not fully recorded.",
         "milestones": [
           {
             "event": "work-opened",
             "at": "2026-12-29T18:32:08Z",
             "basis": "Contemporaneous registration of the site-delivery stage; earlier scientific, review and archive work is excluded and left-censored."
+          },
+          {
+            "event": "public-release",
+            "at": "2026-12-29T20:35:33Z",
+            "basis": "The time at which the live release was checked, on 2026-12-29. The release was already public and is dated 2026-12-29; the time of publication was not recorded here and is not reconstructed."
           }
         ],
         "activeHumanMinutes": null,
@@ -120724,6 +121136,10 @@
         {
           "date": "2026-12-29",
           "summary": "Registered the public-delivery stage prospectively; all prior scientific, review and archive work remains left-censored."
+        },
+        {
+          "date": "2026-12-29",
+          "summary": "Closed as published after a live check of the release; earlier status events, forecasts and assurance records are unchanged."
         }
       ],
       "metrics": {
@@ -120772,7 +121188,119 @@
           ],
           "stopRule": "Do not weaken assurance, integrity or cost gates to meet the forecast."
         },
-        "outcome": null
+        "outcome": {
+          "status": "unavailable",
+          "policyVersion": "2.0",
+          "recordedAt": "2026-12-29T20:35:33Z",
+          "reason": "Effort, waiting time, compute and cost were not fully recorded for this publication stage. The entry was closed later from a live check of the release, and no missing value is reconstructed.",
+          "missingFields": [
+            {
+              "field": "calendarElapsedMinutes",
+              "reason": "The closing time is when the live release was checked, not when it was published, so no elapsed time is given."
+            },
+            {
+              "field": "activeAgentMinutes",
+              "reason": "Not recorded; unknown is not zero."
+            },
+            {
+              "field": "unattendedWaitMinutes",
+              "reason": "Not recorded; unknown is not zero."
+            },
+            {
+              "field": "blockedMinutes",
+              "reason": "Not recorded; unknown is not zero."
+            },
+            {
+              "field": "reworkMinutes",
+              "reason": "Not recorded; unknown is not zero."
+            },
+            {
+              "field": "agentRuns",
+              "reason": "Not recorded; unknown is not zero."
+            },
+            {
+              "field": "maxParallelAgents",
+              "reason": "Not recorded; unknown is not zero."
+            },
+            {
+              "field": "modelTurns",
+              "reason": "Not recorded; unknown is not zero."
+            },
+            {
+              "field": "researchCycles",
+              "reason": "Not recorded; unknown is not zero."
+            },
+            {
+              "field": "falsificationGatesRun",
+              "reason": "Not recorded; unknown is not zero."
+            },
+            {
+              "field": "candidateArchitecturesTested",
+              "reason": "Not recorded; unknown is not zero."
+            },
+            {
+              "field": "candidateArchitecturesRejected",
+              "reason": "Not recorded; unknown is not zero."
+            },
+            {
+              "field": "substantiveReviewRounds",
+              "reason": "Not recorded; unknown is not zero."
+            },
+            {
+              "field": "p0Findings",
+              "reason": "Not recorded; unknown is not zero."
+            },
+            {
+              "field": "p1Findings",
+              "reason": "Not recorded; unknown is not zero."
+            },
+            {
+              "field": "prepublicationClaimCorrections",
+              "reason": "Not recorded; unknown is not zero."
+            },
+            {
+              "field": "resultState",
+              "reason": "Publication is recorded in statusHistory; missing measurements do not undo it."
+            },
+            {
+              "field": "positiveSignalObserved",
+              "reason": "No calibrated signal was recorded."
+            },
+            {
+              "field": "targetReached",
+              "reason": "Publication is recorded in statusHistory; no calibrated target measure was recorded."
+            },
+            {
+              "field": "forecastErrorMinutes",
+              "reason": "Active effort was not fully recorded, so the forecast cannot be scored."
+            },
+            {
+              "field": "forecastRatio",
+              "reason": "Active effort was not fully recorded, so the forecast cannot be scored."
+            },
+            {
+              "field": "withinForecastInterval",
+              "reason": "Active effort was not fully recorded, so the forecast cannot be scored."
+            },
+            {
+              "field": "activeHumanMinutes",
+              "reason": "Not recorded; unknown is not zero."
+            },
+            {
+              "field": "computeMinutes",
+              "reason": "Not recorded; unknown is not zero."
+            },
+            {
+              "field": "deduplicatedModelTokens",
+              "reason": "Not recorded; unknown is not zero."
+            },
+            {
+              "field": "uncachedInputTokens",
+              "reason": "Not recorded; unknown is not zero."
+            }
+          ],
+          "calibration": null
+        }
       }
     }
   ],
@@ -123034,6 +123562,10 @@
     {
       "date": "2026-12-29",
       "summary": "Added a dated revision to nine published entries whose release pages now present version 0.1.1. Earlier events are unchanged."
+    },
+    {
+      "date": "2026-12-29",
+      "summary": "Closed 4 entries opened on 2026-12-29 as published, after reading each release live. Publication times, effort and costs that were not recorded then are not reconstructed."
     }
   ]
 }
