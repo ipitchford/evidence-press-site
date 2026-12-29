@@ -756,6 +756,12 @@ const SPECS = {
     sub: 'Nobody can say far ahead what the Lorenz equations will do. But their long-run averages change smoothly when the heating changes a little. A computer-assisted proof.',
     tag: 'UNREFEREED CANDIDATE', hero: require('./lorenz-attractor-smooth-averages-art').thumbnailHero()
   },
+  'steady-input-single-resting-state': {
+    palette: 'auto', kicker: ['RESEARCH RELEASE · 29 DECEMBER 2026', 'MATHEMATICS · RANDOM NETWORKS'],
+    head: ['How much input until', '<em>one resting state?</em>'], headSize: 46,
+    sub: 'Enough steady input leaves a large random circuit exactly one resting state, and it is stable. Slightly too little: exponentially many, all unstable.',
+    tag: 'UNREFEREED CANDIDATE', hero: require('./steady-input-single-resting-state-art').thumbnailHero()
+  },
   'when-discoveries-come-in-groups': {
     palette: 'auto', kicker: ['RESEARCH RELEASE · 11 DECEMBER 2026', 'PROBABILITY · UNSEEN SPECIES'],
     head: ['How many new kinds', '<em>will the next survey find?</em>'], headSize: 44,
