@@ -14,7 +14,7 @@ For $r$ a little below 24.06 the chaos in these equations is temporary, although
 
 **The mechanism.** Around each steady state there is an unstable periodic motion that acts as a wall. Motion that gets past the wall spirals into the steady state. The furthest reach of the chaos is set by a path that leaves the origin, the state of no motion. Below the border this path passes the wall, so the chaos has a tiny leak. Above the border it falls short, and the leak is closed. At the border it lands exactly on the wall. The picture at the top of this page shows the two sides.
 
-**What it does not settle.** All results are for the classical values of the two other numbers in the equations, 10 and 8/3. The paper does not describe typical motions exactly at the border, motions that start far from the strips, or values of $r$ above 24.741, such as the classical value 28. It proves nothing about the weather or a real fluid.
+**What it does not settle.** All results are for the classical values of the two other numbers in the equations, 10 and 8/3. The paper does not describe typical motions exactly at the border, motions that start far from the strips, or values of $r$ above 24.741, such as the classical value 28. It proves nothing about the weather or a real fluid. A companion paper, [Averages over the Lorenz attractor vary smoothly with the parameter](https://evidencepress.org/releases/lorenz-attractor-smooth-averages/), continues the attractor from 24.741 to 30 and studies its averages.
 
 **Status.** A computer-assisted proof. Programs with guaranteed bounds establish inequalities, and written arguments derive the theorems from them. The work is AI-assisted. AI-assisted adversarial reviews checked its parts and then a draft of the paper. No human specialist has checked it. Not peer reviewed; not formally verified.
 
@@ -118,7 +118,7 @@ Both digest checks must report `OK` for every file. The check of the stored outp
 
 ## The most valuable next projects
 
-- Continue the attractor from 24.741 to the classical value 28.
+- Continue the attractor from 24.741 to the classical value 28 (done in the companion paper, up to 30).
 - Enclose the constant $1/\ell$, and bring the proved mean at $r=24.0578$ close to the numerical estimate.
 - Describe typical motions exactly at the border.
 - Decide the fate of almost every motion in the whole space just below the border.

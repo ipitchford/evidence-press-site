@@ -16,7 +16,7 @@ These statements hold together for all states of rest, or all short rhythms, of 
 
 **What it does not settle.** The paper does not prove that the activity is chaotic. A stable rhythm whose length grows with the size of the network is not excluded, and neither is a stable rhythm in the network that runs in continuous time. The model is a strong simplification, and nothing is proved about real brains. The theorem is about large networks and does not say how large is large enough.
 
-**Status.** A mathematical proof; no part of it uses a computer. A small numerical illustration comes with the paper. The work is AI-assisted, and it was checked by AI-assisted adversarial review. No human specialist has checked it. Not peer reviewed; not formally verified.
+**Status.** A mathematical proof; no part of it uses a computer. A small numerical illustration comes with the paper. The work is AI-assisted, and it was checked by AI-assisted adversarial review. No human specialist has checked it. The last corrections to the paper were not read by a further reader. Not peer reviewed; not formally verified.
 
 ## Summary for specialists
 
