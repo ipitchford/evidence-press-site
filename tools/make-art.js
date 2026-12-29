@@ -2984,6 +2984,12 @@ palette['lorenz-permanent-chaos-threshold'] = lorenzPermanentChaosThresholdArt.c
 const kingClusterOscillationThresholdArt = require('./king-cluster-oscillation-threshold-art');
 art['king-cluster-oscillation-threshold'] = kingClusterOscillationThresholdArt.draw;
 palette['king-cluster-oscillation-threshold'] = kingClusterOscillationThresholdArt.colors;
+const randomNetworkUnstableRestStatesArt = require('./random-network-unstable-rest-states-art');
+art['random-network-unstable-rest-states'] = randomNetworkUnstableRestStatesArt.draw;
+palette['random-network-unstable-rest-states'] = randomNetworkUnstableRestStatesArt.colors;
+const faradayWavesInATankArt = require('./faraday-waves-in-a-tank-art');
+art['faraday-waves-in-a-tank'] = faradayWavesInATankArt.draw;
+palette['faraday-waves-in-a-tank'] = faradayWavesInATankArt.colors;
 const dominationTransferArt = require('./domination-transfer-art');
 art['domination-versus-maximal-matching'] = dominationTransferArt.draw;
 palette['domination-versus-maximal-matching'] = dominationTransferArt.colors;
@@ -3317,6 +3323,8 @@ for (const [slug, fn] of Object.entries(art)) {
     'stable-convective-dynamo',
     'lorenz-permanent-chaos-threshold',
     'king-cluster-oscillation-threshold',
+    'random-network-unstable-rest-states',
+    'faraday-waves-in-a-tank',
   ].includes(slug)) svg = withDescription(svg, require(`./${slug}-art`).description);
   if (motifs[slug]) svg = withDescription(svg, motifs[slug].description);
   if (slug === 'ptolemaic-negative-type') {

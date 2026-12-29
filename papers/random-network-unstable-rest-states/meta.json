@@ -1,0 +1,225 @@
+{
+ "slug": "random-network-unstable-rest-states",
+ "title": "With high probability, every rest state and every short discrete-time cycle of a large random network above threshold is unstable",
+ "subtitle": "For large networks with independent Gaussian weights and a gain above one, a proof that the activity comes to rest, or in discrete time falls into a cycle of bounded length, only from starting points of volume zero",
+ "shortTitle": "Random networks do not come to rest",
+ "oneLine": "A proof that a large, randomly wired network with strong enough connections has no stable state of rest and, when all cells update in steps, no stable short rhythm",
+ "abstract": "Can a large, randomly wired network of cells ever come to rest, or fall into a short repeating rhythm? If the connections are strong enough, almost never. The paper proves this for the standard model with N units, independent centred Gaussian weights of variance g²/N and a response that is odd, bounded and nondecreasing with slope one at zero, such as tanh. For g > 1 and N large, outside an event whose probability is exponentially small in N, every rest state is unstable in at least a fixed fraction of all directions, and the starting points from which the continuous-time network comes to rest have volume zero. For a real analytic response the same is true of every cycle of period at most K of the network that is updated in discrete steps, for each fixed K. Both statements extend to finitely many cell types when the spectral radius of the type-to-type variance matrix exceeds one. The statements hold for all solutions of one network at once. That the rest states are unstable had been concluded before by methods of theoretical physics, in detail by Stubenrauch, Keup, Kurth, Helias and van Meegen. The method of counting is adapted from a proof by Pablo Domínguez García de Viedma for Lotka–Volterra systems (doi:10.5281/zenodo.25481566). The paper does not prove chaos, and it proves nothing about cycles whose length grows with N, about rhythms of the continuous-time network, or about real brains. Assurance: AI-assisted; written mathematical proof, no part of which uses a computer; checked internally through AI-assisted reviews, which are not independent human checks; not peer reviewed; not formally verified.",
+ "datePublished": "2026-12-29",
+ "version": "0.1.0-candidate",
+ "authors": [
+  "Anonymous"
+ ],
+ "status": "unrefereed-candidate",
+ "math": true,
+ "keywords": [
+  "random neural networks",
+  "recurrent neural networks",
+  "random matrices",
+  "equilibria",
+  "fixed points",
+  "periodic orbits",
+  "instability",
+  "Kac-Rice formula",
+  "random dynamical systems",
+  "cell types",
+  "mathematical neuroscience",
+  "complex systems"
+ ],
+ "repoUrl": "https://github.com/ipitchford/random-network-unstable-rest-states",
+ "releaseUrl": "https://github.com/ipitchford/random-network-unstable-rest-states/releases/tag/v0.1.0-candidate",
+ "pdfUrl": "https://github.com/ipitchford/random-network-unstable-rest-states/releases/download/v0.1.0-candidate/random-network-unstable-rest-states.pdf",
+ "doi": "10.5281/zenodo.25744030",
+ "conceptDoi": "10.5281/zenodo.25744029",
+ "zenodoUrl": "https://zenodo.org/records/25744030",
+ "citeText": "Anonymous (2026). With high probability, every rest state and every short discrete-time cycle of a large random network above threshold is unstable. Version 0.1.0-candidate. Evidence Press. https://doi.org/10.5281/zenodo.25744030",
+ "keyResults": [
+  "Theorem A (rest states): for g > 1 and N large, outside an event of probability at most exp(−cN), every rest state, zero included, has at least εN unstable directions, and the starting points from which the continuous-time network converges to a rest state have Lebesgue measure zero.",
+  "Theorem B (short cycles in discrete time): for a real analytic response and every fixed K, every cycle of period at most K has at least εN unstable directions, and the starting points whose orbit converges to such a cycle have measure zero.",
+  "Theorem C (cell types): both statements hold for finitely many types of cells when the spectral radius of the type-to-type variance matrix exceeds one, also when some types are unconnected.",
+  "Proposition 7.1: the conclusion is not true of every matrix. For tanh there is an open set of invertible matrices whose discrete-time network has an attracting cycle of period three.",
+  "Credit: the instability of the rest states had been concluded by methods of theoretical physics; the method of counting is adapted from Pablo Domínguez García de Viedma.",
+  "No part of the proof uses a computer. Two programs illustrate the statements for 60 to 800 cells.",
+  "Not claimed: chaos; long cycles; rhythms of the continuous-time network; behaviour at or below the threshold; real brains; values of the constants; formal verification."
+ ],
+ "relatedWorks": [
+  {
+   "citation": "Johnatan Aljadeff, Merav Stern, and Tatyana Sharpee. Transition to chaos in random networks with cell-type-specific connectivity. Physical Review Letters, 114:088101, 2015. arXiv:1407.2297.",
+   "url": "https://doi.org/10.1103/PhysRevLett.114.088101"
+  },
+  {
+   "citation": "Gérard Ben Arous, Yan V. Fyodorov, and Boris A. Khoruzhenko. Counting equilibria of large complex systems by instability index. Proceedings of the National Academy of Sciences, 118:e2023719118, 2021. arXiv:2008.00690.",
+   "url": "https://doi.org/10.1073/pnas.2023719118"
+  },
+  {
+   "citation": "Vaggos Chatziafratis, Ioannis Panageas, Clayton Sanford, and Stelios Andrew Stavroulakis. On scrambling phenomena for randomly initialized recurrent networks. Advances in Neural Information Processing Systems, volume 35, 2022. arXiv:2210.05212.",
+   "url": "https://arxiv.org/abs/2210.05212"
+  },
+  {
+   "citation": "Pablo Domínguez García de Viedma. A phase transition for uninvadable equilibria in Gaussian Lotka–Volterra systems. Zenodo, version 1.0, preprint, 2026.",
+   "url": "https://doi.org/10.5281/zenodo.25481566"
+  },
+  {
+   "citation": "Samantha J. Fournier, Alessandro Pacco, Valentina Ros, and Pierfrancesco Urbani. Nonreciprocal interactions and high-dimensional chaos: comparing dynamics and statistics of equilibria in a solvable class of models. Physical Review E, 113:044139, 2026. arXiv:2503.20908.",
+   "url": "https://doi.org/10.1103/62sm-m7lw"
+  },
+  {
+   "citation": "Yan V. Fyodorov and Boris A. Khoruzhenko. Nonlinear analogue of the May–Wigner instability transition. Proceedings of the National Academy of Sciences, 113:6827–6832, 2016. arXiv:1509.05737.",
+   "url": "https://doi.org/10.1073/pnas.1601136113"
+  },
+  {
+   "citation": "Xavier Garcia. On the number of equilibria with a given number of unstable directions. Preprint, 2017. arXiv:1709.04021.",
+   "url": "https://arxiv.org/abs/1709.04021"
+  },
+  {
+   "citation": "J. R. Ipsen and P. J. Forrester. Kac–Rice fixed point analysis for single- and multi-layered complex systems. Journal of Physics A: Mathematical and Theoretical, 51:474003, 2018. arXiv:1807.05790.",
+   "url": "https://doi.org/10.1088/1751-8121/aae76d"
+  },
+  {
+   "citation": "Pax Kivimae. Concentration of equilibria and relative instability in disordered non-relaxational dynamics. Communications in Mathematical Physics, 405:289, 2024. arXiv:2212.11452.",
+   "url": "https://doi.org/10.1007/s00220-024-05158-5"
+  },
+  {
+   "citation": "H. Sompolinsky, A. Crisanti, and H. J. Sommers. Chaos in random neural networks. Physical Review Letters, 61:259–262, 1988.",
+   "url": "https://doi.org/10.1103/PhysRevLett.61.259"
+  },
+  {
+   "citation": "Jakob Stubenrauch, Christian Keup, Anno C. Kurth, Moritz Helias, and Alexander van Meegen. Fixed point geometry in chaotic neural networks. Physical Review Research, 7:023203, 2025. arXiv:2210.07877.",
+   "url": "https://doi.org/10.1103/PhysRevResearch.7.023203"
+  },
+  {
+   "citation": "Shuta Takeuchi, Takashi Takahashi, and Yoshiyuki Kabashima. Counting fixed points in partially symmetric randomly coupled dynamics: a replica approach. Preprint, 2026. arXiv:2612.36818.",
+   "url": "https://arxiv.org/abs/2612.36818"
+  },
+  {
+   "citation": "Gilles Wainrib and Jonathan Touboul. Topological and dynamical complexity of random neural networks. Physical Review Letters, 110:118101, 2013. arXiv:1210.5082.",
+   "url": "https://doi.org/10.1103/PhysRevLett.110.118101"
+  },
+  {
+   "citation": "Xiaoyu Yang, Giancarlo La Camera, and Gianluigi Mongillo. On the relationship between equilibria and dynamics in large, random neuronal networks. Preprint, 2026. arXiv:2510.19091.",
+   "url": "https://arxiv.org/abs/2510.19091"
+  }
+ ],
+ "evidence": "A 38-page paper with its LaTeX source and bibliography, two programs for a numerical illustration with their output, and a script that runs them again and compares the results. The package also holds an assurance record with the review record, a claim record and a comparison with earlier work. The illustration was repeated on macOS from the files unpacked from the release package. GitHub CI on Linux checks every digest and repeats the illustration at every push. The programs are not part of the proof.",
+ "statusDetail": "Unrefereed written proof, for large networks with independent Gaussian weights above the threshold, that every rest state and, in discrete time, every cycle of bounded period is unstable in a fixed fraction of directions, with starting points of measure zero converging to them; also for finitely many cell types. That the rest states are unstable had been concluded before by methods of theoretical physics, in detail by Stubenrauch, Keup, Kurth, Helias and van Meegen. The method of counting is adapted from a proof by Pablo Domínguez García de Viedma for Lotka–Volterra systems (doi:10.5281/zenodo.25481566). No part of the proof uses a computer. AI-assisted adversarial reviewers checked the proof before the paper was written, and another worker attempted the case of short cycles separately before reading the proof. A further reviewer read a draft of the paper. They found no gap that needs a new idea. The referee of the paper recommended minor revision, with repairs to written arguments, to the description of earlier work and to two printed numbers, and all the required changes were made. A second reader with no part in the work then checked the revised paper, in particular the rewritten Section 6 and every passage changed since the first report. The proofs held, and the changes of wording that this reader asked for were made. No human specialist has checked the work. AI-assisted; written mathematical proof, no part of which uses a computer; checked internally through AI-assisted reviews, which are not independent human checks; not peer reviewed; not formally verified.",
+ "pageStructureVersion": "2.0",
+ "pageStructureVariant": "canonical-theorem",
+ "pageStructureWaivers": [],
+ "recordMaturity": "current",
+ "grandfatheredAtSchemaVersion": null,
+ "metadataProvenance": "Prepared from the final manuscript, its claim record, assurance record and prior-work comparison, the recorded outputs and the frozen release archive. The versioned GitHub and Zenodo research archives were checked against the frozen release assets on 29 December 2026.",
+ "provenance": {
+  "aiGenerated": true,
+  "aiAssisted": true,
+  "generatedBy": [
+   "AI-assisted research, proof and drafting (statement of status in the manuscript)",
+   "AI-assisted internal checking of the proof and of a draft of the paper, with a separate attempt at the case of short cycles",
+   "AI publication agent: packaging, release replay and release"
+  ],
+  "humanRole": "Publication authority only; no human research contribution inferred.",
+  "reviewStatus": "Internal AI-assisted review only; not peer reviewed."
+ },
+ "assurance": {
+  "availability": {
+   "state": "passed",
+   "note": "The versioned research package and paper are publicly archived on GitHub and Zenodo. Provider asset parity was checked against frozen local files; availability does not establish correctness, and the work is not peer reviewed."
+  },
+  "internalReplay": {
+   "state": "passed",
+   "note": "On a fresh extraction of the frozen package, with CPython 3.14.7 (macOS, arm64), package/run.py ran both programs again, and the recorded results agreed. GitHub CI on Linux passed on the tagged commit. These runs by the producer concern the numerical illustration only; no program checks the proof."
+  },
+  "independentRerun": {
+   "state": "not-assessed",
+   "note": "No unaffiliated rerun has been established."
+  },
+  "independentReimplementation": {
+   "state": "not-assessed",
+   "note": "No unaffiliated reimplementation has been established. The programs are an illustration and carry no step of the proof."
+  },
+  "formalVerification": {
+   "state": "not-assessed",
+   "note": "Nothing in this release has been formalised in a proof assistant."
+  },
+  "specialistReview": {
+   "state": "not-assessed",
+   "note": "The proof and programs have had AI-assisted internal checking only; this is not external specialist review."
+  },
+  "editorialPeerReview": {
+   "state": "not-assessed",
+   "note": "Not peer reviewed: no journal or editor has assessed the work."
+  },
+  "dataEnvironmentReproducibility": {
+   "state": "passed",
+   "note": "Python 3.11 or later with NumPy, SciPy and SymPy at stated versions (ENVIRONMENT.md). Counts are compared exactly and radii to 1e-6; the final states of irregular runs are not compared. Not a locked container."
+  }
+ },
+ "operatingModel": {
+  "version": "1.0",
+  "workId": "ep-work:random-network-unstable-rest-states",
+  "attemptIds": [
+   "ep-attempt:random-network-unstable-rest-states-publication"
+  ],
+  "aims": [
+   "science"
+  ],
+  "artifactRoles": [
+   "research-output",
+   "communication"
+  ],
+  "lineageId": null,
+  "accelerationPrimitives": [
+   "adversarial-controls",
+   "assurance-vector",
+   "agent-readable-research-object"
+  ],
+  "decisionObject": {
+   "type": "other",
+   "description": "Decide whether a large random network with independent Gaussian weights and a gain above one can settle at a state of rest or, in discrete time, on a cycle of bounded period.",
+   "scope": "Independent Gaussian weights, an odd bounded response, large N, period bounded independently of N, no input. Long cycles, rhythms of the continuous-time network and chaos are not addressed."
+  },
+  "bottleneckTargeted": [
+   "assurance",
+   "publication"
+  ],
+  "semanticBridge": {
+   "state": "explicit",
+   "description": "The page starts from a plain question, whether a big, randomly wired network can ever come to rest, answers it in ordinary words, says what is new and what physicists had already concluded, names the limits, and credits the method.",
+   "remainingRisks": [
+    "Readers may take the result as a proof of chaos; it excludes stable rest states and stable short cycles only.",
+    "Readers may take the instability of the rest states as a new prediction; physicists had concluded it, and the paper adds a proof.",
+    "Readers may extend the result on cycles to the continuous-time network or to long cycles; both are open.",
+    "Readers may apply the result to real brains or trained networks; it concerns random Gaussian weights without input.",
+    "Readers may take the programs or the picture as evidence for the theorem; they are illustrations.",
+    "Readers may apply the result at a given size; the constants are not computed, and small networks can have stable rest states."
+   ]
+  },
+  "humanJudgmentGates": [
+   "Publication is authorised; scientific endorsement is not inferred.",
+   "External specialist review and independent reproduction remain open."
+  ],
+  "parentLinks": [],
+  "assuranceTarget": {
+   "dimensions": [
+    "specialistReview",
+    "formalVerification"
+   ],
+   "nextAction": "Have specialists in random matrices and random dynamical systems check the proof, above all Sections 4 to 6.",
+   "claimCeiling": "A written proof about one family of random networks, large and above threshold; internal verification is not external assurance."
+  },
+  "impactClaims": [
+   {
+    "id": "random-network-unstable-rest-states-no-impact",
+    "aim": "science",
+    "outcome": "An openly inspectable proof that large random networks above the threshold have no stable rest state and, in discrete time, no stable short cycle.",
+    "setting": "AI-assisted mathematical proof on random recurrent networks",
+    "status": "NO_IMPACT_EVIDENCE",
+    "designClass": "none",
+    "comparator": "None registered.",
+    "estimand": "No research-speed or downstream effect is estimated.",
+    "evidenceRefs": [],
+    "registeredDesignRef": null,
+    "independentAssessment": null
+   }
+  ]
+ }
+}

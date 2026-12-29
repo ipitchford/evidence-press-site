@@ -732,6 +732,18 @@ const SPECS = {
     sub: 'In King\'s models of star clusters, one lasting spherical oscillation is possible below a critical depth between 2.03 and 2.07. From there up to 2.75, small disturbances lose their pull. Computer-assisted proof.',
     tag: 'UNREFEREED CANDIDATE', hero: require('./king-cluster-oscillation-threshold-art').thumbnailHero()
   },
+  'random-network-unstable-rest-states': {
+    palette: 'auto', kicker: ['RESEARCH RELEASE · 29 DECEMBER 2026', 'MATHEMATICS · RANDOM NETWORKS'],
+    head: ['Can a random network', '<em>come to rest?</em>'], headSize: 46,
+    sub: 'A big, randomly wired network has many states of rest. With strong enough connections every one of them is unstable, and so is every short rhythm when the cells update in steps. A proof.',
+    tag: 'UNREFEREED CANDIDATE', hero: require('./random-network-unstable-rest-states-art').thumbnailHero()
+  },
+  'faraday-waves-in-a-tank': {
+    palette: 'auto', kicker: ['RESEARCH RELEASE · 29 DECEMBER 2026', 'MATHEMATICS · FLUID DYNAMICS'],
+    head: ['Shake a tank: when do', '<em>waves appear?</em>'], headSize: 46,
+    sub: 'Past a definite strength of shaking, waves can appear that repeat only every two shakes. A proof of when they start, and of whether the first small wave attracts nearby motions.',
+    tag: 'UNREFEREED CANDIDATE', hero: require('./faraday-waves-in-a-tank-art').thumbnailHero()
+  },
   'when-discoveries-come-in-groups': {
     palette: 'auto', kicker: ['RESEARCH RELEASE · 11 DECEMBER 2026', 'PROBABILITY · UNSEEN SPECIES'],
     head: ['How many new kinds', '<em>will the next survey find?</em>'], headSize: 44,
