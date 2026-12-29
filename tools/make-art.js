@@ -2978,6 +2978,9 @@ palette['larson-penston-collapse-without-symmetry'] = larsonPenstonCollapseWitho
 const stableConvectiveDynamoArt = require('./stable-convective-dynamo-art');
 art['stable-convective-dynamo'] = stableConvectiveDynamoArt.draw;
 palette['stable-convective-dynamo'] = stableConvectiveDynamoArt.colors;
+const lorenzPermanentChaosThresholdArt = require('./lorenz-permanent-chaos-threshold-art');
+art['lorenz-permanent-chaos-threshold'] = lorenzPermanentChaosThresholdArt.draw;
+palette['lorenz-permanent-chaos-threshold'] = lorenzPermanentChaosThresholdArt.colors;
 const dominationTransferArt = require('./domination-transfer-art');
 art['domination-versus-maximal-matching'] = dominationTransferArt.draw;
 palette['domination-versus-maximal-matching'] = dominationTransferArt.colors;
@@ -3309,6 +3312,7 @@ for (const [slug, fn] of Object.entries(art)) {
     'wave-map-blow-up-threshold',
     'larson-penston-collapse-without-symmetry',
     'stable-convective-dynamo',
+    'lorenz-permanent-chaos-threshold',
   ].includes(slug)) svg = withDescription(svg, require(`./${slug}-art`).description);
   if (motifs[slug]) svg = withDescription(svg, motifs[slug].description);
   if (slug === 'ptolemaic-negative-type') {
