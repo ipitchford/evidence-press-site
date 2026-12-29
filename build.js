@@ -1865,6 +1865,7 @@ ${article.byline ? `      <dt>Byline</dt><dd>${esc(article.byline)}</dd>\n` : ''
   <p class="kicker">Article · ${esc(article.articleClass)} · ${esc(niceDate(article.datePublished))}</p>
   <h1>${esc(article.title)}</h1>
   <p class="standfirst">${inline(article.standfirst)}</p>
+  ${article.slug === 'second-hand-mathematics' ? '<p><a href="/mathematics/">Explore the mathematics chronology</a> for announcements, source documents, corrections and verification updates since July 2026.</p>' : ''}
 ${article.byline ? `  <p class="note">By ${esc(article.byline)}</p>\n` : ''}  ${articleBoundaryHtml(article)}
   <div class="release-grid"><div class="body">
     ${article.audio ? `<section class="article-audio" aria-labelledby="article-audio-title">
@@ -2976,6 +2977,22 @@ function interpsychShareMeta() {
     `<meta name="twitter:card" content="summary_large_image">`;
 }
 
+function mathematicsPage() {
+  const dir = path.join(ROOT, 'pages/mathematics');
+  const source = fs.readFileSync(path.join(dir, 'Mathematics-timeline.html'), 'utf8');
+  const script = source.match(/<script>([\s\S]*?)<\/script>/);
+  if (!script) throw Error('Missing chronology script');
+  write('mathematics/app.js', script[1]);
+  const hosted = source.replace(script[0], '<script src="/mathematics/app.js"></script>')
+    .replace('</head>', '<link rel="canonical" href="' + BASE + '/mathematics/"><meta name="description" content="A searchable chronology of mathematical discoveries, claims, corrections and verification records since July 2026."><meta http-equiv="Content-Security-Policy" content="' + PAGE_CSP + '"></head>')
+    .replace('<body>', '<body>' + SITE_NAV.bar('/mathematics/', { siteName: CONFIG.siteName }))
+    .replace('<footer>', '<footer><a href="Mathematics-chronology.zip" download>Download the offline edition</a> · ');
+  write('mathematics/index.html', hosted);
+  for (const name of fs.readdirSync(dir).filter(n => /\.(csv|pdf|md|zip)$/.test(n))) {
+    fs.copyFileSync(path.join(dir, name), path.join(DIST, 'mathematics', name));
+  }
+}
+
 function interpsychPage() {
   const original = fs.readFileSync(path.join(ROOT, 'assets/interpsych/interpsych-history.html'), 'utf8');
   const scripts = [...original.matchAll(/<script>([\s\S]*?)<\/script>/g)];
@@ -3019,6 +3036,7 @@ function sitemap(learningAtlasRoutes = ['minds-explored', 'science-explored']
     { loc: `${BASE}/articles/`, lastmod: articles[0].dateModified },
     { loc: `${BASE}/about/` }, { loc: `${BASE}/support/` }, { loc: `${BASE}/shop/` }, { loc: `${BASE}/applications/` },{ loc: `${BASE}/think-again/`, lastmod: '2026-10-17' }, { loc: `${BASE}/connected-history/`, lastmod: '2026-11-26' }, { loc: `${BASE}/why-minds-break/`, lastmod: '2026-11-13' }, ...Array.from({ length: 10 }, (_, i) => ({ loc: `${BASE}/why-minds-break/chapter-${i + 1}/`, lastmod: '2026-11-02' })), { loc: `${BASE}/privacy/` }, { loc: `${BASE}/terms/` }, { loc: `${BASE}/thesis/`, lastmod: '2026-11-04' }, { loc: `${BASE}/origins-of-violence/`, lastmod: '2026-11-04' }, { loc: `${BASE}/atlas/`, lastmod: RELATIONSHIP_ARTIFACTS.registry.updated }, { loc: `${BASE}/operating-model/`, lastmod: OPERATING_ARTIFACTS.contract.effectiveDate }, { loc: `${BASE}/research-metrics/`, lastmod: OPERATING_ARTIFACTS.metricsPolicy.effectiveAt.slice(0, 10) }, { loc: `${BASE}/observatory/`, lastmod: '2026-08-02' }, { loc: `${BASE}/observatory/assurance/`, lastmod: '2026-11-04' }, { loc: `${BASE}/productivity/`, lastmod: '2026-10-20' }, { loc: `${BASE}/productivity/case-study/`, lastmod: '2026-10-20' }, { loc: `${BASE}/productivity/measure/`, lastmod: '2026-10-20' }, { loc: `${BASE}/productivity/how-we-test/`, lastmod: '2026-10-20' }, { loc: `${BASE}/ai/` },
     ...SITE_NAV.GROUPS.filter(g => g.hub).map(g => ({ loc: `${BASE}${g.href}` })),
+    { loc: `${BASE}/mathematics/`, lastmod: '2026-12-29' },
     { loc: `${BASE}/interpsych/` },
     ...papers.map(p => ({ loc: urlOf(p), lastmod: p.dateModified || p.datePublished })),
     ...articles.map(article => ({ loc: articleUrl(article), lastmod: article.dateModified })),
@@ -4203,6 +4221,7 @@ const learningAtlasRoutes = ['minds-explored', 'science-explored']
 whyMindsBreakPages();
 require('./tools/why-minds-break-films').build({ root: ROOT, base: BASE, head, write, markdown, esc, escAttr });
 interpsychPage();
+mathematicsPage();
 feeds();
 sitemap(learningAtlasRoutes);
 llms();
