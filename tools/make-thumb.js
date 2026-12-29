@@ -786,6 +786,12 @@ const SPECS = {
     sub: 'With one stored pattern for every ten units, 26% random damage falls below 0.8% in four rounds. Proved for large networks.',
     tag: 'UNREFEREED CANDIDATE', hero: require('./hopfield-network-damage-repair-art').thumbnailHero()
   },
+  'equal-traffic-waves-instability': {
+    palette: 'auto', kicker: ['RESEARCH RELEASE · 29 DECEMBER 2026', 'MATHEMATICS · TRAFFIC FLOW'],
+    head: ['When do equal jams', '<em>fall out of step?</em>'], headSize: 46,
+    sub: 'Neighbouring traffic jams can trade length: one grows, the next shrinks. In a middle range of densities, one sharp length decides.',
+    tag: 'UNREFEREED CANDIDATE', hero: require('./equal-traffic-waves-instability-art').thumbnailHero()
+  },
   'when-discoveries-come-in-groups': {
     palette: 'auto', kicker: ['RESEARCH RELEASE · 11 DECEMBER 2026', 'PROBABILITY · UNSEEN SPECIES'],
     head: ['How many new kinds', '<em>will the next survey find?</em>'], headSize: 44,
