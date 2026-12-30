@@ -810,6 +810,12 @@ const SPECS = {
     sub: 'Past one threshold the tip of a rotating wave leaves its circle, and the wandering wave is stable. Proved in a simple model.',
     tag: 'UNREFEREED CANDIDATE', hero: require('./spiral-wave-meandering-onset-art').thumbnailHero()
   },
+  'taylor-vortices-stable-rotating-wave': {
+    palette: 'auto', kicker: ['RESEARCH RELEASE · 30 DECEMBER 2026', 'MATHEMATICS · FLUIDS'],
+    head: ['Smooth, ringed,', 'then <em>rippled</em>'], headSize: 46,
+    sub: 'Fluid between two cylinders forms rings, then a ripple that travels round. Both changes are proved for one geometry.',
+    tag: 'UNREFEREED CANDIDATE', hero: require('./taylor-vortices-stable-rotating-wave-art').thumbnailHero()
+  },
   'when-discoveries-come-in-groups': {
     palette: 'auto', kicker: ['RESEARCH RELEASE · 11 DECEMBER 2026', 'PROBABILITY · UNSEEN SPECIES'],
     head: ['How many new kinds', '<em>will the next survey find?</em>'], headSize: 44,
