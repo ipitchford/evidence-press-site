@@ -1,0 +1,225 @@
+{
+ "slug": "replenishment-turnover-hardness",
+ "title": "Recurring deliveries with fixed turnover times are hard to schedule cheaply, even on a line",
+ "subtitle": "Each stop must be visited at least once every few days. Finding the cheapest calendar is NP-hard on a single road, and on a two-level tree even its cost is #P-hard to compute",
+ "shortTitle": "Hard to schedule recurring deliveries",
+ "oneLine": "Proofs that the cheapest schedule for recurring deliveries with fixed turnover times is NP-hard to find on a line and that its cost is #P-hard to compute on trees of depth two",
+ "abstract": "A vehicle leaves a depot each day, and every client must be visited at least once in every window of τ consecutive days, where τ is the client's turnover time; the goal is the lowest long-run average daily travel cost. Bosman, van Ee, Jiao, Marchetti-Spaccamela, Ravi and Stougie (Algorithmica, 2022) gave a 2-approximation on trees and a pseudopolynomial algorithm on a line. They expected the line case to be NP-hard, conjectured that the tree case is hard, and noted that it was unclear whether the decision version lies in NP or co-NP. The paper answers the hardness parts of these questions for lines and trees. On a line with the depot at one end the problem is NP-hard, by a reduction from unbounded subset sum; with the pseudopolynomial algorithm it is weakly NP-hard and not strongly NP-hard unless P = NP. On a tree of depth two, a trunk edge followed by a star, computing the optimal average cost is #P-hard even with turnover times written in unary, by a reduction from counting independent sets; so on trees the decision version is in neither NP nor co-NP unless the polynomial hierarchy collapses. For general graphs that consequence already follows from the 2026 PSPACE-completeness of Pinwheel Scheduling. Whether the line problem lies in NP is left open, and the hard trees need edge costs growing like 2^m. Assurance: AI-assisted; written proofs with exact computer checks of every finite step on small instances; not peer reviewed; not formally verified.",
+ "datePublished": "2026-12-30",
+ "version": "1.0.0",
+ "authors": [
+  "Anonymous"
+ ],
+ "status": "unrefereed-candidate",
+ "math": true,
+ "keywords": [
+  "replenishment",
+  "inventory routing",
+  "periodic scheduling",
+  "fixed turnover times",
+  "NP-hardness",
+  "#P-hardness",
+  "computational complexity",
+  "pinwheel scheduling",
+  "Rogers' theorem"
+ ],
+ "repoUrl": "https://github.com/ipitchford/replenishment-turnover-hardness",
+ "releaseUrl": "https://github.com/ipitchford/replenishment-turnover-hardness/releases/tag/v1.0.0",
+ "pdfUrl": "https://github.com/ipitchford/replenishment-turnover-hardness/releases/download/v1.0.0/replenishment-turnover-hardness-1.0.0.pdf",
+ "doi": "10.5281/zenodo.25656532",
+ "conceptDoi": "10.5281/zenodo.25656531",
+ "zenodoUrl": "https://zenodo.org/records/25656532",
+ "citeText": "Anonymous (2026). Recurring deliveries with fixed turnover times are hard to schedule cheaply, even on a line. Version 1.0.0. Evidence Press. https://doi.org/10.5281/zenodo.25656532",
+ "keyResults": [
+  "Theorem 1: min–avg rftt is NP-hard on a path with the depot at one end, by a reduction from unbounded subset sum (Lemma 1 reproves its NP-completeness from subset sum). With the pseudopolynomial algorithm of Bosman et al., the line problem is weakly NP-hard and not strongly NP-hard unless P = NP.",
+  "Theorem 2: computing the optimal average cost is #P-hard under polynomial-time Turing reductions, even on trees made of one trunk edge and a star, with turnover times written in unary (from counting independent sets).",
+  "Corollary 1: if the decision version on trees were in NP or co-NP, the polynomial hierarchy would collapse to its second level.",
+  "Credit: for general graphs the NP/co-NP question already follows from the PSPACE-completeness of Pinwheel Scheduling (Fotakis et al. 2026) with Theorem 3 of Bosman et al.; the counting step adapts Schroeder's interpolation method; Rogers' theorem is used as stated by Halberstam and Roth, Simpson and Tao.",
+  "Not claimed: whether the line problem lies in NP; hardness for trees with small edge costs; anything about the min–max objective or approximation factors."
+ ],
+ "relatedWorks": [
+  {
+   "citation": "A. C. Baller, M. van Ee, M. Hoogeboom and L. Stougie (2020), Complexity of inventory routing problems when routing is easy. Networks 75(2), 113–123. Related hardness with a limited daily workload.",
+   "url": "https://doi.org/10.1002/net.21908"
+  },
+  {
+   "citation": "T. Bosman, M. van Ee, Y. Jiao, A. Marchetti-Spaccamela, R. Ravi and L. Stougie (2022), Approximation algorithms for replenishment problems with fixed turnover times. Algorithmica 84(9), 2597–2621. The model and the three questions.",
+   "url": "https://doi.org/10.1007/s00453-022-00974-4"
+  },
+  {
+   "citation": "D. Fotakis, S. Kanellopoulos, G. Mitropoulos, A. Pagourtzis, C. Papadimitriou, C. Pergaminelis and T. Tolias (2026), Pinwheel scheduling is PSPACE-complete. arXiv:2611.34869. With Bosman et al.'s Theorem 3 it settles the general-graph NP/co-NP question.",
+   "url": "https://arxiv.org/abs/2611.34869"
+  },
+  {
+   "citation": "H. Halberstam and K. F. Roth (1966), Sequences, Vol. I. Clarendon Press, Oxford, pp. 242–244. First printing of Rogers' theorem."
+  },
+  {
+   "citation": "H. H. Hermansen (2025), Approximation algorithms for replenishment problems with fixed turnover times. Master's thesis, DTU Compute, Technical University of Denmark."
+  },
+  {
+   "citation": "R. M. Karp (1972), Reducibility among combinatorial problems. Complexity of Computer Computations, Plenum Press, 85–103.",
+   "url": "https://doi.org/10.1007/978-1-4684-2001-2_9"
+  },
+  {
+   "citation": "R. Kleinberg and A. Mishra (2026), NP-hardness and a PTAS for the pinwheel problem. arXiv:2604.13974.",
+   "url": "https://arxiv.org/abs/2604.13974"
+  },
+  {
+   "citation": "G. S. Lueker (1975), Two NP-complete problems in nonnegative integer programming. Technical Report 178, Computer Science Laboratory, Princeton University. The paper reproves the needed lemma."
+  },
+  {
+   "citation": "J. S. Provan and M. O. Ball (1983), The complexity of counting cuts and of computing the probability that a graph is connected. SIAM Journal on Computing 12(4), 777–788.",
+   "url": "https://doi.org/10.1137/0212053"
+  },
+  {
+   "citation": "M. Schroeder (2026), Erdős problem 278: formulas and complexity of maximum covered density. Zenodo. The interpolation method adapted in Theorem 2.",
+   "url": "https://doi.org/10.5281/zenodo.22874487"
+  },
+  {
+   "citation": "R. J. Simpson (1986), Exact coverings of the integers by arithmetic progressions. Discrete Mathematics 59, 181–190.",
+   "url": "https://doi.org/10.1016/0012-365X(86)90079-8"
+  },
+  {
+   "citation": "T. Tao (2026), Rogers' theorem on sieving. What's new (blog), 19 January 2026.",
+   "url": "https://terrytao.wordpress.com/2026/01/19/rogers-theorem-on-sieving/"
+  },
+  {
+   "citation": "S. Toda (1991), PP is as hard as the polynomial-time hierarchy. SIAM Journal on Computing 20(5), 865–877.",
+   "url": "https://doi.org/10.1137/0220053"
+  },
+  {
+   "citation": "Anonymous (2026), Integer calendars for fixed-turnover replenishment: a 1/ln 2 guarantee on trees, the price of short cycles and the price of constant gaps. Evidence Press.",
+   "url": "https://doi.org/10.5281/zenodo.23845965",
+   "pageOnly": true,
+   "pageOnlyReason": "Earlier Evidence Press release on the same model, for readers; the archived paper does not cite it (see the correction note)."
+  }
+ ],
+ "evidence": "An 8-page paper with its LaTeX source; five exact checks in Python (standard library only) of every finite step of the proofs, on small instances; a script of five negative controls that requires each deliberately wrong variant to be caught; the recorded outputs; and records of claims, sources, assurance and the replay. The full run takes about half a minute; it passed on the unpacked package on macOS and GitHub CI repeats it on Linux at every push. No program checks the written arguments.",
+ "statusDetail": "Unrefereed paper with written proofs. Min–avg replenishment with fixed turnover times (Bosman et al., Algorithmica 2022) is NP-hard on a line with the depot at one end, and computing its optimal average cost is #P-hard on trees of depth two with unary turnover times; on trees the decision version is in neither NP nor co-NP unless the polynomial hierarchy collapses. For general graphs the NP/co-NP question already follows from the 2026 PSPACE-completeness of Pinwheel Scheduling with Theorem 3 of Bosman et al.; the paper credits this. The counting step adapts Schroeder's populated-class interpolation; the line reduction and the exact-period lemma are new. Whether the line problem lies in NP is open, and the hard trees use edge costs growing like 2^m. Exact computer checks cover every finite step on small instances, with five negative controls; no program checks the written arguments. AI-assisted; two separate AI readings of a draft and one fresh AI check of the frozen package; not peer reviewed; not independently reproduced; not formally verified.",
+ "pageStructureVersion": "2.0",
+ "pageStructureVariant": "canonical-theorem",
+ "pageStructureWaivers": [],
+ "recordMaturity": "current",
+ "grandfatheredAtSchemaVersion": null,
+ "metadataProvenance": "Prepared from the final manuscript, its claim record, assurance record and prior-work comparison, the recorded outputs and the frozen release archive. The versioned GitHub and Zenodo research archives were checked against the frozen release assets on 30 December 2026.",
+ "provenance": {
+  "aiGenerated": true,
+  "aiAssisted": true,
+  "generatedBy": [
+   "AI-assisted research, proofs and drafting (statement of status in the manuscript)",
+   "AI-assisted internal checking: two separate readings of a draft and one fresh check of the frozen package",
+   "AI publication agent: packaging, release replay and release"
+  ],
+  "humanRole": "Publication authority only; no human research contribution inferred.",
+  "reviewStatus": "Internal AI-assisted review only; not peer reviewed."
+ },
+ "corrections": [
+  {
+   "date": "2026-12-30",
+   "scope": "claim",
+   "summary": "Two sentences of the archived paper overlook the earlier Evidence Press release doi:10.5281/zenodo.23845965, which claims a delivery calendar on trees costing at most 1/ln 2 ≈ 1.44 times the optimum. (1) The Results paragraph of Section 1 says that whether the 2-approximation on trees can be improved remains open. (2) The last paragraph of Section 6 says that the 2-approximation of Bosman et al. remains the best known on trees. Both should refer to that 1/ln 2 guarantee, an unrefereed Evidence Press result, as the best claimed factor; whether it can be improved, and what factor is optimal, remain open.",
+   "detail": "Neither sentence is used in any proof, and the theorems, checks and evidence state are unaffected. The archived PDF, version DOI and repository tag are unchanged; the erratum is recorded here and in the repository's CORRECTIONS.md on its main branch."
+  }
+ ],
+ "assurance": {
+  "availability": {
+   "state": "passed",
+   "note": "The versioned research package and paper are publicly archived on GitHub and Zenodo. Provider asset parity was checked by full download against the frozen local files; availability does not establish correctness, and the work is not peer reviewed."
+  },
+  "internalReplay": {
+   "state": "passed",
+   "note": "All checks and negative controls passed with CPython 3.14.7 (macOS, arm64) on a fresh export of the package, and GitHub CI on Linux passed the digest check and the full run on the tagged commit. The checks are exact and cover small instances; no program checks the written arguments."
+  },
+  "independentRerun": {
+   "state": "not-assessed",
+   "note": "No unaffiliated rerun has been established."
+  },
+  "independentReimplementation": {
+   "state": "not-assessed",
+   "note": "No unaffiliated reimplementation has been established. A fresh AI check of the frozen package wrote its own programs, sharing no code with the package, for the value formula of Theorem 1 and the steps of Theorem 2; it is part of the producer's workflow."
+  },
+  "formalVerification": {
+   "state": "not-assessed",
+   "note": "Nothing in this release has been formalised in a proof assistant."
+  },
+  "specialistReview": {
+   "state": "not-assessed",
+   "note": "The proofs and programs have had AI-assisted internal checking only; this is not external specialist review."
+  },
+  "editorialPeerReview": {
+   "state": "not-assessed",
+   "note": "Not peer reviewed: no journal or editor has assessed the work."
+  },
+  "dataEnvironmentReproducibility": {
+   "state": "passed",
+   "note": "Python 3.12 or later, standard library only (ENVIRONMENT.md); all arithmetic is exact. Not a locked container."
+  }
+ },
+ "operatingModel": {
+  "version": "1.0",
+  "workId": "ep-work:replenishment-turnover-hardness",
+  "attemptIds": [
+   "ep-attempt:replenishment-turnover-hardness-publication"
+  ],
+  "aims": [
+   "science"
+  ],
+  "artifactRoles": [
+   "research-output",
+   "communication"
+  ],
+  "lineageId": null,
+  "accelerationPrimitives": [
+   "adversarial-controls",
+   "assurance-vector",
+   "agent-readable-research-object"
+  ],
+  "decisionObject": {
+   "type": "other",
+   "description": "Decide how hard it is to find a cheapest schedule for recurring deliveries with fixed turnover times on lines and trees.",
+   "scope": "Min–avg rftt of Bosman et al.: NP-hardness on a line with the depot at one end, #P-hardness of the optimum on trees of depth two with unary turnover times, and the consequence for the decision version on trees. Membership of the line problem in NP, small-cost trees, the min–max objective and approximation factors are not addressed."
+  },
+  "bottleneckTargeted": [
+   "assurance",
+   "publication"
+  ],
+  "semanticBridge": {
+   "state": "explicit",
+   "description": "The page explains turnover times with deliveries to machines that run out, shows a small road with a cheapest calendar whose gaps are uneven, says in plain words what NP-hard and #P-hard mean here, and credits the general-graph result to the Pinwheel Scheduling route.",
+   "remainingRisks": [
+    "Readers may think the line problem is shown to lie outside NP; only NP-hardness is proved.",
+    "Readers may think hardness applies to trees with small costs; the hard trees use edge costs growing like 2^m.",
+    "Readers may take worst-case hardness as a statement about typical delivery instances.",
+    "Readers may think the checks prove the theorems; they cover small instances only."
+   ]
+  },
+  "humanJudgmentGates": [
+   "Publication is authorised; scientific endorsement is not inferred.",
+   "External specialist review and independent reproduction remain open."
+  ],
+  "parentLinks": [],
+  "assuranceTarget": {
+   "dimensions": [
+    "specialistReview",
+    "formalVerification"
+   ],
+   "nextAction": "Have specialists in scheduling and complexity check the proofs, above all Theorem 1 and Lemma 2.",
+   "claimCeiling": "Written hardness proofs for min–avg rftt on lines and trees; internal verification is not external assurance."
+  },
+  "impactClaims": [
+   {
+    "id": "replenishment-turnover-hardness-no-impact",
+    "aim": "science",
+    "outcome": "Openly inspectable hardness proofs for recurring deliveries with fixed turnover times on lines and trees.",
+    "setting": "AI-assisted complexity theory on periodic scheduling",
+    "status": "NO_IMPACT_EVIDENCE",
+    "designClass": "none",
+    "comparator": "None registered.",
+    "estimand": "No research-speed or downstream effect is estimated.",
+    "evidenceRefs": [],
+    "registeredDesignRef": null,
+    "independentAssessment": null
+   }
+  ]
+ }
+}
