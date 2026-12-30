@@ -156,6 +156,19 @@ check('full-text audio exports retain accessible links and do not appear without
   assert.ok(!Object.hasOwn(exportsHarness.articleJsonldNode(exportFixture), 'associatedMedia'));
 });
 
+check('article audio links on the page carry the hash of the exact file', () => {
+  const crypto = require('crypto');
+  const fileVersion = file => crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex').slice(0, 10);
+  const mediaUrl = new Function('path', 'fs', 'ROOT', 'fileVersion',
+    `${buildFunction('articleMediaUrl')}\nreturn articleMediaUrl;`)(path, fs, ROOT, fileVersion);
+  const real = '/assets/audio/ai-in-2027.txt';
+  assert.strictEqual(mediaUrl(real), `${real}?v=${fileVersion(path.join(ROOT, real))}`);
+  assert.strictEqual(mediaUrl('/assets/audio/no-such-article.mp3'), '/assets/audio/no-such-article.mp3');
+  const page = buildFunction('generatedArticlePage');
+  for (const field of ['src', 'transcript', 'provenance'])
+    assert.ok(!page.includes(`escAttr(article.audio.${field})`), `untagged article.audio.${field}`);
+});
+
 check('banner exports preserve metadata, absolute image URL and exact AI credit', () => {
   const fixture = { ...exportFixture, banner,
     byline: 'GPT-6 Astra Ultra and Anthropic Fable 5.1 High', bylineType: 'ai-systems' };
