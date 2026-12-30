@@ -3020,6 +3020,9 @@ palette['equal-roll-waves-persistence'] = equalRollWavesPersistenceArt.colors;
 const replenishmentTurnoverHardnessArt = require('./replenishment-turnover-hardness-art');
 art['replenishment-turnover-hardness'] = replenishmentTurnoverHardnessArt.draw;
 palette['replenishment-turnover-hardness'] = replenishmentTurnoverHardnessArt.colors;
+const spiralWaveMeanderingOnsetArt = require('./spiral-wave-meandering-onset-art');
+art['spiral-wave-meandering-onset'] = spiralWaveMeanderingOnsetArt.draw;
+palette['spiral-wave-meandering-onset'] = spiralWaveMeanderingOnsetArt.colors;
 const dominationTransferArt = require('./domination-transfer-art');
 art['domination-versus-maximal-matching'] = dominationTransferArt.draw;
 palette['domination-versus-maximal-matching'] = dominationTransferArt.colors;
@@ -3365,6 +3368,7 @@ for (const [slug, fn] of Object.entries(art)) {
     'equal-traffic-waves-instability',
     'equal-roll-waves-persistence',
     'replenishment-turnover-hardness',
+    'spiral-wave-meandering-onset',
   ].includes(slug)) svg = withDescription(svg, require(`./${slug}-art`).description);
   if (motifs[slug]) svg = withDescription(svg, motifs[slug].description);
   if (slug === 'ptolemaic-negative-type') {

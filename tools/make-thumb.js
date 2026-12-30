@@ -804,6 +804,12 @@ const SPECS = {
     sub: 'Each stop needs a visit at least every few days. Finding the cheapest calendar is NP-hard on a road and #P-hard on a two-level tree.',
     tag: 'UNREFEREED CANDIDATE', hero: require('./replenishment-turnover-hardness-art').thumbnailHero()
   },
+  'spiral-wave-meandering-onset': {
+    palette: 'auto', kicker: ['RESEARCH RELEASE · 30 DECEMBER 2026', 'MATHEMATICS · PATTERNS'],
+    head: ['When a turning wave', 'begins to <em>wander</em>'], headSize: 46,
+    sub: 'Past one threshold the tip of a rotating wave leaves its circle, and the wandering wave is stable. Proved in a simple model.',
+    tag: 'UNREFEREED CANDIDATE', hero: require('./spiral-wave-meandering-onset-art').thumbnailHero()
+  },
   'when-discoveries-come-in-groups': {
     palette: 'auto', kicker: ['RESEARCH RELEASE · 11 DECEMBER 2026', 'PROBABILITY · UNSEEN SPECIES'],
     head: ['How many new kinds', '<em>will the next survey find?</em>'], headSize: 44,
