@@ -1,0 +1,69 @@
+AI IN 2027    /    EVIDENCE PRESS    /    30 DECEMBER 2026
+Forecasts, definitions and a reproducible scenario calculation
+
+The CSV records probabilities for yes. These are editorial judgements rounded to whole percentages. The scorecard gives the resolution rules. First check on 31 December 2027, final evidence cutoff 30 June 2028. Keep an export with dates and sources. Some questions measure publication of evidence, others measure an event. Silence about an event alone may leave it unknown.
+
+READING THE CHART
+
+Source: Situational Awareness LP, Letter 5, November 2026, figure 15 on page 29. This reading uses a circulated copy, not authenticated by the firm. The publisher of the forecast holds an investment in Anthropic. No copy of the letter or its artwork is supplied here.
+
+On PDF page coordinates measured from the top, the year ticks are x = 330.284 and 383.620. The grid runs from 100 at y = 362.23 to 260 at y = 167.30. Linear interpolation along the dashed paths gives approximate January-to-January gains of 23, 37.8 and 79. Subtracting two points on each path compares scenarios. It need not recover quantiles of a distribution of differences. Use the caption's 1.8, 3 and 6.2 as labels. Dividing the plotted gains by them suggests about 12.7 points per unit. Each of these readings has graphical uncertainty. The 37.8 threshold is a fixed convention. SALP's private results cannot be scored with public data.
+
+PUBLIC COMPARISON
+
+The records in Epoch AI's ECI dataset (https://epoch.ai/eci, December 2026) are cumulative maxima by model date. In 2023–26 they were 122.63, 141.04, 157.24 and 177.67. The Anthropic series was 117.53, 133.11, 151.15 and 176.46. Last observations through 30 December. The 2024 all-lab gain spans model releases more than a year apart. It measures the change in a standing record. The 55.23 test is three times that change.
+
+For the Anthropic comparison, subtract a randomly sampled year-end distance behind the leader and add the initial distance of 1.21. The 24 monthly gaps below are observations from January 2025 to December 2026, reused as a rough distribution with independent draws. They overlap and may be a poor guide to a rapidly changing market. If Anthropic finishes level or six points behind, the implied gain shifts accordingly. A private lead is separate. Internal gain equals public gain plus the change in that lead. A ten-point widening is an illustration, not an estimate of how long releases take.
+
+SCENARIOS
+
+The code below runs locally with Python 3 and NumPy. Each path represents a public score gain. H represents assumed chip supply in millions of H100 equivalents. S is the share of the schedule that can be accelerated. A describes initial acceleration of that share. The model caps the number of cycles by available machines, discounts extra useful experiments in the ordinary case and feeds earlier gains back after a delay. The cap and the time outside S mechanically limit acceleration. With S = 0.6 the unconstrained maximum speed-up is 2.5 even with infinitely fast assistance. This is a modelling assumption. Changing only the feedback coefficient to zero moves the ordinary median from 21.6 to 21.0.
+
+The main mixture uses 30% ordinary, 20% lower yield, 20% greater volatility and 30% rapid. Each row changes the rapid weight at the expense of the ordinary one. These judgements reflect the METR assessment and internal experiment rates weighed against the absence of sustained evidence of end-to-end gains. The exercise cannot identify causation. Within each scenario the same random draws enable paired comparisons. Gaps, volatility and mixture weights have far greater uncertainty than simulation noise. The three cases with different limits and delays illustrate the mechanism, not independent evidence for the mixture.
+
+OTHER FORECASTS
+
+E1, E2, P, E4, A, PA and E3 use rounded mixture results. J uses an 18% judgement between the unadjusted June simulation (25%) and an illustration reducing first-half progress by a fifth (15%). All three preceding first halves gained less than eight points. A 2% probability for fully documented development halvings and a 1% joint probability for those halvings and E2 imply L at 29%. For closed versus downloadable models the current gap is 15.25. The lead widened by about four points in 2026 but model release timing is noisy. The direction is a toss-up.
+
+Training estimates can change. Using an archived starting record and 44 overlapping one-year comparisons gives 63% for doubling with one notional success and failure added. More extreme thresholds receive decreasing judgemental odds given limited disclosure. The chip threshold brackets reflect manufacturing capacity and the difference between an order and shipment. NVIDIA's own next-quarter outlook has been informative across 17 past quarterly comparisons. The 93% figure extrapolates historical ratios to guidance. Long-horizon revenue estimates allow for much greater error.
+
+The METR horizon needs nearly two doublings. Suite changes or a lack of long tasks can prevent scoring. Positive clinical performance against specialist teams has a much higher evidentiary hurdle than a trial update. The robot shipment estimate uses the 13.3% quarterly growth threshold from 16,000 units, with an allowance for a higher starting point and slower production. Company shares cannot establish where robots were made or deployed. Ninety days of autonomous business operations require independent financial evidence and full costs. Even a daily 1% independent chance of human managerial intervention would leave only a 40% chance of avoiding it.
+
+The outage forecast distinguishes frequency from evidence about the extra damage caused by AI. International agreements require confirmation from the specified parties. A petition, hotline agreement or proposed tax can exist without any legislative or diplomatic follow-through. The forecasts of public disclosures reflect that additional hurdle. We have no reliable historical frequencies for many of these events. No claim of calibration follows from this exercise.
+
+PYTHON    /    columns in the last four rows
+rapid weight, all-model gain percentiles 10/50/90, then probabilities for all-model gains 12/30/37.8/55.23, Anthropic gains 30/37.8/27.8, open gain 7, June gain 15 and reduced June gain 15.
+
+import numpy as np,csv
+N=100000
+z,b,c,d,e,f,g,h=np.random.default_rng(41227).standard_normal((8,N))
+def run(name,share=.6,delay=2,cap=2,elastic=.65,gamma=.8,rho=.25,noise=.25,success=1,scale=1):
+ H=11.5*np.exp(.25*z)
+ S=np.clip(share+.1*b,.02,.99)
+ A=1+np.exp(.55*c)
+ Y=success*np.exp(.27*(rho*z+np.sqrt(1-rho**2)*d))
+ history=[np.zeros(N)]
+ base=1/(1-.6+.6/2)
+ for month in range(1,13):
+  lag=history[max(0,month-delay)]
+  speed=1+(A-1)*np.exp(gamma*np.minimum(lag/20,5))
+  cycles=np.minimum(1/(1-S+S/speed),cap*(H/11.5)**.5)
+  useful=Y*cycles/base
+  history.append(history[-1]+(20.43/12)*np.exp(noise*e+(.22*h if month<=6 else -.22*h))*(.3*(H/11.5)**.35+.7*useful**elastic))
+ gain=history[-1]*scale
+
+ op=np.maximum(0,15.18+.35*(gain-20.43)+6*g)
+ jun=history[6]*scale
+ high=jun>=15
+
+ return gain,jun,op
+cases={'reference':{},'no loop':dict(gamma=0),'six months':dict(delay=6),'poor yield':dict(success=.55),'fast alone':dict(gamma=2),'queue only':dict(cap=8),'negative':dict(rho=-.6),'independent shocks':dict(rho=0),'linked':dict(rho=.85),'wide':dict(noise=.55),'compression':dict(scale=.7),'expansion':dict(scale=1.4),'rapid':dict(share=.9,delay=1,cap=8,elastic=1,gamma=1.5),'rapid constrained':dict(share=.9,delay=1,cap=2,elastic=1,gamma=1.5),'rapid delayed':dict(share=.9,delay=6,cap=8,elastic=1,gamma=1.5)}
+gaps=[7.93,0,2.95,5.6,3.77,4.15,4.15,5.76,2.86,4.32,1.57,6.09,6.09,1.19,4.97,6.15,3.45,0,0,0,1.11,1.11,0,1.21]
+modes=['reference','poor yield','wide','rapid','rapid constrained','rapid delayed']
+samples=[run(k,**cases[k]) for k in modes]
+for name,(gain,mid,op) in zip(modes,samples):print(name, np.median(gain),np.mean(gain>=37.8))
+for p in [10,20,30,40]:
+ weights=[60-p,20,20,p]
+ gain,mid,op=np.concatenate([np.array(t)[:,:1000*w] for t,w in zip(samples,weights)],axis=1)
+ A=np.maximum(0,gain+1.21-np.random.default_rng(31).choice(gaps,len(gain)))
+ print(p,np.percentile(gain,[10,50,90]),np.round([np.mean(gain>=v) for v in [12,30,37.8,55.23]]+[np.mean(A>=v) for v in [30,37.8,27.8]]+[np.mean(op>=7),np.mean(mid>=15),np.mean(.8*mid>=15)],3))
