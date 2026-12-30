@@ -91,12 +91,21 @@ def tokens(s):
     return [t for t in norm(s).split() if t not in STOP and len(t) > 1]
 
 
+def tokens_any_script(s):
+    """Words in any script, used only for a title without a Latin word; norm() would reduce it to nothing."""
+    s = ''.join(c for c in unicodedata.normalize('NFKD', s or '') if not unicodedata.combining(c))
+    return [t for t in re.findall(r'[^\W_]+', s.lower()) if len(t) > 1]
+
+
 def containment(needle, haystack):
     """Fraction of needle's content words present in haystack."""
     need = tokens(needle)
-    if not need:
-        return 0.0
-    have = set(tokens(haystack))
+    if need:
+        have = set(tokens(haystack))
+    else:                                       # no Latin word at all: a Japanese, Russian, Greek ... title
+        need, have = tokens_any_script(needle), set(tokens_any_script(haystack))
+        if not need:
+            return 0.0
     return sum(t in have for t in need) / len(need)
 
 

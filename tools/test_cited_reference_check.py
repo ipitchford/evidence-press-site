@@ -554,5 +554,31 @@ class ChangedReleases(unittest.TestCase):
             self.assertEqual(crc.changed_slugs(d, 'main'), ['b'])
 
 
+class NonLatinTitles(unittest.TestCase):
+    """A registry title without a Latin word is compared in its own script; every other title as before."""
+    JA = {'title': '斜面流に起る転波列', 'authors': ['東郷'], 'years': [1979]}
+    RU = {'title': 'Катящиеся волны в кольцевом канале', 'authors': ['Истомина'], 'years': [2014]}
+
+    def ok(self, meta, citation):
+        return crc.match_citation(meta, citation)[0]
+
+    def test_exact_titles_match(self):
+        self.assertTrue(self.ok(self.JA, 'H. Tougou, 斜面流に起る転波列 [Roll waves in slope flow], Nagare 11 (1979).'))
+        self.assertTrue(self.ok(self.RU, 'M. A. Istomina, Катящиеся волны в кольцевом канале [Roll waves], 54 (2014).'))
+
+    def test_wrong_or_missing_titles_fail(self):
+        self.assertFalse(self.ok(self.JA, 'H. Tougou, 斜面流に起る衝撃波 [Shocks], Nagare 11 (1979).'))
+        self.assertFalse(self.ok(self.JA, 'H. Tougou, Roll waves in slope flow, Nagare 11 (1979).'))
+        self.assertFalse(self.ok(self.RU, 'M. A. Istomina, Поющие пузыри в прямом канале, 54 (2014).'))
+        self.assertFalse(self.ok(self.RU, 'M. A. Istomina, Roll waves in an annular channel, 54 (2014).'))
+
+    def test_wrong_year_still_fails(self):
+        self.assertFalse(self.ok(self.JA, 'H. Tougou, 斜面流に起る転波列, Nagare 11 (1990).'))
+
+    def test_latin_titles_use_only_latin_words(self):
+        self.assertEqual(crc.containment('Волны roll waves', 'roll waves'), 1.0)
+        self.assertEqual(crc.containment('!!!', '!!!'), 0.0)
+
+
 if __name__ == '__main__':
     unittest.main()
