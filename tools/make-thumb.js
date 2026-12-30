@@ -792,6 +792,12 @@ const SPECS = {
     sub: 'Neighbouring traffic jams can trade length: one grows, the next shrinks. In a middle range of densities, one sharp length decides.',
     tag: 'UNREFEREED CANDIDATE', hero: require('./equal-traffic-waves-instability-art').thumbnailHero()
   },
+  'equal-roll-waves-persistence': {
+    palette: 'auto', kicker: ['RESEARCH RELEASE · 30 DECEMBER 2026', 'MATHEMATICS · WATER WAVES'],
+    head: ['When do equal surges', '<em>last?</em>'], headSize: 46,
+    sub: 'Surges down a steep channel can be too close together or too long. In between, one unbroken band of lengths is stable.',
+    tag: 'UNREFEREED CANDIDATE', hero: require('./equal-roll-waves-persistence-art').thumbnailHero()
+  },
   'when-discoveries-come-in-groups': {
     palette: 'auto', kicker: ['RESEARCH RELEASE · 11 DECEMBER 2026', 'PROBABILITY · UNSEEN SPECIES'],
     head: ['How many new kinds', '<em>will the next survey find?</em>'], headSize: 44,
