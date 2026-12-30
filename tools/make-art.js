@@ -3017,6 +3017,9 @@ palette['equal-traffic-waves-instability'] = equalTrafficWavesInstabilityArt.col
 const equalRollWavesPersistenceArt = require('./equal-roll-waves-persistence-art');
 art['equal-roll-waves-persistence'] = equalRollWavesPersistenceArt.draw;
 palette['equal-roll-waves-persistence'] = equalRollWavesPersistenceArt.colors;
+const replenishmentTurnoverHardnessArt = require('./replenishment-turnover-hardness-art');
+art['replenishment-turnover-hardness'] = replenishmentTurnoverHardnessArt.draw;
+palette['replenishment-turnover-hardness'] = replenishmentTurnoverHardnessArt.colors;
 const dominationTransferArt = require('./domination-transfer-art');
 art['domination-versus-maximal-matching'] = dominationTransferArt.draw;
 palette['domination-versus-maximal-matching'] = dominationTransferArt.colors;
@@ -3361,6 +3364,7 @@ for (const [slug, fn] of Object.entries(art)) {
     'hopfield-network-damage-repair',
     'equal-traffic-waves-instability',
     'equal-roll-waves-persistence',
+    'replenishment-turnover-hardness',
   ].includes(slug)) svg = withDescription(svg, require(`./${slug}-art`).description);
   if (motifs[slug]) svg = withDescription(svg, motifs[slug].description);
   if (slug === 'ptolemaic-negative-type') {

@@ -798,6 +798,12 @@ const SPECS = {
     sub: 'Surges down a steep channel can be too close together or too long. In between, one unbroken band of lengths is stable.',
     tag: 'UNREFEREED CANDIDATE', hero: require('./equal-roll-waves-persistence-art').thumbnailHero()
   },
+  'replenishment-turnover-hardness': {
+    palette: 'auto', kicker: ['RESEARCH RELEASE · 30 DECEMBER 2026', 'COMPLEXITY · DELIVERY SCHEDULES'],
+    head: ['Which days should', '<em>the van go out?</em>'], headSize: 46,
+    sub: 'Each stop needs a visit at least every few days. Finding the cheapest calendar is NP-hard on a road and #P-hard on a two-level tree.',
+    tag: 'UNREFEREED CANDIDATE', hero: require('./replenishment-turnover-hardness-art').thumbnailHero()
+  },
   'when-discoveries-come-in-groups': {
     palette: 'auto', kicker: ['RESEARCH RELEASE · 11 DECEMBER 2026', 'PROBABILITY · UNSEEN SPECIES'],
     head: ['How many new kinds', '<em>will the next survey find?</em>'], headSize: 44,
