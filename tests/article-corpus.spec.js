@@ -1,11 +1,17 @@
 const { test, expect } = require('@playwright/test');
 const path = require('node:path');
+const fs = require('node:fs');
+const crypto = require('node:crypto');
 const { corpus,select,caseRunner,corpusTimeout } = require('../tools/browser-corpus-cases');
 // Same traced per-case allowance as tests/release-corpus.spec.js (measured
 // about 325 ms/case locally with tracing on 2026-12-02).
 const CASE_MS = 1500;
 
 const root = path.resolve(__dirname, '..');
+// Article media links must carry the hash of the exact committed file, so a
+// week-long asset cache cannot serve a superseded recording.
+const tagged = src => `${src}?v=${crypto.createHash('sha256')
+  .update(fs.readFileSync(path.join(root, src))).digest('hex').slice(0, 10)}`;
 const full=corpus(root), selected=new Set(select(root,full.inventory).articlePaths);
 const articles=full.articles.filter(a=>selected.has(a.canonicalPath));
 
@@ -86,9 +92,9 @@ for (const viewport of [
             links: section ? [...section.querySelectorAll('a')].map(a => a.getAttribute('href')) : [] };
         });
         if (article.audio) {
-          if (audioState.count !== 1 || audioState.src !== article.audio.src || !audioState.controls || audioState.autoplay)
+          if (audioState.count !== 1 || audioState.src !== tagged(article.audio.src) || !audioState.controls || audioState.autoplay)
             problems.push('article audio missing, duplicated or lacks manual controls');
-          if (!audioState.text.includes(article.audio.voiceLabel) || !audioState.links.includes(article.audio.transcript) || !audioState.links.includes(article.audio.provenance))
+          if (!audioState.text.includes(article.audio.voiceLabel) || !audioState.links.includes(tagged(article.audio.transcript)) || !audioState.links.includes(tagged(article.audio.provenance)))
             problems.push('article audio lacks disclosure, transcript or provenance');
         } else if (audioState.count) problems.push('unexpected article audio');
       }

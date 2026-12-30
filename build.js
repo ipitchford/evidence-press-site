@@ -1824,6 +1824,14 @@ function articleEditHtml(article) {
   </section>`;
 }
 
+/* Assets are cached for a week. Bind the player and download links to the exact
+   bytes, so a re-recorded narration cannot play its predecessor. Records and
+   structured data keep the stable address. */
+function articleMediaUrl(src) {
+  const file = path.join(ROOT, src.replace(/^\//, ''));
+  return fs.existsSync(file) ? `${src}?v=${fileVersion(file)}` : src;
+}
+
 function generatedArticlePage(article) {
   const record = articleRecord(article);
   const social = [
@@ -1871,8 +1879,8 @@ ${article.byline ? `  <p class="note">By ${esc(article.byline)}</p>\n` : ''}  ${
     ${article.audio ? `<section class="article-audio" aria-labelledby="article-audio-title">
       <h2 id="article-audio-title">Listen to the article</h2>
       <p>Full main text · ${Math.round(article.audio.durationSeconds / 60)} minutes · ${esc(article.audio.voiceLabel)}</p>
-      <audio controls preload="metadata" src="${escAttr(article.audio.src)}" aria-label="Full article narration"><a href="${escAttr(article.audio.src)}">Download the MP3</a></audio>
-      <p class="note"><a href="${escAttr(article.audio.src)}" download>Download MP3</a> · <a href="${escAttr(article.audio.transcript)}">Transcript</a> · <a href="${escAttr(article.audio.provenance)}">Recording details</a></p>
+      <audio controls preload="metadata" src="${escAttr(articleMediaUrl(article.audio.src))}" aria-label="Full article narration"><a href="${escAttr(articleMediaUrl(article.audio.src))}">Download the MP3</a></audio>
+      <p class="note"><a href="${escAttr(articleMediaUrl(article.audio.src))}" download>Download MP3</a> · <a href="${escAttr(articleMediaUrl(article.audio.transcript))}">Transcript</a> · <a href="${escAttr(articleMediaUrl(article.audio.provenance))}">Recording details</a></p>
       <p class="note">References remain in the article below. The synthetic narration is a reading, not additional evidence.</p>
     </section>` : ''}
     ${article.video ? `<section class="article-video" aria-labelledby="article-video-title">
