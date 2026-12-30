@@ -1,5 +1,9 @@
 # How the mathematics chronology was checked
 
+## Update of 30 December 2026
+
+The chronology now covers 266 events. The [30 December mathematics list](https://arxiv.org/list/math/2026-12) supplied nine additional preprints submitted on 28 and 29 December. A follow-up search also recovered [Piotr Migus’s July paper on real Keller maps](https://arxiv.org/abs/2607.21572). Entries M26-257 to M26-266 describe the authors’ claims. Their dates are submission dates. The review did not determine the role of AI in these ten papers. The 19 partial traces remain open. The figures below describe the original review.
+
 **Evidence Press · 29 December 2026 · First retrospective review**
 
 [Explore the chronology](Mathematics-timeline.html) · [Read the PDF](Mathematics-timeline.pdf) · [Download the complete table](Mathematics-timeline.csv) · [Read Second-Hand Mathematics](https://evidencepress.org/articles/second-hand-mathematics/)
