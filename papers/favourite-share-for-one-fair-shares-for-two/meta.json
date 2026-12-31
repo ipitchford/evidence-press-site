@@ -1,0 +1,263 @@
+{
+ "slug": "favourite-share-for-one-fair-shares-for-two",
+ "title": "A favourite share for one, fair shares for two: dividing indivisible things among three people",
+ "subtitle": "Three people, any number of indivisible things, no money: one person named in advance can envy nobody, while any envy of the other two vanishes once any one thing leaves the envied share",
+ "shortTitle": "A favourite share for one, fair shares for two",
+ "oneLine": "For three people and any number of indivisible things, one person named in advance can be free of envy while the other two are EFX",
+ "abstract": "Three people must share a collection of indivisible things, without money. The paper proves that one of them, named in advance, can always be given a share they like at least as much as either other share, while the other two each receive a share that is envy-free up to any good (EFX): whatever envy they feel towards another share disappears as soon as any one thing is taken out of it. This holds for any number of things, and for all people whose comparisons are consistent: adding the same thing to two bundles never changes how the two compare. Values given as points, with zeros and ties, are the main case. This theorem is checked in Lean 4. The proof also gives a method, proved in the paper but not in Lean: with N whole points for one of the two EFX people and m things, a division is found in at most (N+1)(m+1)² rounds. Four printed examples show how the promise fails when the setting is loosened, and one of them shows that the same promise cannot be made for chores.",
+ "datePublished": "2026-12-31",
+ "version": "0.1.0-candidate",
+ "authors": [
+  "Anonymous"
+ ],
+ "status": "unrefereed-candidate",
+ "math": true,
+ "keywords": [
+  "fair division",
+  "indivisible goods",
+  "envy-freeness",
+  "EFX",
+  "envy-free up to any good",
+  "three agents",
+  "comparative orders",
+  "additive valuations",
+  "chores",
+  "Lean 4",
+  "formal proof"
+ ],
+ "licenseScope": "Everything in this release, the programs included: CC0-1.0. The fonts embedded in the PDF file keep their own licences (licences/FONTS.txt). Cited works keep their own rights.",
+ "repoUrl": "https://github.com/ipitchford/favourite-share-for-one-fair-shares-for-two",
+ "releaseUrl": "https://github.com/ipitchford/favourite-share-for-one-fair-shares-for-two/releases/tag/v0.1.0-candidate",
+ "pdfUrl": "https://github.com/ipitchford/favourite-share-for-one-fair-shares-for-two/releases/download/v0.1.0-candidate/favourite-share-for-one-fair-shares-for-two.pdf",
+ "doi": "10.5281/zenodo.25838677",
+ "conceptDoi": "10.5281/zenodo.25838676",
+ "zenodoUrl": "https://zenodo.org/records/25838677",
+ "citeText": "Anonymous (2026). A favourite share for one, fair shares for two: dividing indivisible things among three people. Version 0.1.0-candidate. Evidence Press. https://doi.org/10.5281/zenodo.25838677",
+ "keyResults": [
+  "The promise can always be kept: for three people with consistent comparisons and any number of indivisible goods, a person named in advance envies nobody and the other two are EFX. Nonnegative additive values, with zeros and ties, are included.",
+  "A method: with whole-number points of total N for one of the two EFX people and m goods, at most (N+1)(m+1)² rounds, each polynomial in the length of the input. The program share.py carries it out and prints the comparisons.",
+  "Where it stops: the promise can fail from 6 goods if the named person is inconsistent, from 7 if both others are, from 4 if the second person must also not envy the third, and from 8 for chores.",
+  "Checked in Lean 4: the main theorem with its corollary, and the four examples at their printed sizes.",
+  "Proved in the paper but not in Lean: the method and its bound, and the step from the printed examples to all larger numbers.",
+  "Credit: That three people with additive values can all be EFX is the theorem of Chaudhury, Garg and Mehlhorn; the envy-free person is what is added. The set-up of the proof follows Alkassar, Ashuri, Fouz and Mehlhorn, and the cutting tools go back to Plaut and Roughgarden. Hosseini, Khurana, Pathak and Vaish have the nearest statement: one person envy-free, one EFX, one with the maximin share.",
+  "Not claimed: any result for four people, exact polynomial time, efficiency, protection against dishonest reports, or that seven is the smallest number in its case."
+ ],
+ "relatedWorks": [
+  {
+   "citation": "B. R. Chaudhury, J. Garg and K. Mehlhorn, EFX Exists for Three Agents, Journal of the ACM 71 (2024), 1–27.",
+   "url": "https://doi.org/10.1145/3616009"
+  },
+  {
+   "citation": "H. Akrami, N. Alon, B. R. Chaudhury, J. Garg, K. Mehlhorn and R. Mehta, EFX Allocations: Simplifications and Improvements (2022).",
+   "url": "https://arxiv.org/abs/2205.07638"
+  },
+  {
+   "citation": "E. Alkassar, A. Ashuri, M. Fouz and K. Mehlhorn, EFX Exists for Three Agents with One General Valuation and Two Compatible Valuations (2026).",
+   "url": "https://arxiv.org/abs/2611.37774"
+  },
+  {
+   "citation": "B. Plaut and T. Roughgarden, Almost Envy-Freeness with General Valuations, SIAM Journal on Discrete Mathematics 34 (2020), 1039–1068.",
+   "url": "https://doi.org/10.1137/19M124397X"
+  },
+  {
+   "citation": "H. Hosseini, P. Khurana, S. Pathak and R. Vaish, To EFX OR to MMS, That is the Question (2026).",
+   "url": "https://arxiv.org/abs/2608.10397"
+  },
+  {
+   "citation": "M. Babaioff and G. Frosh, Near-Optimal Best-of-Both-Worlds Fairness for Few Agents (2026).",
+   "url": "https://arxiv.org/abs/2602.14668"
+  },
+  {
+   "citation": "X. Bu, Z. Li, S. Liu, J. Song and B. Tao, Fair Division with Prioritized Agents (2022).",
+   "url": "https://arxiv.org/abs/2211.16143"
+  },
+  {
+   "citation": "E. R. Arunachaleswaran, S. Barman and N. Rathi, Fair Division with a Secretive Agent (2018).",
+   "url": "https://arxiv.org/abs/1811.10859"
+  },
+  {
+   "citation": "X. Bu, W. He, J. Jin and B. Tao, EFX Allocations Exist for Four Agents with Additive Goods (2026).",
+   "url": "https://arxiv.org/abs/2612.45371"
+  },
+  {
+   "citation": "B. Berger, A. Cohen, M. Feldman and A. Fiat, (Almost Full) EFX Exists for Four Agents (and Beyond) (2021).",
+   "url": "https://arxiv.org/abs/2102.10654"
+  },
+  {
+   "citation": "H. Akrami, A. Ashuri, B. R. Chaudhury, K. Mehlhorn and M. Soldatov, A Simple Polynomial-Time EFX Repair for Cancelable Valuations (2026).",
+   "url": "https://arxiv.org/abs/2608.08864"
+  },
+  {
+   "citation": "H. Akrami, S. Mackenzie, A. Mayorov, K. Mehlhorn, S. Srinivas, M. Suzuki and C. Weidenbach, EFX Need Not Exist (2026).",
+   "url": "https://arxiv.org/abs/2604.18216"
+  },
+  {
+   "citation": "B. R. Chaudhury, T. Kavitha, K. Mehlhorn and A. Sgouritsa, A Little Charity Guarantees Almost Envy-Freeness (2019).",
+   "url": "https://arxiv.org/abs/1907.04596"
+  },
+  {
+   "citation": "A. Ashuri, V. Gkatzelis and A. Sgouritsa, EF2X Exists For Four Agents (2024).",
+   "url": "https://arxiv.org/abs/2412.00254"
+  },
+  {
+   "citation": "H. Aziz, Best-of-Both-Worlds Fairness and Pareto Optimality (2026).",
+   "url": "https://arxiv.org/abs/2608.08966"
+  },
+  {
+   "citation": "C. H. Kraft, J. W. Pratt and A. Seidenberg, Intuitive Probability on Finite Sets, The Annals of Mathematical Statistics 30 (1959), 408–419.",
+   "url": "https://doi.org/10.1214/aoms/1177706260"
+  },
+  {
+   "citation": "C. P. Chambers and F. Echenique, Supermodularity and Preferences, Journal of Economic Theory 144 (2009), 1004–1014.",
+   "url": "https://doi.org/10.1016/j.jet.2008.06.004"
+  },
+  {
+   "citation": "I. Caragiannis, D. Kurokawa, H. Moulin, A. D. Procaccia, N. Shah and J. Wang, The Unreasonable Fairness of Maximum Nash Welfare, ACM Transactions on Economics and Computation 7 (2019), 1–32.",
+   "url": "https://doi.org/10.1145/3355902"
+  },
+  {
+   "citation": "T. Atashbar, Envy-Freeness up to Any Good with Pareto Efficiency: Sharp Thresholds, Capped Demand, and Complexity (2026).",
+   "url": "https://doi.org/10.5281/zenodo.25822438"
+  },
+  {
+   "citation": "Dugongue, When can a complete EFX partition be chosen before the last valuation is known? (2026).",
+   "url": "https://github.com/Dugongue/MathProofs/blob/306f7ffa9df0e9e504bf40df243296dd7da0adc7/AdditiveEFX/negative/Proof.md"
+  },
+  {
+   "citation": "Nara3544, A sharp threshold for EFX with one secretive agent (2026).",
+   "url": "https://github.com/Nara3544/efx-four-agents-ten-goods/blob/6b02dfa426936c9270f48d529c5e9942df0f3319/SECRETIVE.md"
+  },
+  {
+   "citation": "Z. D. Deniz, Complete EFX allocations with one free agent, and for four agents and 11 goods (2026). Record of 27 December 2026; files restricted, not read.",
+   "url": "https://doi.org/10.5281/zenodo.25694777"
+  },
+  {
+   "citation": "Anonymous, Nine chores for three agents (2026).",
+   "url": "https://doi.org/10.5281/zenodo.23234193"
+  },
+  {
+   "citation": "Anonymous, Pairwise maximin share allocations for three agents exist up to eight goods (2026).",
+   "url": "https://doi.org/10.5281/zenodo.23284137"
+  }
+ ],
+ "evidence": "A 17-page paper with its LaTeX source and bibliography; the program share.py; Python checks with the printed examples and stored difficult cases; Lean 4 proofs with pinned versions of Lean and Mathlib; recorded output; false claims that must be caught; an assurance record, a claim record, the literature queries and a comparison with earlier work. The full verification passed on files unpacked from the release archive (macOS, arm64) with a fresh download of the compiled Mathlib library. GitHub CI repeats both modes on Linux at every push.",
+ "statusDetail": "Unrefereed proof that three people with comparative orders, nonnegative additive values included, can divide any finite set of indivisible goods so that a prescribed person is envy-free and the other two are EFX. That three people with additive values can all be EFX is the theorem of Chaudhury, Garg and Mehlhorn; the envy-free person is what is added. The set-up of the proof follows Alkassar, Ashuri, Fouz and Mehlhorn, and the cutting tools go back to Plaut and Roughgarden. Hosseini, Khurana, Pathak and Vaish have the nearest statement: one person envy-free, one EFX, one with the maximin share. We found no earlier statement of the main theorem in the literature and public repositories searched up to 31 December 2026. One record of 27 December 2026 remains unread: its files are restricted, and its title, “Complete EFX allocations with one free agent, and for four agents and 11 goods”, could describe a related result. Four people, payments, dishonest reports and exact polynomial time are outside the result. The proofs, the paper and the programs were prepared with extensive use of AI systems. Theorem 1 and Corollary 2 are checked by Lean; the other proofs and the programs were checked by separate AI-assisted review and recomputation. No review by a human specialist is recorded, and the paper has not been peer reviewed.",
+ "pageStructureVersion": "2.0",
+ "pageStructureVariant": "canonical-theorem",
+ "pageStructureWaivers": [],
+ "recordMaturity": "current",
+ "grandfatheredAtSchemaVersion": null,
+ "metadataProvenance": "Prepared from the final manuscript, its claim record, assurance record and prior-work comparison, the recorded outputs and the frozen release archive. The versioned GitHub and Zenodo research archives were checked against the frozen release assets on 31 December 2026.",
+ "provenance": {
+  "aiGenerated": true,
+  "aiAssisted": true,
+  "generatedBy": [
+   "AI-assisted research, proof and drafting (statement of status in the manuscript)",
+   "Lean 4 proofs of the main theorem and of the printed examples; AI-assisted internal checking of the other proofs and programs by separate review and recomputation",
+   "AI publication agent: packaging, release replay and release"
+  ],
+  "humanRole": "Publication authority only; no human research contribution inferred.",
+  "reviewStatus": "Internal AI-assisted review only; not peer reviewed."
+ },
+ "assurance": {
+  "availability": {
+   "state": "passed",
+   "note": "The versioned research package and paper are publicly archived on GitHub and Zenodo. Provider asset parity was checked against frozen local files; availability does not establish correctness, and the work is not peer reviewed."
+  },
+  "internalReplay": {
+   "state": "passed",
+   "note": "verify.sh full passed once on files unpacked from the frozen release archive, with CPython 3.14.7 on macOS, arm64, and a fresh download of the compiled Mathlib library. Both modes passed in GitHub CI on Linux, x86-64, on the tagged commit. These are runs by the producer. They cover the Lean proofs and the finite checks; the written proofs of the method and of the passage to larger numbers are outside them."
+  },
+  "independentRerun": {
+   "state": "not-assessed",
+   "note": "No unaffiliated rerun has been established."
+  },
+  "independentReimplementation": {
+   "state": "not-assessed",
+   "note": "No unaffiliated reimplementation has been established. Separate AI-assisted implementations by the producer were used in checking."
+  },
+  "formalVerification": {
+   "state": "partial",
+   "note": "Lean 4 with Mathlib checks Theorem 1, Corollary 2 and the four examples of Theorem 4 at their printed sizes, with only the three standard axioms. The method (Theorem 3), its bound, the program, the passage to larger numbers, the smallest numbers six and four, and the counts are not formalised."
+  },
+  "specialistReview": {
+   "state": "not-assessed",
+   "note": "The proof and programs have had AI-assisted internal checking only; this is not external specialist review."
+  },
+  "editorialPeerReview": {
+   "state": "not-assessed",
+   "note": "Not peer reviewed: no journal or editor has assessed the work."
+  },
+  "dataEnvironmentReproducibility": {
+   "state": "passed",
+   "note": "Python 3.10 or later, standard library only; Lean 4.32.1 and Mathlib v4.32.1, pinned by lean-toolchain and lake-manifest.json. Not a locked container."
+  }
+ },
+ "operatingModel": {
+  "version": "1.0",
+  "workId": "ep-work:favourite-share-for-one-fair-shares-for-two",
+  "attemptIds": [
+   "ep-attempt:favourite-share-for-one-fair-shares-for-two-publication"
+  ],
+  "aims": [
+   "science"
+  ],
+  "artifactRoles": [
+   "research-output",
+   "communication"
+  ],
+  "lineageId": null,
+  "accelerationPrimitives": [
+   "adversarial-controls",
+   "assurance-vector",
+   "agent-readable-research-object"
+  ],
+  "decisionObject": {
+   "type": "other",
+   "description": "Decide whether three people can divide any set of indivisible goods so that one of them, named in advance, envies nobody while the other two are EFX.",
+   "scope": "Three people with consistent comparisons, all goods handed out, no payments, reports taken as honest. Chores and inconsistent comparisons are treated by examples only."
+  },
+  "bottleneckTargeted": [
+   "assurance",
+   "publication"
+  ],
+  "semanticBridge": {
+   "state": "explicit",
+   "description": "The page starts with three people leaving a shared flat, states the promise in plain words, works through one division with its numbers, and says near the top who and what is outside the theorem.",
+   "remainingRisks": [
+    "Readers may take EFX for complete freedom from envy; envy of one prized thing can remain.",
+    "Readers may carry the promise over to chores or to four people; it fails for eight chores and is open for four people.",
+    "Readers may think that Lean covers the method and the program; it covers the main theorem and the printed examples.",
+    "Readers may use the method where reports are strategic; honest reports are assumed."
+   ]
+  },
+  "humanJudgmentGates": [
+   "Publication is authorised; scientific endorsement is not inferred.",
+   "External specialist review and independent reproduction remain open."
+  ],
+  "parentLinks": [],
+  "assuranceTarget": {
+   "dimensions": [
+    "specialistReview",
+    "formalVerification"
+   ],
+   "nextAction": "Have specialists in fair division compare the theorem with unpublished and restricted work and check the written proof of the method and its bound.",
+   "claimCeiling": "An existence theorem for three people and a method for finding such divisions, with examples that mark where the promise stops; internal verification is not external assurance."
+  },
+  "impactClaims": [
+   {
+    "id": "favourite-share-for-one-fair-shares-for-two-no-impact",
+    "aim": "science",
+    "outcome": "An openly usable method for dividing indivisible things among three people with one person free of envy.",
+    "setting": "AI-assisted mathematical proof on fair division",
+    "status": "NO_IMPACT_EVIDENCE",
+    "designClass": "none",
+    "comparator": "None registered.",
+    "estimand": "No research-speed or downstream effect is estimated.",
+    "evidenceRefs": [],
+    "registeredDesignRef": null,
+    "independentAssessment": null
+   }
+  ]
+ }
+}
