@@ -822,6 +822,12 @@ const SPECS = {
     sub: 'Heated fluid can turn over in long rolls. For one fluid and one heating, the widths with no growing wave are proved.',
     tag: 'UNREFEREED CANDIDATE', hero: require('./convection-rolls-no-growing-wave-art').thumbnailHero()
   },
+  'favourite-share-for-one-fair-shares-for-two': {
+    palette: 'auto', kicker: ['RESEARCH RELEASE · 31 DECEMBER 2026', 'MATHEMATICS · FAIR DIVISION'],
+    head: ['One envies <em>nobody</em>,', 'all get a fair share'], headSize: 46,
+    sub: 'Three people can always divide their things so that one, named in advance, envies nobody and the others have only the mildest envy.',
+    tag: 'UNREFEREED CANDIDATE', hero: require('./favourite-share-for-one-fair-shares-for-two-art').thumbnailHero()
+  },
   'when-discoveries-come-in-groups': {
     palette: 'auto', kicker: ['RESEARCH RELEASE · 11 DECEMBER 2026', 'PROBABILITY · UNSEEN SPECIES'],
     head: ['How many new kinds', '<em>will the next survey find?</em>'], headSize: 44,
