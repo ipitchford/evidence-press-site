@@ -828,6 +828,12 @@ const SPECS = {
     sub: 'Three people can always divide their things so that one, named in advance, envies nobody and the others have only the mildest envy.',
     tag: 'UNREFEREED CANDIDATE', hero: require('./favourite-share-for-one-fair-shares-for-two-art').thumbnailHero()
   },
+  'how-full-can-a-repeating-timetable-be': {
+    palette: 'auto', kicker: ['RESEARCH RELEASE · 31 DECEMBER 2026', 'MATHEMATICS · SCHEDULING'],
+    head: ['One <em>spare</em> inspector', 'is enough'], headSize: 46,
+    sub: 'However large the team, one inspector’s worth of free time keeps every repeating visit on time, if anyone may visit any site.',
+    tag: 'UNREFEREED CANDIDATE', hero: require('./how-full-can-a-repeating-timetable-be-art').thumbnailHero()
+  },
   'when-discoveries-come-in-groups': {
     palette: 'auto', kicker: ['RESEARCH RELEASE · 11 DECEMBER 2026', 'PROBABILITY · UNSEEN SPECIES'],
     head: ['How many new kinds', '<em>will the next survey find?</em>'], headSize: 44,

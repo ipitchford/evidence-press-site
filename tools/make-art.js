@@ -3032,6 +3032,9 @@ palette['convection-rolls-no-growing-wave'] = convectionRollsNoGrowingWaveArt.co
 const favouriteShareForOneFairSharesForTwoArt = require('./favourite-share-for-one-fair-shares-for-two-art');
 art['favourite-share-for-one-fair-shares-for-two'] = favouriteShareForOneFairSharesForTwoArt.draw;
 palette['favourite-share-for-one-fair-shares-for-two'] = favouriteShareForOneFairSharesForTwoArt.colors;
+const howFullCanARepeatingTimetableBeArt = require('./how-full-can-a-repeating-timetable-be-art');
+art['how-full-can-a-repeating-timetable-be'] = howFullCanARepeatingTimetableBeArt.draw;
+palette['how-full-can-a-repeating-timetable-be'] = howFullCanARepeatingTimetableBeArt.colors;
 const dominationTransferArt = require('./domination-transfer-art');
 art['domination-versus-maximal-matching'] = dominationTransferArt.draw;
 palette['domination-versus-maximal-matching'] = dominationTransferArt.colors;
@@ -3381,6 +3384,7 @@ for (const [slug, fn] of Object.entries(art)) {
     'taylor-vortices-stable-rotating-wave',
     'convection-rolls-no-growing-wave',
     'favourite-share-for-one-fair-shares-for-two',
+    'how-full-can-a-repeating-timetable-be',
   ].includes(slug)) svg = withDescription(svg, require(`./${slug}-art`).description);
   if (motifs[slug]) svg = withDescription(svg, motifs[slug].description);
   if (slug === 'ptolemaic-negative-type') {
