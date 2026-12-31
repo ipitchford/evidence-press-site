@@ -816,6 +816,12 @@ const SPECS = {
     sub: 'Fluid between two cylinders forms rings, then a ripple that travels round. Both changes are proved for one geometry.',
     tag: 'UNREFEREED CANDIDATE', hero: require('./taylor-vortices-stable-rotating-wave-art').thumbnailHero()
   },
+  'convection-rolls-no-growing-wave': {
+    palette: 'auto', kicker: ['RESEARCH RELEASE · 31 DECEMBER 2026', 'MATHEMATICS · FLUIDS'],
+    head: ['How wide can', 'a <em>roll of fluid</em> be?'], headSize: 46,
+    sub: 'Heated fluid can turn over in long rolls. For one fluid and one heating, the widths with no growing wave are proved.',
+    tag: 'UNREFEREED CANDIDATE', hero: require('./convection-rolls-no-growing-wave-art').thumbnailHero()
+  },
   'when-discoveries-come-in-groups': {
     palette: 'auto', kicker: ['RESEARCH RELEASE · 11 DECEMBER 2026', 'PROBABILITY · UNSEEN SPECIES'],
     head: ['How many new kinds', '<em>will the next survey find?</em>'], headSize: 44,
