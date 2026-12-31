@@ -5,7 +5,7 @@ const fs = require('fs');
 const os = require('os');
 const path = require('path');
 const assert = require('assert');
-const { TTS, TRANSFORM, sha256, chunkTranscript, isHeading, sourceFor, chunkMeta, LEGACY_SCHEMA, ENDING_ATTEMPTS,
+const { MAX_CHARS, TTS, TRANSFORM, sha256, chunkTranscript, isHeading, sourceFor, chunkMeta, LEGACY_SCHEMA, ENDING_ATTEMPTS,
   prepareArticleAudio, verifyArticleAudio } = require('./make-article-audio');
 let passed = 0;
 function check(name, fn) {
@@ -51,7 +51,7 @@ try {
     let end = 0;
     for (const chunk of chunks) {
       assert.strictEqual(chunk.start, end);
-      assert.ok(chunk.input.length > 0 && chunk.input.length <= 3000);
+      assert.ok(chunk.input.length > 0 && chunk.input.length <= MAX_CHARS);
       assert.strictEqual(chunk.input, text.slice(chunk.start, chunk.end).trim());
       assert.strictEqual(chunk.inputSha256, sha256(chunk.input));
       assert.strictEqual(chunk.sourceTextSha256, sha256(text.slice(chunk.start, chunk.end)));
@@ -87,6 +87,18 @@ try {
     assert.deepStrictEqual(verifyArticleAudio(slug, root), receipt);
   });
 
+  check('1.1 receipts verify with their original 3,000-character segments', () => {
+    const original = fs.readFileSync(transcriptPath);
+    fs.writeFileSync(transcriptPath, 'A sentence of narration that runs on. '.repeat(100) + '\n');
+    const receipt = fixtureReceipt('article-audio-1.1');
+    assert.ok(receipt.maximumChunkCharacters === 3000 && receipt.chunks.some(chunk => chunk.inputCharacters > MAX_CHARS));
+    saveReceipt(receipt);
+    assert.deepStrictEqual(verifyArticleAudio(slug, root), receipt);
+    assert.ok(sourceFor(slug, root, temporary).chunks.length > receipt.chunks.length);
+    assert.throws(() => sourceFor(slug, root, temporary, 'article-audio-9'), /Unknown article audio schema/);
+    fs.writeFileSync(transcriptPath, original);
+  });
+
   check('new receipts require a passed spoken-ending check per chunk and for the final file', () => {
     const receipt = fixtureReceipt();
     for (const mutate of [r => { delete r.chunks[0].endingCheck; }, r => { r.chunks[0].endingCheck.status = 'failed'; },
@@ -97,7 +109,7 @@ try {
   });
 
   check('bounded chunks do not split Unicode surrogate pairs', () => {
-    const text = 'a'.repeat(2999) + '🌊' + 'b'.repeat(4000) + '\n';
+    const text = 'a'.repeat(MAX_CHARS - 1) + '🌊' + 'b'.repeat(4000) + '\n';
     const chunks = chunkTranscript(text);
     for (const chunk of chunks) {
       assert.ok(!/^[\uDC00-\uDFFF]/.test(chunk.input));

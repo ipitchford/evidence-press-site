@@ -18,7 +18,9 @@ const os = require('os');
 const crypto = require('crypto');
 const { spawnSync } = require('child_process');
 const ROOT = path.join(__dirname, '..');
-const MAX_CHARS = 3000;
+// About one minute of speech. At the former 3,000 characters (about three minutes)
+// the provider skipped whole phrases late in a segment, which ending checks miss.
+const MAX_CHARS = 1000;
 const MAX_BYTES = 25 * 1024 * 1024;
 const TTS = Object.freeze({
   provider: 'openai', endpoint: 'https://api.openai.com/v1/audio/speech',
@@ -45,8 +47,11 @@ const { endingCheck } = require('./audio-recipe');
 // verified with that recipe. New receipts end chunks only after a non-heading
 // paragraph (the provider repeatedly dropped headings that ended a chunk) and
 // record a passed offline spoken-ending check for every chunk and the whole file.
+// 1.1 and 1.2 differ only in segment length.
 const LEGACY_SCHEMA = 'article-audio-1.0';
-const SCHEMA = 'article-audio-1.1';
+const SCHEMA = 'article-audio-1.2';
+// Each receipt is verified with the segment length it was recorded with.
+const SCHEMA_MAX_CHARS = Object.freeze({ [LEGACY_SCHEMA]: 3000, 'article-audio-1.1': 3000, [SCHEMA]: MAX_CHARS });
 const CHUNKING = 'paragraph-not-heading, then sentence, then space';
 const ENDING_ATTEMPTS = 3;
 const ENDING_TAIL_SECONDS = 14;
@@ -97,7 +102,8 @@ function chunkTranscript(text, maxChars = MAX_CHARS, { headingAware = true } = {
 }
 
 function sourceFor(slug, root = ROOT, tempRoot = os.tmpdir(), schemaVersion = SCHEMA) {
-  assert([LEGACY_SCHEMA, SCHEMA].includes(schemaVersion), 'Unknown article audio schema');
+  assert(Object.hasOwn(SCHEMA_MAX_CHARS, schemaVersion), 'Unknown article audio schema');
+  const maxChars = SCHEMA_MAX_CHARS[schemaVersion];
   const legacy = schemaVersion === LEGACY_SCHEMA;
   assert(/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug), 'Unsafe article slug');
   const sourceBodyPath = `articles/${slug}/body.md`;
@@ -107,14 +113,14 @@ function sourceFor(slug, root = ROOT, tempRoot = os.tmpdir(), schemaVersion = SC
   assert(body.toString('utf8').trim(), 'Article body is empty');
   const text = transcript.toString('utf8');
   assert(Buffer.from(text, 'utf8').equals(transcript), 'Transcript must be valid UTF-8');
-  const chunks = chunkTranscript(text, MAX_CHARS, { headingAware: !legacy });
+  const chunks = chunkTranscript(text, maxChars, { headingAware: !legacy });
   const base = {
     schemaVersion, slug, sourceBodyPath, sourceBodySha256: sha256(body),
     transcriptPath, transcriptSha256: sha256(transcript), transcriptCharacters: text.length,
     inputSha256: sha256(chunks.map(chunk => chunk.input).join('\n\n')),
     inputNormalization: 'Trim leading and trailing whitespace per chunk; inputSha256 joins those inputs with two newlines.',
     inputRangeUnit: 'UTF-16 code units in the exact UTF-8 transcript decoded as a JavaScript string',
-    maximumChunkCharacters: MAX_CHARS, ...(legacy ? {} : { chunking: CHUNKING }), ...TTS,
+    maximumChunkCharacters: maxChars, ...(legacy ? {} : { chunking: CHUNKING }), ...TTS,
     audioPath: `assets/audio/${slug}.mp3`, limitations: legacy ? [...LIMITATIONS] : [...LIMITATIONS, ENDING_LIMITATION]
   };
   const cacheKey = sha256(JSON.stringify(base));
@@ -265,7 +271,7 @@ function verifyArticleAudio(slug, root = ROOT) {
   const receiptPath = path.join(root, 'assets/audio', `${slug}.provenance.json`);
   const receipt = readJson(receiptPath);
   const legacy = receipt.schemaVersion === LEGACY_SCHEMA;
-  const source = sourceFor(slug, root, os.tmpdir(), legacy ? LEGACY_SCHEMA : SCHEMA);
+  const source = sourceFor(slug, root, os.tmpdir(), receipt.schemaVersion);
   const ended = check => Boolean(check) && check.status === 'passed' && hashPattern.test(check.asrModelSha256 || '');
   for (const [key, value] of Object.entries(source.base)) {
     assert(same(receipt[key], value), `Article audio provenance mismatch: ${key}`);
