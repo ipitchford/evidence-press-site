@@ -3035,6 +3035,12 @@ palette['favourite-share-for-one-fair-shares-for-two'] = favouriteShareForOneFai
 const howFullCanARepeatingTimetableBeArt = require('./how-full-can-a-repeating-timetable-be-art');
 art['how-full-can-a-repeating-timetable-be'] = howFullCanARepeatingTimetableBeArt.draw;
 palette['how-full-can-a-repeating-timetable-be'] = howFullCanARepeatingTimetableBeArt.colors;
+const howMuchTimeMustOneInspectorWasteArt = require('./how-much-time-must-one-inspector-waste-art');
+art['how-much-time-must-one-inspector-waste'] = howMuchTimeMustOneInspectorWasteArt.draw;
+palette['how-much-time-must-one-inspector-waste'] = howMuchTimeMustOneInspectorWasteArt.colors;
+const howHighCanAnEpidemicPeakArt = require('./how-high-can-an-epidemic-peak-art');
+art['how-high-can-an-epidemic-peak'] = howHighCanAnEpidemicPeakArt.draw;
+palette['how-high-can-an-epidemic-peak'] = howHighCanAnEpidemicPeakArt.colors;
 const dominationTransferArt = require('./domination-transfer-art');
 art['domination-versus-maximal-matching'] = dominationTransferArt.draw;
 palette['domination-versus-maximal-matching'] = dominationTransferArt.colors;
@@ -3385,6 +3391,8 @@ for (const [slug, fn] of Object.entries(art)) {
     'convection-rolls-no-growing-wave',
     'favourite-share-for-one-fair-shares-for-two',
     'how-full-can-a-repeating-timetable-be',
+    'how-much-time-must-one-inspector-waste',
+    'how-high-can-an-epidemic-peak',
   ].includes(slug)) svg = withDescription(svg, require(`./${slug}-art`).description);
   if (motifs[slug]) svg = withDescription(svg, motifs[slug].description);
   if (slug === 'ptolemaic-negative-type') {

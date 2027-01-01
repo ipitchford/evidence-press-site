@@ -1,0 +1,238 @@
+{
+ "slug": "how-much-time-must-one-inspector-waste",
+ "title": "How much time must one inspector waste? Spare time in repeating timetables with long intervals",
+ "subtitle": "If every site can wait at least m days, the share of time that must stay free is about 1/m, up to a power of ln m. Proved only for enormous m",
+ "shortTitle": "How much time must one inspector waste?",
+ "oneLine": "When every repeating visit can wait a long time, one inspector need waste almost nothing: about 1/m of the time, up to a power of ln m",
+ "abstract": "One inspector visits one site a day. Each site must be visited at least once in every a days, where a depends on the site. The load is the sum of the numbers 1/a. Suppose every site can wait at least m days. How large a share of the time must stay free, in the worst case, so that no visit is ever late? The paper proves that a share of C(ln m)^17/m is enough, for an absolute constant C and all large m, and that a share of (7/6-o(1))/m is sometimes needed. So the answer is 1/m up to a power of ln m. Whether it is at most a constant times 1/m stays open. The upper bound is asymptotic: its constants are not computed, it holds only for enormous m, and it is of no use for real rotas. The proof puts the sites on shared clocks and shifts half of the clocks a little, so that they cancel the irregularity of the other half. The lower bound extends to every whole m from 4 on a pattern that Singh found by computer for m = 7 and 8.",
+ "datePublished": "2027-01-01",
+ "version": "0.1.0-candidate",
+ "authors": [
+  "Anonymous"
+ ],
+ "status": "unrefereed-candidate",
+ "math": true,
+ "keywords": [
+  "pinwheel scheduling",
+  "perpetual scheduling",
+  "periodic scheduling",
+  "density bound",
+  "bamboo garden trimming",
+  "random phases",
+  "noise cancellation",
+  "inspection planning",
+  "maintenance scheduling"
+ ],
+ "licenseScope": "Everything in this release, the programs included: CC0-1.0. The fonts embedded in the PDF file keep their own licences (licences/FONTS.txt). Cited works keep their own rights.",
+ "repoUrl": "https://github.com/ipitchford/how-much-time-must-one-inspector-waste",
+ "releaseUrl": "https://github.com/ipitchford/how-much-time-must-one-inspector-waste/releases/tag/v0.1.0-candidate",
+ "pdfUrl": "https://github.com/ipitchford/how-much-time-must-one-inspector-waste/releases/download/v0.1.0-candidate/how-much-time-must-one-inspector-waste.pdf",
+ "doi": "10.5281/zenodo.25862222",
+ "conceptDoi": "10.5281/zenodo.25862221",
+ "zenodoUrl": "https://zenodo.org/records/25862222",
+ "citeText": "Anonymous (2027). How much time must one inspector waste? Spare time in repeating timetables with long intervals. Version 0.1.0-candidate. Evidence Press. https://doi.org/10.5281/zenodo.25862222",
+ "keyResults": [
+  "Enough: for all large m, every load up to 1 - C(ln m)^17/m can be managed by one inspector if every site can wait at least m days. The constants are not computed.",
+  "Sometimes needed: for every whole m from 4 on, a set of sites leaves a share of 4/(m+1) - 2/m - 1/(2m+2) - 1/(3m+2) apparently free and has no room for one more site. This is about 7/(6m).",
+  "Open: whether a constant times 1/m is always enough.",
+  "Bamboo garden: a question of Gąsieniec and co-authors is answered up to a power of a logarithm, for gardens whose fastest bamboo is an extremely small part of the whole.",
+  "Idea: half of the clocks are delayed a little so that they cancel the bunching of the other half.",
+  "Checks: the impossible sets are decided exactly for m = 4 to 8, and one illustrative timetable for 840 sites is checked for all time. The upper bound is not checked by any program.",
+  "Credit: Singh found the impossible sets for m = 7 and m = 8 by computer. Arisan showed earlier that a conjectured exact formula fails for every m from 6 on. Independent random starting times are due to Kempe, Schulman and Tamuz; the previous release on repeating timetables uses them without citing that work, and it should have cited it.",
+  "Not claimed: any number for a particular m from the upper bound, any use for real rotas, or anything on travel, missed days, unequal visits or changing intervals."
+ ],
+ "relatedWorks": [
+  {
+   "citation": "A. Kawamura, Proof of the Density Threshold Conjecture for Pinwheel Scheduling, Proceedings of the 56th Annual ACM Symposium on Theory of Computing (STOC 2024) (2024), 1816–1819.",
+   "url": "https://doi.org/10.1145/3618260.3649757"
+  },
+  {
+   "citation": "A. Kawamura, Perpetual Scheduling Under Frequency Constraints, Algorithmic Foundations for Social Advancement (2025), 353–361.",
+   "url": "https://doi.org/10.1007/978-981-96-0668-9_23"
+  },
+  {
+   "citation": "A. Kawamura, Y. Kobayashi and Y. Kusano, Pinwheel Covering, Algorithms and Complexity (CIAC 2025) (2025), 185–199.",
+   "url": "https://doi.org/10.1007/978-3-031-92935-9_12"
+  },
+  {
+   "citation": "A. Mishra, P. Rho and R. Kleinberg, Improving Pinwheel Density Bounds for Small Minimums (2025).",
+   "url": "https://arxiv.org/abs/2508.18422"
+  },
+  {
+   "citation": "R. Kleinberg and A. Mishra, NP-Hardness and a PTAS for the Pinwheel Problem (2026).",
+   "url": "https://arxiv.org/abs/2604.13974"
+  },
+  {
+   "citation": "H. Fujiwara, G. Gutowski, K. Ouchi and A. Wolff, A Simple Computer-Assisted Proof of Sharp Density Bounds for Real-Period Pinwheel Scheduling (2026).",
+   "url": "https://arxiv.org/abs/2611.10624"
+  },
+  {
+   "citation": "Dogukan Arisan, Verification artifact for “Kawamura's pinwheel density conjecture holds for smallest period at most five and fails from six” (2026).",
+   "url": "https://doi.org/10.5281/zenodo.23406104"
+  },
+  {
+   "citation": "L. Gąsieniec, T. Jurdziński, R. Klasing, C. Levcopoulos, A. Lingas, J. Min and T. Radzik, Perpetual maintenance of machines with different urgency requirements, Journal of Computer and System Sciences 139 (2024), 103476.",
+   "url": "https://doi.org/10.1016/j.jcss.2023.103476"
+  },
+  {
+   "citation": "R. Holte, A. Mok, L. Rosier, I. Tulchinsky and D. Varvel, The Pinwheel: A Real-Time Scheduling Problem, Proceedings of the 22nd Annual Hawaii International Conference on System Sciences, Volume II: Software Track (1989), 693–702.",
+   "url": "https://doi.org/10.1109/hicss.1989.48075"
+  },
+  {
+   "citation": "J. Frisch, W. Hann-Caruthers and P. Vahidi Ferdowsi, Quasi-Regular Sequences (2019).",
+   "url": "https://arxiv.org/abs/1909.13320"
+  },
+  {
+   "citation": "D. Kempe, L. J. Schulman and O. Tamuz, Quasi-regular sequences and optimal schedules for security games, Proceedings of the Twenty-Ninth Annual ACM-SIAM Symposium on Discrete Algorithms (SODA 2018) (2018).",
+   "url": "https://doi.org/10.1137/1.9781611975031.106"
+  },
+  {
+   "citation": "D. P. Singh, Kawamura's minimum-period density conjecture for pinwheel scheduling fails for a₁ = 6, 7, 8 (2026).",
+   "url": "https://isitsolved.com/journal/2611.00431/kawamuras-minimum-period-density-conjecture-for-pinwheel"
+  },
+  {
+   "citation": "tonyfettes, pinwheel-scheduling (2026).",
+   "url": "https://github.com/tonyfettes/pinwheel-scheduling"
+  },
+  {
+   "citation": "A. Jalan, Finite Horizons in Pinwheel Covering: How Long Can a Failing Team Keep Going? (2026).",
+   "url": "https://arxiv.org/abs/2612.45509"
+  },
+  {
+   "citation": "M. Y. Chan and F. Y. L. Chin, General schedulers for the pinwheel problem based on double-integer reduction, IEEE Transactions on Computers 41 (1992), 755–768.",
+   "url": "https://doi.org/10.1109/12.144627"
+  },
+  {
+   "citation": "M. Y. Chan and F. Y. L. Chin, Schedulers for larger classes of pinwheel instances, Algorithmica 9 (1993), 425–462.",
+   "url": "https://doi.org/10.1007/BF01187034"
+  },
+  {
+   "citation": "Anonymous, How full can a repeating timetable be? Spare time for inspectors, channels and machines that must never be late (2026).",
+   "url": "https://doi.org/10.5281/zenodo.25843474"
+  },
+  {
+   "citation": "N. T. Thao and C. S. Güntürk, Ergodic dynamics in ΣΔ quantization: tiling invariant sets and spectral analysis of error (2003).",
+   "url": "https://arxiv.org/abs/math/0308223"
+  }
+ ],
+ "evidence": "A 20-page paper with its LaTeX source, bibliography and search record; two check programs with recorded output and spoiled inputs that must be noticed; the programs and output of a small experiment; an assurance record, a claim record and a comparison with earlier work. The verification passed on files unpacked from the release archive (macOS, arm64). GitHub CI repeats it on Linux at every push. None of the programs checks the upper bound.",
+ "statusDetail": "Unrefereed proof that one inspector whose sites can all wait at least m days needs a spare share of at most C(ln m)^17/m for all large m, and that about 7/(6m) is sometimes needed. The upper bound is asymptotic with constants not computed, and it is not a tool for real rotas. Whether a constant times 1/m is enough is open. Singh found the impossible sets for m = 7 and m = 8 by computer. Arisan showed earlier that a conjectured exact formula fails for every m from 6 on. Independent random starting times are due to Kempe, Schulman and Tamuz; the previous release on repeating timetables uses them without citing that work, and it should have cited it. In the literature and public repositories searched on 31 December 2026 we found no earlier bound of smaller order than one over the square root of the shortest interval, apart from the previous release, and no earlier statement of the lower bound for every m. Some relevant sources were not read: the manuscript behind a 2026 record of Arisan, which may contain more about long intervals; the 2025 paper of Kawamura, Kobayashi and Kusano, quoted here from later papers; a notice of 26 October 2026 that amends the journal version of Kawamura’s theorem; the 1989 paper of Holte and co-authors; two papers of Chan and Chin; a paper of Fishburn and Lagarias; a paper of Immorlica and Kleinberg; and the thesis of Smith. The paper was prepared with AI assistance. An earlier version of the proof of Theorem 1 was checked in a separate AI review, which found one false estimate; it did no harm and was repaired. The present wording was read once more in a separate AI review, which found no fault in the proofs. No review by a human specialist is recorded, and the paper has not been peer reviewed.",
+ "pageStructureVersion": "2.0",
+ "pageStructureVariant": "canonical-theorem",
+ "pageStructureWaivers": [],
+ "recordMaturity": "current",
+ "grandfatheredAtSchemaVersion": null,
+ "metadataProvenance": "Prepared from the final manuscript, its claim record, assurance record and prior-work comparison, the recorded outputs and the frozen release archive. The versioned GitHub and Zenodo research archives were checked against the frozen release assets on 1 January 2027.",
+ "provenance": {
+  "aiGenerated": true,
+  "aiAssisted": true,
+  "generatedBy": [
+   "AI-assisted research, proof and drafting (statement of status in the manuscript)",
+   "Two separate AI reviews of the proofs, the second of the present wording",
+   "AI publication agent: packaging, release replay and release"
+  ],
+  "humanRole": "Publication authority only; no human research contribution inferred.",
+  "reviewStatus": "Internal AI-assisted review only; not peer reviewed."
+ },
+ "assurance": {
+  "availability": {
+   "state": "passed",
+   "note": "The versioned research package and paper are publicly archived on GitHub and Zenodo. Provider asset parity was checked against frozen local files; availability does not establish correctness, and the work is not peer reviewed."
+  },
+  "internalReplay": {
+   "state": "passed",
+   "note": "verify.sh passed once on files unpacked from the frozen release archive, with CPython 3.14.7 on macOS, arm64. It passed in GitHub CI on Linux, x86-64, on the tagged commit. These are runs by the producer. They cover small cases of the lower bound and one illustrative timetable; the upper bound rests on its written proof."
+  },
+  "independentRerun": {
+   "state": "not-assessed",
+   "note": "No unaffiliated rerun has been established."
+  },
+  "independentReimplementation": {
+   "state": "not-assessed",
+   "note": "No unaffiliated reimplementation has been established. For m = 7 and 8 the impossible sets had been found earlier by Singh with other programs."
+  },
+  "formalVerification": {
+   "state": "not-assessed",
+   "note": "No part of the work has been checked in a proof assistant."
+  },
+  "specialistReview": {
+   "state": "not-assessed",
+   "note": "The proof and programs have had AI-assisted internal checking only; this is not external specialist review."
+  },
+  "editorialPeerReview": {
+   "state": "not-assessed",
+   "note": "Not peer reviewed: no journal or editor has assessed the work."
+  },
+  "dataEnvironmentReproducibility": {
+   "state": "passed",
+   "note": "Python 3.10 or later, standard library only, for the checks; NumPy for the experiment. Not a locked container."
+  }
+ },
+ "operatingModel": {
+  "version": "1.0",
+  "workId": "ep-work:how-much-time-must-one-inspector-waste",
+  "attemptIds": [
+   "ep-attempt:how-much-time-must-one-inspector-waste-publication"
+  ],
+  "aims": [
+   "science"
+  ],
+  "artifactRoles": [
+   "research-output",
+   "communication"
+  ],
+  "lineageId": null,
+  "accelerationPrimitives": [
+   "adversarial-controls",
+   "assurance-vector",
+   "agent-readable-research-object"
+  ],
+  "decisionObject": {
+   "type": "other",
+   "description": "Decide what share of one inspector’s time must stay free, in the worst case, when every site can wait at least m days.",
+   "scope": "One visit of one day a day, fixed maximum intervals, large m. No travel, missed days or unequal visits."
+  },
+  "bottleneckTargeted": [
+   "assurance",
+   "publication"
+  ],
+  "semanticBridge": {
+   "state": "explicit",
+   "description": "The page starts with an inspector, five sites and a round of eight days in which the spare time cannot be used, states the answer in plain words, and says near the top that the upper bound is proved only for enormous m and is not a tool for real rotas.",
+   "remainingRisks": [
+    "Readers may apply the upper bound at real sizes; its constants are unknown and earlier explicit bounds are better there.",
+    "Readers may take the answer as exactly of order 1/m; a power of ln m remains and the question is open.",
+    "Readers may take the computed picture as evidence for the theorem; it illustrates one step only.",
+    "Readers may credit all the impossible sets to this paper; the cases m = 7 and 8 are due to Singh."
+   ]
+  },
+  "humanJudgmentGates": [
+   "Publication is authorised; scientific endorsement is not inferred.",
+   "External specialist review and independent reproduction remain open."
+  ],
+  "parentLinks": [],
+  "assuranceTarget": {
+   "dimensions": [
+    "specialistReview",
+    "independentReimplementation"
+   ],
+   "nextAction": "Have specialists in scheduling and probability check the written proof of Theorem 1, and compare the results with the sources that were not read.",
+   "claimCeiling": "The order of the worst-case spare share for long intervals, up to a power of a logarithm, in a simple model; internal verification is not external assurance."
+  },
+  "impactClaims": [
+   {
+    "id": "how-much-time-must-one-inspector-waste-no-impact",
+    "aim": "science",
+    "outcome": "A sharper picture of how much time is lost when repeating visits get in each other’s way.",
+    "setting": "AI-assisted mathematical proof on repeating schedules",
+    "status": "NO_IMPACT_EVIDENCE",
+    "designClass": "none",
+    "comparator": "None registered.",
+    "estimand": "No research-speed or downstream effect is estimated.",
+    "evidenceRefs": [],
+    "registeredDesignRef": null,
+    "independentAssessment": null
+   }
+  ]
+ }
+}
