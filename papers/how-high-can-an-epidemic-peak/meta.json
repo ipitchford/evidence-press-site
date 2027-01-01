@@ -1,0 +1,294 @@
+{
+ "slug": "how-high-can-an-epidemic-peak",
+ "title": "How high can an epidemic peak? The one-group model gives an upper limit when contacts are two-way",
+ "subtitle": "For a given reproduction number, uneven mixing cannot raise the peak above the textbook value, if contacts are two-way and unchanging and people differ only in their contacts",
+ "shortTitle": "How high can an epidemic peak?",
+ "oneLine": "When contacts are two-way and do not change, and people differ only in their contacts, the simple one-group model gives the highest possible epidemic peak for its reproduction number",
+ "abstract": "People differ in how many others they meet, and whom. Simple epidemic models ignore this and treat everybody alike. The paper proves that, for a given basic reproduction number R0, the simple model gives the highest possible peak: the share infectious at once never exceeds 1 - (1 + ln R0)/R0. The conditions are that contacts are two-way and do not change, and that people are equally susceptible and, once infected, equally infectious, with the same course of recovery. The bound follows from an inequality that holds at every time of the outbreak. It holds for every R0 above 1 when people recover at a constant rate, and any small seed then obeys it up to an amount that vanishes with the seed. It also holds for a fixed generation time, for outbreaks that have settled into their early pattern; there it limits the share infected during one generation. Extensions cover latent periods for R0 up to 25, and every course of infectiousness when the groups have only two levels of early risk or mixing is proportionate. The general case stays open. In simulations with 43 estimated patterns of contact between age groups, the peak was between 22.9% and 28.3% at R0 = 3, where the bound is 30.0%.",
+ "datePublished": "2027-01-01",
+ "version": "0.1.0-candidate",
+ "authors": [
+  "Anonymous"
+ ],
+ "status": "unrefereed-candidate",
+ "math": true,
+ "keywords": [
+  "epidemic model",
+  "SIR model",
+  "SEIR model",
+  "basic reproduction number",
+  "heterogeneous mixing",
+  "contact matrix",
+  "peak prevalence",
+  "epidemic peak",
+  "Lean",
+  "formal proof"
+ ],
+ "licenseScope": "Everything in this release, the programs and Lean files included: CC0-1.0. The contact data are not included; a script downloads them, and the POLYMOD diaries may not be used commercially. The fonts embedded in the PDF file keep their own licences (licences/FONTS.txt). Cited works keep their own rights.",
+ "repoUrl": "https://github.com/ipitchford/how-high-can-an-epidemic-peak",
+ "releaseUrl": "https://github.com/ipitchford/how-high-can-an-epidemic-peak/releases/tag/v0.1.0-candidate",
+ "pdfUrl": "https://github.com/ipitchford/how-high-can-an-epidemic-peak/releases/download/v0.1.0-candidate/how-high-can-an-epidemic-peak.pdf",
+ "doi": "10.5281/zenodo.25862299",
+ "conceptDoi": "10.5281/zenodo.25862298",
+ "zenodoUrl": "https://zenodo.org/records/25862299",
+ "citeText": "Anonymous (2027). How high can an epidemic peak? The one-group model gives an upper limit when contacts are two-way. Version 0.1.0-candidate. Evidence Press. https://doi.org/10.5281/zenodo.25862299",
+ "keyResults": [
+  "The limit: at most the share 1 - (1 + ln R0)/R0 of people is infectious at once. This is 15.3% for R0 = 2 and 30.0% for R0 = 3. One well-mixed group reaches it.",
+  "The conditions: contacts are two-way and do not change, and everybody is equally susceptible and, once infected, equally infectious, with the same course of recovery. With a fixed generation time the outbreak must also have settled into its early pattern.",
+  "At every time: the average susceptible share is at least exp(-R0 x average recovered share).",
+  "Any small seed: with recovery at a constant rate the limit holds up to an amount that vanishes with the seed.",
+  "Extensions: latent periods for R0 up to 25; every course of infectiousness with two levels of early risk or proportionate mixing; immunity before the outbreak; the load above a threshold.",
+  "Where it fails: computed examples go above the peak value when susceptibility is unequal, transmission is one-way or contacts change. With unequal recovery the total number infected can go above the one-group value.",
+  "Checks: the two inequalities of the main theorem, and the existence of the outbreaks it describes, are verified in Lean for both models. The other proofs are written.",
+  "Credit: The same statement for the total number infected was known: Lemonnier, Scaman and Vayatis proved it in substance for undirected networks, and Andreasen and Clancy and Pearce for proportionate and related mixing.",
+  "Not claimed: any limit on the timing or on the time above a threshold, anything about illness or deaths, or advice for managing any outbreak."
+ ],
+ "relatedWorks": [
+  {
+   "citation": "W. O. Kermack and A. G. McKendrick (1927), A contribution to the mathematical theory of epidemics. Proceedings of the Royal Society of London. Series A 115, 700–721.",
+   "url": "https://doi.org/10.1098/rspa.1927.0118"
+  },
+  {
+   "citation": "O. Diekmann, J. A. P. Heesterbeek and J. A. J. Metz (1990), On the definition and the computation of the basic reproduction ratio R0 in models for infectious diseases in heterogeneous populations. Journal of Mathematical Biology 28, 365–382.",
+   "url": "https://doi.org/10.1007/BF00178324"
+  },
+  {
+   "citation": "O. Diekmann, J. A. P. Heesterbeek and M. G. Roberts (2010), The construction of next-generation matrices for compartmental epidemic models. Journal of the Royal Society Interface 7, 873–885.",
+   "url": "https://doi.org/10.1098/rsif.2009.0386"
+  },
+  {
+   "citation": "R. Lemonnier, K. Scaman and N. Vayatis (2018), Spectral bounds in random graphs applied to spreading phenomena and percolation. Advances in Applied Probability 50, 480–503.",
+   "url": "https://doi.org/10.1017/apr.2018.22"
+  },
+  {
+   "citation": "V. Andreasen (2011), The final size of an epidemic and its relation to the basic reproduction number. Bulletin of Mathematical Biology 73, 2305–2321.",
+   "url": "https://doi.org/10.1007/s11538-010-9623-3"
+  },
+  {
+   "citation": "D. Clancy and C. J. Pearce (2013), The effect of population heterogeneities upon spread of infection. Journal of Mathematical Biology 67, 963–987.",
+   "url": "https://doi.org/10.1007/s00285-012-0578-x"
+  },
+  {
+   "citation": "F. Ball (1985), Deterministic and stochastic epidemics with several kinds of susceptibles. Advances in Applied Probability 17, 1–22.",
+   "url": "https://doi.org/10.2307/1427049"
+  },
+  {
+   "citation": "J. Dolbeault and G. Turinici (2020), Heterogeneous social interactions and the COVID-19 lockdown outcome in a multi-group SEIR model. Mathematical Modelling of Natural Phenomena 15, 36.",
+   "url": "https://doi.org/10.1051/mmnp/2020025"
+  },
+  {
+   "citation": "L. Almeida, P.-A. Bliman, G. Nadin, B. Perthame and N. Vauchelet (2021), Final size and convergence rate for an epidemic in heterogeneous populations. Mathematical Models and Methods in Applied Sciences 31, 1021–1051.",
+   "url": "https://doi.org/10.1142/s0218202521500251"
+  },
+  {
+   "citation": "O. Izyumtseva, W. R. KhudaBukhsh, M. G. M. Gomes and G. A. Rempala (2026), From individual-based stochastic epidemics to heterogeneous SIR equations.",
+   "url": "https://arxiv.org/abs/2608.22122"
+  },
+  {
+   "citation": "A. V. Tkachenko, S. Maslov, A. Elbanna, G. N. Wong, Z. J. Weiner and N. Goldenfeld (2021), Time-dependent heterogeneity leads to transient suppression of the COVID-19 epidemic, not herd immunity. Proceedings of the National Academy of Sciences 118, e2015972118.",
+   "url": "https://doi.org/10.1073/pnas.2015972118"
+  },
+  {
+   "citation": "Á. Backhausz, I. Z. Kiss and P. L. Simon (2022), The impact of spatial and social structure on an SIR epidemic on a weighted multilayer network. Periodica Mathematica Hungarica 85, 343–363.",
+   "url": "https://doi.org/10.1007/s10998-021-00440-8"
+  },
+  {
+   "citation": "G. Albi, L. Pareschi and M. Zanella (2021), Control with uncertain data of socially structured compartmental epidemic models. Journal of Mathematical Biology 82, 63.",
+   "url": "https://doi.org/10.1007/s00285-021-01617-y"
+  },
+  {
+   "citation": "R. I. Hickson and M. G. Roberts (2014), How population heterogeneity in susceptibility and infectivity influences epidemic dynamics. Journal of Theoretical Biology 350, 70–80.",
+   "url": "https://doi.org/10.1016/j.jtbi.2014.01.014"
+  },
+  {
+   "citation": "V. Cane and R. McNamee (1982), The spread of infection in a heterogeneous population. Journal of Applied Probability 19, 173–184.",
+   "url": "https://doi.org/10.2307/3213558"
+  },
+  {
+   "citation": "H. Guo, M. Y. Li and Z. Shuai (2008), A graph-theoretic approach to the method of global Lyapunov functions. Proceedings of the American Mathematical Society 136, 2793–2802.",
+   "url": "https://doi.org/10.1090/s0002-9939-08-09341-6"
+  },
+  {
+   "citation": "M. Erbar and J. Maas (2014), Gradient flow structures for discrete porous medium equations. Discrete and Continuous Dynamical Systems 34, 1355–1374.",
+   "url": "https://doi.org/10.3934/dcds.2014.34.1355"
+  },
+  {
+   "citation": "H. L. Mills and S. Riley (2014), The spatial resolution of epidemic peaks. PLoS Computational Biology 10, e1003561.",
+   "url": "https://doi.org/10.1371/journal.pcbi.1003561"
+  },
+  {
+   "citation": "G. Ellison (2020), Implications of heterogeneous SIR models for analyses of COVID-19. National Bureau of Economic Research Working Paper 27373.",
+   "url": "https://doi.org/10.3386/w27373"
+  },
+  {
+   "citation": "D. Mistry, M. Litvinova, A. Pastore y Piontti, M. Chinazzi and others (2021), Inferring high-resolution human mixing patterns for disease modeling. Nature Communications 12, 323.",
+   "url": "https://doi.org/10.1038/s41467-020-20544-y"
+  },
+  {
+   "citation": "J. Mossong, N. Hens, M. Jit, P. Beutels and others (2008), Social contacts and mixing patterns relevant to the spread of infectious diseases. PLoS Medicine 5, e74.",
+   "url": "https://doi.org/10.1371/journal.pmed.0050074"
+  },
+  {
+   "citation": "J. Mossong, N. Hens, M. Jit, P. Beutels and others (2017), POLYMOD social contact data. Zenodo.",
+   "url": "https://doi.org/10.5281/zenodo.1157934"
+  },
+  {
+   "citation": "United Nations Population Division (2019), World Population Prospects 2019. R package wpp2019, version 1.1-0.",
+   "url": "https://github.com/PPgp/wpp2019"
+  },
+  {
+   "citation": "N. G. Davies, P. Klepac, Y. Liu, K. Prem, M. Jit and others (2020), Age-dependent effects in the transmission and control of COVID-19 epidemics. Nature Medicine 26, 1205–1211.",
+   "url": "https://doi.org/10.1038/s41591-020-0962-9"
+  },
+  {
+   "citation": "J. Zhang, M. Litvinova, Y. Liang, Y. Wang and others (2020), Changes in contact patterns shape the dynamics of the COVID-19 outbreak in China. Science 368, 1481–1486.",
+   "url": "https://doi.org/10.1126/science.abb8001"
+  },
+  {
+   "citation": "R. M. Viner, O. T. Mytton, C. Bonell, G. J. Melendez-Torres and others (2021), Susceptibility to SARS-CoV-2 infection among children and adolescents compared with adults: a systematic review and meta-analysis. JAMA Pediatrics 175, 143–156.",
+   "url": "https://doi.org/10.1001/jamapediatrics.2020.4573"
+  },
+  {
+   "citation": "S. Cauchemez, C. A. Donnelly, C. Reed, A. C. Ghani and others (2009), Household transmission of 2009 pandemic influenza A (H1N1) virus in the United States. New England Journal of Medicine 361, 2619–2627.",
+   "url": "https://doi.org/10.1056/NEJMoa0905498"
+  },
+  {
+   "citation": "F. M. Guerra, S. Bolotin, G. Lim, J. Heffernan and others (2017), The basic reproduction number (R0) of measles: a systematic review. The Lancet Infectious Diseases 17, e420–e428.",
+   "url": "https://doi.org/10.1016/S1473-3099(17)30307-9"
+  },
+  {
+   "citation": "Anonymous (2026), How fast does an epidemic die out on a network? Sharp decay envelopes for mean-field SIS epidemics and a proof of the Persoons–Sensi–Prasse–Van Mieghem conjectures. Evidence Press.",
+   "url": "https://doi.org/10.5281/zenodo.23856194"
+  },
+  {
+   "citation": "Anonymous (2026), Certifying vaccine allocations against epidemic peaks: A global guarantee for a New Hampshire model and three limits of peak surrogates. Evidence Press.",
+   "url": "https://doi.org/10.5281/zenodo.24978650"
+  },
+  {
+   "citation": "B. F. Maier (2026), Peak heights of arbitrary infection compartments in SIR-type epidemics.",
+   "url": "https://arxiv.org/abs/2612.49035",
+   "pageOnly": true,
+   "pageOnlyReason": "Posted on 30 December 2026 and found after the paper was finished; the page describes it as context."
+  }
+ ],
+ "evidence": "A 19-page paper with its LaTeX source, bibliography and search record; a Lean development for the main theorem; programs for the numerical tests, the examples of failure and the simulations, with recorded output and computed tables; an assurance record, a claim record and a comparison with earlier work. The complete verification passed on files unpacked from the release archive (macOS, arm64). GitHub CI repeats it on Linux, where the Lean proofs are built with a fresh download of Mathlib.",
+ "statusDetail": "Unrefereed proof that, for a given basic reproduction number R0, the share of people infectious at once is at most 1 - (1 + ln R0)/R0, the value of the model with one well-mixed group. The conditions: contacts are two-way and do not change, and everybody is equally susceptible and, once infected, equally infectious, with the same course of recovery. With a fixed generation time the outbreak must also have settled into its early pattern. The two main inequalities are verified in Lean; the extensions are written proofs; the results on real contact patterns are simulations. It is not advice for managing any outbreak. The same statement for the total number infected was known: Lemonnier, Scaman and Vayatis proved it in substance for undirected networks, and Andreasen and Clancy and Pearce for proportionate and related mixing. We found no earlier proof of the peak bound or the all-times inequality for general symmetric contacts. The searches were made on 31 December 2026 and 1 January 2027 and had a limited scope. Two sources were not read: Cane and McNamee (1982), The spread of infection in a heterogeneous population, and Guo, Li and Shuai (2008), A graph-theoretic approach to the method of global Lyapunov functions. The paper was prepared with AI assistance. The two inequalities of Theorem 1 and the existence of the outbreaks it describes are verified in Lean for both models. The other proofs were checked in separate AI reviews. No review by a human specialist is recorded, and the paper has not been peer reviewed.",
+ "pageStructureVersion": "2.0",
+ "pageStructureVariant": "canonical-theorem",
+ "pageStructureWaivers": [],
+ "recordMaturity": "current",
+ "grandfatheredAtSchemaVersion": null,
+ "metadataProvenance": "Prepared from the final manuscript, its claim record, assurance record and prior-work comparison, the recorded outputs and the frozen release archive. The versioned GitHub and Zenodo research archives were checked against the frozen release assets on 1 January 2027.",
+ "provenance": {
+  "aiGenerated": true,
+  "aiAssisted": true,
+  "generatedBy": [
+   "AI-assisted research, proof and drafting (statement of status in the manuscript)",
+   "Separate AI reviews of the written proofs; the main theorem verified in Lean",
+   "AI publication agent: packaging, release replay and release"
+  ],
+  "humanRole": "Publication authority only; no human research contribution inferred.",
+  "reviewStatus": "Internal AI-assisted review only; not peer reviewed."
+ },
+ "assurance": {
+  "availability": {
+   "state": "passed",
+   "note": "The versioned research package and paper are publicly archived on GitHub and Zenodo. Provider asset parity was checked against frozen local files; availability does not establish correctness, and the work is not peer reviewed."
+  },
+  "internalReplay": {
+   "state": "passed",
+   "note": "verify.sh full passed once on files unpacked from the frozen release archive, with CPython 3.14.7 on macOS, arm64, and compiled Mathlib files already on disk. The jobs of GitHub CI passed on Linux, x86-64, on the released commit; the Lean job started without Mathlib and downloaded it. These are runs by the producer."
+  },
+  "independentRerun": {
+   "state": "not-assessed",
+   "note": "No unaffiliated rerun has been established."
+  },
+  "independentReimplementation": {
+   "state": "not-assessed",
+   "note": "No unaffiliated reimplementation has been established. The producer recomputed the examples and simulations with second programs, which are not in the release."
+  },
+  "formalVerification": {
+   "state": "partial",
+   "note": "Lean 4 with Mathlib checks the two inequalities of Theorem 1 and the existence of the outbreaks it describes, for both models, with only the standard axioms. Equality for one group, uniqueness, the step from the usual SIR equations to the form used in Lean, Theorems 2, 3 and 5 and the corollaries are not formalised."
+  },
+  "specialistReview": {
+   "state": "not-assessed",
+   "note": "The proof and programs have had AI-assisted internal checking only; this is not external specialist review."
+  },
+  "editorialPeerReview": {
+   "state": "not-assessed",
+   "note": "Not peer reviewed: no journal or editor has assessed the work."
+  },
+  "dataEnvironmentReproducibility": {
+   "state": "passed",
+   "note": "Python 3.10 or later with NumPy for the quick checks; a script downloads the contact data with checksums; elan and a download of Mathlib for the Lean proofs. Not a locked container."
+  }
+ },
+ "operatingModel": {
+  "version": "1.0",
+  "workId": "ep-work:how-high-can-an-epidemic-peak",
+  "attemptIds": [
+   "ep-attempt:how-high-can-an-epidemic-peak-publication"
+  ],
+  "aims": [
+   "science"
+  ],
+  "artifactRoles": [
+   "research-output",
+   "communication"
+  ],
+  "lineageId": null,
+  "accelerationPrimitives": [
+   "adversarial-controls",
+   "assurance-vector",
+   "agent-readable-research-object"
+  ],
+  "decisionObject": {
+   "type": "other",
+   "description": "Decide whether uneven mixing can raise the peak of an epidemic above the one-group value at the same basic reproduction number.",
+   "scope": "Large populations described by averages, two-way contacts that do not change, equal susceptibility and infectiousness, same course of recovery, lasting immunity."
+  },
+  "bottleneckTargeted": [
+   "assurance",
+   "publication"
+  ],
+  "semanticBridge": {
+   "state": "explicit",
+   "description": "The page starts from the question how many people can be infectious at once, gives the limit for four reproduction numbers, and lists the conditions in plain words before any theorem.",
+   "remainingRisks": [
+    "Readers may apply the limit when contacts change during an outbreak or people differ in susceptibility; it can fail there.",
+    "Readers may use an average number of contacts as R0; the limit is then too low.",
+    "Readers may take the limit on height as a limit on timing, duration, illness or deaths.",
+    "Readers may take the simulations with 43 contact patterns as evidence for the theorem; they illustrate it."
+   ]
+  },
+  "humanJudgmentGates": [
+   "Publication is authorised; scientific endorsement is not inferred.",
+   "External specialist review and independent reproduction remain open."
+  ],
+  "parentLinks": [],
+  "assuranceTarget": {
+   "dimensions": [
+    "specialistReview",
+    "independentReimplementation"
+   ],
+   "nextAction": "Have specialists in epidemic modelling check the written proofs, and look for a proof or a counterexample for every course of infectiousness.",
+   "claimCeiling": "An upper limit for the peak in idealised models under stated conditions; internal verification is not external assurance."
+  },
+  "impactClaims": [
+   {
+    "id": "how-high-can-an-epidemic-peak-no-impact",
+    "aim": "science",
+    "outcome": "A clearer view of the direction in which the simplest epidemic model is inaccurate.",
+    "setting": "AI-assisted mathematical proof in epidemic modelling",
+    "status": "NO_IMPACT_EVIDENCE",
+    "designClass": "none",
+    "comparator": "None registered.",
+    "estimand": "No research-speed or downstream effect is estimated.",
+    "evidenceRefs": [],
+    "registeredDesignRef": null,
+    "independentAssessment": null
+   }
+  ]
+ }
+}

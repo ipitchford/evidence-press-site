@@ -834,6 +834,18 @@ const SPECS = {
     sub: 'However large the team, one inspector’s worth of free time keeps every repeating visit on time, if anyone may visit any site.',
     tag: 'UNREFEREED CANDIDATE', hero: require('./how-full-can-a-repeating-timetable-be-art').thumbnailHero()
   },
+  'how-much-time-must-one-inspector-waste': {
+    palette: 'auto', kicker: ['RESEARCH RELEASE · 1 JANUARY 2027', 'MATHEMATICS · SCHEDULING'],
+    head: ['Almost no time', 'need be <em>wasted</em>'], headSize: 46,
+    sub: 'One inspector, many repeating visits. If every site can wait m days, about 1/m of the time must stay free, up to a power of ln m.',
+    tag: 'UNREFEREED CANDIDATE', hero: require('./how-much-time-must-one-inspector-waste-art').thumbnailHero()
+  },
+  'how-high-can-an-epidemic-peak': {
+    palette: 'auto', kicker: ['RESEARCH RELEASE · 1 JANUARY 2027', 'MATHEMATICS · EPIDEMICS'],
+    head: ['The simple model', 'gives the <em>highest</em> peak'], headSize: 46,
+    sub: 'When contacts are two-way and unchanging, and people differ only in their contacts, uneven mixing cannot raise the peak for the same R0.',
+    tag: 'UNREFEREED CANDIDATE', hero: require('./how-high-can-an-epidemic-peak-art').thumbnailHero()
+  },
   'when-discoveries-come-in-groups': {
     palette: 'auto', kicker: ['RESEARCH RELEASE · 11 DECEMBER 2026', 'PROBABILITY · UNSEEN SPECIES'],
     head: ['How many new kinds', '<em>will the next survey find?</em>'], headSize: 44,
