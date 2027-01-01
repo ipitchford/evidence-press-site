@@ -798,6 +798,12 @@ const SPECS = {
     sub: 'Surges down a steep channel can be too close together or too long. In between, one unbroken band of lengths is stable.',
     tag: 'UNREFEREED CANDIDATE', hero: require('./equal-roll-waves-persistence-art').thumbnailHero()
   },
+  'ridge-uniform-sample-threshold': {
+    palette: 'auto', kicker: ['RESEARCH RELEASE · 1 JANUARY 2027', 'STATISTICS · RIDGE REGRESSION'],
+    head: ['When does more data', '<em>always help?</em>'], headSize: 46,
+    sub: 'With 20,000 observations per feature, one more always lowers the best ridge error, in every Gaussian model. Smaller samples stay open.',
+    tag: 'UNREFEREED CANDIDATE', hero: require('./ridge-uniform-sample-threshold-art').thumbnailHero()
+  },
   'replenishment-turnover-hardness': {
     palette: 'auto', kicker: ['RESEARCH RELEASE · 30 DECEMBER 2026', 'COMPLEXITY · DELIVERY SCHEDULES'],
     head: ['Which days should', '<em>the van go out?</em>'], headSize: 46,

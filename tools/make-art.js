@@ -3020,6 +3020,9 @@ palette['equal-roll-waves-persistence'] = equalRollWavesPersistenceArt.colors;
 const replenishmentTurnoverHardnessArt = require('./replenishment-turnover-hardness-art');
 art['replenishment-turnover-hardness'] = replenishmentTurnoverHardnessArt.draw;
 palette['replenishment-turnover-hardness'] = replenishmentTurnoverHardnessArt.colors;
+const ridgeUniformSampleThresholdArt = require('./ridge-uniform-sample-threshold-art');
+art['ridge-uniform-sample-threshold'] = ridgeUniformSampleThresholdArt.draw;
+palette['ridge-uniform-sample-threshold'] = ridgeUniformSampleThresholdArt.colors;
 const spiralWaveMeanderingOnsetArt = require('./spiral-wave-meandering-onset-art');
 art['spiral-wave-meandering-onset'] = spiralWaveMeanderingOnsetArt.draw;
 palette['spiral-wave-meandering-onset'] = spiralWaveMeanderingOnsetArt.colors;
@@ -3386,6 +3389,7 @@ for (const [slug, fn] of Object.entries(art)) {
     'equal-traffic-waves-instability',
     'equal-roll-waves-persistence',
     'replenishment-turnover-hardness',
+    'ridge-uniform-sample-threshold',
     'spiral-wave-meandering-onset',
     'taylor-vortices-stable-rotating-wave',
     'convection-rolls-no-growing-wave',
