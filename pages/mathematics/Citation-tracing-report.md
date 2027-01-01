@@ -1,5 +1,11 @@
 # How the mathematics chronology was checked
 
+## Review of 1 January 2027
+
+The chronology covers 285 events through 31 December 2026. Nineteen source trails remain partial. The [GL(n) comparator](https://math.mit.edu/~drew/gln/) passed after a memory setting changed. Two size-limited checks returned no verdict. The [BSD report](https://math.mit.edu/~drew/full-bsd/) confirms that the two patches used for nine challenges are now public. The total remains 88 passes.
+
+The [31 December OpenAI release](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/history.md) adds four families with 55 manuscript links. Its arithmetic tensor curve papers describe a proposed approach to several conjectures. The checks of the anonymous GL(n) library concern a different submission. The review also added 13 preprints from the 1 January arXiv list, dated by first submission. Coverage is selective. The review checked claims against source records and did not reproduce the proofs.
+
 ## Update of 30 December 2026
 
 The chronology now covers 266 events. The [30 December mathematics list](https://arxiv.org/list/math/2026-12) supplied nine additional preprints submitted on 28 and 29 December. A follow-up search also recovered [Piotr Migus’s July paper on real Keller maps](https://arxiv.org/abs/2607.21572). Entries M26-257 to M26-266 describe the authors’ claims. Their dates are submission dates. The review did not determine the role of AI in these ten papers. The 19 partial traces remain open. The figures below describe the original review.
