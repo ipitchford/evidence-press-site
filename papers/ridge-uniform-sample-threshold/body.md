@@ -4,7 +4,7 @@ Ridge regression is a standard way to fit a straight-line model with many inputs
 
 In 2021 Nakkiran, Venkat, Kakade and Ma conjectured that it does, when the features follow a Gaussian (bell-curve) distribution. In December 2026 Dusini and Patil proved it for all large samples. But how large depended on the model: the weaker the signal, the more data their theorem needed, without limit. They pointed out that their result does not give one list of sample sizes that works for every model.
 
-This paper gives one. **With $d$ features and at least $20{,}000\,d$ observations, one more observation always lowers the best achievable average error**, whatever the relations between the features, the strength of the signal and the amount of noise. Retuning is not even needed: if the penalty is measured per observation and kept fixed, at any positive value, the average error already falls.
+This paper gives one. **With $d$ features and at least $20{,}000\,d$ observations, one more observation always lowers the best achievable average error**, whatever the relations between the features, the strength of the signal and the amount of noise (as long as there is some of each). Retuning is not even needed: if the penalty is measured per observation and kept fixed, at any positive value, the average error already falls.
 
 The main limits:
 
@@ -28,8 +28,8 @@ Dusini and Patil's threshold is $\max\{200d\max(1,\lambda_{\rm rel}),\,4d+5+(72r
 **Fix the penalty per observation.** In coordinates where the features are standardised, the model enters only through the shrinkage factors $a_j=c_j/(c_j+\mu)\in(0,1)$, where $c_j$ are the feature variances. This is what makes one threshold for all models possible: the factors lie in a bounded set.
 
 **Leave one observation out.** Take $n+1$ observations and remove one. Averaged over which one is removed, the sample covariance matrix does not change. So the first-order effect of the removal is exactly zero, and the sign is decided at second order. If the sample covariance were exact, the squared bias in direction $j$ would fall by about
-$$\frac{(1-a_j)^2}{n^2}\bigl(s_2+2a_js_1+3a_j^2\bigr),\qquad s_k=\sum_i a_i^k ,$$
-in which every term is positive. The part of the risk due to noise falls by a relative amount of order $1/n$.
+$$\frac{(1-a_j)^2}{n^2}\bigl(s_2+2a_js_1+3a_j^2\bigr),$$
+where $s_k$ is the sum of the $k$-th powers of the factors $a_i$. Every term is positive. The part of the risk due to noise falls by a relative amount of order $1/n$.
 
 **Control the errors uniformly.** The gain shrinks with $s_2$ when all features are weak, so every error term must be bounded with the same factor $s_2$, and with a constant times $d/n$. The matrices involved do not commute, and one of the second-order terms can be negative. The paper bounds it by a quantity whose average is at most $2s_2/n$. Rare designs, for which the sample covariance is far from its mean, are handled with a Gaussian singular-value bound. Adding up the constants gives $20{,}000$.
 
