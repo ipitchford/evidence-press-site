@@ -1,0 +1,190 @@
+{
+ "slug": "ridge-uniform-sample-threshold",
+ "title": "A sample-size threshold proportional to dimension for Gaussian ridge regression, uniform over all models",
+ "subtitle": "With at least 20,000 observations per feature, one more observation always lowers the best achievable error, whatever the covariance, signal and noise",
+ "shortTitle": "One threshold for every ridge regression",
+ "oneLine": "A proof that, for Gaussian ridge regression with d features and at least 20,000 d observations, one more observation always lowers the best achievable expected risk, with the same threshold for every model; smaller samples stay open",
+ "abstract": "Can one more observation make a ridge regression with the best possible penalty predict worse? Nakkiran, Venkat, Kakade and Ma (2021) conjectured that, for Gaussian features, it cannot. Dusini and Patil (arXiv:2612.24121, December 2026) proved this for all large samples, with a threshold that depends on the model and grows without limit as the signal weakens. This paper removes that dependence. With d features and n at least 20,000 d, one more observation strictly lowers the expected risk at any fixed penalty per observation, for every positive definite covariance matrix, every signal and every noise level, and so the best achievable risk falls as well. The proof averages over which observation is left out, which makes the first-order effect exactly zero, and then controls the second-order effect uniformly over all models. For a fixed penalty no threshold below d is possible, so the order d is right there, but the constant 20,000 is crude, and for strong signals the earlier threshold is smaller. That some threshold depending only on d exists follows from a compactness argument; the contribution is the linear dependence on d and the explicit constant. The conjecture remains open for two or more features and smaller samples, including the whole double-descent region. Assurance: AI-assisted; written proof with programs that check its constants and steps; not peer reviewed; not formally verified.",
+ "datePublished": "2027-01-01",
+ "version": "1.0.0",
+ "authors": [
+  "Anonymous"
+ ],
+ "status": "unrefereed-candidate",
+ "math": true,
+ "keywords": [
+  "ridge regression",
+  "double descent",
+  "sample-wise monotonicity",
+  "optimal regularisation",
+  "Gaussian design",
+  "finite-sample risk",
+  "risk monotonicity"
+ ],
+ "repoUrl": "https://github.com/ipitchford/ridge-uniform-sample-threshold",
+ "releaseUrl": "https://github.com/ipitchford/ridge-uniform-sample-threshold/releases/tag/v1.0.0",
+ "pdfUrl": "https://github.com/ipitchford/ridge-uniform-sample-threshold/releases/download/v1.0.0/ridge-uniform-sample-threshold-1.0.0.pdf",
+ "doi": "10.5281/zenodo.25866335",
+ "conceptDoi": "10.5281/zenodo.25866334",
+ "zenodoUrl": "https://zenodo.org/records/25866335",
+ "citeText": "Anonymous (2027). A sample-size threshold proportional to dimension for Gaussian ridge regression, uniform over all models. Version 1.0.0. Evidence Press. https://doi.org/10.5281/zenodo.25866335",
+ "keyResults": [
+  "Theorem 1: for n at least 20,000 d, the expected excess risk of ridge regression at any fixed positive penalty per observation strictly falls from n to n+1 observations, for every positive definite covariance, every signal and every noise level (signal and noise not both zero).",
+  "Corollary 2: for the same n the risk at the best penalty does not rise, and it strictly falls when the signal and the noise are both nonzero; for a singular covariance, d is replaced by its rank.",
+  "Corollary 3: both statements hold for any fixed positive definite quadratic penalty.",
+  "Proposition 4: with the penalty per observation fixed and small, the risk rises from d-1 to d observations for every d of at least 2, so no threshold below d is possible there.",
+  "Not claimed: Conjecture 1 of Nakkiran et al. for two or more features and fewer than 20,000 d observations; a good constant; anything about cross-validated penalties or non-Gaussian features."
+ ],
+ "relatedWorks": [
+  {
+   "citation": "L. Dusini and P. Patil (2026), Eventual samplewise monotonicity of optimal ridge regression. arXiv:2612.24121. The model-dependent threshold, and the statement of the gap addressed here.",
+   "url": "https://arxiv.org/abs/2612.24121"
+  },
+  {
+   "citation": "P. Nakkiran, P. Venkat, S. Kakade and T. Ma (2021), Optimal regularization can mitigate double descent. International Conference on Learning Representations. arXiv:2003.01897. The conjecture.",
+   "url": "https://arxiv.org/abs/2003.01897"
+  },
+  {
+   "citation": "P. Patil and J.-H. Du (2023), Generalized equivalences between subsampling and ridge regularization. Advances in Neural Information Processing Systems 36. arXiv:2305.18496.",
+   "url": "https://arxiv.org/abs/2305.18496"
+  },
+  {
+   "citation": "R. Vershynin (2012), Introduction to the non-asymptotic analysis of random matrices. Compressed Sensing, Cambridge University Press, 210–268. The singular-value bound used in the proof.",
+   "url": "https://doi.org/10.1017/CBO9780511794308.006"
+  },
+  {
+   "citation": "A. Wei (2024), Learning and Decision-Making in Complex Environments. PhD thesis, University of California, Berkeley, UCB/EECS-2024-46.",
+   "url": "https://www2.eecs.berkeley.edu/Pubs/TechRpts/2024/EECS-2024-46.html"
+  },
+  {
+   "citation": "Anonymous (2026), When does one more observation help a well-tuned ridge regression? Two matrix inequalities fail, and the risk still falls. Evidence Press.",
+   "url": "https://doi.org/10.5281/zenodo.25243797"
+  },
+  {
+   "citation": "M. Bochkov and F. Noskov (2026), Multiple descent for random-design ridge regression under optimal regularization and independent noise. Workshop OPT 2026, NeurIPS 2026 (abstract).",
+   "url": "https://neurips.cc/virtual/2026/161474",
+   "pageOnly": true,
+   "pageOnlyReason": "Context on non-Gaussian features for readers; the archived paper does not cite it."
+  }
+ ],
+ "evidence": "An 8-page paper with its LaTeX source; a program that recomputes every numerical constant of the proof and fails if a printed value is not a valid bound; a program that tests the identities and inequalities on 20,000 random cases; six negative controls, each of which must be rejected, and one positive control; simulations at twelve sample sizes; the recorded outputs; and records of claims, sources, assurance and the replay. The standard run takes about half a minute; it passed on the unpacked package on macOS and GitHub CI repeats it on Linux at every push. No program checks the written argument.",
+ "statusDetail": "Unrefereed paper with a written proof. For ridge regression with d Gaussian features and at least 20,000 d observations, one more observation strictly lowers the expected risk at any fixed penalty per observation, and hence at the best penalty, for every positive definite covariance, signal and noise level (Theorem 1, Corollary 2). Conjecture 1 of Nakkiran et al. (2021) remains open for two or more features and fewer than 20,000 d observations. The constant is crude, and for strong signals the earlier, model-dependent threshold of Dusini and Patil (2026) is smaller. That some threshold depending only on d exists follows from a compactness argument; the contribution is the linear dependence and the explicit constant. For a fixed penalty no threshold below d is possible (Proposition 4). Programs recompute the constants and test the steps, with six negative controls; they do not check the written argument. AI-assisted; two separate AI readings of a draft and one fresh AI check of the frozen package; not peer reviewed; not independently reproduced; not formally verified.",
+ "pageStructureVersion": "2.0",
+ "pageStructureVariant": "canonical-theorem",
+ "pageStructureWaivers": [],
+ "recordMaturity": "current",
+ "grandfatheredAtSchemaVersion": null,
+ "metadataProvenance": "Prepared from the final manuscript, its claim record, assurance record and prior-work comparison, the recorded outputs and the frozen release archive. The versioned GitHub and Zenodo research archives were checked against the frozen release assets on 1 January 2027.",
+ "provenance": {
+  "aiGenerated": true,
+  "aiAssisted": true,
+  "generatedBy": [
+   "AI-assisted research, proof and drafting (statement of status in the package)",
+   "AI-assisted internal checking: two separate readings of a draft and one fresh check of the frozen package",
+   "AI publication agent: packaging, release replay and release"
+  ],
+  "humanRole": "Publication authority only; no human research contribution inferred.",
+  "reviewStatus": "Internal AI-assisted review only; not peer reviewed."
+ },
+ "assurance": {
+  "availability": {
+   "state": "passed",
+   "note": "The versioned research package and paper are publicly archived on GitHub and Zenodo. Provider asset parity was checked by full download against the frozen local files; availability does not establish correctness, and the work is not peer reviewed."
+  },
+  "internalReplay": {
+   "state": "passed",
+   "note": "All checks and negative controls passed with CPython 3.14.7 and numpy 2.6.0 (macOS, arm64) on a fresh extraction of the package, and GitHub CI on Linux passed the digest check and the standard run on the tagged commit. The programs check constants and test steps of the proof; none checks the written argument."
+  },
+  "independentRerun": {
+   "state": "not-assessed",
+   "note": "No unaffiliated rerun has been established."
+  },
+  "independentReimplementation": {
+   "state": "not-assessed",
+   "note": "No unaffiliated reimplementation has been established. A fresh AI check of the frozen package tested the claims with its own programs, sharing no code with the package; it is part of the producer's workflow."
+  },
+  "formalVerification": {
+   "state": "not-assessed",
+   "note": "Nothing in this release has been formalised in a proof assistant."
+  },
+  "specialistReview": {
+   "state": "not-assessed",
+   "note": "The proof and programs have had AI-assisted internal checking only; this is not external specialist review."
+  },
+  "editorialPeerReview": {
+   "state": "not-assessed",
+   "note": "Not peer reviewed: no journal or editor has assessed the work."
+  },
+  "dataEnvironmentReproducibility": {
+   "state": "passed",
+   "note": "Python 3.14 with numpy 2.6.0 pinned (requirements.txt, ENVIRONMENT.md). Floating-point diagnostics may differ in the last digits between platforms; the verdicts must not. Not a locked container."
+  }
+ },
+ "operatingModel": {
+  "version": "1.0",
+  "workId": "ep-work:ridge-uniform-sample-threshold",
+  "attemptIds": [
+   "ep-attempt:ridge-uniform-sample-threshold-publication"
+  ],
+  "aims": [
+   "science"
+  ],
+  "artifactRoles": [
+   "research-output",
+   "communication"
+  ],
+  "lineageId": null,
+  "accelerationPrimitives": [
+   "adversarial-controls",
+   "assurance-vector",
+   "agent-readable-research-object"
+  ],
+  "decisionObject": {
+   "type": "other",
+   "description": "Decide whether one sample size, depending only on the number of features, makes more data helpful for every well-tuned Gaussian ridge regression.",
+   "scope": "Gaussian features, expected risk, the best or a fixed penalty per observation, and at least 20,000 observations per feature. Smaller samples, cross-validated penalties and non-Gaussian features are not addressed."
+  },
+  "bottleneckTargeted": [
+   "assurance",
+   "publication"
+  ],
+  "semanticBridge": {
+   "state": "explicit",
+   "description": "The page explains the penalty and the conjecture in plain words, shows the earlier and the new threshold on one chart, and says which sample sizes remain open.",
+   "remainingRisks": [
+    "Readers may think the whole conjecture is proved; it is open for two or more features and fewer than 20,000 d observations.",
+    "Readers may think the new threshold always improves the earlier one; for strong signals it does not.",
+    "Readers may take 20,000 as a sample size needed in practice; it is a device of the proof.",
+    "Readers may think the programs prove the theorem; they check constants and test steps."
+   ]
+  },
+  "humanJudgmentGates": [
+   "Publication is authorised; scientific endorsement is not inferred.",
+   "External specialist review and independent reproduction remain open."
+  ],
+  "parentLinks": [],
+  "assuranceTarget": {
+   "dimensions": [
+    "specialistReview",
+    "formalVerification"
+   ],
+   "nextAction": "Have specialists in high-dimensional statistics check the proof, above all Lemma 7 and the treatment of rare events.",
+   "claimCeiling": "A written proof for n at least 20,000 d; internal verification is not external assurance."
+  },
+  "impactClaims": [
+   {
+    "id": "ridge-uniform-sample-threshold-no-impact",
+    "aim": "science",
+    "outcome": "Openly inspectable proof of a uniform sample-size threshold for Gaussian ridge regression.",
+    "setting": "AI-assisted mathematical statistics",
+    "status": "NO_IMPACT_EVIDENCE",
+    "designClass": "none",
+    "comparator": "None registered.",
+    "estimand": "No research-speed or downstream effect is estimated.",
+    "evidenceRefs": [],
+    "registeredDesignRef": null,
+    "independentAssessment": null
+   }
+  ]
+ }
+}

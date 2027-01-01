@@ -2051,6 +2051,11 @@
    "classification": "Research use",
    "label": "An upper limit for the share of people infectious at once when people mix unevenly",
    "application": "Given the basic reproduction number R0, the share of people infectious at once is at most 1 - (1 + ln R0)/R0, the value of the textbook model with one well-mixed group: 15.3% for R0 = 2 and 30.0% for R0 = 3. This is proved for two-way contacts that do not change, when everybody is equally susceptible and, once infected, equally infectious, with the same course of recovery. With recovery at a constant rate any small seed obeys the limit up to an error that vanishes with the seed; with a fixed generation time the outbreak must have settled into its early pattern. Extensions cover latent periods for R0 up to 25, earlier immunity and the load above a threshold. Modellers can use the limit to check simulations: a higher peak means that a condition is broken or that R0 was computed differently. It caps the height, not the timing or the time above a threshold, and it counts infectious people, not illness or deaths. It is not advice for managing any outbreak. The two main inequalities are verified in Lean; the other proofs are written. AI-assisted; unrefereed, not peer reviewed."
+  },
+  "ridge-uniform-sample-threshold": {
+   "classification": "Research use",
+   "label": "When more data is guaranteed to help a well-tuned ridge regression: one threshold for every Gaussian model",
+   "application": "For researchers on double descent and finite-sample risk, it reduces a 2021 conjecture to the same finite list of sample sizes for every model: with d Gaussian features and at least 20,000 d observations, one more observation always lowers the expected risk at the best penalty, and at any fixed penalty per observation, whatever the covariance, signal and noise. The technique gives signs, not only rates, uniformly over models. The constant is crude, an earlier model-dependent threshold is smaller for strong signals, smaller samples remain open, and penalties chosen from data are not covered. This remains an unrefereed candidate."
   }
  }
 }
