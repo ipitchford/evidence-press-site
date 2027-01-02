@@ -61,7 +61,7 @@
         "transcript": { "type": "string", "pattern": "^/assets/audio/[a-z0-9]+(?:-[a-z0-9]+)*\\.txt$" },
         "provenance": { "type": "string", "pattern": "^/assets/audio/[a-z0-9]+(?:-[a-z0-9]+)*\\.provenance\\.json$" },
         "durationSeconds": { "type": "number", "minimum": 0.001 },
-        "voiceLabel": { "const": "OpenAI API synthetic voice (fable)" }
+        "voiceLabel": { "enum": ["OpenAI API synthetic voice (fable)", "OpenAI API synthetic voice (ballad)"] }
       }
     },
     "banner": {

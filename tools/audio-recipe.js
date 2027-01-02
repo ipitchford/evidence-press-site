@@ -5,6 +5,11 @@ const DISCLOSURE='This briefing uses an AI-generated voice and is not additional
 // segments only at sentence boundaries. v1 is retained solely to verify existing receipts.
 const LEGACY_RECIPE='bounded-disclosed-v1';
 const RECIPE='sentence-bounded-disclosed-v2';
+// Article narration: the house voice, and a second voice an article may use instead.
+// Release briefings always use the house voice.
+const HOUSE_VOICE='fable';
+const ARTICLE_VOICES=Object.freeze([HOUSE_VOICE,'ballad']);
+const voiceLabel=voice=>`OpenAI API synthetic voice (${voice})`;
 function plannedText(text) {
   if(typeof text!=='string' || !text.trim()) throw new Error('Narration is empty');
   // Recognise house disclosures already in approved narration so none is spoken twice.
@@ -73,4 +78,4 @@ function endingCheck(input,heard,{words=8,required=6,window=16}={}) {
   const requiredWords=Math.min(required,expected.length);
   return {status:found>=requiredWords?'passed':'failed',expectedEnding:expected.join(' '),heardEnding:tail.join(' '),matchedWords:found,requiredWords};
 }
-module.exports={DISCLOSURE,LEGACY_RECIPE,RECIPE,plannedText,legacySegments,segments,verifySegments,endingCheck,spokenWords};
+module.exports={HOUSE_VOICE,ARTICLE_VOICES,voiceLabel,DISCLOSURE,LEGACY_RECIPE,RECIPE,plannedText,legacySegments,segments,verifySegments,endingCheck,spokenWords};

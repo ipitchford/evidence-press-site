@@ -9,6 +9,8 @@
  *   from the inherited environment) and assemble, retrying failed endings.
  * --check SLUG: verify committed provenance offline (no ffmpeg or API key).
  * Generation and assembly need EP_ASR_PYTHON and EP_ASR_MODEL (local model only).
+ * Add --voice NAME to prepare, assemble or generate with another approved article voice;
+ * --check reads the voice from the receipt and requires the public label to name it.
  * The transcript is editorially supplied; its equivalence to the article needs
  * human/agent review. Hashes and successful decoding do not prove spoken fidelity.
  */
@@ -42,7 +44,12 @@ const writeJson = (file, value) => fs.writeFileSync(file, `${JSON.stringify(valu
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 const assert = (condition, message) => { if (!condition) throw new Error(message); };
 const hashPattern = /^[a-f0-9]{64}$/;
-const { endingCheck } = require('./audio-recipe');
+const { endingCheck, HOUSE_VOICE, ARTICLE_VOICES, voiceLabel } = require('./audio-recipe');
+// The voice is part of every receipt and cache key, so takes in two voices never mix.
+const ttsFor = voice => {
+  assert(ARTICLE_VOICES.includes(voice), `Article voice must be one of: ${ARTICLE_VOICES.join(', ')}`);
+  return { ...TTS, voice };
+};
 // 1.0 receipts were chunked without heading awareness or ending checks and are
 // verified with that recipe. New receipts end chunks only after a non-heading
 // paragraph (the provider repeatedly dropped headings that ended a chunk) and
@@ -101,7 +108,7 @@ function chunkTranscript(text, maxChars = MAX_CHARS, { headingAware = true } = {
   });
 }
 
-function sourceFor(slug, root = ROOT, tempRoot = os.tmpdir(), schemaVersion = SCHEMA) {
+function sourceFor(slug, root = ROOT, tempRoot = os.tmpdir(), schemaVersion = SCHEMA, voice = HOUSE_VOICE) {
   assert(Object.hasOwn(SCHEMA_MAX_CHARS, schemaVersion), 'Unknown article audio schema');
   const maxChars = SCHEMA_MAX_CHARS[schemaVersion];
   const legacy = schemaVersion === LEGACY_SCHEMA;
@@ -120,7 +127,7 @@ function sourceFor(slug, root = ROOT, tempRoot = os.tmpdir(), schemaVersion = SC
     inputSha256: sha256(chunks.map(chunk => chunk.input).join('\n\n')),
     inputNormalization: 'Trim leading and trailing whitespace per chunk; inputSha256 joins those inputs with two newlines.',
     inputRangeUnit: 'UTF-16 code units in the exact UTF-8 transcript decoded as a JavaScript string',
-    maximumChunkCharacters: maxChars, ...(legacy ? {} : { chunking: CHUNKING }), ...TTS,
+    maximumChunkCharacters: maxChars, ...(legacy ? {} : { chunking: CHUNKING }), ...ttsFor(voice),
     audioPath: `assets/audio/${slug}.mp3`, limitations: legacy ? [...LIMITATIONS] : [...LIMITATIONS, ENDING_LIMITATION]
   };
   const cacheKey = sha256(JSON.stringify(base));
@@ -174,8 +181,8 @@ function assertPrepared(source) {
   }
 }
 
-function prepareArticleAudio(slug, root = ROOT, tempRoot = os.tmpdir()) {
-  const source = sourceFor(slug, root, tempRoot);
+function prepareArticleAudio(slug, root = ROOT, tempRoot = os.tmpdir(), voice = HOUSE_VOICE) {
+  const source = sourceFor(slug, root, tempRoot, SCHEMA, voice);
   fs.mkdirSync(path.join(source.cache, 'segments'), { recursive: true, mode: 0o700 });
   const manifestPath = path.join(source.cache, 'prepare.json');
   const existing = fs.existsSync(manifestPath);
@@ -217,12 +224,12 @@ function prepareArticleAudio(slug, root = ROOT, tempRoot = os.tmpdir()) {
   }
   const jobsPath = path.join(source.cache, 'jobs.jsonl');
   fs.writeFileSync(jobsPath, jobs.map(job => JSON.stringify(job)).join('\n') + (jobs.length ? '\n' : ''), { mode: 0o600 });
-  return { cache: source.cache, jobsPath, outputDirectory: path.join(source.cache, 'segments'),
+  return { voice, cache: source.cache, jobsPath, outputDirectory: path.join(source.cache, 'segments'),
     instructionsPath: path.join(source.cache, 'instructions.txt'), pendingChunks: jobs.length, totalChunks: source.chunks.length };
 }
 
-function assembleArticleAudio(slug, root = ROOT, tempRoot = os.tmpdir()) {
-  const source = sourceFor(slug, root, tempRoot);
+function assembleArticleAudio(slug, root = ROOT, tempRoot = os.tmpdir(), voice = HOUSE_VOICE) {
+  const source = sourceFor(slug, root, tempRoot, SCHEMA, voice);
   assertPrepared(source);
   const failed = [];
   const chunks = source.chunks.map(chunk => {
@@ -271,7 +278,7 @@ function verifyArticleAudio(slug, root = ROOT) {
   const receiptPath = path.join(root, 'assets/audio', `${slug}.provenance.json`);
   const receipt = readJson(receiptPath);
   const legacy = receipt.schemaVersion === LEGACY_SCHEMA;
-  const source = sourceFor(slug, root, os.tmpdir(), receipt.schemaVersion);
+  const source = sourceFor(slug, root, os.tmpdir(), receipt.schemaVersion, receipt.voice);
   const ended = check => Boolean(check) && check.status === 'passed' && hashPattern.test(check.asrModelSha256 || '');
   for (const [key, value] of Object.entries(source.base)) {
     assert(same(receipt[key], value), `Article audio provenance mismatch: ${key}`);
@@ -310,7 +317,7 @@ function verifyArticleAudio(slug, root = ROOT) {
       assert(meta.audio.src === `/${receipt.audioPath}` && meta.audio.transcript === `/${receipt.transcriptPath}` &&
         meta.audio.provenance === `/assets/audio/${slug}.provenance.json`, 'Article audio metadata paths mismatch');
       assert(meta.audio.durationSeconds === receipt.durationSeconds, 'Article audio metadata duration mismatch');
-      assert(meta.audio.voiceLabel === 'OpenAI API synthetic voice (fable)', 'Article audio synthetic disclosure mismatch');
+      assert(meta.audio.voiceLabel === voiceLabel(receipt.voice), 'Article audio synthetic disclosure mismatch');
     }
   }
   return receipt;
@@ -318,20 +325,20 @@ function verifyArticleAudio(slug, root = ROOT) {
 
 function speechCommand(prepared) {
   return ['/opt/homebrew/bin/python3', [SPEECH_CLI, 'speak-batch', '--input', prepared.jobsPath, '--out-dir', prepared.outputDirectory,
-    '--model', TTS.model, '--voice', TTS.voice, '--response-format', 'mp3', '--speed', '1',
+    '--model', TTS.model, '--voice', prepared.voice, '--response-format', 'mp3', '--speed', '1',
     '--instructions-file', prepared.instructionsPath, '--attempts', '1', '--rpm', '30']];
 }
 
 // Bounded retry loop: each round re-requests only chunks without an accepted take.
-function generateArticleAudio(slug, root = ROOT) {
+function generateArticleAudio(slug, root = ROOT, voice = HOUSE_VOICE) {
   for (let round = 1; ; round++) {
-    const prepared = prepareArticleAudio(slug, root);
+    const prepared = prepareArticleAudio(slug, root, os.tmpdir(), voice);
     if (prepared.pendingChunks) {
       const [command, args] = speechCommand(prepared);
       const result = spawnSync(command, args, { stdio: ['ignore', 'ignore', 'inherit'], timeout: 3600000 });
       assert(!result.error && result.status === 0, 'Bundled speech CLI failed; partial outputs stay in the private cache');
     }
-    try { return assembleArticleAudio(slug, root); }
+    try { return assembleArticleAudio(slug, root, os.tmpdir(), voice); }
     catch (error) {
       if (!error.endingFailure || round >= ENDING_ATTEMPTS) throw error;
       console.error(`${error.message}; retrying`);
@@ -340,14 +347,16 @@ function generateArticleAudio(slug, root = ROOT) {
 }
 
 function main(args) {
-  assert(args.length === 2 && ['--prepare', '--assemble', '--generate', '--check'].includes(args[0]),
-    'Usage: node tools/make-article-audio.js --prepare|--assemble|--generate|--check SLUG');
-  const [mode, slug] = args;
+  const [mode, slug, option, chosen] = args;
+  const named = args.length === 4 && option === '--voice' && mode !== '--check';
+  assert((args.length === 2 || named) && ['--prepare', '--assemble', '--generate', '--check'].includes(mode),
+    'Usage: node tools/make-article-audio.js --prepare|--assemble|--generate SLUG [--voice NAME] | --check SLUG');
+  const voice = named ? chosen : HOUSE_VOICE;
   if (mode === '--generate') {
-    const receipt = generateArticleAudio(slug);
+    const receipt = generateArticleAudio(slug, ROOT, voice);
     console.log(`generated: ${slug}; ${receipt.durationSeconds.toFixed(2)} seconds; ${receipt.audioBytes} bytes; sha256 ${receipt.audioSha256}`);
   } else if (mode === '--prepare') {
-    const prepared = prepareArticleAudio(slug);
+    const prepared = prepareArticleAudio(slug, ROOT, os.tmpdir(), voice);
     console.log(JSON.stringify(prepared, null, 2));
     if (prepared.pendingChunks) {
       const quote = value => `'${value.replace(/'/g, `'\\''`)}'`;
@@ -356,7 +365,7 @@ function main(args) {
       console.log([command, ...commandArgs].map(arg => arg.startsWith('/') ? quote(arg) : arg).join(' '));
     } else console.log('All chunks are available; ready for --assemble.');
   } else {
-    const receipt = mode === '--check' ? verifyArticleAudio(slug) : assembleArticleAudio(slug);
+    const receipt = mode === '--check' ? verifyArticleAudio(slug) : assembleArticleAudio(slug, ROOT, os.tmpdir(), voice);
     console.log(`${mode === '--check' ? 'verified' : 'assembled'}: ${slug}; ${receipt.durationSeconds.toFixed(2)} seconds; ${receipt.audioBytes} bytes; sha256 ${receipt.audioSha256}`);
   }
 }
