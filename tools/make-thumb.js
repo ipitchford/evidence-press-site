@@ -804,6 +804,12 @@ const SPECS = {
     sub: 'With 20,000 observations per feature, one more always lowers the best ridge error, in every Gaussian model. Smaller samples stay open.',
     tag: 'UNREFEREED CANDIDATE', hero: require('./ridge-uniform-sample-threshold-art').thumbnailHero()
   },
+  'undecidable-light-ray-threshold': {
+    palette: 'auto', kicker: ['RESEARCH RELEASE · 2 JANUARY 2027', 'GENERAL RELATIVITY · COMPUTABILITY'],
+    head: ['Light rays no <em>computer</em>', 'can judge'], headSize: 46,
+    sub: 'For a computable list of empty-space solutions, no algorithm decides whether some light ray passes a threshold, even with the halting problem solved.',
+    tag: 'UNREFEREED CANDIDATE', hero: require('./undecidable-light-ray-threshold-art').thumbnailHero()
+  },
   'replenishment-turnover-hardness': {
     palette: 'auto', kicker: ['RESEARCH RELEASE · 30 DECEMBER 2026', 'COMPLEXITY · DELIVERY SCHEDULES'],
     head: ['Which days should', '<em>the van go out?</em>'], headSize: 46,
