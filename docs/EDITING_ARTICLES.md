@@ -99,7 +99,9 @@ evidence in the caption; decoration must not imply independent validation.
 Articles offer a single "Listen to the article" player before the main
 text, with native playback/seek controls, an MP3 download and a transcript.
 This is a full reading, not the two-minute briefing used for research releases.
-Use the established OpenAI `gpt-4o-mini-tts` / `fable` British narration profile;
+Use the established OpenAI `gpt-4o-mini-tts` / `fable` British narration profile.
+For variety an article may use `ballad` instead, by adding `--voice ballad` to the
+prepare and assemble commands;
 never substitute an operating-system voice. Clearly disclose synthetic speech.
 
 Keep the exact spoken input at `assets/audio/<slug>.txt`. Include the main
@@ -113,7 +115,8 @@ during build or deployment.
 Add an optional `audio` object with `src`, `transcript`, and `provenance`
 pointing to `/assets/audio/<slug>.mp3`, `.txt` and `.provenance.json`;
 `durationSeconds` must match the recording receipt and `voiceLabel` must be
-`OpenAI API synthetic voice (fable)`. The build verifies transcript, source
+`OpenAI API synthetic voice (fable)`, or the same label naming `ballad` when that
+voice was recorded. The build verifies transcript, source
 article and audio hashes. After editing the text, regenerate and check the
 recording or remove the audio field until it is current. Listen/check for
 omissions and pronunciation errors before publication. Keep the final MP3

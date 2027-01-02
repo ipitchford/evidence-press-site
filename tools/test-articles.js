@@ -7,6 +7,7 @@ const path = require('path');
 const assert = require('assert');
 const { execFileSync } = require('child_process');
 const { loadArticles, validateMeta, articleAttribution, BANNER_SRC_RE } = require('./articles');
+const { ARTICLE_VOICES, voiceLabel } = require('./audio-recipe');
 
 let passed = 0;
 function check(name, fn) {
@@ -82,7 +83,10 @@ check('article video requires one YouTube watch URL, a title and a real upload d
 
 check('article audio requires safe matching assets, positive duration and synthetic disclosure', () => {
   assert.deepStrictEqual(validateMeta({ ...valid, audio }, 'fixture'), []);
-  for (const value of [null, [], {}, { ...audio, src: 'https://example.com/track.mp3' },
+  assert.deepStrictEqual(validateMeta({ ...valid, audio: { ...audio, voiceLabel: 'OpenAI API synthetic voice (ballad)' } }, 'fixture'), []);
+  const schema = JSON.parse(fs.readFileSync(path.join(ROOT, 'schemas/article.schema.json'), 'utf8'));
+  assert.deepStrictEqual(schema.$defs.audio.properties.voiceLabel.enum, ARTICLE_VOICES.map(voiceLabel));
+  for (const value of [null, [], {}, { ...audio, voiceLabel: 'OpenAI API synthetic voice (unknown)' }, { ...audio, src: 'https://example.com/track.mp3' },
     { ...audio, transcript: '/assets/audio/other.txt' }, { ...audio, durationSeconds: 0 },
     { ...audio, durationSeconds: '120' }, { ...audio, voiceLabel: 'human' },
     { ...audio, autoplay: true }]) {

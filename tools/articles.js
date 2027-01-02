@@ -9,6 +9,7 @@
  */
 const fs = require('fs');
 const path = require('path');
+const { ARTICLE_VOICES, voiceLabel } = require('./audio-recipe');
 
 const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
@@ -84,8 +85,8 @@ function validateMeta(meta, context) {
       }
       if (!Number.isFinite(audio.durationSeconds) || audio.durationSeconds < 0.001)
         bad('audio.durationSeconds must be a positive number');
-      if (audio.voiceLabel !== 'OpenAI API synthetic voice (fable)')
-        bad('audio.voiceLabel must disclose the house synthetic voice');
+      if (!ARTICLE_VOICES.some(voice => audio.voiceLabel === voiceLabel(voice)))
+        bad('audio.voiceLabel must disclose an approved synthetic voice');
       if (Object.keys(audio).some(field => !['src', 'transcript', 'provenance', 'durationSeconds', 'voiceLabel'].includes(field)))
         bad('audio contains an unknown field');
     }

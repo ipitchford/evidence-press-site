@@ -193,6 +193,7 @@ try {
       r => { r.chunks[0].privateCache = temporary; },
       r => { r.cache = temporary; },
       r => { r.voice = 'some-other-voice'; },
+      r => { delete r.voice; },
       r => { r.transform.bitrate = '128k'; },
       r => { r.limitations = []; }
     ];
@@ -214,6 +215,24 @@ try {
     assert.strictEqual(verifyArticleAudio(slug, root).durationSeconds, receipt.durationSeconds);
     fs.writeFileSync(metaPath, JSON.stringify({ audio: { ...audio, durationSeconds: 999 } }));
     assert.throws(() => verifyArticleAudio(slug, root), /metadata duration mismatch/);
+  });
+
+  check('a second approved voice has its own cache, receipt and label; the label must name the recorded voice', () => {
+    const house = sourceFor(slug, root, temporary);
+    const other = sourceFor(slug, root, temporary, undefined, 'ballad');
+    assert.strictEqual(house.base.voice, 'fable');
+    assert.strictEqual(other.base.voice, 'ballad');
+    assert.notStrictEqual(other.cache, house.cache);
+    assert.throws(() => sourceFor(slug, root, temporary, undefined, 'unknown'), /Article voice must be one of/);
+    const receipt = { ...fixtureReceipt(), voice: 'ballad' };
+    saveReceipt(receipt);
+    const audio = { src: `/${receipt.audioPath}`, transcript: `/${receipt.transcriptPath}`,
+      provenance: `/assets/audio/${slug}.provenance.json`, durationSeconds: receipt.durationSeconds,
+      voiceLabel: 'OpenAI API synthetic voice (ballad)' };
+    fs.writeFileSync(metaPath, JSON.stringify({ audio }));
+    assert.strictEqual(verifyArticleAudio(slug, root).voice, 'ballad');
+    fs.writeFileSync(metaPath, JSON.stringify({ audio: { ...audio, voiceLabel: 'OpenAI API synthetic voice (fable)' } }));
+    assert.throws(() => verifyArticleAudio(slug, root), /synthetic disclosure mismatch/);
   });
 } finally {
   // Only this test's validated mkdtemp directory is disposable.
