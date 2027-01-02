@@ -1,0 +1,272 @@
+{
+ "slug": "undecidable-light-ray-threshold",
+ "title": "An undecidable threshold for light rays in vacuum spacetimes",
+ "subtitle": "For a computable list of exact solutions for empty space, no algorithm decides whether some light ray has an exponent above a given number, not even with an oracle for the halting problem",
+ "shortTitle": "Light rays that no computer can judge",
+ "oneLine": "There is a computable list of vacuum spacetimes for which no algorithm, even one that can consult the halting problem, decides whether some light ray has an exponent above a fixed threshold",
+ "abstract": "Smooth initial data for Einstein's vacuum equations determine a spacetime. Along a light ray of finite affine length, the size of the largest sideways perturbation can behave like a power s^e of the affine time s that remains. Is there a light ray whose exponent e is greater than a given rational number? The paper constructs a computable list of real-analytic, asymptotically flat vacuum data of positive mass for which no algorithm answers this question from the position in the list, not even one that may consult the halting problem. For the question whether some exponent above another threshold is rational, the next halting problem does not suffice either. Small perturbations do not remove the difficulty. A general theorem carries lower bounds for questions about limits of computable sequences over to questions about exponents, so no fixed number of iterations of the halting problem answers all questions of this kind. For light rays with a certificate, the exact level of two questions is determined. The geometry comes from OpenAI's theorem on programmable vacuum collapse, which shows that suitable data exist but does not say how to compute them. This turns out not to be needed: it is enough that a wrong claim about a proposed datum can be refuted. The main theorems are proved in Lean, including OpenAI's part.",
+ "datePublished": "2027-01-02",
+ "version": "0.1.0-candidate",
+ "authors": [
+  "Anonymous"
+ ],
+ "status": "unrefereed-candidate",
+ "math": true,
+ "keywords": [
+  "general relativity",
+  "vacuum Einstein equations",
+  "null geodesics",
+  "Jacobi fields",
+  "undecidability",
+  "halting problem",
+  "arithmetical hierarchy",
+  "computable analysis",
+  "Lean",
+  "formal proof"
+ ],
+ "licenseScope": "Everything of ours in this release, the programs and Lean files included: CC0-1.0. The file lean/openai.patch changes seven files of OpenAI's release and is under the Apache License 2.0, like the original; OpenAI's files are not included and are downloaded from their repository. The fonts embedded in the PDF file keep their own licences (licences/FONTS.txt). Cited works keep their own rights.",
+ "repoUrl": "https://github.com/ipitchford/undecidable-light-ray-threshold",
+ "releaseUrl": "https://github.com/ipitchford/undecidable-light-ray-threshold/releases/tag/v0.1.0-candidate",
+ "pdfUrl": "https://github.com/ipitchford/undecidable-light-ray-threshold/releases/download/v0.1.0-candidate/undecidable-light-ray-threshold.pdf",
+ "doi": "10.5281/zenodo.25890699",
+ "conceptDoi": "10.5281/zenodo.25890698",
+ "zenodoUrl": "https://zenodo.org/records/25890699",
+ "citeText": "Anonymous (2027). An undecidable threshold for light rays in vacuum spacetimes. Version 0.1.0-candidate. Evidence Press. https://doi.org/10.5281/zenodo.25890699",
+ "keyResults": [
+  "The threshold question: for one computable list of exact vacuum solutions, no algorithm decides whether some light ray has an exponent above c. This holds for every rational c in an interval, and an oracle for the halting problem does not help.",
+  "The rationality question: whether some exponent above another threshold is rational is harder by one more level.",
+  "Small changes: both statements remain true if only cases are admitted in which the answer is the same for all smooth vacuum data nearby.",
+  "Transfer: lower bounds for questions about limits of computable sequences of rational numbers carry over to questions about exponents, at every level from the second on.",
+  "Exact levels: for light rays with a certificate, the two questions are exactly at the levels Sigma-0-2 and Sigma-0-3.",
+  "Method: no algorithm from programs to initial data is needed. A computable list and a test that can be refuted are enough.",
+  "Checks: the main theorems are verified in Lean with no hypotheses and only the standard axioms, OpenAI's part included. Corollaries 1.5, 1.11 and 1.12 and Section 10 are proved on paper.",
+  "Credit: the spacetimes, the separation of the special light ray from all others and the analytic machinery are OpenAI's. Douglas and Mghirbi have the closest earlier result, for lattice models.",
+  "Not claimed: an algorithm that turns a program into initial data, a fixed gap between the two cases, a matching upper bound for the questions about all light rays, or anything that can be measured."
+ ],
+ "relatedWorks": [
+  {
+   "citation": "N. C. A. da Costa and F. A. Doria. Undecidability and incompleteness in classical mechanics. Int. J. Theor. Phys. 30 (1991), 1041–1073.",
+   "url": "https://doi.org/10.1007/bf00671484"
+  },
+  {
+   "citation": "F. A. Doria and M. Doria. On formal treatments for general relativity. Philosophia Naturalis 46 (2009), 115–132.",
+   "url": "https://doi.org/10.3196/003180209791291927"
+  },
+  {
+   "citation": "T. S. Cubitt, D. Pérez-García and M. M. Wolf. Undecidability of the spectral gap. Nature 528 (2015), 207–211. arXiv:1502.04573.",
+   "url": "https://doi.org/10.1038/nature16059"
+  },
+  {
+   "citation": "R. Cardona, E. Miranda, D. Peralta-Salas and F. Presas. Constructing Turing complete Euler flows in dimension 3. Proc. Natl. Acad. Sci. USA 118 (2021), e2026818118.",
+   "url": "https://doi.org/10.1073/pnas.2026818118"
+  },
+  {
+   "citation": "R. Cardona, E. Miranda and D. Peralta-Salas. Turing universality of the incompressible Euler equations and a conjecture of Moore. Int. Math. Res. Not. 2022 (2022), 18092–18109. arXiv:2104.04356.",
+   "url": "https://doi.org/10.1093/imrn/rnab233"
+  },
+  {
+   "citation": "L. Gayral, M. Sablik and S. Taati. Characterisation of the set of ground states of uniformly chaotic finite-range lattice models. Nonlinearity 38 (2025), 075011. arXiv:2302.07326.",
+   "url": "https://doi.org/10.1088/1361-6544/addbb8"
+  },
+  {
+   "citation": "M. B. Pour-El and I. Richards. The wave equation with computable initial data such that its unique solution is not computable. Adv. Math. 39 (1981), 215–239.",
+   "url": "https://doi.org/10.1016/0001-8708(81)90001-3"
+  },
+  {
+   "citation": "M. B. Pour-El and N. Zhong. The wave equation with computable initial data whose unique solution is nowhere computable. Math. Log. Quart. 43 (1997), 499–509.",
+   "url": "https://doi.org/10.1002/malq.19970430406"
+  },
+  {
+   "citation": "D. S. Graça and N. Zhong. Robust non-computability of dynamical systems and computability of robust dynamical systems. Log. Methods Comput. Sci. 20(2:19) (2024). arXiv:2305.14448.",
+   "url": "https://doi.org/10.46298/lmcs-20(2:19)2024"
+  },
+  {
+   "citation": "S. Douglas and N. Mghirbi. A stable critical exponent can be noncomputable. Version 2.2.0. Zenodo, 13 December 2026.",
+   "url": "https://doi.org/10.5281/zenodo.25143709"
+  },
+  {
+   "citation": "C. E. M. Yates. On the degrees of index sets. Trans. Amer. Math. Soc. 121 (1966), 309–328.",
+   "url": "https://doi.org/10.1090/s0002-9947-1966-0184855-9"
+  },
+  {
+   "citation": "R. I. Soare. Recursively enumerable sets and degrees. Springer, 1987.",
+   "url": "https://doi.org/10.1007/978-3-662-02460-7"
+  },
+  {
+   "citation": "J. Teutsch. Noncomputable spectral sets. PhD thesis, Indiana University, 2007. arXiv:math/0701904.",
+   "url": "https://doi.org/10.48550/arXiv.math/0701904"
+  },
+  {
+   "citation": "G. E. Sacks. Recursive enumerability and the jump operator. Trans. Amer. Math. Soc. 108 (1963), 223–239.",
+   "url": "https://doi.org/10.1090/s0002-9947-1963-0155747-3"
+  },
+  {
+   "citation": "J. E. Maxfield. Normal k-tuples. Pacific J. Math. 3 (1953), 189–196.",
+   "url": "https://doi.org/10.2140/pjm.1953.3.189"
+  },
+  {
+   "citation": "S. W. Hawking and G. F. R. Ellis. The large scale structure of space-time. Cambridge University Press, 1973.",
+   "url": "https://doi.org/10.1017/cbo9780511524646"
+  },
+  {
+   "citation": "V. Becher, P. A. Heiber and T. A. Slaman. Normal numbers and the Borel hierarchy. Fund. Math. 226 (2014), 63–77. arXiv:1311.0335.",
+   "url": "https://doi.org/10.4064/fm226-1-4"
+  },
+  {
+   "citation": "V. Becher and T. A. Slaman. On the normality of numbers to different bases. J. London Math. Soc. 90 (2014), 472–494. arXiv:1311.0333.",
+   "url": "https://doi.org/10.1112/jlms/jdu035"
+  },
+  {
+   "citation": "V. D. Blondel and J. N. Tsitsiklis. The boundedness of all products of a pair of matrices is undecidable. Systems Control Lett. 41 (2000), 135–140.",
+   "url": "https://doi.org/10.1016/s0167-6911(00)00049-9"
+  },
+  {
+   "citation": "J. N. Tsitsiklis and V. D. Blondel. The Lyapunov exponent and joint spectral radius of pairs of matrices are hard — when not impossible — to compute and to approximate. Math. Control Signals Systems 10 (1997), 31–40.",
+   "url": "https://doi.org/10.1007/bf01219774"
+  },
+  {
+   "citation": "A. N. Bernal and M. Sánchez. Further results on the smoothability of Cauchy hypersurfaces and Cauchy time functions. Lett. Math. Phys. 77 (2006), 183–197. arXiv:gr-qc/0512095.",
+   "url": "https://doi.org/10.1007/s11005-006-0091-5"
+  },
+  {
+   "citation": "M. Hogarth. Deciding arithmetic using SAD computers. Brit. J. Philos. Sci. 55 (2004), 681–691.",
+   "url": "https://doi.org/10.1093/bjps/55.4.681"
+  },
+  {
+   "citation": "G. Etesi and I. Németi. Non-Turing computations via Malament–Hogarth space-times. Int. J. Theor. Phys. 41 (2002), 341–370. arXiv:gr-qc/0104023.",
+   "url": "https://doi.org/10.1023/a:1014019225365"
+  },
+  {
+   "citation": "P. D. Welch. The extent of computation in Malament–Hogarth spacetimes. Brit. J. Philos. Sci. 59 (2008), 659–674. arXiv:gr-qc/0609035.",
+   "url": "https://doi.org/10.1093/bjps/axn031"
+  },
+  {
+   "citation": "É. É. Flanagan, A. M. Grant, A. I. Harte and D. A. Nichols. Persistent gravitational wave observables: nonlinear plane wave spacetimes. Phys. Rev. D 101 (2020), 104033. arXiv:1912.13449.",
+   "url": "https://doi.org/10.1103/physrevd.101.104033"
+  },
+  {
+   "citation": "OpenAI (2026), Vacuum gravitational collapse I–VI. Preprints, 30 December 2026, with a Lean release, commit c2ab1aacf395.",
+   "url": "https://github.com/openai/math"
+  }
+ ],
+ "evidence": "A 26-page paper with its LaTeX source and search record; 81 Lean files, the changes to seven files of OpenAI's release and the final theorems with their logs; a small program for the digits, the plane wave example and the constants; an assurance record, a claim record and a comparison with earlier work. The Lean proofs were built from source once on 2 January 2027 on macOS, arm64, in about five hours with one Lean process; compiled Mathlib files were already on disk. The final theorems were checked again on the files from the frozen archive. GitHub CI repeats the quick checks and the reconstruction of the source tree on Linux; it does not repeat the full build.",
+ "statusDetail": "Unrefereed proof that there is a computable list of smooth vacuum initial data for which no algorithm decides, from the position in the list, whether some light ray in the spacetime has an exponent above a fixed threshold. An oracle for the halting problem does not change this. For the question whether some exponent above another threshold is rational, the next oracle does not suffice either. Both statements remain true if only cases are admitted in which the answer is the same for all smooth vacuum data nearby. The spacetimes come from OpenAI's theorem on programmable vacuum collapse. That theorem shows that suitable data exist and does not say how to compute them; the new step is that a computable list and a test that can be refuted are enough. The main theorems are verified in Lean, OpenAI's part included. Corollaries 1.5, 1.11 and 1.12 and the propositions of Section 10 are proved on paper. Not shown: an algorithm that turns a program into initial data, a matching upper bound for the questions about all light rays, or a fixed gap between the two cases. The searches for earlier work were made on 1 and 2 January 2027 and had a limited scope. The paper was prepared with AI assistance. No review by a human specialist is recorded, and the paper has not been peer reviewed.",
+ "pageStructureVersion": "2.0",
+ "pageStructureVariant": "canonical-theorem",
+ "pageStructureWaivers": [],
+ "recordMaturity": "current",
+ "grandfatheredAtSchemaVersion": null,
+ "metadataProvenance": "Prepared from the final manuscript, its claim record, assurance record and prior-work comparison, the recorded outputs and the frozen release archive. The versioned GitHub and Zenodo research archives were checked against the frozen release assets on 2 January 2027.",
+ "provenance": {
+  "aiGenerated": true,
+  "aiAssisted": true,
+  "generatedBy": [
+   "AI-assisted research, proof and drafting (statement of status in the manuscript)",
+   "A second AI system examined the statements and proofs; the main theorems verified in Lean",
+   "AI publication agent: packaging, release replay and release"
+  ],
+  "humanRole": "Publication authority only; no human research contribution inferred.",
+  "reviewStatus": "Internal AI-assisted review only; not peer reviewed."
+ },
+ "assurance": {
+  "availability": {
+   "state": "passed",
+   "note": "The versioned research package and paper are publicly archived on GitHub and Zenodo. Provider asset parity was checked against frozen local files; availability does not establish correctness, and the work is not peer reviewed."
+  },
+  "internalReplay": {
+   "state": "passed",
+   "note": "The quick checks and the reconstruction of the source tree passed on files unpacked from the frozen release archive on macOS, arm64, and in GitHub CI on Linux, x86-64. The Lean proofs were built from source once on 2 January 2027 on macOS, arm64, in about five hours with one Lean process; compiled Mathlib files were already on disk. The final theorems were checked again on the files from the frozen archive. These are runs by the producer."
+  },
+  "independentRerun": {
+   "state": "not-assessed",
+   "note": "No unaffiliated rerun has been established."
+  },
+  "independentReimplementation": {
+   "state": "not-assessed",
+   "note": "No unaffiliated reimplementation has been established."
+  },
+  "formalVerification": {
+   "state": "partial",
+   "note": "Lean 4 with Mathlib checks Theorems 1.1 to 1.4, 1.6, 1.9 and 8.1 and Corollary 1.10, with no hypotheses and only the standard axioms, together with the part of OpenAI's release on which they rest. Corollaries 1.5, 1.11 and 1.12 and the propositions of Section 10 are not formalised. Lean does not check that the definitions say what the paper says in words."
+  },
+  "specialistReview": {
+   "state": "not-assessed",
+   "note": "The proofs and programs have had AI-assisted internal checking only; this is not external specialist review."
+  },
+  "editorialPeerReview": {
+   "state": "not-assessed",
+   "note": "Not peer reviewed: no journal or editor has assessed the work."
+  },
+  "dataEnvironmentReproducibility": {
+   "state": "passed",
+   "note": "Python 3.10 or later for the quick checks; git and a download of OpenAI's release at a fixed commit for the source tree; elan, a download of Mathlib and several hours for the Lean proofs. Not a locked container."
+  }
+ },
+ "operatingModel": {
+  "version": "1.0",
+  "workId": "ep-work:undecidable-light-ray-threshold",
+  "attemptIds": [
+   "ep-attempt:undecidable-light-ray-threshold-publication"
+  ],
+  "aims": [
+   "science"
+  ],
+  "artifactRoles": [
+   "research-output",
+   "communication"
+  ],
+  "lineageId": null,
+  "accelerationPrimitives": [
+   "adversarial-controls",
+   "assurance-vector",
+   "agent-readable-research-object"
+  ],
+  "decisionObject": {
+   "type": "other",
+   "description": "Decide whether the existence of a light ray with an exponent above a threshold can be computed from the initial data.",
+   "scope": "Smooth vacuum initial data on three-dimensional space, in a computable list; light rays of finite affine length in the maximal globally hyperbolic development."
+  },
+  "bottleneckTargeted": [
+   "assurance",
+   "publication"
+  ],
+  "semanticBridge": {
+   "state": "explicit",
+   "description": "The page starts from a light ray and the effect of a small sideways change, states what cannot be computed, and explains the method in three steps before any theorem.",
+   "remainingRisks": [
+    "Readers may think that a program can be turned into a spacetime by an algorithm; the paper does not show this.",
+    "Readers may take the result as a statement about typical spacetimes; the list is special.",
+    "Readers may credit the whole construction to this paper; the spacetimes are OpenAI's.",
+    "Readers may take the exponent for something that can be measured; it is a limit at extremely small scales."
+   ]
+  },
+  "humanJudgmentGates": [
+   "Publication is authorised; scientific endorsement is not inferred.",
+   "External specialist review and independent reproduction remain open."
+  ],
+  "parentLinks": [],
+  "assuranceTarget": {
+   "dimensions": [
+    "specialistReview",
+    "independentRerun"
+   ],
+   "nextAction": "Have specialists in general relativity compare the Lean definitions with the usual ones, and have somebody else repeat the full build.",
+   "claimCeiling": "A lower bound on computational difficulty for a special computable list of exact vacuum solutions; internal verification is not external assurance."
+  },
+  "impactClaims": [
+   {
+    "id": "undecidable-light-ray-threshold-no-impact",
+    "aim": "science",
+    "outcome": "A clearer view of the difference between a spacetime being determined by its initial data and its features being computable from them.",
+    "setting": "AI-assisted mathematical proof in general relativity and computability theory",
+    "status": "NO_IMPACT_EVIDENCE",
+    "designClass": "none",
+    "comparator": "None registered.",
+    "estimand": "No research-speed or downstream effect is estimated.",
+    "evidenceRefs": [],
+    "registeredDesignRef": null,
+    "independentAssessment": null
+   }
+  ]
+ }
+}
