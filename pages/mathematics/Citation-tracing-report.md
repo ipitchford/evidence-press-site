@@ -1,5 +1,11 @@
 # How the mathematics chronology was checked
 
+## Review of 2 January 2027
+
+The chronology now covers 290 events. Three December preprints and two January verification reports have been added. Nineteen source trails remain partial.
+
+Sutherland’s [52 shorter statements](https://math.mit.edu/~drew/gln/bridges/index.html) help readers inspect what follows from the anonymous GL(n) library. The separate [arithmetic tensor curve report](https://math.mit.edu/~drew/arithmetic-tensor-curve/) records 88 passes across eleven OpenAI challenges. That total counts checks of formal proofs. It gives no count of independent proofs of the Riemann hypothesis.
+
 ## Review of 1 January 2027
 
 The chronology covers 285 events through 31 December 2026. Nineteen source trails remain partial. The [GL(n) comparator](https://math.mit.edu/~drew/gln/) passed after a memory setting changed. Two size-limited checks returned no verdict. The [BSD report](https://math.mit.edu/~drew/full-bsd/) confirms that the two patches used for nine challenges are now public. The total remains 88 passes.
